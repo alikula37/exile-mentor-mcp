@@ -225,8 +225,6 @@ def _glossary_hits(query: str) -> list[Term]:
         return []
     scored: list[tuple[int, int, Term]] = []
     for term in glossary.terms:
-        if term.category == "esya-sinifi":
-            continue
         tr_tokens = _tokens(term.tr)
         if not tr_tokens or tr_tokens == _tokens(term.en):
             continue  # untranslated terms add nothing to expansion

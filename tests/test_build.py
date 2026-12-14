@@ -25,6 +25,7 @@ def test_build_database_from_synthetic_raw(synthetic_paths) -> None:
         "uniques": 1,
         "gems": 1,
         "keywords": 1,
+        "entity_fts": 8,
     }
 
     conn = sqlite3.connect(summary.db_path)
