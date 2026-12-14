@@ -1,0 +1,328 @@
+"""Hybrid retrieval over the knowledge corpus: SQLite FTS5 (BM25) + LanceDB vectors + RRF.
+
+Design notes
+------------
+* Lexical leg: FTS5 ``bm25()`` over chunk title/section/text. Query tokens come
+  from the original query plus English terms expanded from the bilingual
+  glossary (so Turkish questions still hit English wiki prose lexically).
+* Dense leg: multilingual E5 ONNX embeddings (query prefix ``"query: "``) and
+  cosine search in LanceDB. The dense leg natively handles Turkish queries
+  against English passages, so it is the main cross-lingual path.
+* Fusion: Reciprocal Rank Fusion (``k=60``) over the ranked candidate lists.
+  RRF uses ranks only, so BM25 and cosine scores never need calibration.
+* Degradation is explicit: when embeddings or the vector index are unavailable
+  the result says ``mode="lexical_only"`` and carries a ``dense_error``.
+"""
+
+from __future__ import annotations
+
+import re
+import sqlite3
+from collections.abc import Sequence
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from exile_mentor.config import Paths
+from exile_mentor.knowledge.embedder import EmbeddingUnavailable, resolve_model_name
+from exile_mentor.knowledge.glossary import expand_query
+from exile_mentor.knowledge.vector_store import VectorStore, VectorStoreUnavailable
+
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of",
+    "on", "or", "that", "the", "this", "to", "with", "ve", "ile", "bir", "bu", "da", "de",
+    "mi", "ne", "icin", "gibi", "ama", "ya", "veya",
+}
+_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+
+
+class KnowledgeNotReadyError(RuntimeError):
+    """Raised when the knowledge corpus has not been built yet."""
+
+
+def connect_kb(paths: Paths) -> sqlite3.Connection:
+    if not paths.kb_db.exists():
+        raise KnowledgeNotReadyError(
+            f"Knowledge corpus not found at {paths.kb_db}. Run `exile-mentor build-knowledge` first."
+        )
+    conn = sqlite3.connect(f"{paths.kb_db.as_uri()}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def _kb_meta(conn: sqlite3.Connection) -> dict[str, str]:
+    return dict(conn.execute("SELECT key, value FROM meta").fetchall())
+
+
+@lru_cache(maxsize=4)
+def _cached_embedder(model_dir: str, dim: int) -> Any:
+    from exile_mentor.knowledge.embedder import E5OnnxEmbedder
+
+    return E5OnnxEmbedder(Path(model_dir), dim)
+
+
+def _get_embedder(paths: Paths, model_name: str) -> Any:
+    from exile_mentor.knowledge.embedder import _spec, model_dir, model_files_present
+
+    spec = _spec(model_name)
+    directory = model_dir(paths, spec.name)
+    if not model_files_present(paths, spec.name):
+        raise EmbeddingUnavailable(
+            f"Embedding model files for {spec.name} are missing. Run `exile-mentor build-knowledge` once "
+            "with model downloads enabled (needs network access to huggingface.co)."
+        )
+    return _cached_embedder(str(directory), spec.dim)
+
+
+def get_knowledge_status(paths: Paths) -> dict[str, Any]:
+    """Status of the knowledge corpus, documents by source, and vector index."""
+    if not paths.kb_db.exists():
+        return {"ready": False, "hint": "Run `exile-mentor build-knowledge` to build the knowledge corpus."}
+    conn = connect_kb(paths)
+    try:
+        meta = _kb_meta(conn)
+        by_source = {
+            row["source"]: {"documents": row["docs"], "chunks": row["chunks"]}
+            for row in conn.execute(
+                "SELECT d.source AS source, COUNT(DISTINCT d.doc_id) AS docs, COUNT(c.chunk_id) AS chunks "
+                "FROM documents d LEFT JOIN chunks c ON c.doc_id = d.doc_id GROUP BY d.source ORDER BY d.source"
+            ).fetchall()
+        }
+        licenses = [
+            dict(row)
+            for row in conn.execute(
+                "SELECT source, license, attribution, COUNT(*) AS documents FROM documents "
+                "GROUP BY source, license, attribution ORDER BY source"
+            ).fetchall()
+        ]
+    finally:
+        conn.close()
+    store = VectorStore(paths.vectors_dir)
+    vectors_ready = store.exists()
+    return {
+        "ready": True,
+        "schema_version": int(meta.get("schema_version", "0")),
+        "built_at": meta.get("built_at"),
+        "mode": meta.get("mode"),
+        "embedding_model": meta.get("embedding_model") or None,
+        "embedding_error": meta.get("embedding_error") or None,
+        "documents": int(meta.get("document_count", "0")),
+        "chunks": int(meta.get("chunk_count", "0")),
+        "wiki_documents": int(meta.get("wiki_document_count", "0")),
+        "glossary_documents": int(meta.get("glossary_document_count", "0")),
+        "vectors": int(meta.get("vector_count", "0")),
+        "vector_index_present": vectors_ready,
+        "by_source": by_source,
+        "licenses": licenses,
+    }
+
+
+# --------------------------------------------------------------------------- query building
+
+
+def query_terms(query: str) -> list[str]:
+    """Extract search tokens/phrases from raw + glossary-expanded query."""
+    terms: list[str] = []
+    seen: set[str] = set()
+
+    def add(term: str) -> None:
+        cleaned = " ".join(term.split()).strip()
+        key = cleaned.casefold()
+        if not cleaned or key in seen:
+            return
+        tokens = _TOKEN_RE.findall(cleaned)
+        if not tokens:
+            return
+        if len(tokens) == 1 and (len(tokens[0]) < 2 or tokens[0].casefold() in STOPWORDS):
+            return
+        seen.add(key)
+        terms.append(cleaned)
+
+    for token in _TOKEN_RE.findall(query or ""):
+        if token.casefold() not in STOPWORDS and len(token) >= 2:
+            add(token)
+    expansion = expand_query(query)
+    for term in expansion["english_terms"]:
+        add(term)
+        for token in _TOKEN_RE.findall(term):
+            if token.casefold() not in STOPWORDS and len(token) >= 2:
+                add(token)
+    return terms
+
+
+def build_fts_query(query: str) -> tuple[str, list[str]]:
+    """Build a safe FTS5 MATCH expression from a free-form query."""
+    terms = query_terms(query)
+    if not terms:
+        return "", []
+    # Prefer phrases (multi-word terms) and individual tokens, OR-ed together.
+    escaped = ['"' + term.replace('"', '""') + '"' for term in terms]
+    return " OR ".join(escaped), terms
+
+
+def fts_search(
+    conn: sqlite3.Connection,
+    query: str,
+    *,
+    limit: int = 20,
+    source: str | None = None,
+) -> list[dict[str, Any]]:
+    """BM25 search over knowledge chunks. Returns rows ordered best-first."""
+    match, terms = build_fts_query(query)
+    if not match:
+        return []
+    sql = (
+        "SELECT c.chunk_id, c.doc_id, c.ord, c.section, c.text, d.title, d.source, d.url, d.license, "
+        "d.attribution, bm25(chunks_fts, 0.0, 2.0, 1.0, 1.0) AS bm25_score "
+        "FROM chunks_fts JOIN chunks c ON c.chunk_id = chunks_fts.chunk_id "
+        "JOIN documents d ON d.doc_id = c.doc_id WHERE chunks_fts MATCH ?"
+    )
+    params: list[Any] = [match]
+    if source:
+        sql += " AND d.source = ?"
+        params.append(source)
+    sql += " ORDER BY bm25_score LIMIT ?"
+    params.append(int(limit))
+    try:
+        rows = conn.execute(sql, params).fetchall()
+    except sqlite3.OperationalError:
+        return []
+    results: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        item["matched_terms"] = terms[:12]
+        results.append(item)
+    return results
+
+
+def dense_search(
+    paths: Paths,
+    query: str,
+    *,
+    limit: int = 20,
+    source: str | None = None,
+    embedder: Any | None = None,
+    model_name: str | None = None,
+) -> list[dict[str, Any]]:
+    """Cosine search in LanceDB. Raises EmbeddingUnavailable/VectorStoreUnavailable."""
+    store = VectorStore(paths.vectors_dir)
+    if not store.exists():
+        raise VectorStoreUnavailable("Vector index not found.")
+    worker = embedder or _get_embedder(paths, model_name or resolve_model_name())
+    vector = worker.embed([query], kind="query")[0]
+    return store.search(vector, limit=limit, source=source)
+
+
+# --------------------------------------------------------------------------- fusion
+
+
+def rrf_fuse(
+    ranked_lists: dict[str, Sequence[dict[str, Any]]],
+    *,
+    k: int = 60,
+    weights: dict[str, float] | None = None,
+    top_k: int = 8,
+) -> list[dict[str, Any]]:
+    """Reciprocal Rank Fusion over named ranked lists of chunk dicts."""
+    weights = weights or {}
+    merged: dict[str, dict[str, Any]] = {}
+    scores: dict[str, float] = {}
+    for leg, rows in ranked_lists.items():
+        weight = float(weights.get(leg, 1.0))
+        for rank, row in enumerate(rows, start=1):
+            chunk_id = row["chunk_id"]
+            contribution = weight / (k + rank)
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + contribution
+            if chunk_id not in merged:
+                merged[chunk_id] = {
+                    "chunk_id": chunk_id,
+                    "doc_id": row.get("doc_id"),
+                    "title": row.get("title"),
+                    "section": row.get("section") or "",
+                    "source": row.get("source"),
+                    "url": row.get("url"),
+                    "license": row.get("license"),
+                    "attribution": row.get("attribution"),
+                    "text": row.get("text"),
+                    "ranks": {},
+                    "scores": {},
+                    "contributions": {},
+                }
+            entry = merged[chunk_id]
+            entry["ranks"][leg] = rank
+            entry["contributions"][leg] = round(contribution, 6)
+            if leg == "bm25":
+                entry["scores"]["bm25"] = round(float(row.get("bm25_score", 0.0)), 4)
+            elif leg == "dense":
+                entry["scores"]["dense_similarity"] = round(float(row.get("similarity", 0.0)), 4)
+            # Prefer richer text/metadata from either leg
+            for field in ("doc_id", "title", "source", "url", "license", "attribution", "text"):
+                if not entry.get(field) and row.get(field):
+                    entry[field] = row.get(field)
+    ordered = sorted(
+        merged.values(),
+        key=lambda item: (-round(scores[item["chunk_id"]], 12), item["chunk_id"]),
+    )
+    results: list[dict[str, Any]] = []
+    for entry in ordered[:top_k]:
+        entry["rrf_score"] = round(scores[entry["chunk_id"]], 6)
+        results.append(entry)
+    return results
+
+
+def hybrid_search(
+    conn: sqlite3.Connection,
+    paths: Paths,
+    query: str,
+    *,
+    k: int = 8,
+    source: str | None = None,
+    candidate_limit: int = 20,
+    rrf_k: int = 60,
+    embedder: Any | None = None,
+    model_name: str | None = None,
+) -> dict[str, Any]:
+    """Run BM25 + dense retrieval and fuse with RRF, degrading explicitly to BM25."""
+    cleaned = (query or "").strip()
+    if not cleaned:
+        raise ValueError("query must not be empty")
+    meta = _kb_meta(conn)
+    expansion = expand_query(cleaned)
+    bm25_rows = fts_search(conn, cleaned, limit=candidate_limit, source=source)
+
+    dense_rows: list[dict[str, Any]] = []
+    dense_error: str | None = None
+    model = model_name or (meta.get("embedding_model") or None) or resolve_model_name()
+    try:
+        dense_rows = dense_search(
+            paths, cleaned, limit=candidate_limit, source=source, embedder=embedder, model_name=model
+        )
+    except (EmbeddingUnavailable, VectorStoreUnavailable, ValueError, OSError) as exc:
+        dense_error = f"{type(exc).__name__}: {exc}"
+    except Exception as exc:  # noqa: BLE001 - onnxruntime/lancedb runtime failures
+        dense_error = f"{type(exc).__name__}: {exc}"
+
+    fused = rrf_fuse({"bm25": bm25_rows, "dense": dense_rows}, k=rrf_k, top_k=k)
+    mode = "hybrid" if dense_rows else "lexical_only"
+    notes = [
+        "Results are evidence passages with citations, not asserted facts.",
+        "poe2wiki passages are CC BY-NC-SA 3.0; glossary passages are MIT (ExileMentor).",
+    ]
+    if dense_error:
+        notes.append("Dense retrieval was unavailable for this query; results are BM25-only (degraded mode).")
+    return {
+        "query": cleaned,
+        "expansion": expansion,
+        "retrieval": {
+            "mode": mode,
+            "embedding_model": model if dense_rows else None,
+            "dense_error": dense_error,
+            "bm25_candidates": len(bm25_rows),
+            "dense_candidates": len(dense_rows),
+            "candidate_limit": candidate_limit,
+            "rrf_k": rrf_k,
+            "source_filter": source,
+        },
+        "results": fused,
+        "notes": notes,
+    }
