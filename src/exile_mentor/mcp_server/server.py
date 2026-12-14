@@ -100,6 +100,9 @@ and is labelled as such. If boss evidence is missing, say so explicitly.
 - Cite evidence: mod_id, base item id, glossary concept refs, knowledge chunk ids/urls/licenses, \
 boss wiki revision ids. Respect licenses: poe2wiki prose and structured boss data are \
 CC BY-NC-SA 3.0, glossary/concept cards are MIT.
+- Evidence passages and structured canonical values are quoted in the source language (English \
+PoE2 Wiki). Translate/summarise them in the user's language in your reply; the server's own \
+deterministic summary/hint/notes fields already follow the requested `locale`.
 - Reply in the user's language (Turkish or English) and keep explanations beginner-friendly."""
 
 _READ_ONLY = ToolAnnotations(
@@ -280,16 +283,18 @@ def create_server(paths: Paths | None = None) -> MCPServer:
                 "Xesht, We That Are One", "Trial of the Sekhemas", "Breach"). Exact name,
                 id or close candidates are matched; Turkish names are not translated for boss
                 pages (use English page names).
-            locale: Output language for summary_text/hints, "tr" (default) or "en".
+            locale: Output language for summary_text, hints and notes, "tr" (default) or
+                "en". Structured field keys/canonical values follow the English wiki data;
+                evidence passages are quoted in their source language (English) for citation.
             evidence_k: Number of cited evidence passages to return (1-10, default 5).
 
         Returns:
             found, query, locale, boss (structured record with source page/revision/license,
             fields_raw, extraction notes), missing_structured_fields[], evidence (available,
-            mode, dense_error, query, results[] with chunk_id/title/section/text/url/license/
-            attribution, notes) and a ready-to-read summary_text. When the boss is not found:
-            found=false with candidates and wiki evidence for the query when available, plus
-            an explicit hint not to invent mechanics.
+            mode, dense_error, query, source_language, results[] with chunk_id/title/section/
+            text/url/license/attribution, notes) and a ready-to-read localized summary_text.
+            When the boss is not found: found=false with candidates and wiki evidence for the
+            query when available, plus an explicit hint not to invent mechanics.
         """
         lang = locale.strip().lower()
         if lang in ("tr-tr", "tr"):
@@ -807,7 +812,8 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             "boss name plus the topic (e.g. 'Count Geonor freeze phases', 'Xesht hand beam', "
             "'Trial of the Sekhemas honour resistance') and use only returned passages.\n"
             "4) Present: (a) structured facts that exist, (b) missing structured fields, "
-            "(c) mechanics/preparation checklist grounded in the evidence passages. Cite chunk "
+            "(c) mechanics/preparation checklist grounded in the evidence passages. Translate the "
+            "English evidence passages into the reply language; cite chunk "
             "ids/URLs/revision ids and keep licenses (wiki CC BY-NC-SA 3.0).\n"
             "5) Never invent damage types, resistances, phase names, abilities, drop rates or "
             "boss mechanics. If there is no evidence, say so and suggest what data is missing."

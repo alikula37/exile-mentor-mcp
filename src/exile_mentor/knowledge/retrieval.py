@@ -376,6 +376,7 @@ def hybrid_search(
     notes = [
         "Results are evidence passages with citations, not asserted facts.",
         "poe2wiki passages are CC BY-NC-SA 3.0; glossary passages are MIT (ExileMentor).",
+        "Evidence passages are quoted in their source language (English PoE2 Wiki / bilingual glossary); translate or summarise them in the user's language and keep citations.",
     ]
     if dense_error:
         notes.append("Dense retrieval was unavailable for this query; results are BM25-only (degraded mode).")

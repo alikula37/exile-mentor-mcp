@@ -409,8 +409,13 @@ def test_build_knowledge_offline_populates_boss_tables_and_lookup(synthetic_db_p
         )
         assert guide["evidence"]["results"][0]["source"] == "poe2wiki"
         assert "Count Geonor" in guide["summary_text"]
-        assert "hasar türleri: physical, cold" in guide["summary_text"]
+        assert "(akt bossu)" in guide["summary_text"]
+        assert "akt: 1. Perde" in guide["summary_text"]
+        assert "hasar türleri: fiziksel, soğuk" in guide["summary_text"]
+        assert "direnç/zayıflık: soğuk 30% [Campaign]; soğuk 75% (güçlü) [Citadel]" in guide["summary_text"]
         assert "kanıt:" in guide["summary_text"]
+        assert any("kaynak dilinde" in n for n in guide["evidence"]["notes"])
+        assert guide["evidence"]["source_language"] == "en"
 
         guide_en = boss_guide(conn, synthetic_db_paths, "Xesht, We That Are One", locale="en", evidence_k=2)
         assert guide_en["found"] is True

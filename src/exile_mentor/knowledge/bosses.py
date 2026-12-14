@@ -1176,8 +1176,44 @@ def _boss_chunks(conn: sqlite3.Connection, record: dict[str, Any], *, limit: int
     return results
 
 
-def _describe_resistance(entry: dict[str, Any]) -> str:
+_DAMAGE_TYPE_TR = {
+    "physical": "fiziksel",
+    "fire": "ateş",
+    "cold": "soğuk",
+    "lightning": "yıldırım",
+    "chaos": "kaos",
+    "elemental": "elemental",
+    "poison": "zehir",
+    "bleeding": "kanama",
+}
+_ENTITY_TYPE_TR = {
+    "act_boss": "akt bossu",
+    "pinnacle_boss": "zirve bossu",
+    "trial_boss": "trial bossu",
+    "encounter_boss": "karşılaşma bossu",
+    "unique_monster": "benzersiz canavar",
+    "encounter": "karşılaşma",
+    "trial": "trial",
+    "act": "akt",
+    "overview": "genel bakış",
+    "boss": "boss",
+}
+_MISSING_FIELD_TR = {
+    "damage_types": "hasar türleri",
+    "resistances": "direnç/zayıflık",
+    "abilities": "yetenekler",
+    "phases": "fazlar",
+    "recommended_preparation": "hazırlık önerileri",
+    "drops": "drop bilgisi",
+    "enemy_types": "düşman türleri",
+}
+_STRENGTH_TR = {"strong": "güçlü", "weak": "zayıf"}
+
+
+def _describe_resistance(entry: dict[str, Any], lang: str = "en") -> str:
     dtype = str(entry.get("damage_type") or "?")
+    if lang == "tr":
+        dtype = _DAMAGE_TYPE_TR.get(dtype, dtype)
     value = entry.get("value")
     kind = entry.get("kind") or "resistance"
     strength = entry.get("strength")
@@ -1186,12 +1222,32 @@ def _describe_resistance(entry: dict[str, Any]) -> str:
     if value:
         parts.append(str(value))
     if kind == "weakness":
-        parts.append("(weakness)")
+        parts.append("(zayıflık)" if lang == "tr" else "(weakness)")
     elif strength and strength != "normal":
-        parts.append(f"({strength})")
+        if lang == "tr":
+            parts.append(f"({_STRENGTH_TR.get(str(strength), str(strength))})")
+        else:
+            parts.append(f"({strength})")
     if context:
         parts.append(f"[{context}]")
     return " ".join(parts)
+
+
+def _localized_act(value: str | None, lang: str) -> str | None:
+    if not value:
+        return None
+    if lang == "tr":
+        match = re.match(r"^Act (\d+)$", value, flags=re.IGNORECASE)
+        if match:
+            return f"{match.group(1)}. Perde"
+    return value
+
+
+def _localized_label(mapping: dict[str, str], value: Any, lang: str) -> str:
+    text = str(value or "")
+    if lang == "tr":
+        return mapping.get(text, text)
+    return text
 
 
 def boss_guide(
@@ -1255,8 +1311,24 @@ def boss_guide(
                 "results": passages,
                 "notes": hybrid.get("notes") or [],
             },
-            "hint": "No structured boss/encounter record matched. Use search_knowledge for wiki evidence; do not invent mechanics.",
+            "hint": (
+                "Yapılandırılmış boss/karşılaşma kaydı eşleşmedi. Wiki kanıtı için search_knowledge "
+                "kullanın; mekanikleri uydurmayın."
+                if lang == "tr"
+                else "No structured boss/encounter record matched. Use search_knowledge for wiki evidence; do not invent mechanics."
+            ),
         }
+        result["evidence"]["notes"] = (
+            [
+                "Yapılandırılmış alanlar wiki MonsterBox/bölümlerinden çıkarıldı; boş alanlar tahmin edilmedi.",
+                "Kanıt pasajları PoE2 Wiki'den kaynak dilinde (İngilizce) alıntıdır; cevabı kullanıcının diline çevirerek özetleyin, chunk id/URL ve lisansları koruyun.",
+            ]
+            if lang == "tr"
+            else [
+                "Structured fields come from the wiki MonsterBox/sections; empty fields are not guessed.",
+                "Evidence passages are quoted in their source language (English PoE2 Wiki); translate/summarise them in the user's language and keep chunk ids/URLs/licenses.",
+            ]
+        )
         return result
 
     record = lookup["entry"]
@@ -1264,16 +1336,22 @@ def boss_guide(
     evidence_available = bool(passages) and any(
         p.get("source") == "poe2wiki" for p in passages
     )
-    damage = ", ".join(record.get("damage_types") or [])
-    resistances = "; ".join(_describe_resistance(r) for r in (record.get("resistances") or []))
+    damage_types = record.get("damage_types") or []
+    damage = ", ".join(
+        _localized_label(_DAMAGE_TYPE_TR, item, lang) for item in damage_types
+    )
+    resistances = "; ".join(
+        _describe_resistance(r, lang) for r in (record.get("resistances") or [])
+    )
     locations = ", ".join(record.get("locations") or [])
     abilities = record.get("abilities") or []
     phases = record.get("phases") or []
     prep = record.get("recommended_preparation") or []
     if lang == "tr":
-        parts = [f"{record['name']} ({record.get('entity_type') or 'boss'})"]
+        entity_label = _localized_label(_ENTITY_TYPE_TR, record.get("entity_type") or "boss", lang)
+        parts = [f"{record['name']} ({entity_label})"]
         if record.get("act"):
-            parts.append(f"akt: {record['act']}")
+            parts.append(f"akt: {_localized_act(record['act'], lang)}")
         if record.get("region"):
             parts.append(f"bölge: {record['region']}")
         if record.get("encounter"):
@@ -1292,7 +1370,8 @@ def boss_guide(
             parts.append(f"hazırlık notu: {len(prep)}")
         summary_text = " | ".join(parts)
         if missing_fields:
-            summary_text += f" | yapılandırılmış veri yok: {', '.join(missing_fields)} (kanıt pasajlarına bakın)"
+            missing_tr = ", ".join(_localized_label(_MISSING_FIELD_TR, field, lang) for field in missing_fields)
+            summary_text += f" | yapılandırılmış veri yok: {missing_tr} (kanıt pasajlarına bakın)"
         extraction = record.get("extraction") or {}
         if extraction.get("resistance_field_may_be_stale"):
             versions = ", ".join(
@@ -1352,10 +1431,20 @@ def boss_guide(
             "dense_error": (hybrid.get("retrieval") or {}).get("dense_error"),
             "query": query_text,
             "results": passages,
-            "notes": [
-                "Structured fields come from the wiki MonsterBox/sections; empty fields are not guessed.",
-                "Use the cited passages for phase mechanics and preparation advice; cite chunk ids/URLs and keep licenses.",
-            ],
+            "source_language": "en",
+            "notes": (
+                [
+                    "Yapılandırılmış alanlar wiki MonsterBox/bölümlerinden çıkarıldı; boş alanlar tahmin edilmedi.",
+                    "Faz mekanikleri ve hazırlık için atıflı pasajları kullanın; chunk id/URL ve lisansları koruyun.",
+                    "Kanıt pasajları PoE2 Wiki'den kaynak dilinde (İngilizce) alıntıdır; cevabı kullanıcının diline çevirerek özetleyin.",
+                ]
+                if lang == "tr"
+                else [
+                    "Structured fields come from the wiki MonsterBox/sections; empty fields are not guessed.",
+                    "Use the cited passages for phase mechanics and preparation advice; cite chunk ids/URLs and keep licenses.",
+                    "Evidence passages are quoted in their source language (English PoE2 Wiki); translate/summarise them in the user's language.",
+                ]
+            ),
         },
         "summary_text": summary_text,
     }
