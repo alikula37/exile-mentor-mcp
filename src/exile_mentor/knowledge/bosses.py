@@ -1145,11 +1145,28 @@ def _boss_chunks(conn: sqlite3.Connection, record: dict[str, Any], *, limit: int
         "FROM chunks c JOIN documents d ON d.doc_id = c.doc_id WHERE c.doc_id = ? ORDER BY c.ord",
         (doc_id,),
     ).fetchall()
-    priority = ("encounter", "phase", "skill", "abilit", "mechanic", "strategy", "preparation", "reward", "drop")
+    priority_prefixes = (
+        "encounter",
+        "phase",
+        "skills",
+        "abilities",
+        "mechanics",
+        "preparation",
+        "strategy",
+        "combat profile",
+        "tables",
+        "drops",
+        "rewards",
+        "lore",
+    )
     scored: list[tuple[int, int, dict[str, Any]]] = []
     for row in chunks:
-        section = (row["section"] or "").lower()
-        rank = next((index for index, word in enumerate(priority) if word in section), len(priority))
+        section = (row["section"] or "").lower().strip()
+        rank = next(
+            (index for index, prefix in enumerate(priority_prefixes) if section.startswith(prefix)),
+            len(priority_prefixes) + 1,
+        )
+        # Non-gameplay sections ("Atlas passive skill points", "Trivia", "Videos", ...) go last.
         scored.append((rank, int(row["chunk_id"].split("#")[-1]) if "#" in row["chunk_id"] else 0, dict(row)))
     scored.sort(key=lambda item: (item[0], item[1]))
     results = []
