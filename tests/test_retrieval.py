@@ -77,6 +77,10 @@ def kb_lexical(tmp_path):
 
 @pytest.fixture
 def kb_hybrid(tmp_path, monkeypatch):
+    try:
+        import lancedb  # noqa: F401
+    except Exception as exc:  # noqa: BLE001 - native DLL can be blocked by OS policy
+        pytest.skip(f"LanceDB native library unavailable: {exc}")
     monkeypatch.setattr(corpus, "missing_rag_dependencies", lambda: [])
     monkeypatch.setattr(corpus, "vector_dependencies_available", lambda: True)
     monkeypatch.setattr(corpus, "load_embedder", lambda paths, model, progress=None: _FakeEmbedder())
@@ -176,6 +180,27 @@ def test_rrf_fuse_orders_by_fused_score_and_keeps_provenance() -> None:
     # weight support
     weighted = rrf_fuse({"bm25": bm25, "dense": dense}, k=60, weights={"dense": 2.0}, top_k=3)
     assert weighted[0]["chunk_id"] == "b"
+
+
+def test_query_terms_ignore_question_words_and_section_adjustment_boosts_play_sections() -> None:
+    from exile_mentor.knowledge.retrieval import query_terms, section_adjustment
+
+    terms = [t.casefold() for t in query_terms("How do I beat Count Geonor?")]
+    assert "count" in terms and "geonor" in terms
+    for stop in ("how", "do", "i", "beat"):
+        assert stop not in terms
+    tr_terms = [t.casefold() for t in query_terms("Count Geonor nasıl yenilir?")]
+    assert "count" in tr_terms and "geonor" in tr_terms
+    assert "nasıl" not in tr_terms and "yenilir" not in tr_terms
+
+    assert section_adjustment("Encounter") < 0
+    assert section_adjustment("Phase 1A") < 0
+    assert section_adjustment("Skills") < 0
+    assert section_adjustment("Preparation and tips") < 0
+    assert section_adjustment("Trivia") > 0
+    assert section_adjustment("Videos") > 0
+    assert section_adjustment("Lore") > 0
+    assert section_adjustment("") == 0.0
 
 
 def test_knowledge_status_and_missing_corpus(tmp_path, kb_lexical) -> None:

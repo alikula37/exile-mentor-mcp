@@ -38,87 +38,18 @@ from exile_mentor.knowledge.embedder import (
 )
 from exile_mentor.knowledge.glossary import get_glossary
 from exile_mentor.knowledge.vector_store import VectorStore, vector_dependencies_available
+from exile_mentor.knowledge.wiki_catalog import CORE_WIKI_PAGES
 
 WIKI_API_URL = "https://www.poe2wiki.net/api.php"
 WIKI_BASE_URL = "https://www.poe2wiki.net/wiki/"
 WIKI_LICENSE = "CC BY-NC-SA 3.0"
 WIKI_ATTRIBUTION = "PoE2 Wiki (poe2wiki.net) contributors"
 USER_AGENT = "exile-mentor-mcp/0.1 (+https://github.com/alikula37/exile-mentor-mcp)"
-KB_SCHEMA_VERSION = 1
+KB_SCHEMA_VERSION = 2
+#: Curated mechanics + patch-notes pages (boss/encounter pages are catalogued separately).
+WIKI_PAGES: tuple[str, ...] = CORE_WIKI_PAGES
 #: Bundled wikitext snapshot used for offline builds (``build-knowledge --offline``).
 WIKI_SNAPSHOT_PATH = Path(__file__).resolve().parent / "data" / "wiki_snapshot.json"
-
-#: Curated mechanics and patch pages fetched from the PoE2 Wiki.
-WIKI_PAGES: tuple[str, ...] = (
-    "Path of Exile 2",
-    "Damage",
-    "Life",
-    "Mana",
-    "Energy Shield",
-    "Spirit",
-    "Armour",
-    "Evasion",
-    "Deflection",
-    "Runic Ward",
-    "Resistance",
-    "Defences",
-    "Critical hit",
-    "Ailment",
-    "Ignite",
-    "Freeze",
-    "Shock",
-    "Poison",
-    "Bleeding",
-    "Stun",
-    "Block",
-    "Item",
-    "Equipment",
-    "Modifier",
-    "Crafting",
-    "Currency item",
-    "Rarity",
-    "Quality",
-    "Flask",
-    "Charm",
-    "Waystone",
-    "Atlas",
-    "Endgame",
-    "Ascendancy class",
-    "Gem",
-    "Passive Skill Tree",
-    "Attack",
-    "Spell",
-    "Minion",
-    "Totem",
-    "Projectile",
-    "Damage conversion",
-    "Leech",
-    "Recoup",
-    "Reservation",
-    "Thorns",
-    "Presence",
-    "Companion",
-    "Shapeshift",
-    "Trading",
-    "Augment",
-    "Rune",
-    "Soul core",
-    "Vendor",
-    "Accuracy",
-    "Gold",
-    "Weapon",
-    "Ring",
-    "Amulet",
-    "Belt",
-    "Focus",
-    "Jewel",
-    "Attribute",
-    "Strength",
-    "Dexterity",
-    "Intelligence",
-    "Version 1.0.0",
-    "Conquerors of Wraeclast",
-)
 
 KB_SCHEMA_SQL = """
 CREATE TABLE meta (
@@ -155,6 +86,49 @@ CREATE VIRTUAL TABLE chunks_fts USING fts5(
     title,
     section,
     text,
+    tokenize = 'unicode61 remove_diacritics 2'
+);
+
+CREATE TABLE bosses (
+    id                    TEXT PRIMARY KEY,
+    name                  TEXT NOT NULL,
+    page_title            TEXT NOT NULL,
+    doc_id                TEXT,
+    entity_type           TEXT NOT NULL DEFAULT '',
+    act                   TEXT,
+    region                TEXT,
+    encounter             TEXT,
+    locations             TEXT NOT NULL DEFAULT '[]',
+    damage_types          TEXT NOT NULL DEFAULT '[]',
+    resistances           TEXT NOT NULL DEFAULT '[]',
+    enemy_types           TEXT NOT NULL DEFAULT '[]',
+    modifiers             TEXT NOT NULL DEFAULT '[]',
+    abilities             TEXT NOT NULL DEFAULT '[]',
+    phases                TEXT NOT NULL DEFAULT '[]',
+    recommended_preparation TEXT NOT NULL DEFAULT '[]',
+    drops                 TEXT NOT NULL DEFAULT '[]',
+    tables                TEXT NOT NULL DEFAULT '[]',
+    summary               TEXT NOT NULL DEFAULT '',
+    categories            TEXT NOT NULL DEFAULT '[]',
+    fields_raw            TEXT NOT NULL DEFAULT '{}',
+    is_final_act_boss     INTEGER NOT NULL DEFAULT 0,
+    source_url            TEXT,
+    revision_id           TEXT,
+    revision_timestamp    TEXT,
+    extraction            TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX idx_bosses_entity_type ON bosses(entity_type);
+
+CREATE VIRTUAL TABLE bosses_fts USING fts5(
+    id UNINDEXED,
+    name,
+    entity_type,
+    act,
+    region,
+    locations,
+    damage_types,
+    enemy_types,
+    summary,
     tokenize = 'unicode61 remove_diacritics 2'
 );
 """
@@ -198,6 +172,7 @@ class KnowledgeSummary:
     embedding_model: str | None
     embedding_error: str | None
     mode: str  # "hybrid" or "lexical_only"
+    bosses: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
@@ -370,29 +345,66 @@ def _wiki_client(client: httpx.Client | None) -> tuple[httpx.Client, bool]:
     )
 
 
-def fetch_wiki_pages(
+def _wiki_documents_from_raw(
+    raw_pages: Sequence[dict[str, Any]], *, fetched_at: str | None = None
+) -> list[Document]:
+    timestamp = fetched_at or _now()
+    documents: list[Document] = []
+    for page in raw_pages:
+        title = str(page.get("title") or "")
+        raw_text = str(page.get("raw") or "")
+        cleaned = clean_wikitext(raw_text)
+        if not title or len(cleaned) < 80:
+            continue
+        documents.append(
+            Document(
+                doc_id=f"poe2wiki:{page.get('pageid', title)}",
+                source="poe2wiki",
+                title=title,
+                url=wiki_page_url(title),
+                license=WIKI_LICENSE,
+                attribution=WIKI_ATTRIBUTION,
+                revision_id=str(page.get("revid") or ""),
+                revision_timestamp=str(page.get("timestamp") or ""),
+                fetched_at=timestamp,
+                content_sha256=_sha256(cleaned),
+                text=cleaned,
+            )
+        )
+    return documents
+
+
+def fetch_wiki_raw_pages(
     titles: Sequence[str] = WIKI_PAGES,
     *,
     client: httpx.Client | None = None,
     raw_cache_dir: Path | None = None,
     progress: Callable[[str], None] | None = None,
     batch_size: int = 20,
-) -> tuple[list[Document], list[str]]:
-    """Fetch raw wikitext for ``titles`` and return cleaned documents + missing titles."""
+    request_delay: float = 0.0,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Fetch raw wikitext + categories for ``titles`` (used by corpus and snapshot builds)."""
+    import time as _time
+
     notify = progress or (lambda _msg: None)
     http, own = _wiki_client(client)
-    documents: list[Document] = []
+    raw_pages: list[dict[str, Any]] = []
     missing: list[str] = []
-    fetched_at = _now()
     try:
         for start in range(0, len(titles), batch_size):
+            if request_delay > 0 and start > 0:
+                _time.sleep(request_delay)
             batch = list(titles[start : start + batch_size])
             notify(f"fetching wiki pages {start + 1}-{start + len(batch)} of {len(titles)}")
-            response = http.get(
+            from exile_mentor.knowledge.wiki_catalog import wiki_api_get
+
+            response = wiki_api_get(
+                http,
                 WIKI_API_URL,
                 params={
                     "action": "query",
-                    "prop": "revisions",
+                    "prop": "revisions|categories",
+                    "cllimit": "max",
                     "rvprop": "content|timestamp|ids",
                     "rvslots": "main",
                     "titles": "|".join(batch),
@@ -401,7 +413,6 @@ def fetch_wiki_pages(
                     "formatversion": "2",
                 },
             )
-            response.raise_for_status()
             payload = response.json()
             pages = payload.get("query", {}).get("pages", [])
             returned_titles: set[str] = set()
@@ -413,45 +424,109 @@ def fetch_wiki_pages(
                 returned_titles.add(title)
                 revision = page["revisions"][0]
                 raw_text = revision.get("slots", {}).get("main", {}).get("content", "")
-                cleaned = clean_wikitext(raw_text)
-                if len(cleaned) < 80:
-                    continue
+                categories = [
+                    str(item.get("title") or "")
+                    for item in (page.get("categories") or [])
+                    if item.get("title")
+                ]
+                record = {
+                    "pageid": page.get("pageid"),
+                    "title": title,
+                    "revid": revision.get("revid"),
+                    "timestamp": revision.get("timestamp"),
+                    "raw": raw_text,
+                    "categories": categories,
+                }
+                # Keep short/stub pages in the snapshot (they still identify bosses/encounters
+                # and redirects); corpus documents are filtered by cleaned-length later.
                 if raw_cache_dir is not None:
                     raw_cache_dir.mkdir(parents=True, exist_ok=True)
                     cache_file = raw_cache_dir / f"{page.get('pageid', 'unknown')}.json"
                     cache_file.write_text(
                         json.dumps(
                             {
-                                "pageid": page.get("pageid"),
-                                "title": title,
-                                "revid": revision.get("revid"),
-                                "timestamp": revision.get("timestamp"),
+                                "pageid": record["pageid"],
+                                "title": record["title"],
+                                "revid": record["revid"],
+                                "timestamp": record["timestamp"],
                                 "raw": raw_text,
+                                "categories": categories,
                             },
                             ensure_ascii=False,
                         ),
                         encoding="utf-8",
                     )
-                documents.append(
-                    Document(
-                        doc_id=f"poe2wiki:{page.get('pageid', title)}",
-                        source="poe2wiki",
-                        title=title,
-                        url=wiki_page_url(title),
-                        license=WIKI_LICENSE,
-                        attribution=WIKI_ATTRIBUTION,
-                        revision_id=str(revision.get("revid") or ""),
-                        revision_timestamp=str(revision.get("timestamp") or ""),
-                        fetched_at=fetched_at,
-                        content_sha256=_sha256(cleaned),
-                        text=cleaned,
-                    )
-                )
+                raw_pages.append(record)
             missing.extend(t for t in batch if t not in returned_titles and t not in missing)
     finally:
         if own:
             http.close()
-    return documents, missing
+    return raw_pages, missing
+
+
+def fetch_wiki_pages(
+    titles: Sequence[str] = WIKI_PAGES,
+    *,
+    client: httpx.Client | None = None,
+    raw_cache_dir: Path | None = None,
+    progress: Callable[[str], None] | None = None,
+    batch_size: int = 20,
+) -> tuple[list[Document], list[str]]:
+    """Fetch raw wikitext for ``titles`` and return cleaned documents + missing titles."""
+    fetched_at = _now()
+    raw_pages, missing = fetch_wiki_raw_pages(
+        titles,
+        client=client,
+        raw_cache_dir=raw_cache_dir,
+        progress=progress,
+        batch_size=batch_size,
+    )
+    return _wiki_documents_from_raw(raw_pages, fetched_at=fetched_at), missing
+
+
+def build_wiki_snapshot(
+    raw_pages: Sequence[dict[str, Any]],
+    *,
+    missing: Sequence[str] = (),
+    catalog: dict[str, Any] | None = None,
+    captured_at: str | None = None,
+) -> dict[str, Any]:
+    """Build the JSON snapshot stored in ``knowledge/data/wiki_snapshot.json``."""
+    pages = []
+    for page in sorted(raw_pages, key=lambda item: str(item.get("title") or "")):
+        pages.append(
+            {
+                "pageid": page.get("pageid"),
+                "title": page.get("title"),
+                "revid": page.get("revid"),
+                "timestamp": page.get("timestamp"),
+                "raw": page.get("raw"),
+                "categories": list(page.get("categories") or []),
+            }
+        )
+    payload: dict[str, Any] = {
+        "schema": 2,
+        "source": WIKI_BASE_URL,
+        "license": WIKI_LICENSE,
+        "attribution": WIKI_ATTRIBUTION,
+        "captured_at": captured_at or _now(),
+        "pages": pages,
+        "missing_pages": sorted(set(missing)),
+    }
+    if catalog is not None:
+        payload["catalog"] = catalog
+    return payload
+
+
+def write_wiki_snapshot(snapshot: dict[str, Any], path: Path | None = None) -> Path:
+    target = path or WIKI_SNAPSHOT_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+        newline="\n",
+    )
+    return target
 
 
 def load_wiki_snapshot(path: Path | None = None) -> list[Document]:
@@ -574,25 +649,61 @@ def build_knowledge(
     *,
     client: httpx.Client | None = None,
     progress: Callable[[str], None] | None = None,
-    titles: Sequence[str] = WIKI_PAGES,
+    titles: Sequence[str] | None = None,
     embed: bool = True,
     model_name: str | None = None,
     fetch_wiki: bool = True,
     offline: bool = False,
+    snapshot_path: Path | None = None,
 ) -> KnowledgeSummary:
     """Fetch wiki prose (or load the bundled snapshot), build ``knowledge.sqlite`` and vectors."""
+    from exile_mentor.knowledge.bosses import enrich_boss_documents, extract_boss_records
+    from exile_mentor.knowledge.wiki_catalog import catalog_titles, discover_boss_encounter_pages
+
     notify = progress or (lambda _msg: None)
     started = time.perf_counter()
 
     wiki_docs: list[Document] = []
     missing: list[str] = []
+    wiki_source = "none"
+    snapshot_sha256 = ""
+    boss_records: list[dict[str, Any]] = []
     if fetch_wiki and offline:
-        wiki_docs = load_wiki_snapshot()
+        resolved_snapshot = snapshot_path or WIKI_SNAPSHOT_PATH
+        wiki_docs = load_wiki_snapshot(resolved_snapshot)
+        wiki_source = "bundled_snapshot"
+        if resolved_snapshot.exists():
+            raw_bytes = resolved_snapshot.read_bytes()
+            snapshot_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+            snapshot_payload = json.loads(raw_bytes.decode("utf-8"))
+            boss_records = extract_boss_records(
+                snapshot_payload.get("pages") or [],
+                catalog=snapshot_payload.get("catalog") or {},
+            )
         notify(f"using bundled wiki snapshot: {len(wiki_docs)} pages")
     elif fetch_wiki:
-        wiki_docs, missing = fetch_wiki_pages(
-            titles, client=client, raw_cache_dir=paths.raw_wiki, progress=notify
+        wiki_source = "live"
+        resolved_titles = list(titles) if titles is not None else list(catalog_titles())
+        catalog: dict[str, Any] = {}
+        if titles is None:
+            try:
+                catalog = discover_boss_encounter_pages(client=client)
+                resolved_titles = list(
+                    dict.fromkeys((*resolved_titles, *(catalog.get("boss_pages") or [])))
+                )
+                notify(
+                    f"discovered {len(catalog.get('boss_pages') or [])} boss/encounter pages "
+                    f"from {len(catalog.get('categories') or {})} wiki categories"
+                )
+            except Exception as exc:  # noqa: BLE001 - discovery is best-effort; core pages still build
+                notify(f"boss/encounter catalog discovery failed ({type(exc).__name__}); using core pages")
+        fetched_at = _now()
+        raw_pages, missing = fetch_wiki_raw_pages(
+            resolved_titles, client=client, raw_cache_dir=paths.raw_wiki, progress=notify
         )
+        wiki_docs = _wiki_documents_from_raw(raw_pages, fetched_at=fetched_at)
+        boss_records = extract_boss_records(raw_pages, catalog=catalog)
+    wiki_docs = enrich_boss_documents(wiki_docs, boss_records)
     local_docs = glossary_documents()
     documents = [*wiki_docs, *local_docs]
     if not documents:
@@ -655,6 +766,64 @@ def build_knowledge(
             ],
         )
 
+        # Structured boss/encounter records (extracted from wiki wikitext)
+        import json as _json
+
+        for record in boss_records:
+            cur.execute(
+                """
+                INSERT OR REPLACE INTO bosses (
+                    id, name, page_title, doc_id, entity_type, act, region, encounter, locations,
+                    damage_types, resistances, enemy_types, modifiers, abilities, phases,
+                    recommended_preparation, drops, tables, summary, categories, fields_raw,
+                    is_final_act_boss, source_url, revision_id, revision_timestamp, extraction
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                (
+                    record["id"],
+                    record["name"],
+                    record["page_title"],
+                    record["doc_id"],
+                    record["entity_type"],
+                    record["act"],
+                    record["region"],
+                    record.get("encounter"),
+                    _json.dumps(record["locations"], ensure_ascii=False),
+                    _json.dumps(record["damage_types"], ensure_ascii=False),
+                    _json.dumps(record["resistances"], ensure_ascii=False),
+                    _json.dumps(record["enemy_types"], ensure_ascii=False),
+                    _json.dumps(record["modifiers"], ensure_ascii=False),
+                    _json.dumps(record["abilities"], ensure_ascii=False),
+                    _json.dumps(record["phases"], ensure_ascii=False),
+                    _json.dumps(record["recommended_preparation"], ensure_ascii=False),
+                    _json.dumps(record["drops"], ensure_ascii=False),
+                    _json.dumps(record.get("tables") or [], ensure_ascii=False),
+                    record["summary"],
+                    _json.dumps(record["categories"], ensure_ascii=False),
+                    _json.dumps(record["fields_raw"], ensure_ascii=False),
+                    1 if record.get("is_final_act_boss") else 0,
+                    record["source"]["url"],
+                    record["source"]["revision_id"],
+                    record["source"]["revision_timestamp"],
+                    _json.dumps(record["extraction"], ensure_ascii=False),
+                ),
+            )
+            cur.execute(
+                "INSERT INTO bosses_fts (id, name, entity_type, act, region, locations, damage_types, enemy_types, summary) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (
+                    record["id"],
+                    record["name"],
+                    record["entity_type"],
+                    record["act"] or "",
+                    record["region"] or "",
+                    " ".join(record["locations"]),
+                    " ".join(record["damage_types"]),
+                    " ".join(record["enemy_types"]),
+                    record["summary"],
+                ),
+            )
+
         # Dense vectors (optional RAG extra)
         if embed:
             deps_missing = missing_rag_dependencies()
@@ -710,6 +879,9 @@ def build_knowledge(
             ("wiki_document_count", str(len(wiki_docs))),
             ("glossary_document_count", str(len(local_docs))),
             ("wiki_missing", json.dumps(missing, ensure_ascii=False)),
+            ("wiki_source", wiki_source),
+            ("wiki_snapshot_sha256", snapshot_sha256),
+            ("boss_count", str(len(boss_records))),
             ("embedding_model", embedding_model or ""),
             ("embedding_error", embedding_error or ""),
             ("vector_count", str(vector_count)),
@@ -723,6 +895,11 @@ def build_knowledge(
         raise
     conn.close()
     os.replace(tmp_path, paths.kb_db)
+    if vector_count == 0 and paths.vectors_dir.exists():
+        # A vector index from a previous corpus build would point at stale/missing chunk ids.
+        import shutil
+
+        shutil.rmtree(paths.vectors_dir, ignore_errors=True)
 
     duration = time.perf_counter() - started
     return KnowledgeSummary(
@@ -738,4 +915,5 @@ def build_knowledge(
         embedding_model=embedding_model,
         embedding_error=embedding_error,
         mode="hybrid" if vector_count else "lexical_only",
+        bosses=len(boss_records),
     )

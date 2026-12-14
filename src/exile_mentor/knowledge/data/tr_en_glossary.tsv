@@ -357,6 +357,7 @@ Instil	Aşılamak	mekanik
 Notable	Kayda Değer	pasif
 Conditional	Koşullu	etiket
 Sustained	Sürekli	etiket
+
 # --- exile-mentor additions ---
 Gold Ring	Altın Yüzüğü	esya	poe2db /tr/ sayfasındaki resmi TR taban adı
 Rings	Yüzükler	esya-sinifi	TR esya sinifi etiketi (poe2db /tr/ menusu ve topluluk sozlugu)
@@ -399,3 +400,22 @@ Support Gems	Destek taşları	esya-sinifi	TR esya sinifi etiketi (poe2db /tr/ me
 Spirit Gems	Ruh taşları	esya-sinifi	TR esya sinifi etiketi (poe2db /tr/ menusu ve topluluk sozlugu)
 Waystones	Yoltaşları	esya-sinifi	TR esya sinifi etiketi (poe2db /tr/ menusu ve topluluk sozlugu)
 Stackable Currency	Biriktirilebilir para	esya-sinifi	TR esya sinifi etiketi (poe2db /tr/ menusu ve topluluk sozlugu)
+Damage Type	Hasar Türü	boss	boss/encounter query expansion
+Weakness	Zayıflık	boss	boss/encounter query expansion
+Weaknesses	Zayıflıklar	boss	boss/encounter query expansion
+Phase	Faz	boss	boss/encounter query expansion
+Phases	Fazlar	boss	boss/encounter query expansion
+Preparation	Hazırlık	boss	boss/encounter query expansion
+Mechanic	Mekanik	boss	boss/encounter query expansion
+Mechanics	Mekanikler	boss	boss/encounter query expansion
+Encounter	Karşılaşma	boss	boss/encounter query expansion
+Encounters	Karşılaşmalar	boss	boss/encounter query expansion
+Pinnacle Boss	Zirve Patronu	boss	boss/encounter query expansion
+Strategy	Strateji	boss	boss/encounter query expansion
+Guide	Rehber	boss	boss/encounter query expansion
+Immune	Bağışıklık	boss	boss/encounter query expansion
+Rewards	Ödüller	boss	boss/encounter query expansion
+Enemy Type	Düşman Türü	boss	boss/encounter query expansion
+Enemy Types	Düşman Türleri	boss	boss/encounter query expansion
+Drops	Düşürdüğü Eşyalar	boss	boss/encounter query expansion
+Drop	Düşürdüğü Eşya	boss	boss/encounter query expansion

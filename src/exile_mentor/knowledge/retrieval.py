@@ -30,10 +30,58 @@ from exile_mentor.knowledge.vector_store import VectorStore, VectorStoreUnavaila
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of",
-    "on", "or", "that", "the", "this", "to", "with", "ve", "ile", "bir", "bu", "da", "de",
-    "mi", "ne", "icin", "gibi", "ama", "ya", "veya",
+    "on", "or", "that", "the", "this", "to", "with",
+    # English question/instruction words common in boss/mechanics prompts
+    "how", "do", "does", "did", "i", "my", "me", "you", "your", "we", "can", "could",
+    "should", "would", "will", "what", "which", "why", "when", "where", "who", "whom",
+    "have", "has", "had", "was", "were", "about", "after", "before", "during", "into",
+    "over", "under", "between", "through", "not", "no", "but", "if", "then", "than",
+    "so", "just", "get", "need", "want", "use", "beat", "kill", "defeat", "fight",
+    "please", "explain", "tell", "there", "their", "them", "also",
+    # Turkish stopwords (with and without diacritics for folded queries)
+    "ve", "ile", "bir", "bu", "da", "de", "mi", "mı", "mu", "mü", "ne", "için", "icin",
+    "gibi", "ama", "ya", "veya", "nasıl", "nasil", "neden", "niçin", "nicin", "hangi",
+    "kim", "nerede", "nereye", "kaç", "kac", "çok", "cok", "daha", "şu", "su", "olan",
+    "olarak", "olur", "yani", "geçerim", "gecerim", "geçilir", "gecilir", "yenilir",
+    "öldürülür", "oldurulur", "keserim", "atılır", "atilir", "anlat", "açıkla", "acikla",
 }
 _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+#: Downrank/upweight sections so short trivia/lore chunks do not outrank gameplay sections.
+_SECTION_BOOSTS: tuple[tuple[str, float], ...] = (
+    ("encounter", -3.0),
+    ("phase", -3.0),
+    ("preparation", -3.0),
+    ("skills", -2.5),
+    ("abilities", -2.5),
+    ("mechanics", -2.0),
+    ("strategy", -2.0),
+    ("combat profile", -2.0),
+    ("access", -1.5),
+    ("drops", -0.5),
+)
+_SECTION_PENALTIES: tuple[tuple[str, float], ...] = (
+    ("trivia", 4.0),
+    ("videos", 4.0),
+    ("gallery", 4.0),
+    ("poem", 4.0),
+    ("dialogue", 3.5),
+    ("references", 3.0),
+    ("see also", 3.0),
+    ("lore", 1.5),
+    ("version history", 1.0),
+)
+
+
+def section_adjustment(section: str | None) -> float:
+    """Score adjustment added to SQLite's (negative-is-better) bm25 score."""
+    lowered = (section or "").lower()
+    for needle, delta in _SECTION_BOOSTS:
+        if needle in lowered:
+            return delta
+    for needle, delta in _SECTION_PENALTIES:
+        if needle in lowered:
+            return delta
+    return 0.0
 
 
 class KnowledgeNotReadyError(RuntimeError):
@@ -95,6 +143,22 @@ def get_knowledge_status(paths: Paths) -> dict[str, Any]:
                 "GROUP BY source, license, attribution ORDER BY source"
             ).fetchall()
         ]
+        boss_tables = {
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('bosses', 'bosses_fts')"
+            ).fetchall()
+        }
+        boss_count = 0
+        boss_by_type: dict[str, int] = {}
+        if "bosses" in boss_tables:
+            boss_count = int(conn.execute("SELECT COUNT(*) FROM bosses").fetchone()[0])
+            boss_by_type = {
+                str(row[0]): int(row[1])
+                for row in conn.execute(
+                    "SELECT entity_type, COUNT(*) FROM bosses GROUP BY entity_type ORDER BY entity_type"
+                ).fetchall()
+            }
     finally:
         conn.close()
     store = VectorStore(paths.vectors_dir)
@@ -112,6 +176,8 @@ def get_knowledge_status(paths: Paths) -> dict[str, Any]:
         "glossary_documents": int(meta.get("glossary_document_count", "0")),
         "vectors": int(meta.get("vector_count", "0")),
         "vector_index_present": vectors_ready,
+        "bosses": {"count": boss_count, "by_type": boss_by_type},
+        "wiki_source": meta.get("wiki_source") or None,
         "by_source": by_source,
         "licenses": licenses,
     }
@@ -182,17 +248,20 @@ def fts_search(
         sql += " AND d.source = ?"
         params.append(source)
     sql += " ORDER BY bm25_score LIMIT ?"
-    params.append(int(limit))
+    params.append(max(int(limit) * 4, 40))
     try:
         rows = conn.execute(sql, params).fetchall()
     except sqlite3.OperationalError:
         return []
-    results: list[dict[str, Any]] = []
+    rescored: list[tuple[float, dict[str, Any]]] = []
     for row in rows:
         item = dict(row)
+        adjustment = section_adjustment(item.get("section"))
+        item["bm25_rank_score"] = round(float(item["bm25_score"]) + adjustment, 4)
         item["matched_terms"] = terms[:12]
-        results.append(item)
-    return results
+        rescored.append((float(item["bm25_rank_score"]), item))
+    rescored.sort(key=lambda pair: (pair[0], pair[1]["chunk_id"]))
+    return [item for _score, item in rescored[:limit]]
 
 
 def dense_search(

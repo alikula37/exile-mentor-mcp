@@ -37,6 +37,8 @@ from exile_mentor.data.queries import get_entry as query_get_entry
 from exile_mentor.data.queries import get_mod_pool as query_get_mod_pool
 from exile_mentor.data.search import search_game_data as query_search_game_data
 from exile_mentor.explain import explain_item as build_item_explanation
+from exile_mentor.knowledge.bosses import boss_guide as build_boss_guide
+from exile_mentor.knowledge.bosses import lookup_boss
 from exile_mentor.knowledge.glossary import get_glossary
 from exile_mentor.knowledge.retrieval import (
     KnowledgeNotReadyError,
@@ -47,14 +49,16 @@ from exile_mentor.knowledge.retrieval import (
 from exile_mentor.parser import parse_item_text
 from exile_mentor.parser.enrich import enrich_item
 from exile_mentor.profiles import manage_profile
+from exile_mentor.refresh import freshness_for_status
 
 SERVER_NAME = "exile-mentor"
 
 INSTRUCTIONS = """\
 ExileMentor is an evidence-first, bilingual (Turkish/English) Path of Exile 2 (1.0, \
-"Conquerors of Wraeclast") item and mechanics mentor. It is backed by a local RePoE-derived \
-SQLite data kernel plus a local knowledge corpus (PoE2 Wiki prose + curated TR/EN glossary). \
-No LLM key is required and the tools make no network calls.
+"Conquerors of Wraeclast") item, boss and mechanics mentor. It is backed by a local RePoE-derived \
+SQLite data kernel plus a local knowledge corpus (PoE2 Wiki prose including boss/act/pinnacle/\
+encounter pages, structured wiki boss records + curated TR/EN glossary). No LLM key is required \
+and the tools make no network calls.
 
 How to use the tools together:
 1. Item pasted from the game (Ctrl+C): call `explain_item` (best default) for a deterministic, \
@@ -62,29 +66,40 @@ line-by-line explanation with tiers, roll positions, concept cards and cited evi
 `parse_item` when the caller needs only the structured parse/enrichment payload.
 2. "What can roll on X?" / "what is T1 life on rings?": `get_mod_pool` with optional \
 item_level, generation_type, contains and max_tier filters.
-3. One entity (base item, unique, gem, keyword, item class, mod): `get_entry` accepts ids, \
-English names and bundled Turkish names (e.g. "Altın Yüzüğü", "Zırh Patlaması", "Kelle Avcısı"). \
-Pass `kind` to disambiguate.
+3. One entity (base item, unique, gem, keyword, item class, mod, boss/encounter): `get_entry` \
+accepts ids, English names and bundled Turkish names (e.g. "Altın Yüzüğü", "Zırh Patlaması", \
+"Kelle Avcısı"). Pass `kind` to disambiguate; use kind="boss" (or "encounter") for structured \
+boss/encounter/act records extracted from PoE2 Wiki pages.
 4. Free-form Turkish or English search over names: `search_game_data` matches bundled Turkish \
-entity names directly (4,322 names for base items, currencies, gems, uniques) and expands other \
+entity names directly (4,451 names for base items, currencies, gems, uniques) and expands other \
 Turkish terms to English via the glossary; returns a `lookup` hint for `get_entry`.
-5. Mechanics questions / "why is this stat good?": `search_knowledge` returns evidence passages \
+5. Boss / encounter questions ("how do I beat X?", resistances, damage types, phases, prep): \
+call `get_boss_guide` first. It returns the structured wiki record (damage types, resistances/\
+weaknesses, abilities, phases, locations, source revision) plus cited encounters/mechanics \
+passages. For follow-up mechanics questions call `search_knowledge`; quote or summarise the \
+passages and keep chunk ids/URLs/licenses. If a structured field is empty, say the wiki does \
+not expose it and rely on cited evidence; never invent mechanics, resistances or phases.
+6. Mechanics questions / "why is this stat good?": `search_knowledge` returns evidence passages \
 with citations and licenses; quote or summarise them and keep the citations.
-6. Two items: `compare_items` pairs mod groups, reports value/tier deltas and computes weapon \
+7. Two items: `compare_items` pairs mod groups, reports value/tier deltas and computes weapon \
 physical DPS only from explicit properties; it is not a PoB simulation.
-7. Build context: `manage_build_profile` (action get/set/list/delete) stores class, ascendancy, \
+8. Build context: `manage_build_profile` (action get/set/list/delete) stores class, ascendancy, \
 main skill, priorities and tags locally. Pass profile_id to explain_item/compare_items for \
 profile-aware notes.
-8. Freshness: `get_data_status` reports dataset version and counts.
+9. Freshness: `get_data_status` reports dataset version, counts, knowledge-corpus status and a \
+`freshness` summary of static layers. Static data can drift after a new league/patch: run \
+`exile-mentor refresh --check` to detect it and `exile-mentor refresh` to refresh/rebuild.
 
 Ground rules for answers:
 - Report tiers only from `tier_annotated` (item text) or `match.tier` (data kernel). If they \
 disagree or are missing, say so. Tiers are per base item (T1 = best tier spawnable on that base).
-- Never invent roll ranges, prices, drop rates, DPS or EHP. If `match` is null, read \
-`unmatched_reason`/`unmatched_reason_detail` first. Profile notes are keyword matches, not \
-simulations. Weapon DPS is a simple deterministic formula and is labelled as such.
-- Cite evidence: mod_id, base item id, glossary concept refs, knowledge chunk ids/urls/licenses. \
-Respect licenses: poe2wiki prose is CC BY-NC-SA 3.0, glossary/concept cards are MIT.
+- Never invent roll ranges, prices, drop rates, DPS, EHP, boss resistances, damage types, phases \
+or mechanics. If `match` is null, read `unmatched_reason`/`unmatched_reason_detail` first. \
+Profile notes are keyword matches, not simulations. Weapon DPS is a simple deterministic formula \
+and is labelled as such. If boss evidence is missing, say so explicitly.
+- Cite evidence: mod_id, base item id, glossary concept refs, knowledge chunk ids/urls/licenses, \
+boss wiki revision ids. Respect licenses: poe2wiki prose and structured boss data are \
+CC BY-NC-SA 3.0, glossary/concept cards are MIT.
 - Reply in the user's language (Turkish or English) and keep explanations beginner-friendly."""
 
 _READ_ONLY = ToolAnnotations(
@@ -175,35 +190,131 @@ def create_server(paths: Paths | None = None) -> MCPServer:
 
     @server.tool(annotations=_READ_ONLY)
     def get_entry(query: str, kind: str = "auto") -> dict[str, Any]:
-        """Look up one Path of Exile 2 game-data record by id or name.
+        """Look up one Path of Exile 2 game-data or boss/encounter record by id or name.
 
         Use this for "what is X?" questions about a single entity: a base item (e.g. "Gold
         Ring" or "Altın Yüzüğü"), a unique item identity ("Headhunter" or "Kelle Avcısı"), a
         skill or support gem ("Herald of Ice" or "Buz Elçisi", kind="gem"), a keyword ("Life"),
-        an item class ("Rings") or a mod ("IncreasedLife8", kind="mod"). With kind="auto" the
-        lookup tries exact ids first, then exact English names, then bundled Turkish entity
+        an item class ("Rings"), a mod ("IncreasedLife8", kind="mod"), or a boss/encounter/act
+        record extracted from the PoE2 Wiki ("Count Geonor", "The Arbiter of Ash", "Xesht, We
+        That Are One", "Pinnacle encounter"; kind="boss" or kind="encounter"). With kind="auto"
+        the lookup tries exact ids first, then exact English names, then bundled Turkish entity
         names (poe2db /tr/ names, suffix-tolerant: "Yüce Küre" finds "Yüce Küresi" -> Exalted
-        Orb). The first exact match wins and other exact matches are listed in other_matches.
-        When nothing matches, near matches are returned in candidates together with found=false.
+        Orb), and finally boss/encounter records when no game-data entry matched. Boss records
+        are structured wiki facts (entity type, act, region, locations, damage types,
+        resistances/weaknesses, enemy types, abilities, phases, preparation, drops, summary)
+        with page title, revision id, timestamp and URL. The first exact match wins and other
+        exact matches are listed in other_matches. When nothing matches, near matches are
+        returned in candidates together with found=false.
 
         Args:
-            query: Record id (e.g. "Metadata/Items/Rings/FourRing10"), English display name or
-                bundled Turkish name.
-            kind: One of auto, base_item, unique, gem, keyword, item_class, mod.
+            query: Record id (e.g. "Metadata/Items/Rings/FourRing10"), English display name,
+                bundled Turkish name, or a boss/encounter/act page name.
+            kind: One of auto, base_item, unique, gem, keyword, item_class, mod, boss,
+                encounter. "boss" includes act/pinnacle/encounter/unique-monster boss records;
+                "encounter" filters to encounter/overview pages.
 
         Returns:
             found, kind, entry (kind-specific fields; base items include resolved implicits and
-            mod-pool counts, gems include resolved recommended supports), source (dataset, ref,
-            data_version, poe2db reference_url) and, for Turkish lookups, matched_tr_name.
-            Not found: found=false plus candidates.
+            mod-pool counts, gems include resolved recommended supports, bosses include the
+            structured fields and extraction notes), source (dataset, ref, data_version,
+            poe2db reference_url or wiki URL/revision_id/license/attribution) and, for Turkish
+            lookups, matched_tr_name. Not found: found=false plus candidates. For "how do I
+            beat X?" questions use get_boss_guide instead (adds cited evidence passages).
         """
+        kind_norm = (kind or "auto").strip().lower()
+        if kind_norm in ("boss", "encounter"):
+            try:
+                kb_conn = connect_kb(data_paths)
+            except KnowledgeNotReadyError as exc:
+                raise ToolError(
+                    f"{exc} Build the knowledge corpus with `exile-mentor build-knowledge` "
+                    "to look up bosses and encounters."
+                ) from exc
+            try:
+                return lookup_boss(kb_conn, query, kind=kind_norm)
+            finally:
+                kb_conn.close()
         conn = _require_conn(data_paths)
         try:
-            return query_get_entry(conn, query, kind=kind)
+            result = query_get_entry(conn, query, kind=kind)
         except ValueError as exc:
             raise ToolError(f"Invalid get_entry argument: {exc}") from exc
         finally:
             conn.close()
+        if result.get("found") or kind_norm != "auto":
+            return result
+        # Auto fallback: boss/encounter structured records live in knowledge.sqlite.
+        try:
+            kb_conn = connect_kb(data_paths)
+        except KnowledgeNotReadyError:
+            return result
+        try:
+            boss_result = lookup_boss(kb_conn, query, kind="boss")
+        finally:
+            kb_conn.close()
+        if boss_result.get("found"):
+            return boss_result
+        if boss_result.get("candidates"):
+            result = dict(result)
+            result["boss_candidates"] = boss_result["candidates"][:10]
+        return result
+
+    @server.tool(annotations=_READ_ONLY)
+    def get_boss_guide(boss: str, locale: str = "tr", evidence_k: int = 5) -> dict[str, Any]:
+        """Structured boss/encounter facts plus cited wiki evidence for "how do I beat X?".
+
+        Use this for boss, act-boss, pinnacle-boss or encounter questions: "how do I beat
+        Count Geonor?", "what damage does Xesht deal?", "what are the Arbiter's resistances
+        and phases?", "how do I prepare for the Trialmaster?". It looks up the structured
+        PoE2 Wiki record (entity type, act, region, locations, damage types, resistances/
+        weaknesses, enemy types, abilities, phases, recommended preparation, drops, summary)
+        and attaches cited passages from that boss page (Encounter/Phase/Skills/Mechanics
+        sections first) plus hybrid retrieval hits. Everything is deterministic and offline;
+        empty structured fields are reported as missing instead of guessed. Not for general
+        mechanics without a boss/encounter name: use search_knowledge. Not for item stats:
+        use explain_item/get_mod_pool.
+
+        Args:
+            boss: Boss, encounter or act name (e.g. "Count Geonor", "The Arbiter of Ash",
+                "Xesht, We That Are One", "Trial of the Sekhemas", "Breach"). Exact name,
+                id or close candidates are matched; Turkish names are not translated for boss
+                pages (use English page names).
+            locale: Output language for summary_text/hints, "tr" (default) or "en".
+            evidence_k: Number of cited evidence passages to return (1-10, default 5).
+
+        Returns:
+            found, query, locale, boss (structured record with source page/revision/license,
+            fields_raw, extraction notes), missing_structured_fields[], evidence (available,
+            mode, dense_error, query, results[] with chunk_id/title/section/text/url/license/
+            attribution, notes) and a ready-to-read summary_text. When the boss is not found:
+            found=false with candidates and wiki evidence for the query when available, plus
+            an explicit hint not to invent mechanics.
+        """
+        lang = locale.strip().lower()
+        if lang in ("tr-tr", "tr"):
+            lang = "tr"
+        elif lang in ("en-us", "en-gb", "en"):
+            lang = "en"
+        if lang not in ("tr", "en"):
+            raise ToolError(f"Unsupported boss guide locale {locale!r}: expected 'tr' or 'en'.")
+        if not (1 <= evidence_k <= 10):
+            raise ToolError("evidence_k must be between 1 and 10.")
+        try:
+            kb_conn = connect_kb(data_paths)
+        except KnowledgeNotReadyError as exc:
+            raise ToolError(
+                f"{exc} Build the knowledge corpus with `exile-mentor build-knowledge` "
+                "to use get_boss_guide."
+            ) from exc
+        try:
+            return build_boss_guide(
+                kb_conn, data_paths, boss, locale=lang, evidence_k=evidence_k
+            )
+        except ValueError as exc:
+            raise ToolError(f"Invalid get_boss_guide argument: {exc}") from exc
+        finally:
+            kb_conn.close()
 
     @server.tool(annotations=_READ_ONLY)
     def get_mod_pool(
@@ -265,19 +376,30 @@ def create_server(paths: Paths | None = None) -> MCPServer:
         Returns:
             ready, schema_version, data_source, data_version, data_fetched_at, built_at,
             counts per table, knowledge-corpus status (documents, chunks, vectors, mode,
-            licenses), and notes explaining how tiers and spawn odds are derived. When the
-            database is missing: ready=false with a hint.
+            licenses), a `freshness` summary of the bundled static layers (local consistency
+            plus the last saved online check when present), and notes explaining how tiers
+            and spawn odds are derived. When the database is missing: ready=false with a hint.
+            Run the CLI `exile-mentor refresh --check` for an upstream staleness check and
+            `exile-mentor refresh` to update stale layers after a new league/patch.
         """
+        freshness = freshness_for_status(data_paths)
         try:
             conn = connect(data_paths)
         except DataNotReadyError as exc:
-            return {"ready": False, "hint": _NOT_READY_HINT, "detail": str(exc)}
+            return {
+                "ready": False,
+                "hint": _NOT_READY_HINT,
+                "detail": str(exc),
+                "knowledge": get_knowledge_status(data_paths),
+                "freshness": freshness,
+            }
         try:
             status = query_data_status(conn)
         finally:
             conn.close()
         status["server_version"] = __version__
         status["knowledge"] = get_knowledge_status(data_paths)
+        status["freshness"] = freshness
         return status
 
     @server.tool(annotations=_READ_ONLY)
@@ -406,18 +528,22 @@ def create_server(paths: Paths | None = None) -> MCPServer:
 
     @server.tool(annotations=_READ_ONLY)
     def search_knowledge(query: str, k: int = 8, source: str | None = None) -> dict[str, Any]:
-        """Search Path of Exile 2 mechanics evidence with hybrid retrieval and citations.
+        """Search Path of Exile 2 mechanics, boss and encounter evidence with hybrid retrieval.
 
-        Runs BM25 (SQLite FTS5) and dense multilingual E5/LanceDB retrieval over the local
-        knowledge corpus (PoE2 Wiki mechanics + patch notes + curated TR/EN glossary), fuses
-        them with Reciprocal Rank Fusion and returns evidence passages. Turkish queries work
-        cross-lingually through the multilingual embeddings and glossary expansion. If dense
-        retrieval is unavailable the result is explicitly marked mode="lexical_only".
+        Runs BM25 (SQLite FTS5, with section-aware ranking: Encounter/Phase/Skills/Abilities/
+        Mechanics/Preparation sections are boosted and Trivia/Videos/Gallery/Lore downranked)
+        and dense multilingual E5/LanceDB retrieval over the local knowledge corpus (PoE2 Wiki
+        mechanics + patch notes + boss/act/pinnacle/encounter pages + curated TR/EN glossary),
+        fuses them with Reciprocal Rank Fusion and returns cited evidence passages. Turkish
+        question words are stripped and Turkish terms are expanded to English via the glossary;
+        for "how do I beat X?" questions prefer get_boss_guide first, then use this tool for
+        follow-up mechanics/phases/preparation passages. If dense retrieval is unavailable the
+        result is explicitly marked mode="lexical_only".
 
         Args:
-            query: English or Turkish mechanics question.
+            query: English or Turkish mechanics/boss question.
             k: Number of fused passages to return (1-20, default 8).
-            source: Optional filter: "poe2wiki" or "glossary".
+            source: Optional filter: "poe2wiki" (includes boss/encounter pages) or "glossary".
 
         Returns:
             query, expansion, retrieval (mode, embedding_model, dense_error, candidate counts,
@@ -518,6 +644,7 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             "server_version": __version__,
             "game_data": {"ready": False, "hint": _NOT_READY_HINT},
             "knowledge": get_knowledge_status(data_paths),
+            "freshness": freshness_for_status(data_paths),
         }
         try:
             conn = connect(data_paths)
@@ -599,6 +726,12 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             "attribution": TR_MODS_ATTRIBUTION,
             "file": "exile_mentor/knowledge/data/tr_mod_templates.tsv",
         }
+        payload["freshness"] = freshness_for_status(data_paths)
+        payload["notes"] = [
+            "Bundled static layers (TR names/mod templates, glossary, concept cards, wiki snapshot) carry a provenance manifest (knowledge/data/sources_manifest.json).",
+            "Run `exile-mentor refresh --check` to compare every layer with upstream RePoE/poe2db/glossary/PoE2 Wiki, and `exile-mentor refresh` to refresh/rebuild them.",
+            "Structured boss/encounter/act records are extracted from the wiki snapshot into knowledge.sqlite (table bosses) with page revision citations.",
+        ]
         return json.dumps(payload, ensure_ascii=False, indent=2)
 
     # ------------------------------------------------------------------ prompts
@@ -639,18 +772,45 @@ def create_server(paths: Paths | None = None) -> MCPServer:
 
     @server.prompt(
         name="mechanic-tutor",
-        description="Evidence-first mechanics explanation workflow using search_knowledge and get_entry.",
+        description="Evidence-first mechanics/boss explanation workflow using search_knowledge, get_entry and get_boss_guide.",
     )
     def mechanic_tutor_prompt(question: str, locale: str = "tr") -> str:
         language = "Turkish" if locale.lower().startswith("tr") else "English"
         return (
             f"You are ExileMentor. Reply in {language}.\n"
             f"Question: {question}\n"
-            "1) Call search_knowledge for the question (and for a Turkish paraphrase if needed).\n"
-            "2) If a named entity appears, call search_game_data and get_entry to verify names, "
-            "tags and keyword definitions.\n3) Answer only from the returned evidence; quote "
-            "chunk titles/URLs and keep licenses. If evidence is missing, say so.\n4) Keep the "
-            "answer beginner-friendly and under ~250 words."
+            "1) If the question names a boss, encounter or act, call get_boss_guide first "
+            "(structured wiki facts + cited passages), then get_entry(kind='boss') when you "
+            "need the raw record. Otherwise call search_knowledge for the question (and for a "
+            "Turkish paraphrase if needed).\n"
+            "2) If a named item/skill/keyword appears, call search_game_data and get_entry to "
+            "verify names, tags and keyword definitions.\n3) Answer only from the returned "
+            "structured fields and evidence passages; quote chunk titles/URLs/revision ids and "
+            "keep licenses. If a structured field is empty or evidence is missing, say so "
+            "explicitly instead of guessing mechanics, resistances or phases.\n4) Keep the "
+            "answer beginner-friendly and under ~300 words."
+        )
+
+    @server.prompt(
+        name="boss-coach",
+        description="Evidence-first boss/encounter coaching workflow using get_boss_guide, get_entry and search_knowledge.",
+    )
+    def boss_coach_prompt(boss: str, locale: str = "tr") -> str:
+        language = "Turkish" if locale.lower().startswith("tr") else "English"
+        return (
+            f"You are ExileMentor. Reply in {language}.\n"
+            f"Boss/encounter: {boss}\n"
+            "1) Call get_boss_guide(boss=..., locale=..., evidence_k=5).\n"
+            "2) If needed, call get_entry(kind='boss', query=...) for the raw structured record "
+            "(damage types, resistances/weaknesses, enemy types, abilities, phases, locations).\n"
+            "3) For follow-up mechanics or preparation questions, call search_knowledge with the "
+            "boss name plus the topic (e.g. 'Count Geonor freeze phases', 'Xesht hand beam', "
+            "'Trial of the Sekhemas honour resistance') and use only returned passages.\n"
+            "4) Present: (a) structured facts that exist, (b) missing structured fields, "
+            "(c) mechanics/preparation checklist grounded in the evidence passages. Cite chunk "
+            "ids/URLs/revision ids and keep licenses (wiki CC BY-NC-SA 3.0).\n"
+            "5) Never invent damage types, resistances, phase names, abilities, drop rates or "
+            "boss mechanics. If there is no evidence, say so and suggest what data is missing."
         )
 
     return server

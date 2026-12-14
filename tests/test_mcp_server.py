@@ -20,6 +20,7 @@ EXPECTED_TOOLS = {
     "search_game_data",
     "search_knowledge",
     "get_entry",
+    "get_boss_guide",
     "get_mod_pool",
     "manage_build_profile",
     "get_data_status",
@@ -75,6 +76,12 @@ def test_server_exposes_week2_tools_annotations_and_schemas(synthetic_db_paths) 
     }
     assert by_name["get_mod_pool"].input_schema["required"] == ["base"]
     assert by_name["explain_item"].input_schema["required"] == ["item_text"]
+    assert set(by_name["get_boss_guide"].input_schema["properties"]) == {
+        "boss",
+        "locale",
+        "evidence_k",
+    }
+    assert by_name["get_boss_guide"].input_schema["required"] == ["boss"]
 
 
 def test_parse_item_tool_enriches_item(synthetic_db_paths) -> None:
@@ -225,6 +232,9 @@ def test_search_game_data_and_search_knowledge_tools(synthetic_db_paths) -> None
     status = asyncio.run(server.call_tool("get_data_status", {}))
     assert status.structured_content["knowledge"]["ready"] is True
     assert status.structured_content["knowledge"]["mode"] == "lexical_only"
+    assert status.structured_content["knowledge"]["bosses"]["count"] == 0
+    assert "freshness" in status.structured_content
+    assert "layers" in status.structured_content["freshness"]
 
 
 def test_get_entry_and_mod_pool_tools(synthetic_db_paths) -> None:
@@ -258,6 +268,57 @@ def test_get_entry_and_mod_pool_tools(synthetic_db_paths) -> None:
 
     with pytest.raises(ToolError, match="Invalid get_mod_pool argument"):
         asyncio.run(server.call_tool("get_mod_pool", {"base": "Iron Ring", "generation_type": "bogus"}))
+
+
+def test_boss_guide_and_get_entry_boss_tools(synthetic_db_paths, tmp_path) -> None:
+    import asyncio
+
+    from exile_mentor.knowledge.corpus import build_knowledge
+    from tests.test_bosses import _write_snapshot
+
+    snapshot = _write_snapshot(tmp_path / "snapshot.json")
+    build_knowledge(synthetic_db_paths, embed=False, offline=True, snapshot_path=snapshot)
+    server = create_server(synthetic_db_paths)
+
+    guide = asyncio.run(
+        server.call_tool(
+            "get_boss_guide", {"boss": "Count Geonor", "locale": "tr", "evidence_k": 3}
+        )
+    )
+    assert guide.is_error is False
+    data = guide.structured_content
+    assert data["found"] is True
+    assert data["boss"]["act"] == "Act 1"
+    assert data["boss"]["damage_types"] == ["physical", "cold"]
+    assert data["evidence"]["results"]
+    assert data["summary_text"]
+
+    entry = asyncio.run(
+        server.call_tool("get_entry", {"query": "Count Geonor", "kind": "boss"})
+    )
+    assert entry.is_error is False
+    assert entry.structured_content["found"] is True
+    assert entry.structured_content["kind"] == "boss"
+    assert entry.structured_content["entry"]["name"] == "Count Geonor"
+    assert entry.structured_content["source"]["license"] == "CC BY-NC-SA 3.0"
+
+    # kind="auto" falls back to the boss table when no game-data entry matches.
+    auto = asyncio.run(server.call_tool("get_entry", {"query": "Xesht, We That Are One"}))
+    assert auto.is_error is False
+    assert auto.structured_content["kind"] == "boss"
+    assert auto.structured_content["entry"]["encounter"] == "Breach"
+
+    unknown = asyncio.run(
+        server.call_tool("get_boss_guide", {"boss": "Totally Unknown Boss", "locale": "en"})
+    )
+    assert unknown.is_error is False
+    assert unknown.structured_content["found"] is False
+    assert "hint" in unknown.structured_content
+
+    with pytest.raises(ToolError, match="locale"):
+        asyncio.run(server.call_tool("get_boss_guide", {"boss": "Count Geonor", "locale": "de"}))
+    with pytest.raises(ToolError, match="evidence_k"):
+        asyncio.run(server.call_tool("get_boss_guide", {"boss": "Count Geonor", "evidence_k": 99}))
 
 
 def test_stdio_server_roundtrip_including_resources_and_prompts(synthetic_db_paths) -> None:
@@ -318,12 +379,20 @@ def test_stdio_server_roundtrip_including_resources_and_prompts(synthetic_db_pat
                     "item-coach",
                     "compare-two-items",
                     "mechanic-tutor",
+                    "boss-coach",
                 }
                 prompt = await session.get_prompt(
                     "item-coach", {"item_text": SYNTHETIC_ITEM, "locale": "tr"}
                 )
                 assert "explain_item" in prompt.messages[0].content.text
                 assert "Turkish" in prompt.messages[0].content.text
+                boss_prompt = await session.get_prompt(
+                    "boss-coach", {"boss": "Count Geonor", "locale": "tr"}
+                )
+                boss_text = boss_prompt.messages[0].content.text
+                assert "get_boss_guide" in boss_text
+                assert "search_knowledge" in boss_text
+                assert "Never invent" in boss_text or "invent" in boss_text
 
     asyncio.run(run())
 

@@ -24,6 +24,55 @@ def test_info_reports_paths(tmp_path) -> None:
     assert "database  : no" in result.output
 
 
+def test_refresh_check_offline_json_and_fail_on_stale(synthetic_db_paths) -> None:
+    # The CLI checks the bundled package data; the synthetic DB version (9.9.9) differs from
+    # the real package manifest, so layers are reported stale.
+    result = CliRunner().invoke(
+        app,
+        [
+            "refresh",
+            "--check",
+            "--offline",
+            "--json",
+            "--data-dir",
+            str(synthetic_db_paths.root),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    report = json.loads(result.stdout)
+    assert report["online"] is False
+    assert set(report["layers"]) >= {
+        "repoe_kernel",
+        "tr_entity_names",
+        "tr_mod_templates",
+        "glossary",
+        "concept_cards",
+        "wiki_catalog",
+        "wiki_snapshot",
+        "knowledge_corpus",
+        "boss_data",
+    }
+    assert report["overall"] in ("fresh", "stale", "unknown")
+
+    strict = CliRunner().invoke(
+        app,
+        [
+            "refresh",
+            "--check",
+            "--offline",
+            "--json",
+            "--fail-on-stale",
+            "--data-dir",
+            str(synthetic_db_paths.root),
+        ],
+    )
+    strict_report = json.loads(strict.stdout)
+    if strict_report["stale_layers"]:
+        assert strict.exit_code == 1
+    else:
+        assert strict.exit_code == 0
+
+
 def test_parse_item_json_with_synthetic_kernel(synthetic_db_paths, tmp_path) -> None:
     item_file = tmp_path / "ring.txt"
     item_file.write_text(

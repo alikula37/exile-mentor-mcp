@@ -1,0 +1,1224 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:27:09Z",
+  "repoe_data_version_alignment": "1.0.0.3.3",
+  "poedb": {
+    "version": "1.0.0",
+    "league": "Conquerors of Wraeclast",
+    "league_slug": "Conquerors_of_Wraeclast",
+    "homepage_url": "https://poe2db.tw/tr/",
+    "checked_at": "2026-12-14T20:12:33Z"
+  },
+  "files": {
+    "tr_names.tsv": {
+      "sha256": "880685b9b85eacabdcfb0e97bcb1fca35744b74ac9500aee4080727ac0fe513b",
+      "rows": 4451,
+      "counts": {
+        "base_item": 2339,
+        "currency": 271,
+        "gem": 1331,
+        "unique": 510
+      },
+      "repoe_data_version_alignment": "1.0.0.3.3",
+      "source_url": "https://poe2db.tw/tr/"
+    },
+    "tr_mod_templates.tsv": {
+      "sha256": "5492b912393f4fc7e600302f4b004015b2a96c9274af4d733e7001466cdd63b4",
+      "rows": 1691,
+      "mod_ids": 1616,
+      "mapped_by_domain_gen": {
+        "desecrated:prefix": 68,
+        "desecrated:suffix": 101,
+        "flask:prefix": 20,
+        "flask:suffix": 19,
+        "flask:unique": 13,
+        "item:corrupted": 74,
+        "item:prefix": 537,
+        "item:suffix": 389,
+        "item:unique": 264,
+        "misc:corrupted": 10,
+        "misc:prefix": 84,
+        "misc:suffix": 111,
+        "misc:unique": 1
+      },
+      "repoe_data_version_alignment": "1.0.0.3.3",
+      "source_url": "https://poe2db.tw/tr/"
+    },
+    "tr_en_glossary.tsv": {
+      "sha256": "3b905a4c79ab713d63464f8fc061a536c280730b689af304e93d9fb1c7977469",
+      "rows": 411,
+      "base_rows": 351,
+      "addition_rows": 60,
+      "upstream_url": "https://raw.githubusercontent.com/EsintisiYeter/poe2-turkce-yama/main/sozluk.tsv",
+      "upstream_sha256": "59275d15b569f3676bb9de434cf617fe34ee437a83d7249386840f0fce53d548"
+    },
+    "concepts.yaml": {
+      "sha256": "6213538a93c339f8dbd95407d18b01574a54ec59a26cb3e56096ae0fe2b4c41a",
+      "concepts": 55
+    },
+    "wiki_snapshot.json": {
+      "sha256": "fc1acaf5581b39f8f619ae0d11f1a69d20a8ca5737b901e8a6736f66fb6030fe",
+      "pages": 201,
+      "captured_at": "2026-12-14T20:13:01Z",
+      "revisions": {
+        "Abyss": {
+          "pageid": 9509,
+          "revid": 138325,
+          "timestamp": "2026-12-11T12:59:24Z"
+        },
+        "Accuracy": {
+          "pageid": 3408,
+          "revid": 138054,
+          "timestamp": "2026-12-10T20:18:25Z"
+        },
+        "Act 1": {
+          "pageid": 14,
+          "revid": 139063,
+          "timestamp": "2026-12-12T07:53:14Z"
+        },
+        "Act 2": {
+          "pageid": 667,
+          "revid": 139677,
+          "timestamp": "2026-12-13T11:33:15Z"
+        },
+        "Act 3": {
+          "pageid": 1033,
+          "revid": 139067,
+          "timestamp": "2026-12-12T07:55:05Z"
+        },
+        "Act 4": {
+          "pageid": 1034,
+          "revid": 139681,
+          "timestamp": "2026-12-13T11:43:26Z"
+        },
+        "Act 5": {
+          "pageid": 1035,
+          "revid": 139982,
+          "timestamp": "2026-12-14T04:21:24Z"
+        },
+        "Act 6": {
+          "pageid": 1036,
+          "revid": 139595,
+          "timestamp": "2026-12-13T09:46:21Z"
+        },
+        "Act boss": {
+          "pageid": 4235,
+          "revid": 139740,
+          "timestamp": "2026-12-13T20:39:40Z"
+        },
+        "Ailment": {
+          "pageid": 2750,
+          "revid": 112359,
+          "timestamp": "2026-05-14T10:24:08Z"
+        },
+        "Amulet": {
+          "pageid": 1393,
+          "revid": 129547,
+          "timestamp": "2026-06-10T13:28:55Z"
+        },
+        "Armour": {
+          "pageid": 1161,
+          "revid": 133693,
+          "timestamp": "2026-09-12T15:05:25Z"
+        },
+        "Ascendancy class": {
+          "pageid": 4271,
+          "revid": 137940,
+          "timestamp": "2026-12-10T12:48:45Z"
+        },
+        "Ascension trials": {
+          "pageid": 1632,
+          "revid": 135633,
+          "timestamp": "2026-11-08T20:43:20Z"
+        },
+        "Ashar, the Sand Mother": {
+          "pageid": 5813,
+          "revid": 133628,
+          "timestamp": "2026-09-09T23:13:08Z"
+        },
+        "Asinia, the Praetor's Consort": {
+          "pageid": 5804,
+          "revid": 135296,
+          "timestamp": "2026-10-29T12:50:09Z"
+        },
+        "Atlas": {
+          "pageid": 1651,
+          "revid": 138318,
+          "timestamp": "2026-12-11T12:55:33Z"
+        },
+        "Attack": {
+          "pageid": 3409,
+          "revid": 110383,
+          "timestamp": "2025-12-22T15:02:25Z"
+        },
+        "Attribute": {
+          "pageid": 1108,
+          "revid": 138018,
+          "timestamp": "2026-12-10T16:46:50Z"
+        },
+        "Atziri's Temple": {
+          "pageid": 12955,
+          "revid": 137856,
+          "timestamp": "2026-12-10T02:19:36Z"
+        },
+        "Atziri, the Red Queen": {
+          "pageid": 12989,
+          "revid": 135900,
+          "timestamp": "2026-11-30T17:04:00Z"
+        },
+        "Augment": {
+          "pageid": 12966,
+          "revid": 133872,
+          "timestamp": "2026-09-16T00:50:35Z"
+        },
+        "Azarian, the Forsaken Son": {
+          "pageid": 5353,
+          "revid": 135353,
+          "timestamp": "2026-11-02T02:39:49Z"
+        },
+        "Azmerian wisp": {
+          "pageid": 7677,
+          "revid": 137935,
+          "timestamp": "2026-12-10T12:35:53Z"
+        },
+        "Bahlak, the Sky Seer": {
+          "pageid": 1810,
+          "revid": 111516,
+          "timestamp": "2026-01-16T21:00:25Z"
+        },
+        "Balbala, the Traitor": {
+          "pageid": 2815,
+          "revid": 135291,
+          "timestamp": "2026-10-29T12:41:16Z"
+        },
+        "Beira of the Rotten Pack": {
+          "pageid": 2002,
+          "revid": 135293,
+          "timestamp": "2026-10-29T12:43:53Z"
+        },
+        "Belt": {
+          "pageid": 1392,
+          "revid": 137724,
+          "timestamp": "2026-12-09T23:37:20Z"
+        },
+        "Benedictus, First Herald of Utopia": {
+          "pageid": 10676,
+          "revid": 133423,
+          "timestamp": "2026-09-07T02:55:10Z"
+        },
+        "Blackjaw, the Remnant": {
+          "pageid": 5123,
+          "revid": 135003,
+          "timestamp": "2026-10-07T17:08:54Z"
+        },
+        "Bleeding": {
+          "pageid": 1081,
+          "revid": 138354,
+          "timestamp": "2026-12-11T13:27:49Z"
+        },
+        "Block": {
+          "pageid": 1584,
+          "revid": 134999,
+          "timestamp": "2026-10-07T16:01:43Z"
+        },
+        "Breach": {
+          "pageid": 1727,
+          "revid": 136556,
+          "timestamp": "2026-12-08T17:18:56Z"
+        },
+        "Candlemass, the Living Rite": {
+          "pageid": 1296,
+          "revid": 135263,
+          "timestamp": "2026-10-28T01:13:00Z"
+        },
+        "Captain Hartlin": {
+          "pageid": 10674,
+          "revid": 132337,
+          "timestamp": "2026-07-13T00:30:12Z"
+        },
+        "Charm": {
+          "pageid": 1575,
+          "revid": 136460,
+          "timestamp": "2026-12-08T15:30:27Z"
+        },
+        "Chetza, the Feathered Plague": {
+          "pageid": 5814,
+          "revid": 55282,
+          "timestamp": "2025-09-11T12:49:28Z"
+        },
+        "Cleansed map": {
+          "pageid": 7632,
+          "revid": 130786,
+          "timestamp": "2026-06-18T18:00:16Z"
+        },
+        "Coalesced Corruption": {
+          "pageid": 4449,
+          "revid": 132467,
+          "timestamp": "2026-07-20T04:27:05Z"
+        },
+        "Companion": {
+          "pageid": 8893,
+          "revid": 137991,
+          "timestamp": "2026-12-10T15:16:40Z"
+        },
+        "Conquerors of Wraeclast": {
+          "pageid": 42172,
+          "revid": 139673,
+          "timestamp": "2026-12-13T11:19:32Z"
+        },
+        "Corrupted Abomination": {
+          "pageid": 36038,
+          "revid": 110023,
+          "timestamp": "2025-12-21T11:33:17Z"
+        },
+        "Count Geonor": {
+          "pageid": 1838,
+          "revid": 135700,
+          "timestamp": "2026-11-09T01:58:27Z"
+        },
+        "Crafting": {
+          "pageid": 1741,
+          "revid": 136667,
+          "timestamp": "2026-12-08T19:19:21Z"
+        },
+        "Critical hit": {
+          "pageid": 916,
+          "revid": 138353,
+          "timestamp": "2026-12-11T13:27:10Z"
+        },
+        "Crux of Nothingness": {
+          "pageid": 6046,
+          "revid": 132217,
+          "timestamp": "2026-07-12T09:53:26Z"
+        },
+        "Currency item": {
+          "pageid": 1612,
+          "revid": 131318,
+          "timestamp": "2026-06-25T16:21:59Z"
+        },
+        "Damage": {
+          "pageid": 2073,
+          "revid": 35196,
+          "timestamp": "2025-04-03T22:03:46Z"
+        },
+        "Damage conversion": {
+          "pageid": 855,
+          "revid": 130794,
+          "timestamp": "2026-06-18T18:25:51Z"
+        },
+        "Defences": {
+          "pageid": 2150,
+          "revid": 113333,
+          "timestamp": "2026-05-31T02:11:48Z"
+        },
+        "Deflection": {
+          "pageid": 9519,
+          "revid": 132913,
+          "timestamp": "2026-08-31T02:46:44Z"
+        },
+        "Delirium": {
+          "pageid": 1733,
+          "revid": 138324,
+          "timestamp": "2026-12-11T12:58:34Z"
+        },
+        "Dexterity": {
+          "pageid": 1107,
+          "revid": 138053,
+          "timestamp": "2026-12-10T20:17:41Z"
+        },
+        "Diamora, Song of Death": {
+          "pageid": 9738,
+          "revid": 135125,
+          "timestamp": "2026-10-15T23:26:56Z"
+        },
+        "Difficulty": {
+          "pageid": 5919,
+          "revid": 128193,
+          "timestamp": "2026-06-03T13:45:18Z"
+        },
+        "Distance": {
+          "pageid": 1427,
+          "revid": 136081,
+          "timestamp": "2026-12-05T17:38:50Z"
+        },
+        "Doryani, Royal Thaumaturge": {
+          "pageid": 1801,
+          "revid": 135694,
+          "timestamp": "2026-11-09T01:50:37Z"
+        },
+        "Draven, the Eternal Praetor": {
+          "pageid": 5805,
+          "revid": 135297,
+          "timestamp": "2026-10-29T12:51:07Z"
+        },
+        "Ekbab, Ancient Steed": {
+          "pageid": 5356,
+          "revid": 135346,
+          "timestamp": "2026-11-01T19:01:42Z"
+        },
+        "Encounter": {
+          "pageid": 5734,
+          "revid": 134054,
+          "timestamp": "2026-09-20T03:38:47Z"
+        },
+        "Endgame": {
+          "pageid": 1759,
+          "revid": 139776,
+          "timestamp": "2026-12-13T22:34:49Z"
+        },
+        "Energy Shield": {
+          "pageid": 894,
+          "revid": 111507,
+          "timestamp": "2026-01-16T20:53:15Z"
+        },
+        "Equipment": {
+          "pageid": 751,
+          "revid": 129550,
+          "timestamp": "2026-06-10T13:30:40Z"
+        },
+        "Essence (encounter)": {
+          "pageid": 1719,
+          "revid": 135129,
+          "timestamp": "2026-10-15T23:27:09Z"
+        },
+        "Evasion": {
+          "pageid": 964,
+          "revid": 132505,
+          "timestamp": "2026-07-27T02:19:50Z"
+        },
+        "Expedition": {
+          "pageid": 1736,
+          "revid": 138322,
+          "timestamp": "2026-12-11T12:57:35Z"
+        },
+        "Flask": {
+          "pageid": 1829,
+          "revid": 137931,
+          "timestamp": "2026-12-10T12:15:45Z"
+        },
+        "Focus": {
+          "pageid": 671,
+          "revid": 111421,
+          "timestamp": "2026-01-12T15:13:10Z"
+        },
+        "Freeze": {
+          "pageid": 1096,
+          "revid": 137710,
+          "timestamp": "2026-12-09T22:34:40Z"
+        },
+        "Gem": {
+          "pageid": 1209,
+          "revid": 138347,
+          "timestamp": "2026-12-11T13:13:35Z"
+        },
+        "Gold": {
+          "pageid": 941,
+          "revid": 135856,
+          "timestamp": "2026-11-24T16:04:53Z"
+        },
+        "Great White One": {
+          "pageid": 10675,
+          "revid": 133511,
+          "timestamp": "2026-09-08T23:54:12Z"
+        },
+        "Guardian Construct": {
+          "pageid": 36041,
+          "revid": 110032,
+          "timestamp": "2025-12-21T11:51:25Z"
+        },
+        "Hadi of the Flaming River": {
+          "pageid": 5811,
+          "revid": 133622,
+          "timestamp": "2026-09-09T22:42:47Z"
+        },
+        "High Priest": {
+          "pageid": 36168,
+          "revid": 110951,
+          "timestamp": "2026-01-01T06:04:14Z"
+        },
+        "Ignagduk, the Bog Witch": {
+          "pageid": 5808,
+          "revid": 59642,
+          "timestamp": "2025-10-03T17:55:42Z"
+        },
+        "Ignite": {
+          "pageid": 1462,
+          "revid": 136474,
+          "timestamp": "2026-12-08T16:25:16Z"
+        },
+        "Igrulog, the Incubator Queen": {
+          "pageid": 36811,
+          "revid": 110555,
+          "timestamp": "2025-12-26T09:34:19Z"
+        },
+        "Iktab, the Deathlord": {
+          "pageid": 5355,
+          "revid": 135355,
+          "timestamp": "2026-11-02T03:04:50Z"
+        },
+        "Imitation Triumph": {
+          "pageid": 36660,
+          "revid": 110048,
+          "timestamp": "2025-12-21T12:20:24Z"
+        },
+        "Inscribed Ultimatum": {
+          "pageid": 1761,
+          "revid": 133024,
+          "timestamp": "2026-09-04T10:05:06Z"
+        },
+        "Intelligence": {
+          "pageid": 1090,
+          "revid": 138048,
+          "timestamp": "2026-12-10T19:03:14Z"
+        },
+        "Irradiated": {
+          "pageid": 2377,
+          "revid": 129606,
+          "timestamp": "2026-06-11T13:57:31Z"
+        },
+        "Item": {
+          "pageid": 2152,
+          "revid": 134136,
+          "timestamp": "2026-09-20T21:33:21Z"
+        },
+        "Jamanra, the Abomination": {
+          "pageid": 2113,
+          "revid": 135695,
+          "timestamp": "2026-11-09T01:51:24Z"
+        },
+        "Jamanra, the Risen King": {
+          "pageid": 3343,
+          "revid": 135269,
+          "timestamp": "2026-10-28T02:20:14Z"
+        },
+        "Jewel": {
+          "pageid": 1661,
+          "revid": 137587,
+          "timestamp": "2026-12-09T18:44:24Z"
+        },
+        "Kabala, Constrictor Queen": {
+          "pageid": 5113,
+          "revid": 135354,
+          "timestamp": "2026-11-02T02:44:51Z"
+        },
+        "Ketzuli, High Priest of the Sun": {
+          "pageid": 1292,
+          "revid": 128640,
+          "timestamp": "2026-06-05T17:42:26Z"
+        },
+        "Kosis, The Revelation": {
+          "pageid": 9099,
+          "revid": 135937,
+          "timestamp": "2026-12-02T08:16:22Z"
+        },
+        "Krutog, Lord of Kin": {
+          "pageid": 10673,
+          "revid": 134491,
+          "timestamp": "2026-09-22T20:11:00Z"
+        },
+        "Lachlann of Endless Lament": {
+          "pageid": 2554,
+          "revid": 134954,
+          "timestamp": "2026-10-05T02:05:00Z"
+        },
+        "Leech": {
+          "pageid": 825,
+          "revid": 128255,
+          "timestamp": "2026-06-03T20:00:15Z"
+        },
+        "Life": {
+          "pageid": 1984,
+          "revid": 134750,
+          "timestamp": "2026-09-25T20:42:17Z"
+        },
+        "Mana": {
+          "pageid": 1088,
+          "revid": 140055,
+          "timestamp": "2026-12-14T15:46:46Z"
+        },
+        "Map boss": {
+          "pageid": 2376,
+          "revid": 138009,
+          "timestamp": "2026-12-10T16:08:00Z"
+        },
+        "Map juicing": {
+          "pageid": 37145,
+          "revid": 112928,
+          "timestamp": "2026-05-26T19:57:56Z"
+        },
+        "Master Flesh Surgeon": {
+          "pageid": 36960,
+          "revid": 111366,
+          "timestamp": "2026-01-09T09:32:44Z"
+        },
+        "Master Thaumaturge": {
+          "pageid": 36924,
+          "revid": 111367,
+          "timestamp": "2026-01-09T09:32:56Z"
+        },
+        "Masterwork Smith": {
+          "pageid": 36043,
+          "revid": 111364,
+          "timestamp": "2026-01-09T09:19:34Z"
+        },
+        "Mektul, the Forgemaster": {
+          "pageid": 5810,
+          "revid": 136677,
+          "timestamp": "2026-12-08T19:22:23Z"
+        },
+        "Mighty Silverfist": {
+          "pageid": 5401,
+          "revid": 138340,
+          "timestamp": "2026-12-11T13:07:16Z"
+        },
+        "Minion": {
+          "pageid": 1140,
+          "revid": 137993,
+          "timestamp": "2026-12-10T15:17:50Z"
+        },
+        "Modifier": {
+          "pageid": 4258,
+          "revid": 137592,
+          "timestamp": "2026-12-09T18:52:53Z"
+        },
+        "Omniphobia, Fear Manifest": {
+          "pageid": 9098,
+          "revid": 133390,
+          "timestamp": "2026-09-06T20:39:02Z"
+        },
+        "Passive Skill Tree": {
+          "pageid": 4262,
+          "revid": 140061,
+          "timestamp": "2026-12-14T17:50:25Z"
+        },
+        "Path of Exile 2": {
+          "pageid": 626,
+          "revid": 139349,
+          "timestamp": "2026-12-13T05:22:10Z"
+        },
+        "Pinnacle encounter": {
+          "pageid": 1729,
+          "revid": 137595,
+          "timestamp": "2026-12-09T18:58:52Z"
+        },
+        "Poison": {
+          "pageid": 1080,
+          "revid": 138355,
+          "timestamp": "2026-12-11T13:28:14Z"
+        },
+        "Projectile": {
+          "pageid": 3411,
+          "revid": 135141,
+          "timestamp": "2026-10-15T23:27:43Z"
+        },
+        "Quadrilla Sergeant": {
+          "pageid": 36037,
+          "revid": 138342,
+          "timestamp": "2026-12-11T13:08:19Z"
+        },
+        "Quality": {
+          "pageid": 2153,
+          "revid": 137593,
+          "timestamp": "2026-12-09T18:55:34Z"
+        },
+        "Queen in the Mists": {
+          "pageid": 41608,
+          "revid": 133865,
+          "timestamp": "2026-09-16T00:35:09Z"
+        },
+        "Rafiq of the Frozen Spring": {
+          "pageid": 5812,
+          "revid": 133621,
+          "timestamp": "2026-09-09T22:42:29Z"
+        },
+        "Rarity": {
+          "pageid": 1970,
+          "revid": 135477,
+          "timestamp": "2026-11-06T21:23:26Z"
+        },
+        "Rathbreaker": {
+          "pageid": 5807,
+          "revid": 135264,
+          "timestamp": "2026-10-28T01:26:59Z"
+        },
+        "Rattlecage, the Earthbreaker": {
+          "pageid": 1808,
+          "revid": 138339,
+          "timestamp": "2026-12-11T13:07:00Z"
+        },
+        "Recoup": {
+          "pageid": 4489,
+          "revid": 129032,
+          "timestamp": "2026-06-07T21:52:56Z"
+        },
+        "Relic": {
+          "pageid": 1668,
+          "revid": 88476,
+          "timestamp": "2025-12-10T08:07:55Z"
+        },
+        "Reservation": {
+          "pageid": 908,
+          "revid": 110398,
+          "timestamp": "2025-12-22T15:21:27Z"
+        },
+        "Resistance": {
+          "pageid": 2125,
+          "revid": 137834,
+          "timestamp": "2026-12-10T01:57:20Z"
+        },
+        "Ring": {
+          "pageid": 1388,
+          "revid": 129551,
+          "timestamp": "2026-06-10T13:33:17Z"
+        },
+        "Ritual": {
+          "pageid": 1731,
+          "revid": 136573,
+          "timestamp": "2026-12-08T18:09:11Z"
+        },
+        "Rogue exile": {
+          "pageid": 7567,
+          "revid": 138327,
+          "timestamp": "2026-12-11T13:00:25Z"
+        },
+        "Rootdredge": {
+          "pageid": 1566,
+          "revid": 59303,
+          "timestamp": "2025-10-01T18:50:02Z"
+        },
+        "Royal Blood Priest": {
+          "pageid": 36042,
+          "revid": 111084,
+          "timestamp": "2026-01-04T11:46:15Z"
+        },
+        "Royal Colossus": {
+          "pageid": 36649,
+          "revid": 111142,
+          "timestamp": "2026-01-05T08:29:50Z"
+        },
+        "Royal Commander": {
+          "pageid": 36044,
+          "revid": 111256,
+          "timestamp": "2026-01-05T14:53:34Z"
+        },
+        "Royal Sentinel": {
+          "pageid": 36655,
+          "revid": 111152,
+          "timestamp": "2026-01-05T09:29:57Z"
+        },
+        "Royal Spy Master": {
+          "pageid": 36850,
+          "revid": 111087,
+          "timestamp": "2026-01-04T11:48:53Z"
+        },
+        "Rudja, the Dread Engineer": {
+          "pageid": 5347,
+          "revid": 135322,
+          "timestamp": "2026-10-30T04:04:09Z"
+        },
+        "Rune": {
+          "pageid": 1622,
+          "revid": 137403,
+          "timestamp": "2026-12-09T16:21:28Z"
+        },
+        "Runic Ward": {
+          "pageid": 37186,
+          "revid": 128946,
+          "timestamp": "2026-06-06T23:23:54Z"
+        },
+        "Scourge of the Skies": {
+          "pageid": 8619,
+          "revid": 126039,
+          "timestamp": "2026-05-31T21:56:49Z"
+        },
+        "Sevira, Sovereign of Silas": {
+          "pageid": 42770,
+          "revid": 139660,
+          "timestamp": "2026-12-13T11:02:00Z"
+        },
+        "Shapeshift": {
+          "pageid": 1882,
+          "revid": 139859,
+          "timestamp": "2026-12-13T22:53:28Z"
+        },
+        "Shock": {
+          "pageid": 1886,
+          "revid": 134848,
+          "timestamp": "2026-09-30T15:18:04Z"
+        },
+        "Shrine": {
+          "pageid": 1659,
+          "revid": 132292,
+          "timestamp": "2026-07-12T11:07:13Z"
+        },
+        "Simulacrum": {
+          "pageid": 1735,
+          "revid": 132350,
+          "timestamp": "2026-07-13T00:45:12Z"
+        },
+        "Soul core": {
+          "pageid": 1787,
+          "revid": 133861,
+          "timestamp": "2026-09-15T17:06:10Z"
+        },
+        "Spell": {
+          "pageid": 2124,
+          "revid": 112468,
+          "timestamp": "2026-05-17T14:17:59Z"
+        },
+        "Spirit": {
+          "pageid": 1087,
+          "revid": 128000,
+          "timestamp": "2026-06-01T20:20:15Z"
+        },
+        "Strength": {
+          "pageid": 1106,
+          "revid": 112923,
+          "timestamp": "2026-05-26T15:43:46Z"
+        },
+        "Strongbox": {
+          "pageid": 1717,
+          "revid": 134148,
+          "timestamp": "2026-09-21T01:35:53Z"
+        },
+        "Stun": {
+          "pageid": 1163,
+          "revid": 132572,
+          "timestamp": "2026-08-06T03:08:04Z"
+        },
+        "Summoning Circle": {
+          "pageid": 40760,
+          "revid": 138336,
+          "timestamp": "2026-12-11T13:06:09Z"
+        },
+        "Tasgul, Swallower of Light": {
+          "pageid": 9737,
+          "revid": 130894,
+          "timestamp": "2026-06-19T15:04:57Z"
+        },
+        "Tavakai, the Chieftain": {
+          "pageid": 10678,
+          "revid": 135157,
+          "timestamp": "2026-10-15T23:28:30Z"
+        },
+        "The Aberration": {
+          "pageid": 40887,
+          "revid": 138321,
+          "timestamp": "2026-12-11T12:56:42Z"
+        },
+        "The Arbiter of Ash": {
+          "pageid": 3515,
+          "revid": 133493,
+          "timestamp": "2026-09-08T16:01:26Z"
+        },
+        "The Arbiter of Divinity": {
+          "pageid": 37178,
+          "revid": 135287,
+          "timestamp": "2026-10-28T16:25:25Z"
+        },
+        "The Beast": {
+          "pageid": 1565,
+          "revid": 139807,
+          "timestamp": "2026-12-13T22:40:22Z"
+        },
+        "The Blind Beast": {
+          "pageid": 10672,
+          "revid": 113287,
+          "timestamp": "2026-05-30T21:17:23Z"
+        },
+        "The Bloated Miller": {
+          "pageid": 1177,
+          "revid": 135292,
+          "timestamp": "2026-10-29T12:41:57Z"
+        },
+        "The Bodach": {
+          "pageid": 40889,
+          "revid": 136093,
+          "timestamp": "2026-12-06T20:53:00Z"
+        },
+        "The Brambleghast": {
+          "pageid": 982,
+          "revid": 135324,
+          "timestamp": "2026-10-30T13:19:09Z"
+        },
+        "The Burning Monolith": {
+          "pageid": 1682,
+          "revid": 129267,
+          "timestamp": "2026-06-09T14:00:49Z"
+        },
+        "The Crowbell": {
+          "pageid": 4432,
+          "revid": 135298,
+          "timestamp": "2026-10-29T12:53:58Z"
+        },
+        "The Devourer": {
+          "pageid": 965,
+          "revid": 134927,
+          "timestamp": "2026-10-04T16:28:39Z"
+        },
+        "The Eater of Flesh": {
+          "pageid": 9097,
+          "revid": 135352,
+          "timestamp": "2026-11-01T19:27:41Z"
+        },
+        "The Executioner": {
+          "pageid": 5806,
+          "revid": 135323,
+          "timestamp": "2026-10-30T04:06:06Z"
+        },
+        "The Genesis Tree": {
+          "pageid": 40974,
+          "revid": 135000,
+          "timestamp": "2026-10-07T16:06:39Z"
+        },
+        "The Immured Fury": {
+          "pageid": 8600,
+          "revid": 138319,
+          "timestamp": "2026-12-11T12:55:44Z"
+        },
+        "The King in the Mists": {
+          "pageid": 4303,
+          "revid": 136832,
+          "timestamp": "2026-12-08T21:26:35Z"
+        },
+        "The King in the Mists (Freythorn)": {
+          "pageid": 5704,
+          "revid": 135299,
+          "timestamp": "2026-10-29T12:56:28Z"
+        },
+        "The Pale Angel": {
+          "pageid": 9095,
+          "revid": 135350,
+          "timestamp": "2026-11-01T19:27:02Z"
+        },
+        "The Prisoner": {
+          "pageid": 10671,
+          "revid": 134489,
+          "timestamp": "2026-09-22T19:51:54Z"
+        },
+        "The Queen of Filth": {
+          "pageid": 4431,
+          "revid": 59993,
+          "timestamp": "2025-10-06T02:11:16Z"
+        },
+        "The Rain Festival Beetle": {
+          "pageid": 9100,
+          "revid": 44648,
+          "timestamp": "2025-08-20T23:25:28Z"
+        },
+        "The Raven Trickster": {
+          "pageid": 36951,
+          "revid": 139420,
+          "timestamp": "2026-12-13T06:10:35Z"
+        },
+        "The Remade": {
+          "pageid": 36040,
+          "revid": 111369,
+          "timestamp": "2026-01-09T09:34:51Z"
+        },
+        "The Rotten Druid": {
+          "pageid": 2001,
+          "revid": 135295,
+          "timestamp": "2026-10-29T12:49:15Z"
+        },
+        "The Rust King": {
+          "pageid": 5803,
+          "revid": 135294,
+          "timestamp": "2026-10-29T12:46:06Z"
+        },
+        "The Skittermind": {
+          "pageid": 9096,
+          "revid": 135351,
+          "timestamp": "2026-11-01T19:27:31Z"
+        },
+        "The Trial of Chaos": {
+          "pageid": 1758,
+          "revid": 135162,
+          "timestamp": "2026-10-15T23:28:44Z"
+        },
+        "The Trialmaster": {
+          "pageid": 3139,
+          "revid": 133023,
+          "timestamp": "2026-09-04T10:01:27Z"
+        },
+        "Thorns": {
+          "pageid": 4951,
+          "revid": 135304,
+          "timestamp": "2026-10-29T15:54:35Z"
+        },
+        "Thrax, Cyclops of Trarthus": {
+          "pageid": 41605,
+          "revid": 137520,
+          "timestamp": "2026-12-09T17:29:50Z"
+        },
+        "Tor Gul, the Defiler": {
+          "pageid": 5352,
+          "revid": 139026,
+          "timestamp": "2026-12-12T07:36:59Z"
+        },
+        "Torvian, Hand of the Saviour": {
+          "pageid": 10677,
+          "revid": 135163,
+          "timestamp": "2026-10-15T23:28:48Z"
+        },
+        "Totem": {
+          "pageid": 2296,
+          "revid": 138121,
+          "timestamp": "2026-12-11T10:21:39Z"
+        },
+        "Trading": {
+          "pageid": 5618,
+          "revid": 55241,
+          "timestamp": "2025-09-11T01:31:01Z"
+        },
+        "Trial of the Sekhemas": {
+          "pageid": 1674,
+          "revid": 137685,
+          "timestamp": "2026-12-09T22:10:03Z"
+        },
+        "Twisted Domain": {
+          "pageid": 5867,
+          "revid": 129505,
+          "timestamp": "2026-06-10T02:47:31Z"
+        },
+        "Unchained Beast": {
+          "pageid": 36036,
+          "revid": 111086,
+          "timestamp": "2026-01-04T11:48:45Z"
+        },
+        "Uxmal, the Beastlord": {
+          "pageid": 5160,
+          "revid": 133001,
+          "timestamp": "2026-09-04T04:07:12Z"
+        },
+        "Vandroth, Blackblooded Enslaver": {
+          "pageid": 10836,
+          "revid": 130892,
+          "timestamp": "2026-06-19T15:04:12Z"
+        },
+        "Vendor": {
+          "pageid": 2724,
+          "revid": 139947,
+          "timestamp": "2026-12-14T00:50:37Z"
+        },
+        "Verisium Remnant": {
+          "pageid": 37152,
+          "revid": 138360,
+          "timestamp": "2026-12-11T13:30:45Z"
+        },
+        "Version 1.0.0": {
+          "pageid": 42047,
+          "revid": 139995,
+          "timestamp": "2026-12-14T04:42:50Z"
+        },
+        "Vessel of Kulemak": {
+          "pageid": 10531,
+          "revid": 134920,
+          "timestamp": "2026-10-04T12:23:54Z"
+        },
+        "Viper Napuatzi": {
+          "pageid": 1336,
+          "revid": 113313,
+          "timestamp": "2026-05-31T00:40:56Z"
+        },
+        "Waystone": {
+          "pageid": 1720,
+          "revid": 132884,
+          "timestamp": "2026-08-28T20:13:02Z"
+        },
+        "Weapon": {
+          "pageid": 405,
+          "revid": 136434,
+          "timestamp": "2026-12-08T15:00:37Z"
+        },
+        "Xesht, We That Are One": {
+          "pageid": 1701,
+          "revid": 135800,
+          "timestamp": "2026-11-13T08:24:09Z"
+        },
+        "Xipocado, Royal Architect": {
+          "pageid": 12990,
+          "revid": 135822,
+          "timestamp": "2026-11-17T23:44:33Z"
+        },
+        "Xyclucian, the Chimera": {
+          "pageid": 1685,
+          "revid": 59647,
+          "timestamp": "2025-10-03T19:01:06Z"
+        },
+        "Yama The White (boss)": {
+          "pageid": 9711,
+          "revid": 60915,
+          "timestamp": "2025-10-12T19:32:44Z"
+        },
+        "Zalmarath, the Colossus": {
+          "pageid": 3362,
+          "revid": 135349,
+          "timestamp": "2026-11-01T19:21:04Z"
+        },
+        "Zarokh, the Temporal": {
+          "pageid": 1551,
+          "revid": 108579,
+          "timestamp": "2025-12-18T16:10:54Z"
+        },
+        "Zicoatl, Warden of the Core": {
+          "pageid": 5400,
+          "revid": 135004,
+          "timestamp": "2026-10-07T17:18:16Z"
+        }
+      },
+      "catalog": {
+        "boss_pages": [
+          "Act 1",
+          "Act 2",
+          "Act 3",
+          "Act 4",
+          "Act 5",
+          "Act 6",
+          "Act boss",
+          "Pinnacle encounter",
+          "Trial of the Sekhemas",
+          "The Trial of Chaos",
+          "Ascension trials",
+          "Inscribed Ultimatum",
+          "Relic",
+          "The Burning Monolith",
+          "Twisted Domain",
+          "Crux of Nothingness",
+          "Atziri's Temple",
+          "The Genesis Tree",
+          "Simulacrum",
+          "Map boss",
+          "Atziri, the Red Queen",
+          "Sevira, Sovereign of Silas",
+          "The Aberration",
+          "The Arbiter of Ash",
+          "The Arbiter of Divinity",
+          "The Bodach",
+          "The Raven Trickster",
+          "The Trialmaster",
+          "Vessel of Kulemak",
+          "Xesht, We That Are One",
+          "Zarokh, the Temporal",
+          "Ashar, the Sand Mother",
+          "Bahlak, the Sky Seer",
+          "Chetza, the Feathered Plague",
+          "Hadi of the Flaming River",
+          "Rafiq of the Frozen Spring",
+          "Rattlecage, the Earthbreaker",
+          "Uxmal, the Beastlord",
+          "Asinia, the Praetor's Consort",
+          "Beira of the Rotten Pack",
+          "Candlemass, the Living Rite",
+          "Count Geonor",
+          "Draven, the Eternal Praetor",
+          "Lachlann of Endless Lament",
+          "The Bloated Miller",
+          "The Brambleghast",
+          "The Crowbell",
+          "The Devourer",
+          "The Executioner",
+          "The King in the Mists (Freythorn)",
+          "The Rotten Druid",
+          "The Rust King",
+          "Azarian, the Forsaken Son",
+          "Balbala, the Traitor",
+          "Ekbab, Ancient Steed",
+          "Iktab, the Deathlord",
+          "Jamanra, the Abomination",
+          "Jamanra, the Risen King",
+          "Kabala, Constrictor Queen",
+          "Rathbreaker",
+          "Rudja, the Dread Engineer",
+          "Tor Gul, the Defiler",
+          "Zalmarath, the Colossus",
+          "Blackjaw, the Remnant",
+          "Doryani, Royal Thaumaturge",
+          "Ignagduk, the Bog Witch",
+          "Ketzuli, High Priest of the Sun",
+          "Mektul, the Forgemaster",
+          "Mighty Silverfist",
+          "Rootdredge",
+          "The Queen of Filth",
+          "Viper Napuatzi",
+          "Xyclucian, the Chimera",
+          "Zicoatl, Warden of the Core",
+          "Benedictus, First Herald of Utopia",
+          "Captain Hartlin",
+          "Diamora, Song of Death",
+          "Great White One",
+          "Krutog, Lord of Kin",
+          "Scourge of the Skies",
+          "Tavakai, the Chieftain",
+          "The Blind Beast",
+          "The Prisoner",
+          "Torvian, Hand of the Saviour",
+          "Yama The White (boss)",
+          "Thrax, Cyclops of Trarthus",
+          "The Beast",
+          "Corrupted Abomination",
+          "Guardian Construct",
+          "High Priest",
+          "Igrulog, the Incubator Queen",
+          "Imitation Triumph",
+          "Kosis, The Revelation",
+          "Master Flesh Surgeon",
+          "Master Thaumaturge",
+          "Masterwork Smith",
+          "Omniphobia, Fear Manifest",
+          "Quadrilla Sergeant",
+          "Queen in the Mists",
+          "Royal Blood Priest",
+          "Royal Colossus",
+          "Royal Commander",
+          "Royal Sentinel",
+          "Royal Spy Master",
+          "Tasgul, Swallower of Light",
+          "The Eater of Flesh",
+          "The Immured Fury",
+          "The King in the Mists",
+          "The Pale Angel",
+          "The Rain Festival Beetle",
+          "The Remade",
+          "The Skittermind",
+          "Unchained Beast",
+          "Vandroth, Blackblooded Enslaver",
+          "Xipocado, Royal Architect",
+          "Abyss",
+          "Azmerian wisp",
+          "Breach",
+          "Cleansed map",
+          "Coalesced Corruption",
+          "Delirium",
+          "Difficulty",
+          "Encounter",
+          "Essence (encounter)",
+          "Expedition",
+          "Irradiated",
+          "Map juicing",
+          "Ritual",
+          "Rogue exile",
+          "Shrine",
+          "Strongbox",
+          "Summoning Circle",
+          "Verisium Remnant"
+        ],
+        "boss_page_count": 133,
+        "categories": {
+          "Category:Pinnacle bosses": "pinnacle_boss",
+          "Category:Trial unique monsters": "trial_boss",
+          "Category:Act 1 unique monsters": "act_boss",
+          "Category:Act 2 unique monsters": "act_boss",
+          "Category:Act 3 unique monsters": "act_boss",
+          "Category:Act 4 unique monsters": "act_boss",
+          "Category:Act 5 unique monsters": "act_boss",
+          "Category:Act 6 unique monsters": "act_boss",
+          "Category:Encounter unique monsters": "encounter_boss",
+          "Category:Encounters": "encounter"
+        },
+        "game_version": "1.0.0",
+        "game_version_page": "Version 1.0.0"
+      }
+    }
+  }
+}

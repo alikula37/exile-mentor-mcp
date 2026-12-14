@@ -136,6 +136,8 @@ def build_knowledge_command(
         soft_wrap=True,
     )
     console.print(f"chunks       : {summary.chunks}  vectors: {summary.vectors}  mode: {summary.mode}", soft_wrap=True)
+    if summary.bosses:
+        console.print(f"bosses       : {summary.bosses} structured boss/encounter/act records", soft_wrap=True)
     if summary.embedding_model:
         console.print(f"embedding    : {summary.embedding_model}", soft_wrap=True)
     if summary.embedding_error:
@@ -144,6 +146,119 @@ def build_knowledge_command(
         f"built in     : {summary.duration_s}s  size: {summary.kb_bytes / (1024 * 1024):.1f} MB",
         soft_wrap=True,
     )
+
+
+@app.command("refresh")
+def refresh_command(
+    data_dir: DataDirOption = None,
+    check: Annotated[
+        bool,
+        typer.Option("--check", help="Only check staleness; do not modify local data or bundled files."),
+    ] = False,
+    offline: Annotated[
+        bool,
+        typer.Option("--offline", help="Do not call upstream sources (local consistency/rebuild only)."),
+    ] = False,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the structured report as JSON.")] = False,
+    no_bundled_update: Annotated[
+        bool,
+        typer.Option(
+            "--no-bundled-update",
+            help="Write refreshed bundled artifacts under <data-dir>/bundle instead of updating the installed package files.",
+        ),
+    ] = False,
+    skip_poedb: Annotated[
+        bool,
+        typer.Option("--skip-poedb", help="Skip refreshing Turkish names/mod templates from poe2db."),
+    ] = False,
+    skip_wiki: Annotated[
+        bool,
+        typer.Option("--skip-wiki", help="Skip refreshing the PoE2 Wiki snapshot and knowledge corpus."),
+    ] = False,
+    no_embeddings: Annotated[
+        bool, typer.Option("--no-embeddings", help="Skip dense embeddings when rebuilding the knowledge corpus.")
+    ] = False,
+    model: Annotated[
+        str | None,
+        typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
+    ] = None,
+    fail_on_stale: Annotated[
+        bool,
+        typer.Option("--fail-on-stale", help="With --check, exit with code 1 when any layer is stale."),
+    ] = False,
+) -> None:
+    """Detect stale static layers and refresh them from upstream sources.
+
+    Checks/refreshes the RePoE data kernel, poe2db Turkish names and mod templates,
+    the upstream TR glossary, curated concept cards, the PoE2 Wiki page catalog and
+    snapshot, the knowledge corpus and structured boss/encounter data. Run
+    `refresh --check` after a new league/patch to see what drifted, then `refresh`
+    to fetch/rebuild it.
+    """
+    from exile_mentor.refresh import (
+        check_staleness,
+        refresh_all,
+        save_freshness_cache,
+    )
+
+    paths = resolve_paths(data_dir)
+    if check:
+        report = check_staleness(paths, online=not offline)
+        save_freshness_cache(paths, report)
+        if as_json:
+            typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            console.print(
+                f"refresh check ({'online' if report['online'] else 'local only'}): overall = {report['overall']}",
+                soft_wrap=True,
+            )
+            table = Table(title="Layer staleness")
+            table.add_column("Layer")
+            table.add_column("Status")
+            table.add_column("Reasons")
+            for name, layer in report["layers"].items():
+                table.add_row(name, layer["status"], ", ".join(layer["reasons"]) or "-")
+            console.print(table)
+            if report["stale_layers"]:
+                console.print(
+                    "stale layers: " + ", ".join(report["stale_layers"]) + "  "
+                    "-> run `exile-mentor refresh`",
+                    soft_wrap=True,
+                )
+        if fail_on_stale and report["overall"] == "stale":
+            raise typer.Exit(code=1)
+        return
+
+    try:
+        result = refresh_all(
+            paths,
+            online=not offline,
+            update_bundled=not no_bundled_update,
+            skip_poedb=skip_poedb,
+            skip_wiki=skip_wiki,
+            embed=not no_embeddings,
+            model_name=model,
+            progress=lambda msg: None if as_json else console.print(f"  {msg}", soft_wrap=True),
+        )
+    except Exception as exc:  # noqa: BLE001
+        if as_json:
+            typer.echo(json.dumps({"error": f"{type(exc).__name__}: {exc}"}, ensure_ascii=False))
+        else:
+            console.print(f"[red]error:[/red] {exc}", soft_wrap=True)
+        raise typer.Exit(code=1) from exc
+    if as_json:
+        typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    console.print(f"refresh finished at {result['finished_at']}", soft_wrap=True)
+    for warning in result.get("warnings") or []:
+        console.print(f"  warning: {warning}", soft_wrap=True)
+    final = result.get("report") or {}
+    console.print(
+        f"final check  : overall = {final.get('overall')}  stale layers: {final.get('stale_layers') or []}",
+        soft_wrap=True,
+    )
+    if final.get("stale_layers"):
+        raise typer.Exit(code=1)
 
 
 @app.command("parse-item")

@@ -4,6 +4,7 @@ import json
 import sqlite3
 
 import httpx
+import pytest
 import respx
 
 from exile_mentor.config import resolve_paths
@@ -191,6 +192,10 @@ class _FakeEmbedder:
 
 
 def test_build_knowledge_hybrid_with_fake_embedder(tmp_path, monkeypatch) -> None:
+    try:
+        import lancedb  # noqa: F401
+    except Exception as exc:  # noqa: BLE001 - native DLL can be blocked by OS policy
+        pytest.skip(f"LanceDB native library unavailable: {exc}")
     monkeypatch.setattr(corpus, "missing_rag_dependencies", lambda: [])
     monkeypatch.setattr(corpus, "vector_dependencies_available", lambda: True)
     monkeypatch.setattr(corpus, "load_embedder", lambda paths, model, progress=None: _FakeEmbedder())
