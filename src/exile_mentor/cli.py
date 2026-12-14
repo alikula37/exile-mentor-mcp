@@ -48,3 +48,20 @@ def info(data_dir: DataDirOption = None) -> None:
     console.print(f"data dir  : {paths.root}", soft_wrap=True)
     console.print(f"raw repoe : {'yes' if paths.raw_repoe.exists() else 'no'}", soft_wrap=True)
     console.print(f"database  : {'yes' if paths.db.exists() else 'no'}", soft_wrap=True)
+
+
+@app.command("fetch-data")
+def fetch_data(
+    data_dir: DataDirOption = None,
+    force: Annotated[bool, typer.Option("--force", help="Re-download files even if cached.")] = False,
+) -> None:
+    """Download RePoE game data files and write a verifiable manifest."""
+    from exile_mentor.data.fetch import fetch_repoe
+
+    paths = resolve_paths(data_dir)
+    result = fetch_repoe(paths, force=force, progress=lambda msg: console.print(f"  {msg}", soft_wrap=True))
+    manifest = result.manifest
+    console.print(f"RePoE export : {manifest.version}", soft_wrap=True)
+    console.print(f"fetched at   : {manifest.fetched_at}", soft_wrap=True)
+    console.print(f"downloaded   : {len(result.downloaded)}  reused: {len(result.reused)}", soft_wrap=True)
+    console.print(f"manifest     : {result.manifest_path}", soft_wrap=True)
