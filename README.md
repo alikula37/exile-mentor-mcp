@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="ExileMentor MCP icon">
+</p>
+
 # ExileMentor MCP
+
+[![ExileMentor MCP — MCP server quality and maintenance score on Glama](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg)](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)
 
 **Evidence-first, bilingual (Turkish / English) Path of Exile 2 item and mechanics mentor — as an MCP server + CLI.**
 
