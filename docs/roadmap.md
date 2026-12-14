@@ -49,22 +49,26 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [x] `get_entry` external references for poe2db-only entities absent from RePoE (18 uniques): `found=false` + `external_matches` (TR name, English name, TR base, poe2db URL); `expand_query` still translates them
 - [x] `NOTICE.md` + LICENSE clarification: code MIT; NC-derived data files separated and attributed
 - [x] 10 new tests (103 total)
+- [x] Bundled PoE2 Wiki snapshot (`knowledge/data/wiki_snapshot.json`, 68 pages, CC BY-NC-SA 3.0) + `build-knowledge --offline` for container builds; 1 new test (104 total)
 
-## Week 3 — Evidence, packaging, distribution (next)
+## Week 3 — Evidence, packaging, distribution (in progress)
 
 - [ ] Evaluation harness (`exile-mentor eval`): TR/EN item fixtures, mechanics questions, PoE1-trap refusal set
 - [ ] Retrieval & groundedness report in `docs/experiments/` (HitRate@k, MRR/nDCG on a small human-labelled gold set, tier agreement rate, unmatched-reason audit)
-- [ ] Streamable HTTP packaging + Dockerfile (Glama "Try in Browser"/deploy compatible), optional auth token
+- [x] Container packaging: repository `Dockerfile` (stdio) + Streamable HTTP transport; bundled offline PoE2 Wiki snapshot (`build-knowledge --offline`) so container builds need no wiki network
+- [x] Glama listing claimed, build spec configured, release v0.1.1 published; verified in Glama's Try in Browser sandbox (9 tools, 3 resources, 3 prompts, data kernel + lexical corpus ready)
+- [ ] Optional auth token for hosted Streamable HTTP transport; Glama hosted "Deploy Server" needs a Glama workspace subscription (not purchased)
 - [ ] Web "Item Lab": line-by-line breakdown, evidence panel, retrieval debug (BM25 vs dense vs RRF), eval dashboard
-- [ ] Glama listing (claim + Dockerfile build spec + deploy), PyPI release, README TR/EN
-- [ ] Optional: claim the Glama listing, dependabot triage for the `rag` extra
+- [ ] PyPI release, README TR/EN
+- [ ] Dependabot triage for the `rag` extra / lockfile (CI failures from Dependabot uv update runs)
 
 ## Known data gaps
 
 - **TR mod text**: Turkish clipboard mod lines are resolved through the bundled TR template map (`tr_mod_templates.tsv`) with the same roll-range validation as English lines; 1,188/1,833 active class-pool mods (64.8%) are mapped. Ambiguous harvest entries (916 normal + 399 unmatched) were skipped rather than guessed; residual mismatches are jewel mods whose RePoE `1.0.0.3.3` stat ranges differ from current poe2db values, complex multi-stat families, and mods present on only one side. Unmatched lines report `no_template_match`.
 - **poe2db-only uniques (18)**: present on poe2db `/tr/` but absent from RePoE's `uniques.json` (e.g. The Master's Reach, Caged Mammoth, Vow of Noama, Horns of Bynden). `get_entry` returns `external_matches` (TR/EN name, TR base type, poe2db URL) instead of pretending they exist locally; no stats are available for them locally.
 - **Gem coverage**: 1,415/1,492 DB gems have TR names (94.8%); 129 gems absent from poe2db's gem index pages were resolved from individual `/tr/<Gem>` pages; 74 DNT/UNUSED/OLD placeholder gems and other legacy/unreleased entries remain uncovered on purpose.
-- **Licensing**: `tr_names.tsv` and `tr_mod_templates.tsv` derive from poe2db `/tr/` pages (CC BY-NC-SA 3.0; game strings © GGG) and are kept separate from MIT code/data; see `NOTICE.md`. Refresh commands regenerate both files.
+- **Licensing**: `tr_names.tsv` and `tr_mod_templates.tsv` derive from poe2db `/tr/` pages and `wiki_snapshot.json` from PoE2 Wiki (CC BY-NC-SA 3.0; game strings © GGG) and are kept separate from MIT code/data; see `NOTICE.md`. Refresh commands regenerate the TR files; the wiki snapshot is regenerated from the raw cache after a live `build-knowledge` run.
+- **Offline knowledge snapshot**: container builds use the bundled 2026-12-14 snapshot (68 wiki pages -> 124 documents / 1,015 chunks with glossary). Live `build-knowledge` still fetches the wiki; use `--offline` to pin the bundled snapshot.
 - Rune, enchant and jewel "enhancement" lines are not linked to item mod records; unique modifier lines are not linked to unique items in RePoE's `uniques.json`.
 - Multi-line mods whose text line count differs from their stat count are skipped for matching rather than guessed.
 - Some community clipboard fixtures come from a different game patch than the `1.0.0.3.3` export (base renames such as "Expert ..." prefixes, changed roll ranges); the parser still parses them and enrichment reports out-of-range matches as low confidence instead of hiding them.

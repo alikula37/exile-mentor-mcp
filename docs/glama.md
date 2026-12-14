@@ -2,6 +2,14 @@
 
 Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 
+## Current state (2026-12-14)
+
+- Claimed as `alikula37`; categories Games & Gamification, RAG Systems, Search; thumbnail uploaded (`assets/icon.png`).
+- Release **v0.1.1** published from build test `01a275f6-b3a8-759a-8216-430fbaf6af7b` at commit `36d35ae` (25.4s, status success). An earlier auto-generated v0.1.0 (from Glama's inferred `uv sync` spec) is superseded by v0.1.1.
+- Verified in **Try in Browser** (Glama MCP Inspector sandbox): the instance listed Tools (9), Resources (3), Prompts (3), and executing `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` with 124 documents / 1,015 chunks. This also seeds Glama's "recent usage" signal.
+- Discovery score 83%; Server Coherence A (Disambiguation 4/5, Naming Consistency 5/5, Tool Count 5/5, Completeness 4/5); Tool Definition Quality A (avg 4.5/5); License A; Maintenance B. TDQS per-tool ratings are queued.
+- Hosted **Deploy** (public page button) goes to Glama's workspace subscription page, so hosting was not purchased; the release, listing and sandbox inspector work without it.
+
 ## How the container works
 
 Glama's release builder **generates its own container image** from the admin form: it starts from `debian:trixie-slim`, installs Node (for `mcp-proxy`), `uv` and the requested Python version, clones the repository into `/app`, runs the build steps and wraps the CMD with `mcp-proxy --`. The repository `Dockerfile` is for local/self-hosted use and is not what Glama builds.

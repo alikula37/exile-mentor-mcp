@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**Week 2 complete (+ Turkish names & mod templates)** — 9 MCP tools, bilingual EN↔TR glossary + concept cards, **4,451 Turkish entity names** (base items, currencies, gems, uniques) and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods**, so Turkish clipboard items now resolve bases *and* mod lines with tiers and roll ranges. PoE2 Wiki knowledge corpus, hybrid retrieval (BM25 + multilingual-E5 ONNX embeddings + LanceDB + RRF), build profiles, resources and prompts. 103 tests, all core features run offline without any API key.
+**Week 2 complete + container/Glama release v0.1.1** — 9 MCP tools, bilingual EN↔TR glossary + concept cards, **4,451 Turkish entity names** (base items, currencies, gems, uniques) and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods**, so Turkish clipboard items now resolve bases *and* mod lines with tiers and roll ranges. PoE2 Wiki knowledge corpus (also bundled as an offline snapshot), hybrid retrieval (BM25 + multilingual-E5 ONNX embeddings + LanceDB + RRF), build profiles, resources and prompts. 104 tests, all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 | 2 | Bilingual glossary/concepts, TR clipboard labels, PoE2 Wiki corpus, hybrid retrieval, `search_game_data`, `search_knowledge`, `explain_item`, `compare_items`, `manage_build_profile`, MCP resources + prompts | done |
 | 2.5 | Turkish entity names (`fetch-tr-names`): base items, currencies, gems (incl. 129 individual gem pages), uniques harvested from poe2db `/tr/` pages, bundled and wired into search, lookup, base resolution and profiles | done |
 | 2.6 | Turkish mod/stat templates (`fetch-tr-mods`): poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mods, bundled `tr_mod_templates.tsv`, integrated into enrichment for TR clipboard lines | done |
-| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, web "Item Lab", Glama listing, PyPI release | next |
+| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release v0.1.1, web "Item Lab", PyPI release | in progress (container + Glama done; eval harness, Item Lab, PyPI next) |
 
 See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architecture.md).
 
@@ -118,14 +118,16 @@ Run the server manually with `exile-mentor mcp` (stdio). Streamable HTTP transpo
 
 ### Docker & Glama
 
-Listed on Glama: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp> (maintainer file: [glama.json](glama.json); release runbook: [docs/glama.md](docs/glama.md)).
+Listed on Glama: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp> — claimed, with release **v0.1.1** published on 2026-12-14 (maintainer file: [glama.json](glama.json); build spec and release runbook: [docs/glama.md](docs/glama.md)).
 
 ```powershell
 docker build -t exile-mentor-mcp .
 docker run --rm -i exile-mentor-mcp          # stdio MCP server; Glama adds the HTTP gateway
 ```
 
-The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus at build time, so all 9 tools, resources and prompts work inside the container without network access or API keys.
+The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus from the bundled PoE2 Wiki snapshot (`--offline`) at build time, so all 9 tools, resources and prompts work inside the container without network access or API keys. In Glama's sandbox (Try in Browser) the released v0.1.1 container was verified with 9 tools, 3 resources, 3 prompts, and `get_data_status` returning `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` (124 documents, 1,015 chunks).
+
+Hosted deployment ("Deploy" on the public page) links to Glama's workspace subscription settings; publishing the Glama release and the sandbox inspector do not require a paid plan.
 
 ## Repository layout
 
@@ -155,7 +157,7 @@ src/exile_mentor/
     retrieval.py         BM25 + dense + RRF hybrid retrieval with explicit degradation
     tr_names.py          poe2db /tr/ harvest, slug alignment, TR name lookup + query matching
     tr_mods.py           poe2db ModsView + implicit harvest, roll-range alignment to RePoE mods, TR template lookup
-    data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv (bundled, attributed; see NOTICE.md)
+    data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv, wiki_snapshot.json (bundled, attributed; see NOTICE.md)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 9 tools, 3 resources, 3 prompts
 tests/                   103 tests + real clipboard fixtures (EN annotated/plain, TR)
