@@ -65,3 +65,26 @@ def fetch_data(
     console.print(f"fetched at   : {manifest.fetched_at}", soft_wrap=True)
     console.print(f"downloaded   : {len(result.downloaded)}  reused: {len(result.reused)}", soft_wrap=True)
     console.print(f"manifest     : {result.manifest_path}", soft_wrap=True)
+
+
+@app.command("build-db")
+def build_db(data_dir: DataDirOption = None) -> None:
+    """Build the local SQLite data kernel from fetched RePoE files."""
+    from exile_mentor.data.build import BuildError, build_database
+
+    paths = resolve_paths(data_dir)
+    try:
+        summary = build_database(
+            paths, progress=lambda msg: console.print(f"  {msg}", soft_wrap=True)
+        )
+    except BuildError as exc:
+        console.print(f"[red]error:[/red] {exc}", soft_wrap=True)
+        raise typer.Exit(code=1) from exc
+    console.print(f"database     : {summary.db_path}", soft_wrap=True)
+    console.print(f"data version : {summary.data_version}", soft_wrap=True)
+    console.print(
+        f"built in     : {summary.duration_s}s  size: {summary.db_bytes / (1024 * 1024):.1f} MB",
+        soft_wrap=True,
+    )
+    for table, count in summary.counts.items():
+        console.print(f"  {table:<18} {count:>8}", soft_wrap=True)
