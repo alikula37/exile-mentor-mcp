@@ -16,8 +16,9 @@ __pycache__/
 dist/
 build/
 
-# local data (raw downloads, generated DBs, caches)
-data/
+# local data (raw downloads, generated DBs, caches) — root only, so bundled
+# package data under src/exile_mentor/knowledge/data/ is not ignored
+/data/
 *.sqlite
 *.sqlite-*
 *.db

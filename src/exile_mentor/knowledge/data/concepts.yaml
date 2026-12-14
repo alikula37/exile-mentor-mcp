@@ -1,0 +1,729 @@
+# Curated bilingual concept cards for ExileMentor (MIT, original content).
+# Each concept links an English Path of Exile 2 stat/keyword to its Turkish
+# name, short plain-language explanations in both languages, matching aliases
+# and RePoE keyword ids from the local `keywords` table.
+#
+# These cards are deliberately short and conservative: they explain what a stat
+# does at a high level and never state patch-specific numbers. For numbers,
+# ExileMentor uses the RePoE data kernel.
+
+concepts:
+  - id: life
+    en: Life
+    tr: Can
+    aliases: [life, maximum life, can, azami can, maksimum can]
+    keyword_ids: [Life]
+    tags: [life, defence]
+    summary_en: >-
+      Your health pool. When it reaches 0 your character dies. "+X to maximum Life"
+      on gear raises your maximum Life; "% increased maximum Life" scales it by a
+      percentage. Life is the primary defence for most non-Energy-Shield builds.
+    summary_tr: >-
+      Can havuzundur; 0'a düştüğünde karakterin ölür. Eşyadaki "+X azami Can"
+      azami canını doğrudan artırır, "% artırılmış azami Can" ise mevcut canını
+      yüzdesel olarak büyütür. Enerji Kalkanı ağırlıklı olmayan buildlerin ana
+      savunmasıdır.
+
+  - id: mana
+    en: Mana
+    tr: Mana
+    aliases: [mana, maximum mana, azami mana, maksimum mana]
+    keyword_ids: [Mana]
+    tags: [mana, defence]
+    summary_en: >-
+      Resource spent to cast spells and use many skills. "+X to maximum Mana"
+      raises the pool; some passive and item effects scale damage from maximum Mana.
+    summary_tr: >-
+      Büyüleri ve birçok beceriyi kullanmak için harcanan kaynaktır. "+X azami Mana"
+      havuzu büyütür; bazı pasif ve eşya etkileri hasarı azami manaya göre ölçekler.
+
+  - id: energy_shield
+    en: Energy Shield
+    tr: Enerji Kalkanı
+    aliases: [energy shield, enerji kalkani, es]
+    keyword_ids: [EnergyShield, "Energy Shield"]
+    tags: [energy_shield, defence]
+    summary_en: >-
+      A regenerating buffer that absorbs damage before Life (unless Chaos damage
+      bypasses it). It recharges after a short delay without taking damage.
+    summary_tr: >-
+      Hasarı Can'dan önce emen, kendini yenileyen bir kalkandır (Kaos hasarı
+      kural olarak doğrudan Can'a işler). Bir süre hasar almazsan yeniden dolar.
+
+  - id: armour
+    en: Armour
+    tr: Zırh
+    aliases: [armour, armor, zirh]
+    keyword_ids: [Armour]
+    tags: [armour, defence]
+    summary_en: >-
+      Reduces incoming physical damage from hits. The reduction depends on how
+      much physical damage the hit deals relative to your Armour value.
+    summary_tr: >-
+      Vuruşlardan gelen fiziksel hasarı azaltır. Sağlanan azaltma, gelen fiziksel
+      hasarın Zırh değerine oranına bağlıdır.
+
+  - id: evasion
+    en: Evasion
+    tr: Kaçınma
+    aliases: [evasion, evasion rating, kacinma, kacinma degeri]
+    keyword_ids: [Evasion]
+    tags: [evasion, defence]
+    summary_en: >-
+      Gives a chance to avoid incoming attacks entirely. It does not avoid damage
+      over time or most spell hits unless an effect says so.
+    summary_tr: >-
+      Gelen saldırıları tamamen ıskalatma şansı verir. Zamana yayılı hasarı ve
+      (bir etki aksini söylemedikçe) çoğu büyü vuruşunu engellemez.
+
+  - id: runic_ward
+    en: Runic Ward
+    tr: Runik Koruma
+    aliases: [runic ward, ward, runik koruma, koruma]
+    keyword_ids: [Ward, Runic Ward]
+    tags: [runic_ward, defence]
+    summary_en: >-
+      A PoE 2 defensive layer shown on armour; check the in-game keyword text for
+      its exact interaction with hits.
+    summary_tr: >-
+      PoE 2'de zırhlarda görülen bir savunma katmanıdır; vuruşlarla tam
+      etkileşimi için oyun içi anahtar kelime açıklamasına bakılmalıdır.
+
+  - id: spirit
+    en: Spirit
+    tr: Ruh
+    aliases: [spirit, ruh]
+    keyword_ids: [Spirit]
+    tags: [spirit, resource]
+    summary_en: >-
+      A resource that is reserved by persistent skills such as auras, heralds and
+      minions. More Spirit lets you keep more of those effects active.
+    summary_tr: >-
+      Auralar, elçiler ve yaratıklar gibi sürekli becerilerin rezerve ettiği
+      kaynaktır. Daha fazla Ruh, daha fazla sürekli etkiyi açık tutmanı sağlar.
+
+  - id: resistance
+    en: Resistance
+    tr: Direnç
+    aliases: [resistance, resistances, direnc, direncler]
+    keyword_ids: [Resistance, Resistances]
+    tags: [resistance, defence]
+    summary_en: >-
+      Reduces damage of a specific type (Fire, Cold, Lightning or Chaos). There is
+      a maximum resistance cap, shown in the in-game character sheet.
+    summary_tr: >-
+      Belirli bir hasar türünü (Ateş, Soğuk, Yıldırım veya Kaos) azaltır. Karakter
+      ekranında görünen bir azami direnç sınırı vardır.
+
+  - id: fire_resistance
+    en: Fire Resistance
+    tr: Ateş Direnci
+    aliases: [fire resistance, ates direnci, ates direncine]
+    keyword_ids: [Resistances]
+    tags: [resistance, fire, defence]
+    summary_en: Reduces fire damage taken from hits and ignites.
+    summary_tr: Vuruşlardan ve yakma etkilerinden alınan ateş hasarını azaltır.
+
+  - id: cold_resistance
+    en: Cold Resistance
+    tr: Soğuk Direnci
+    aliases: [cold resistance, soguk direnci, soguk direncine]
+    keyword_ids: [Resistances]
+    tags: [resistance, cold, defence]
+    summary_en: Reduces cold damage taken and helps resist freezing and chilling.
+    summary_tr: Alınan soğuk hasarını azaltır; donma ve üşümeye karşı da yardımcı olur.
+
+  - id: lightning_resistance
+    en: Lightning Resistance
+    tr: Yıldırım Direnci
+    aliases: [lightning resistance, yildirim direnci, yildirim direncine]
+    keyword_ids: [Resistances]
+    tags: [resistance, lightning, defence]
+    summary_en: Reduces lightning damage taken from hits.
+    summary_tr: Vuruşlardan alınan yıldırım hasarını azaltır.
+
+  - id: chaos_resistance
+    en: Chaos Resistance
+    tr: Kaos Direnci
+    aliases: [chaos resistance, kaos direnci, kaos direncine]
+    keyword_ids: [Resistances]
+    tags: [resistance, chaos, defence]
+    summary_en: >-
+      Reduces chaos damage taken; chaos damage also bypasses Energy Shield by
+      default, which makes this resistance valuable against chaos-heavy areas.
+    summary_tr: >-
+      Alınan kaos hasarını azaltır; kaos hasarı varsayılan olarak Enerji Kalkanını
+      da atladığı için kaos ağırlıklı alanlarda bu direnç ayrıca değerlidir.
+
+  - id: strength
+    en: Strength
+    tr: Güç
+    aliases: [strength, guc, guce]
+    keyword_ids: [Strength]
+    tags: [attribute, strength]
+    summary_en: >-
+      An attribute that supports Strength-based gear and skills (red gems) and
+      contributes to melee damage and Life-related scaling on some effects.
+    summary_tr: >-
+      Güç ağırlıklı eşya ve becerileri (kırmızı taşlar) kullanmanı sağlayan
+      niteliktir; bazı etkilerde yakın dövüş hasarı ve canla ilgili ölçeklemeye katkı verir.
+
+  - id: dexterity
+    en: Dexterity
+    tr: Çeviklik
+    aliases: [dexterity, ceviklik, ceviklige]
+    keyword_ids: [Dexterity]
+    tags: [attribute, dexterity]
+    summary_en: >-
+      An attribute required by Dexterity-based gear and skills (green gems) and
+      used for accuracy and evasion-related scaling on some effects.
+    summary_tr: >-
+      Çeviklik ağırlıklı eşya ve beceriler (yeşil taşlar) için gereken niteliktir;
+      bazı etkilerde isabet ve kaçınma ölçeklemesine katkı verir.
+
+  - id: intelligence
+    en: Intelligence
+    tr: Zekâ
+    aliases: [intelligence, zeka, zekaya]
+    keyword_ids: [Intelligence]
+    tags: [attribute, intelligence]
+    summary_en: >-
+      An attribute required by Intelligence-based gear and skills (blue gems) and
+      tied to Energy Shield and mana-related scaling on some effects.
+    summary_tr: >-
+      Zekâ ağırlıklı eşya ve beceriler (mavi taşlar) için gereken niteliktir;
+      bazı etkilerde Enerji Kalkanı ve manayla ilgili ölçeklemeye katkı verir.
+
+  - id: attribute
+    en: Attribute
+    tr: Nitelik
+    aliases: [attribute, attributes, nitelik, nitelikler, tum nitelikler]
+    keyword_ids: [Attribute]
+    tags: [attribute]
+    summary_en: Strength, Dexterity and Intelligence together; "to all Attributes" raises all three.
+    summary_tr: >-
+      Güç, Çeviklik ve Zekâ'nın ortak adıdır; "tüm Niteliklere +X" üçünü birden artırır.
+
+  - id: physical_damage
+    en: Physical Damage
+    tr: Fiziksel Hasar
+    aliases: [physical damage, physical, fiziksel hasar, fiziksel]
+    keyword_ids: [Physical, PhysicalDamage, "Physical damage"]
+    tags: [damage, physical]
+    summary_en: >-
+      Damage dealt by weapons and physical skills; reduced by Armour on hits.
+      "Adds X to Y Physical Damage" adds flat damage to attacks or spells depending on the item and skill.
+    summary_tr: >-
+      Silahların ve fiziksel becerilerin verdiği hasardır; vuruşlarda Zırh ile
+      azaltılır. "X-Y Fiziksel Hasar ekler" satırı, eşyaya ve beceriye bağlı olarak
+      saldırılara veya büyülere düz hasar ekler.
+
+  - id: elemental_damage
+    en: Elemental Damage
+    tr: Elemental Hasar
+    aliases: [elemental damage, elemental, elemental hasar]
+    keyword_ids: [ElementalDamage, Elemental]
+    tags: [damage, elemental]
+    summary_en: Fire, Cold and Lightning damage together.
+    summary_tr: Ateş, Soğuk ve Yıldırım hasarlarının ortak adıdır.
+
+  - id: fire_damage
+    en: Fire Damage
+    tr: Ateş Hasarı
+    aliases: [fire damage, ates hasari, ates hasarina]
+    keyword_ids: [Fire, FireDamage]
+    tags: [damage, fire, elemental]
+    summary_en: >-
+      Damage dealt as fire; hits can ignite enemies. Reduced by fire resistance.
+    summary_tr: >-
+      Ateş olarak verilen hasardır; vuruşlar düşmanları yakabilir. Ateş direnci ile azaltılır.
+
+  - id: cold_damage
+    en: Cold Damage
+    tr: Soğuk Hasarı
+    aliases: [cold damage, soguk hasari, soguk hasarina]
+    keyword_ids: [Cold, ColdDamage]
+    tags: [damage, cold, elemental]
+    summary_en: >-
+      Damage dealt as cold; hits can chill or freeze enemies. Reduced by cold resistance.
+    summary_tr: >-
+      Soğuk olarak verilen hasardır; vuruşlar düşmanları üşütebilir veya dondurabilir.
+      Soğuk direnci ile azaltılır.
+
+  - id: lightning_damage
+    en: Lightning Damage
+    tr: Yıldırım Hasarı
+    aliases: [lightning damage, yildirim hasari, yildirim hasarina]
+    keyword_ids: [Lightning, LightningDamage]
+    tags: [damage, lightning, elemental]
+    summary_en: >-
+      Damage dealt as lightning; hits can shock enemies. Reduced by lightning resistance.
+    summary_tr: >-
+      Yıldırım olarak verilen hasardır; vuruşlar düşmanları şoklayabilir. Yıldırım direnci
+      ile azaltılır.
+
+  - id: chaos_damage
+    en: Chaos Damage
+    tr: Kaos Hasarı
+    aliases: [chaos damage, kaos hasari, kaos hasarina]
+    keyword_ids: [Chaos, ChaosDamage]
+    tags: [damage, chaos]
+    summary_en: >-
+      Damage dealt as chaos; it bypasses Energy Shield by default and is reduced by chaos resistance.
+    summary_tr: >-
+      Kaos olarak verilen hasardır; varsayılan olarak Enerji Kalkanını atlar ve Kaos direnci
+      ile azaltılır.
+
+  - id: attack
+    en: Attack
+    tr: Saldırı
+    aliases: [attack, attacks, saldiri, saldirilar]
+    keyword_ids: [Attack, Attacks]
+    tags: [attack]
+    summary_en: >-
+      A skill that uses a weapon and is checked against enemy evasion. Modifiers
+      that say "to Attacks" do not apply to spells.
+    summary_tr: >-
+      Silah kullanan ve düşmanın kaçınmasına karşı kontrol edilen beceridir.
+      "Saldırılara" diyen değiştiriciler büyülere etki etmez.
+
+  - id: spell
+    en: Spell
+    tr: Büyü
+    aliases: [spell, spells, buyu, buyuler]
+    keyword_ids: [Spell, Spells]
+    tags: [spell]
+    summary_en: >-
+      A skill that does not use a weapon's damage by default. Modifiers that say
+      "to Spells" do not apply to attacks.
+    summary_tr: >-
+      Varsayılan olarak silah hasarını kullanmayan beceridir. "Büyülere" diyen
+      değiştiriciler saldırılara etki etmez.
+
+  - id: minion
+    en: Minion
+    tr: Yaratık
+    aliases: [minion, minions, yaratik, yaratiklar]
+    keyword_ids: [Minion, Minions]
+    tags: [minion, companion]
+    summary_en: >-
+      A summoned ally such as a skeleton or zombie. Modifiers that only affect
+      minions do nothing for your own hits.
+    summary_tr: >-
+      İskelet veya zombi gibi çağrılan müttefiktir. Yalnızca yaratıkları etkileyen
+      değiştiriciler senin kendi vuruşlarına bir şey katmaz.
+
+  - id: totem
+    en: Totem
+    tr: Totem
+    aliases: [totem, totems]
+    keyword_ids: [Totem]
+    tags: [totem]
+    summary_en: A summoned construct that uses the skill socketed or linked to it.
+    summary_tr: Kendisine bağlanan veya yuvalanan beceriyi kullanan çağrılmış yapıdır.
+
+  - id: projectile
+    en: Projectile
+    tr: Atış
+    aliases: [projectile, projectiles, atis, atislar, mermi]
+    keyword_ids: [Projectile, Projectiles]
+    tags: [projectile]
+    summary_en: >-
+      A ranged attack or spell that travels towards a target (arrows, many spells).
+    summary_tr: >-
+      Hedefe doğru ilerleyen menzilli saldırı veya büyüdür (oklar, birçok büyü).
+
+  - id: critical
+    en: Critical Hit
+    tr: Kritik Vuruş
+    aliases: [critical, critical hit, critical hits, critical chance, kritik vurus, kritik sans]
+    keyword_ids: [Critical, "Critical Hit", CriticalDamageBonus]
+    tags: [critical]
+    summary_en: >-
+      A hit that deals bonus damage. Critical Hit Chance decides how often it
+      happens; Critical Damage Bonus decides how much extra damage it deals.
+    summary_tr: >-
+      Ek hasar veren vuruştur. Kritik Vuruş Şansı ne sıklıkta olacağını, Kritik
+      Hasar Bonusu ise ne kadar ek hasar vereceğini belirler.
+
+  - id: attack_speed
+    en: Attack Speed
+    tr: Saldırı Hızı
+    aliases: [attack speed, saldiri hizi]
+    keyword_ids: []
+    tags: [speed, attack]
+    summary_en: How many attacks you perform per second; higher is more damage and faster movement skills.
+    summary_tr: >-
+      Saniyede kaç saldırı yaptığındır; yüksek olması hem hasarı hem hareket
+      becerilerinin hızını artırır.
+
+  - id: cast_speed
+    en: Cast Speed
+    tr: Büyü Hızı
+    aliases: [cast speed, buyu hizi]
+    keyword_ids: []
+    tags: [speed, spell]
+    summary_en: How quickly you cast spells.
+    summary_tr: Büyüleri ne kadar hızlı yaptığındır.
+
+  - id: movement_speed
+    en: Movement Speed
+    tr: Hareket Hızı
+    aliases: [movement speed, hareket hizi]
+    keyword_ids: [MovementSpeed, "Movement speed"]
+    tags: [speed, movement]
+    summary_en: How fast your character runs; mostly found on boots.
+    summary_tr: Karakterinin koşma hızıdır; çoğunlukla ayakkabılarda bulunur.
+
+  - id: life_regeneration
+    en: Life Regeneration
+    tr: Can Yenilenmesi
+    aliases: [life regeneration, life regen, can yenilenmesi]
+    keyword_ids: [LifeRegeneration, "Life regeneration"]
+    tags: [life, recovery]
+    summary_en: Restores Life continuously over time.
+    summary_tr: Canını zaman içinde sürekli olarak yeniler.
+
+  - id: leech
+    en: Leech
+    tr: Emme
+    aliases: [leech, leeches, emme]
+    keyword_ids: [Leech]
+    tags: [recovery, leech]
+    summary_en: >-
+      Recovers Life or Mana based on damage you deal; leech over time and does
+      not recover instantly.
+    summary_tr: >-
+      Verdiğin hasara göre Can veya Mana geri kazandırır; anlık değil, zaman
+      içinde kademeli olarak yeniler.
+
+  - id: rarity
+    en: Rarity
+    tr: Nadirlik
+    aliases: [rarity, item rarity, nadirlik, esya nadirligi]
+    keyword_ids: [Rarity]
+    tags: [rarity, loot]
+    summary_en: >-
+      "Increased Rarity" improves the chance that dropped items are Magic, Rare
+      or Unique instead of Normal; it does not add more drops.
+    summary_tr: >-
+      "Artırılmış Nadirlik" düşen eşyaların Normal yerine Büyülü, Nadir veya Eşsiz
+      gelme şansını yükseltir; düşen eşya sayısını artırmaz.
+
+  - id: quantity
+    en: Quantity
+    tr: Miktar
+    aliases: [quantity, item quantity, miktar]
+    keyword_ids: [Quantity]
+    tags: [quantity, loot]
+    summary_en: >-
+      "Increased Quantity" means more items or currency drop.
+    summary_tr: >-
+      "Artırılmış Miktar", daha fazla eşya veya para birimi düşmesi anlamına gelir.
+
+  - id: item_level
+    en: Item Level
+    tr: Eşya Seviyesi
+    aliases: [item level, esya seviyesi]
+    keyword_ids: []
+    tags: [item]
+    summary_en: >-
+      The level of the base item, which limits which modifiers can roll on it.
+      It is separate from the level requirement to equip it.
+    summary_tr: >-
+      Taban eşyanın seviyesidir; hangi değiştiricilerin üzerine gelebileceğini
+      sınırlar. Eşyayı kuşanmak için gereken seviyeden ayrıdır.
+
+  - id: quality
+    en: Quality
+    tr: Kalite
+    aliases: [quality, kalite]
+    keyword_ids: [Quality]
+    tags: [item]
+    summary_en: >-
+      Improves the base performance of an item: weapon physical damage, armour
+      defences, or flask recovery depending on the item type.
+    summary_tr: >-
+      Eşyanın temel performansını artırır: eşya türüne göre silah fiziksel hasarı,
+      zırh savunmaları veya şişe geri kazanımı.
+
+  - id: socket
+    en: Socket
+    tr: Yuva
+    aliases: [socket, sockets, yuva, yuvalar]
+    keyword_ids: [Socket, "Jewel Socket"]
+    tags: [item, socket]
+    summary_en: >-
+      Slots on an item: gem sockets hold skill/support gems; rune sockets hold runes or soul cores.
+    summary_tr: >-
+      Eşya üzerindeki yuvalardır: taş yuvalarına yetenek/destek taşları, run
+      yuvalarına run veya ruh çekirdekleri yerleştirilir.
+
+  - id: rune
+    en: Rune
+    tr: Run
+    aliases: [rune, runes, run]
+    keyword_ids: []
+    tags: [item, socket, craft]
+    summary_en: A socketable that adds a fixed modifier to an item; runs do not consume the item.
+    summary_tr: >-
+      Eşyaya sabit bir değiştirici ekleyen yuvalanabilir nesnedir; eşyayı tüketmez.
+
+  - id: charm
+    en: Charm
+    tr: Muska
+    aliases: [charm, charms, charm slot, muska, tusim]
+    keyword_ids: []
+    tags: [item, charm]
+    summary_en: A belt slot item that grants a conditional passive effect; Charm Slots limit how many you can equip.
+    summary_tr: >-
+      Koşullu pasif etki veren kemer yuvası eşyasıdır; Muska Yuvaları kaç tane
+      takabileceğini belirler.
+
+  - id: flask
+    en: Flask
+    tr: Şişe
+    aliases: [flask, flasks, sise, siseler]
+    keyword_ids: [Flask]
+    tags: [flask, recovery]
+    summary_en: A consumable that restores Life or Mana and grants a temporary effect when used.
+    summary_tr: >-
+      Kullanıldığında Can veya Mana yenileyen ve geçici bir etki veren tüketilebilir eşyadır.
+
+  - id: ailment
+    en: Ailment
+    tr: Rahatsızlık
+    aliases: [ailment, ailments, rahatsizlik, rahatsizliklar]
+    keyword_ids: [Ailment]
+    tags: [ailment]
+    summary_en: >-
+      A status condition such as Ignite, Freeze, Shock, Poison or Bleeding, usually
+      applied by hits that deal the matching damage type.
+    summary_tr: >-
+      Yakma, Dondurma, Şok, Zehir veya Kanama gibi durum etkileridir; genellikle
+      eşleşen hasar türüyle yapılan vuruşlarla uygulanır.
+
+  - id: ignite
+    en: Ignite
+    tr: Yakma
+    aliases: [ignite, ignited, burning, yakma, yanma]
+    keyword_ids: [Ignite, Burning]
+    tags: [ailment, fire]
+    summary_en: A fire damage over time ailment applied by fire hits; the strongest ignite on a target replaces weaker ones.
+    summary_tr: >-
+      Ateş vuruşlarının uyguladığı, zamanla ateş hasarı veren rahatsızlıktır;
+      hedefteki en güçlü yakma diğerlerinin yerine geçer.
+
+  - id: freeze
+    en: Freeze
+    tr: Dondurma
+    aliases: [freeze, frozen, dondurma, donmus]
+    keyword_ids: [Freeze]
+    tags: [ailment, cold]
+    summary_en: A cold ailment that stops the target from acting for a short time.
+    summary_tr: >-
+      Hedefi kısa süreliğine hareket edemez ve beceri kullanamaz hâle getiren
+      soğuk rahatsızlığıdır.
+
+  - id: shock
+    en: Shock
+    tr: Şok
+    aliases: [shock, shocked, sok]
+    keyword_ids: [Shock]
+    tags: [ailment, lightning]
+    summary_en: A lightning ailment that makes the target take increased damage for its duration.
+    summary_tr: >-
+      Hedefin süresi boyunca daha fazla hasar almasını sağlayan yıldırım
+      rahatsızlığıdır.
+
+  - id: poison
+    en: Poison
+    tr: Zehir
+    aliases: [poison, poisoned, zehir, zehirlenmis]
+    keyword_ids: [Poison]
+    tags: [ailment, chaos]
+    summary_en: A chaos damage over time ailment; multiple poisons can stack on one target.
+    summary_tr: >-
+      Zamanla kaos hasarı veren rahatsızlıktır; aynı hedefte birden fazla zehir
+      üst üste birikebilir.
+
+  - id: bleeding
+    en: Bleeding
+    tr: Kanama
+    aliases: [bleeding, bleed, kanama]
+    keyword_ids: [Bleeding]
+    tags: [ailment, physical]
+    summary_en: A physical damage over time ailment; moving while bleeding can increase the damage taken.
+    summary_tr: >-
+      Zamanla fiziksel hasar veren rahatsızlıktır; kanarken hareket etmek alınan
+      hasarı artırabilir.
+
+  - id: stun
+    en: Stun
+    tr: Sersemletme
+    aliases: [stun, stun threshold, sersemletme, sersemletme esigi]
+    keyword_ids: [Stun, StunThreshold]
+    tags: [stun, defence]
+    summary_en: >-
+      A hit that builds enough stun interrupts the target's action. Stun Threshold
+      makes it harder for enemies to stun you.
+    summary_tr: >-
+      Yeterli sersemletme biriktiren vuruş hedefin eylemini keser. Sersemletme
+      Eşiği düşmanların seni sersemletmesini zorlaştırır.
+
+  - id: block
+    en: Block
+    tr: Blok
+    aliases: [block, block chance, blok, blok sansi]
+    keyword_ids: [Block]
+    tags: [block, defence]
+    summary_en: A chance to avoid a hit entirely with a shield or applicable weapon; blocked hits may still have other effects.
+    summary_tr: >-
+      Kalkan veya uygun silahla vuruşu tamamen engelleme şansıdır; engellenen
+      vuruşların başka etkileri yine de işleyebilir.
+
+  - id: damage_over_time
+    en: Damage over Time
+    tr: Zamana Yayılı Hasar
+    aliases: [damage over time, dot, zamana yayili hasar]
+    keyword_ids: [DamageOverTime, "Damage over time"]
+    tags: [damage, dot]
+    summary_en: Damage dealt continuously over a duration instead of in one hit (ignite, poison, bleeding).
+    summary_tr: >-
+      Tek vuruşta değil, bir süre boyunca kesintisiz verilen hasardır (yakma,
+      zehir, kanama).
+
+  - id: reservation
+    en: Reservation
+    tr: Rezervasyon
+    aliases: [reservation, reserve, rezervasyon, rezerve]
+    keyword_ids: [Reservation]
+    tags: [resource, reservation]
+    summary_en: A portion of Mana or Spirit locked while a persistent skill is active.
+    summary_tr: >-
+      Sürekli bir beceri açıkken Mana veya Ruh'un kilitli kalan kısmıdır.
+
+  - id: presence
+    en: Presence
+    tr: Varlık
+    aliases: [presence, varlik, varliginda]
+    keyword_ids: [Presence]
+    tags: [mechanic]
+    summary_en: The area around you or an ally that enables "in your Presence" effects.
+    summary_tr: >-
+      Senin veya bir müttefikin çevresindeki, "Varlığında" etkilerini açan alandır.
+
+  - id: thorns
+    en: Thorns
+    tr: Diken
+    aliases: [thorns, thorn, diken]
+    keyword_ids: [Thorns]
+    tags: [damage, defence]
+    summary_en: Damage dealt back to enemies that hit you with melee attacks.
+    summary_tr: >-
+      Sana yakın dövüşle vuran düşmanlara geri verilen hasardır.
+
+  - id: waystone
+    en: Waystone
+    tr: Yoltaşı
+    aliases: [waystone, waystones, yoltasi, yoltaslari]
+    keyword_ids: [Waystone, Waystones]
+    tags: [endgame, waystone]
+    summary_en: Endgame map item that opens an area with modifiers and a tier.
+    summary_tr: >-
+      Değiştiricileri ve bir kademesi olan bir oyun sonu alanı açan harita eşyasıdır.
+
+  - id: corrupted
+    en: Corrupted
+    tr: Bozulmuş
+    aliases: [corrupted, corruption, bozulmus, bozulma]
+    keyword_ids: [Corrupted]
+    tags: [item, corruption]
+    summary_en: >-
+      An item modified by corruption. Corrupted items cannot be modified further
+      with normal crafting currency.
+    summary_tr: >-
+      Bozulma ile değiştirilmiş eşyadır. Bozulmuş eşyalar normal üretim para
+      birimleriyle tekrar değiştirilemez.
+
+tr_item_classes:
+  - en: Rings
+    tr: [yüzükler, yüzük]
+  - en: Amulets
+    tr: [kolyeler, kolye]
+  - en: Belts
+    tr: [kemerler, kemer]
+  - en: Gloves
+    tr: [eldivenler, eldiven]
+  - en: Boots
+    tr: [ayakkabılar, ayakkabı]
+  - en: Body Armours
+    tr: [gövde zırhları, gövde zırhı]
+  - en: Helmets
+    tr: [başlıklar, başlık]
+  - en: Bows
+    tr: [yaylar, yay]
+  - en: Staves
+    tr: [asalar, asa]
+  - en: Crossbows
+    tr: [arbaletler, arbalet]
+  - en: Wands
+    tr: [değnekler, değnek]
+  - en: Daggers
+    tr: [hançerler, hançer]
+  - en: Spears
+    tr: [mızraklar, mızrak]
+  - en: Flails
+    tr: [gürzler, gürz]
+  - en: Sceptres
+    tr: [septerler, septer]
+  - en: Claws
+    tr: [pençeler, pençe]
+  - en: Quarterstaves
+    tr: [dövüş sopaları, dövüş sopası]
+  - en: One Hand Swords
+    tr: [tek elli kılıçlar, tek elli kılıç]
+  - en: Two Hand Swords
+    tr: [çift elli kılıçlar, çift elli kılıç]
+  - en: One Hand Axes
+    tr: [tek elli baltalar, tek elli balta]
+  - en: Two Hand Axes
+    tr: [çift elli baltalar, çift elli balta]
+  - en: One Hand Maces
+    tr: [tek elli topuzlar, tek elli topuz]
+  - en: Two Hand Maces
+    tr: [çift elli topuzlar, çift elli topuz]
+  - en: Tower Shields
+    tr: [kule kalkanları, kule kalkanı]
+  - en: Crest Shields
+    tr: [armalı kalkanlar, armalı kalkan]
+  - en: Bucklers
+    tr: [küçük kalkanlar, küçük kalkan]
+  - en: Targes
+    tr: [targeler, targe]
+  - en: Foci
+    tr: [odaklar, odak]
+  - en: Quivers
+    tr: [sadaklar, sadak]
+  - en: Talismans
+    tr: [talismanlar, talisman]
+  - en: Jewels
+    tr: [mücevherler, mücevher]
+  - en: Life Flasks
+    tr: [can şişeleri, can şişesi]
+  - en: Mana Flasks
+    tr: [mana şişeleri, mana şişesi]
+  - en: Flasks
+    tr: [şişeler, şişe]
+  - en: Charms
+    tr: [tılsımlar, tılsım]
+  - en: Skill Gems
+    tr: [yetenek taşları, yetenek taşı]
+  - en: Support Gems
+    tr: [destek taşları, destek taşı]
+  - en: Spirit Gems
+    tr: [ruh taşları, ruh taşı]
+  - en: Waystones
+    tr: [yoltaşları, yoltaşı]
+  - en: Stackable Currency
+    tr: [biriktirilebilir para]
