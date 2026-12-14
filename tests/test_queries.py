@@ -135,7 +135,8 @@ def test_get_entry_unique_gem_keyword_class_and_mod(synthetic_conn) -> None:
     mod = get_entry(synthetic_conn, "IncreasedLife1", kind="mod")
     assert mod["kind"] == "mod"
     assert mod["entry"]["mod_id"] == "IncreasedLife1"
-    assert mod["entry"]["tier"] == 1
+    assert mod["entry"]["tier"] is None
+    assert mod["entry"]["pool_tiers"] == [{"tier": 1, "family_size": 1, "base_count": 1}]
     assert mod["entry"]["pool_base_count"] == 1
     assert mod["entry"]["spawn_weights"] == [{"tag": "ring", "weight": 100}, {"tag": "default", "weight": 0}]
 

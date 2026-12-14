@@ -1,0 +1,16 @@
+Item Class: Rings
+Rarity: Rare
+Doom Loop
+Gold Ring
+--------
+Requires: Level 65
+--------
+Item Level: 80
+--------
+12% increased Rarity of Items found
+--------
++130 to maximum Life
++150 to maximum Mana
++34% to Fire Resistance
++33% to Cold Resistance
++17 to Strength
