@@ -108,7 +108,18 @@ exile-mentor explain-item tests/fixtures/items/rare_ring_plain_en.txt --locale e
 }
 ```
 
-Run the server manually with `exile-mentor mcp` (stdio). Streamable HTTP transport is wired (`exile-mentor mcp --transport streamable-http --port 8765`) and will be packaged with Docker in Week 3.
+Run the server manually with `exile-mentor mcp` (stdio). Streamable HTTP transport is also available (`exile-mentor mcp --transport streamable-http --port 8765`).
+
+### Docker & Glama
+
+Listed on Glama: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp> (maintainer file: [glama.json](glama.json); release runbook: [docs/glama.md](docs/glama.md)).
+
+```powershell
+docker build -t exile-mentor-mcp .
+docker run --rm -i exile-mentor-mcp          # stdio MCP server; Glama adds the HTTP gateway
+```
+
+The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus at build time, so all 9 tools, resources and prompts work inside the container without network access or API keys.
 
 ## Repository layout
 
