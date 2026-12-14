@@ -88,3 +88,29 @@ def build_db(data_dir: DataDirOption = None) -> None:
     )
     for table, count in summary.counts.items():
         console.print(f"  {table:<18} {count:>8}", soft_wrap=True)
+
+
+@app.command("mcp")
+def mcp_command(
+    data_dir: DataDirOption = None,
+    transport: Annotated[
+        str,
+        typer.Option("--transport", help="Transport: stdio (default) or streamable-http."),
+    ] = "stdio",
+    host: Annotated[str, typer.Option("--host", help="Bind host for streamable-http.")] = "127.0.0.1",
+    port: Annotated[int, typer.Option("--port", help="Bind port for streamable-http.")] = 8765,
+) -> None:
+    """Run the ExileMentor MCP server (stdio by default)."""
+    from exile_mentor.mcp_server import create_server
+
+    if transport not in ("stdio", "streamable-http"):
+        console.print("[red]error:[/red] --transport must be 'stdio' or 'streamable-http'.", soft_wrap=True)
+        raise typer.Exit(code=2)
+    paths = resolve_paths(data_dir)
+    if transport == "streamable-http":
+        console.print(f"ExileMentor MCP (streamable-http) on http://{host}:{port}/mcp", soft_wrap=True)
+    server = create_server(paths)
+    if transport == "stdio":
+        server.run("stdio")
+    else:
+        server.run("streamable-http", host=host, port=port)

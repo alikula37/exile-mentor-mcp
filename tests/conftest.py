@@ -153,8 +153,13 @@ def synthetic_paths(tmp_path):
 
 
 @pytest.fixture
-def synthetic_conn(synthetic_paths):
+def synthetic_db_paths(synthetic_paths):
     build_database(synthetic_paths)
-    conn = connect(synthetic_paths)
+    return synthetic_paths
+
+
+@pytest.fixture
+def synthetic_conn(synthetic_db_paths):
+    conn = connect(synthetic_db_paths)
     yield conn
     conn.close()

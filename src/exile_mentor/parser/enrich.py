@@ -417,6 +417,7 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
     result["base"] = base_public
     result["mods"] = parsed_mods
     result["enrichment"] = {
+        "available": True,
         "base_candidates": base_candidates[:5],
         "mods_total": len(item.mods),
         "mods_matched": matched,
