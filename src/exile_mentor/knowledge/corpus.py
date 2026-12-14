@@ -45,6 +45,8 @@ WIKI_LICENSE = "CC BY-NC-SA 3.0"
 WIKI_ATTRIBUTION = "PoE2 Wiki (poe2wiki.net) contributors"
 USER_AGENT = "exile-mentor-mcp/0.1 (+https://github.com/alikula37/exile-mentor-mcp)"
 KB_SCHEMA_VERSION = 1
+#: Bundled wikitext snapshot used for offline builds (``build-knowledge --offline``).
+WIKI_SNAPSHOT_PATH = Path(__file__).resolve().parent / "data" / "wiki_snapshot.json"
 
 #: Curated mechanics and patch pages fetched from the PoE2 Wiki.
 WIKI_PAGES: tuple[str, ...] = (
@@ -452,6 +454,43 @@ def fetch_wiki_pages(
     return documents, missing
 
 
+def load_wiki_snapshot(path: Path | None = None) -> list[Document]:
+    """Load the bundled PoE2 Wiki wikitext snapshot as cleaned documents (no network).
+
+    The snapshot has the same shape as the raw cache written by :func:`fetch_wiki_pages`
+    and is refreshed with ``fetch-wiki`` / a live ``build-knowledge`` run followed by
+    regenerating ``knowledge/data/wiki_snapshot.json``.
+    """
+    snapshot_path = path or WIKI_SNAPSHOT_PATH
+    payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    captured_at = str(payload.get("captured_at") or _now())
+    documents: list[Document] = []
+    for page in payload.get("pages", []):
+        title = str(page.get("title") or "")
+        raw_text = str(page.get("raw") or "")
+        if not title or not raw_text:
+            continue
+        cleaned = clean_wikitext(raw_text)
+        if len(cleaned) < 80:
+            continue
+        documents.append(
+            Document(
+                doc_id=f"poe2wiki:{page.get('pageid', title)}",
+                source="poe2wiki",
+                title=title,
+                url=wiki_page_url(title),
+                license=WIKI_LICENSE,
+                attribution=WIKI_ATTRIBUTION,
+                revision_id=str(page.get("revid") or ""),
+                revision_timestamp=str(page.get("timestamp") or ""),
+                fetched_at=captured_at,
+                content_sha256=_sha256(cleaned),
+                text=cleaned,
+            )
+        )
+    return documents
+
+
 def glossary_documents() -> list[Document]:
     """Build MIT-licensed glossary/concept documents from the bundled data files."""
     glossary = get_glossary()
@@ -539,14 +578,18 @@ def build_knowledge(
     embed: bool = True,
     model_name: str | None = None,
     fetch_wiki: bool = True,
+    offline: bool = False,
 ) -> KnowledgeSummary:
-    """Fetch wiki prose, build ``knowledge.sqlite`` (chunks + FTS5) and the vector index."""
+    """Fetch wiki prose (or load the bundled snapshot), build ``knowledge.sqlite`` and vectors."""
     notify = progress or (lambda _msg: None)
     started = time.perf_counter()
 
     wiki_docs: list[Document] = []
     missing: list[str] = []
-    if fetch_wiki:
+    if fetch_wiki and offline:
+        wiki_docs = load_wiki_snapshot()
+        notify(f"using bundled wiki snapshot: {len(wiki_docs)} pages")
+    elif fetch_wiki:
         wiki_docs, missing = fetch_wiki_pages(
             titles, client=client, raw_cache_dir=paths.raw_wiki, progress=notify
         )

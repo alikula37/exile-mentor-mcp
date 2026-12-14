@@ -106,6 +106,13 @@ def build_knowledge_command(
     no_wiki: Annotated[
         bool, typer.Option("--no-wiki", help="Skip fetching PoE2 Wiki pages (glossary docs only).")
     ] = False,
+    offline: Annotated[
+        bool,
+        typer.Option(
+            "--offline",
+            help="Use the bundled PoE2 Wiki snapshot instead of calling the wiki API (container/offline builds).",
+        ),
+    ] = False,
     model: Annotated[
         str | None,
         typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
@@ -121,6 +128,7 @@ def build_knowledge_command(
         embed=not no_embeddings,
         model_name=model,
         fetch_wiki=not no_wiki,
+        offline=offline,
     )
     console.print(f"knowledge    : {summary.kb_path}", soft_wrap=True)
     console.print(

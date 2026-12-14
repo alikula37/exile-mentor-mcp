@@ -89,7 +89,7 @@ exile-mentor fetch-tr-names --refresh --out src/exile_mentor/knowledge/data/tr_n
 exile-mentor fetch-tr-mods  --refresh --out src/exile_mentor/knowledge/data/tr_mod_templates.tsv
 ```
 
-`build-knowledge` fetches ~68 curated PoE2 Wiki pages (mechanics + `Version 1.0.0` patch notes), adds 56 bilingual glossary/concept documents, chunks them (~1000 chunks), and builds the vector index. The default embedding model is `multilingual-e5-small` (quantized ONNX, 118 MB, 384 dims) downloaded once from Hugging Face into the data directory; set `EXILE_MENTOR_EMBEDDING_MODEL=multilingual-e5-base` or `-large` for higher quality (278 MB / 562 MB).
+`build-knowledge` fetches ~68 curated PoE2 Wiki pages (mechanics + `Version 1.0.0` patch notes), adds 56 bilingual glossary/concept documents, chunks them (~1000 chunks), and builds the vector index. The default embedding model is `multilingual-e5-small` (quantized ONNX, 118 MB, 384 dims) downloaded once from Hugging Face into the data directory; set `EXILE_MENTOR_EMBEDDING_MODEL=multilingual-e5-base` or `-large` for higher quality (278 MB / 562 MB). For offline or container builds, `build-knowledge --no-embeddings --offline` (or `--offline` with embeddings) builds the same 68 wiki documents from the bundled `knowledge/data/wiki_snapshot.json` instead of calling the wiki API.
 
 ### Try it from the CLI
 

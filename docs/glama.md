@@ -4,13 +4,13 @@ Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 
 ## How the container works
 
-Glama's release builder **generates its own container image** from the admin form (it clones the repository into `/app`, runs the build steps and wraps the CMD with `mcp-proxy --`). The repository `Dockerfile` is for local/self-hosted use and is not what Glama builds.
+Glama's release builder **generates its own container image** from the admin form: it starts from `debian:trixie-slim`, installs Node (for `mcp-proxy`), `uv` and the requested Python version, clones the repository into `/app`, runs the build steps and wraps the CMD with `mcp-proxy --`. The repository `Dockerfile` is for local/self-hosted use and is not what Glama builds.
 
 Both routes run the same commands at build time:
 
 - `fetch-data` → RePoE `1.0.0.3.3` (cached under the data dir)
 - `build-db` → SQLite data kernel + bundled Turkish names / mod templates
-- `build-knowledge --no-embeddings` → PoE2 Wiki + glossary corpus in lexical FTS5 mode
+- `build-knowledge --no-embeddings --offline` → PoE2 Wiki (from the bundled `wiki_snapshot.json`) + glossary corpus in lexical FTS5 mode. `--offline` avoids calling the PoE2 Wiki API during image builds; Glama's builder network receives HTTP 403 from `poe2wiki.net`.
 
 The `[rag]` extra (LanceDB + ONNX `multilingual-e5-small`) is not installed in either container, so `search_knowledge` reports `mode="lexical_only"`, `explain_item` attaches BM25 evidence, and the image needs no ONNX model download, no API key and no outbound network at runtime.
 
@@ -27,23 +27,25 @@ Glama's form fields map to:
 
 | Field | Value |
 | --- | --- |
-| Python version | `3.12` |
-| Base image | default (`debian:trixie-slim`) |
-| Build steps | `["pip install --no-cache-dir .", "exile-mentor fetch-data && exile-mentor build-db && exile-mentor build-knowledge --no-embeddings"]` |
-| CMD arguments | `["exile-mentor", "mcp"]` |
-| Environment variables schema | default empty object (`{"properties":{},"required":[],"type":"object"}`) — no credentials or env vars required |
-| Placeholder parameters | `{}` |
-| Pinned commit SHA | empty (build current `main` HEAD after syncing the repository) |
+| Base image | `debian:trixie-slim` |
+| Node.js version | `24` (only runs `mcp-proxy`) |
+| Python version | `3.12` (Glama's `uv`-installed Python is PEP 668 externally managed and its `bin/` is not on `PATH`, hence the explicit venv and absolute paths) |
+| Build steps | `["uv venv /opt/venv --python /usr/local/bin/python && uv pip install --python /opt/venv/bin/python --no-cache-dir .", "/opt/venv/bin/exile-mentor fetch-data && /opt/venv/bin/exile-mentor build-db && /opt/venv/bin/exile-mentor build-knowledge --no-embeddings --offline"]` |
+| CMD arguments | `["/opt/venv/bin/exile-mentor", "mcp"]` — Glama generates `CMD ["mcp-proxy","--","/opt/venv/bin/exile-mentor","mcp"]` |
+| Environment variables JSON schema | the two optional variables (`EXILE_MENTOR_DATA_DIR`, `EXILE_MENTOR_EMBEDDING_MODEL`), `required: []` — no credentials needed |
+| Placeholder parameters | `{}` — **do not** accept Glama's inferred `{"EXILE_MENTOR_DATA_DIR": "/app"}`: build steps and runtime must share the same default data dir (`/root/.local/share/exile-mentor`), which `/app` does not point to |
+| Pinned commit SHA | empty to build the latest synced `main` HEAD, or a specific commit SHA to test a fresh push before syncing |
+| Diagnostic files | empty |
 
-The generated command is `mcp-proxy -- exile-mentor mcp`; the server speaks MCP over stdio and Glama supplies the Streamable HTTP gateway. Build steps and runtime share the same container user and default data dir, so the prebuilt databases persist into the runtime image.
+The server speaks MCP over stdio; `mcp-proxy` exposes it to Glama's test harness and gateway. Build steps and runtime run as the same user, so the prebuilt databases persist into the runtime image.
 
 ## Release steps
 
 1. Claim the listing (GitHub sign-in as a maintainer listed in `glama.json`; the admin pages become available as soon as the account matches).
-2. Admin → Repository: **Sync Server**; wait until the repository page shows the current `main` commit (`headCommit`).
-3. Admin → Dockerfile: fill the build spec above and click **Deploy** (build test).
-4. When the test succeeds, **Make Release** → version (e.g. `0.1.0`) → **Create & Publish Release**.
-5. Verify the Schema tab lists the 9 tools, the resources and prompts, and the TDQS evaluation is queued/completed.
+2. Admin → Repository: **Sync Server**; the sync worker picks up requests within a few minutes and fills `headCommit`. Pushing commits also triggers rescans.
+3. Admin → Dockerfile: fill the build spec above and click **Build** (or **Build & Release**). The build test builds the container image, starts the server and introspects it.
+4. When the test succeeds, **Make Release** → version (bump it if a previous auto-generated release exists) → **Create & Publish Release**.
+5. Verify the Schema tab lists the 9 tools, resources and prompts; TDQS evaluation is queued after release.
 6. Optionally click **Deploy Server** to host the server on Glama's gateway.
 
 ## Local tooling notes

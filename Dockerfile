@@ -21,7 +21,7 @@ RUN pip install . \
     && useradd --create-home --uid 10001 mentor \
     && mkdir -p /data \
     && chown -R mentor:mentor /data \
-    && su mentor -s /bin/sh -c "exile-mentor fetch-data && exile-mentor build-db && exile-mentor build-knowledge --no-embeddings"
+    && su mentor -s /bin/sh -c "exile-mentor fetch-data && exile-mentor build-db && exile-mentor build-knowledge --no-embeddings --offline"
 
 USER mentor
 

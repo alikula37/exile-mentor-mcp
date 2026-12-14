@@ -14,6 +14,7 @@ from exile_mentor.knowledge.corpus import (
     chunk_text,
     clean_wikitext,
     glossary_documents,
+    load_wiki_snapshot,
 )
 from exile_mentor.knowledge.vector_store import VectorStore
 
@@ -86,6 +87,30 @@ def test_glossary_documents_are_bilingual_and_attributed() -> None:
     terms = by_id["glossary:terms"]
     assert "Life = Can" in terms.text
     assert "poe2-turkce-yama" in terms.attribution
+
+
+def test_bundled_wiki_snapshot_builds_offline(tmp_path) -> None:
+    docs = load_wiki_snapshot()
+    assert len(docs) >= 60
+    assert all(d.source == "poe2wiki" for d in docs)
+    assert all(d.license == "CC BY-NC-SA 3.0" for d in docs)
+    assert all(d.revision_id and d.revision_timestamp for d in docs)
+    assert any(d.title == "Energy Shield" for d in docs)
+    assert any(d.title == "Version 1.0.0" for d in docs)
+
+    paths = resolve_paths(tmp_path)
+    summary = build_knowledge(paths, embed=False, offline=True)
+    assert summary.mode == "lexical_only"
+    assert summary.wiki_documents == len(docs)
+    assert summary.glossary_documents >= 40
+    assert summary.documents == summary.wiki_documents + summary.glossary_documents
+    assert summary.chunks > 500
+    conn = sqlite3.connect(paths.kb_db)
+    hits = conn.execute(
+        "SELECT chunk_id, title FROM chunks_fts WHERE chunks_fts MATCH 'recharges' LIMIT 5"
+    ).fetchall()
+    conn.close()
+    assert hits and any(h[1] == "Energy Shield" for h in hits)
 
 
 def _wiki_payload() -> dict:
