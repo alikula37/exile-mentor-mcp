@@ -67,6 +67,48 @@ def test_parse_item_without_kernel_shows_parse_only(tmp_path) -> None:
     assert "+130 to maximum Life" in result.output
 
 
+def test_explain_item_cli_json_and_human(synthetic_db_paths) -> None:
+    item_file = synthetic_db_paths.root / "ring.txt"
+    item_file.write_text(
+        "Item Class: Rings\nRarity: Rare\nTest Ring\nIron Ring\n--------\n"
+        "Item Level: 20\n--------\n15 to maximum Life\n",
+        encoding="utf-8",
+    )
+    json_result = CliRunner().invoke(
+        app,
+        [
+            "explain-item",
+            str(item_file),
+            "--json",
+            "--locale",
+            "tr",
+            "--no-evidence",
+            "--data-dir",
+            str(synthetic_db_paths.root),
+        ],
+    )
+    assert json_result.exit_code == 0, json_result.output
+    doc = json.loads(json_result.stdout)
+    assert doc["locale"] == "tr"
+    assert doc["base"]["name"] == "Iron Ring"
+    assert "Can havuzundur" in doc["lines"][0]["explanation"]
+
+    human = CliRunner().invoke(
+        app,
+        ["explain-item", str(item_file), "--no-evidence", "--data-dir", str(synthetic_db_paths.root)],
+    )
+    assert human.exit_code == 0, human.output
+    assert "Test Ring (Iron Ring)" in human.output
+    assert "Açık Değiştirici (Explicit)" in human.output
+
+    bad = CliRunner().invoke(
+        app,
+        ["explain-item", str(item_file), "--locale", "de", "--data-dir", str(synthetic_db_paths.root)],
+    )
+    assert bad.exit_code == 1
+    assert "Unsupported explain locale" in bad.output
+
+
 def test_parse_item_json_without_kernel_marks_unavailable(tmp_path) -> None:
     result = CliRunner().invoke(
         app,

@@ -4,48 +4,65 @@
 
 ExileMentor is an MCP-native "item and mechanics mentor" for Path of Exile 2:
 
-1. **Deterministic facts first** — parse the clipboard text, match mods against datamined game data, compute tiers and ranges without an LLM.
-2. **Evidence for every claim** — each explanation line references a data record (mod id, base item id, wiki page, patch version).
-3. **Bilingual by design** — Turkish and English item text in, Turkish or English explanation out; TR↔EN name resolution.
-4. **Explicit unknowns** — when data is missing or stale, say so (`get_data_status`, `unmatched_reason`).
+1. **Deterministic facts first** — parse clipboard text, match mods against datamined game data, compute tiers and ranges without an LLM.
+2. **Evidence for every claim** — each explanation line references a data record (mod id, base item id, glossary concept, knowledge chunk, data version).
+3. **Bilingual by design** — Turkish and English input, Turkish or English output; TR↔EN terminology, query expansion and cross-lingual embeddings.
+4. **Explicit unknowns** — when data is missing, stale or out of scope, say so (`get_data_status`, `unmatched_reason`, `retrieval.mode`, `dense_error`).
 
 ## High-level flow
 
 ```mermaid
 flowchart LR
-  subgraph Offline["Offline data build (repeatable)"]
-    R[RePoE fork JSON<br/>1.0.x export] --> F[fetch<br/>manifest + hashes]
-    F --> I[SQLite ingest]
-    W[PoE2 Wiki API<br/>CC BY-NC-SA tier] -.-> K[knowledge corpus<br/>Week 2]
-    K -.-> V[FTS5 + embeddings]
+  subgraph Offline["Offline builds (repeatable)"]
+    R[RePoE fork JSON<br/>1.0.0.3.3] --> F[fetch + manifest]
+    F --> I[game DB ingest<br/>+ entity FTS]
+    W[PoE2 Wiki API<br/>CC BY-NC-SA tier] --> C[knowledge build<br/>clean + chunk]
+    G[glossary + concept cards<br/>MIT, bundled] --> C
+    C --> K[knowledge.sqlite<br/>chunks + FTS5]
+    C --> M2[E5 ONNX model<br/>downloaded once] --> E2[embeddings] --> L[(LanceDB<br/>vectors)]
   end
   subgraph Runtime["Runtime (local, no LLM key needed)"]
-    T[Ctrl+C item text] --> P[parse_item_text]
-    P --> E[enrich_item]
-    I --> Q[query layer]
-    Q --> E
-    Q --> M[MCP server<br/>stdio / streamable HTTP]
-    E --> M
-    V -.-> S[hybrid retrieval<br/>Week 2] -.-> M
+    T[Ctrl+C item text<br/>EN or TR] --> P[parse_item_text]
+    P --> N[enrich_item]
+    I --> Q[queries / entity search]
+    Q --> N
+    N --> X[explain_item / compare_items]
+    G --> X
+    K --> H[hybrid retrieval<br/>BM25 + dense + RRF]
+    L --> H
+    H --> X
+    I --> M[MCP server<br/>9 tools · 3 resources · 3 prompts]
+    Q --> M
+    H --> M
+    X --> M
   end
-  M --> L[Any MCP client / LLM]
+  M --> LLM[Any MCP client / LLM]
 ```
 
 ## Layers
 
 | Layer | Module | Responsibility |
 | --- | --- | --- |
-| Config | `exile_mentor.config` | data directory resolution (`--data-dir`, `EXILE_MENTOR_DATA_DIR`, OS default) |
+| Config | `exile_mentor.config` | data directory resolution + paths (game DB, KB, vectors, models, profiles) |
 | Text normalisation | `exile_mentor.textnorm` | `[Key|Display]` markup stripping, `#` template normalisation |
 | Fetch | `exile_mentor.data.fetch` | download RePoE JSON files, record version + SHA-256 manifest, reuse unchanged files |
-| Store | `exile_mentor.data.schema`, `build` | SQLite schema v1 and deterministic, atomic ingest |
+| Store | `exile_mentor.data.schema`, `build` | SQLite schema v2, deterministic atomic ingest, unified entity FTS index |
 | Query | `exile_mentor.data.queries` | entry lookup, mod pool, per-base tiers, data status (read-only connection) |
-| Parser | `exile_mentor.parser.item_text` | clipboard item text → structured `ParsedItem` (plain + annotated, EN) |
-| Enrichment | `exile_mentor.parser.enrich` | base resolution, mod matching, tiers/ranges, roll checks, confidence, unmatched reasons |
-| MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2) with 4 read-only tools, structured output |
-| CLI | `exile_mentor.cli` | `info`, `fetch-data`, `build-db`, `parse-item`, `mcp`; later `eval` |
+| Entity search | `exile_mentor.data.search` | FTS5 over 27.5k entities + Turkish→English glossary expansion + title boosts |
+| Parser | `exile_mentor.parser.item_text`, `locales` | clipboard text → `ParsedItem` (plain + annotated, EN/TR labels, auto locale detection) |
+| Enrichment | `exile_mentor.parser.enrich` | base resolution (incl. glossary translation), template + roll matching, tiers, confidence, unmatched reasons |
+| Glossary | `exile_mentor.knowledge.glossary` | bundled EN↔TR terms + concept cards, Turkish-aware folding, suffix-tolerant matching, query expansion |
+| Corpus | `exile_mentor.knowledge.corpus` | PoE2 Wiki fetch, wikitext cleaner, chunker, glossary documents, `knowledge.sqlite` + vector build |
+| Embeddings | `exile_mentor.knowledge.embedder` | model registry + download, ONNX E5 embedder (query/passage prefixes, mean pooling, L2 norm) |
+| Vector store | `exile_mentor.knowledge.vector_store` | LanceDB table wrapper (cosine search, source filter) |
+| Retrieval | `exile_mentor.knowledge.retrieval` | BM25 + dense + RRF hybrid search with explicit lexical-only degradation |
+| Explanations | `exile_mentor.explain` | deterministic TR/EN line-by-line explanations, tier/roll/category labels, concept cards, profiles, focused evidence |
+| Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
+| Profiles | `exile_mentor.profiles` | local JSON build profiles, TR/EN priority normalisation |
+| MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 9 tools, 3 resources, 3 prompts |
+| CLI | `exile_mentor.cli` | `info`, `fetch-data`, `build-db`, `parse-item`, `explain-item`, `build-knowledge`, `mcp` |
 
-## Data kernel (SQLite schema v1)
+## Game-data kernel (SQLite schema v2)
 
 | Table | Contents |
 | --- | --- |
@@ -57,84 +74,104 @@ flowchart LR
 | `mod_spawn_weights` | spawn weight per tag |
 | `base_pool_groups` | which pool group / tag combo each base belongs to |
 | `mod_pools` | (base, generation type, mod group, mod id) with required level threshold — 351k rows |
-| `uniques` | unique identity/class/variants (RePoE `uniques.json`) |
-| `gems` | skill/support/spirit gems with tags, grants, recommended supports |
-| `keywords` | keyword terms and definitions |
+| `uniques`, `gems`, `keywords` | unique identities, skill/support/spirit gems, keyword definitions |
+| `entity_fts` | FTS5 index over base items, uniques, gems, keywords, item classes and mods (27.5k rows) |
 
-Rebuild: `exile-mentor fetch-data && exile-mentor build-db` (~5–17 s, ~174 MB).
+Rebuild: `exile-mentor fetch-data && exile-mentor build-db` (~16 s, ~182 MB).
 
 ## Tier semantics
 
-Tiers in Path of Exile 2 are **per base item**. Inside one spawnable mod group
-(`generation_type` + `mod_group`) of a base's pool, tier 1 is the highest required
-level spawnable on that base; `family_size` is the number of mods in that group
-for that base. This matches the `(Tier: N)` labels in advanced item descriptions:
-on the `Utility Belt` fixture, 4/4 annotated tiers and on the `Sacramental Robe`
-fixture 7/7 agreed with the data kernel, including a `Tier: 4` chaos resistance
-roll that is globally tier 6 but tier 4 among the six chaos tiers spawnable on
-that belt.
+Tiers are **per base item**. Inside one spawnable mod group (`generation_type` +
+`mod_group`) of a base's pool, tier 1 is the highest required level spawnable on
+that base; `family_size` is the number of mods in that group for that base. This
+matches the `(Tier: N)` labels in advanced item descriptions: on the `Utility
+Belt` fixture 4/4 annotated tiers and on the `Sacramental Robe` fixture 7/7
+agreed with the data kernel, including a `Tier: 4` chaos resistance roll that is
+globally tier 6 but tier 4 among the six chaos tiers spawnable on that belt.
 
-Mods that exist in several bases can therefore have different tiers per base;
-`get_entry(kind="mod")` returns `pool_tiers` (tier/family_size/base_count)
+`get_entry(kind="mod")` therefore returns `pool_tiers` (tier/family_size/base_count)
 instead of one global tier.
 
 ## Mod matching (enrichment)
 
-1. **Base resolution** — exact id, exact name, tier-prefix-stripped name
-   ("Expert Composite Bow" → "Composite Bow"), base name contained in a magic
-   item name ("Chalybeous Ashen Staff of the Augur" → "Ashen Staff"), then
-   partial matches. Item class from the clipboard breaks ties.
-2. **Template** — clipboard stat lines and RePoE mod texts are reduced to the
-   same form: markup stripped, `(min-max)`/bare numbers replaced by `#`,
-   lower-cased. Multi-line RePoE mods are indexed line by line only when the
-   line count equals the stat count (otherwise skipped, never guessed).
-3. **Pool selection** — implicits from the base's `implicits`; explicit and
-   fractured lines from the base pool (prefix/suffix); crafted lines from the
-   pool plus global item prefix/suffix mods; desecrated lines from the pool plus
-   the global `desecrated` domain. Plain (unannotated) lines that match a base
-   implicit are re-categorised as implicit.
-4. **Value checks** — clipboard rolls (annotated `value(min-max)` or bare
-   numbers) are compared with the stat ranges. RePoE internal units are
-   converted for display and comparison (`*_permyriad` → /100, `*_per_minute`
-   → /60) and negative "reduced" stats are compared by absolute value.
-5. **Scoring & confidence** — candidates are ranked by roll fit, affix-name
-   agreement, annotated tier agreement, generation-type agreement, range
-   agreement and family size. Confidence is `high`, `medium`, `medium_ambiguous`,
-   `low_values_out_of_range` or `low_affix_mismatch`; ambiguity lists
-   `alternatives`.
-6. **Unmatched** — always returns a machine-readable `unmatched_reason`
-   (`no_template_match`, `base_not_resolved`, `rune`, `enchant`, `unique`,
-   `enhancement`, `unsupported_category`) plus a human-readable detail.
+1. **Base resolution** — exact id, exact name, tier-prefix-stripped name, glossary translation (`Altın Yüzüğü` → `Gold Ring`), base name contained in a magic item name, then partial matches. Item class from the clipboard breaks ties.
+2. **Template** — clipboard stat lines and RePoE mod texts are reduced to the same form: markup stripped, `(min-max)`/bare numbers replaced by `#`, lower-cased. Multi-line RePoE mods are indexed line by line only when the line count equals the stat count.
+3. **Pool selection** — implicits from the base's `implicits`; explicit/fractured from the base pool; crafted from pool + global item mods; desecrated from pool + global `desecrated` domain. Plain lines matching a base implicit are re-categorised as implicit.
+4. **Value checks** — clipboard rolls compared with stat ranges; RePoE internal units converted (`*_permyriad` → /100, `*_per_minute` → /60); negative "reduced" stats compared by absolute value.
+5. **Scoring & confidence** — roll fit, affix agreement, annotated tier agreement, generation-type agreement, range agreement, family size → `high`, `medium`, `medium_ambiguous`, `low_values_out_of_range`, `low_affix_mismatch`.
+6. **Unmatched** — always a machine-readable `unmatched_reason` (`no_template_match`, `locale_mod_text_untranslated`, `base_not_resolved`, `rune`, `enchant`, `unique`, `enhancement`, `unsupported_category`) plus a human detail.
 
-## MCP tool surface
+## Knowledge corpus and retrieval
 
-Week 1 exposes 4 read-only tools (target ≤10 total): `parse_item`, `get_entry`,
-`get_mod_pool`, `get_data_status`. Names follow a consistent `verb_noun` pattern,
-every description states when to use and when not to use the tool, arguments are
-documented in the docstring (used as tool description), and tools return
-structured JSON (SDK `structuredContent` + text fallback). Invalid arguments
-surface as `ToolError` messages the model can correct. No network or LLM key is
-required.
+### `knowledge.sqlite`
+
+| Table | Contents |
+| --- | --- |
+| `meta` | schema version, build time, counts, embedding model/error, mode (`hybrid` / `lexical_only`) |
+| `documents` | doc_id, source (`poe2wiki` / `glossary`), title, url, license, attribution, revision id/timestamp, fetched_at, content sha256, chunk_count |
+| `chunks` | chunk_id (`doc#NNN`), doc_id, ord, section (wiki heading), text, char_len |
+| `chunks_fts` | FTS5 (unicode61, remove_diacritics 2) over title, section, text |
+
+Built by `exile-mentor build-knowledge`:
+- **Wiki tier**: ~68 curated pages (68 fetched at build time) from `poe2wiki.net` via the MediaWiki API, cleaned from wikitext (templates, tables, refs, files removed; links flattened; headings → `## Section`), chunked per section (~900 chars, ~180 overlap, sentence-aware), raw wikitext cached under `raw/wiki/`.
+- **Glossary tier**: one document per concept card (55) + one terminology list document, MIT licensed.
+- **Vectors**: passages embedded as `"passage: " + title — section + text` with the default `multilingual-e5-small` (quantized ONNX, 384 dims, 118 MB) and written to LanceDB (`vectors/chunks.lance`).
+
+### Hybrid search
+
+1. **Query expansion** — `expand_query` maps Turkish words to English terms with the bundled glossary + concept aliases (suffix-tolerant), used for the BM25 leg and returned in results.
+2. **BM25 leg** — FTS5 `bm25()` with weights (title 2.0, section 1.0, text 1.0) over quoted `OR` terms.
+3. **Dense leg** — query embedded as `"query: "` with E5 ONNX, cosine search in LanceDB (optional source filter).
+4. **Fusion** — Reciprocal Rank Fusion, `k=60`, ranks and contributions reported per result.
+5. **Degradation** — missing RAG deps/index/model → `mode="lexical_only"` + `dense_error`, never a hard failure.
+
+Model registry: `multilingual-e5-small` (default, 384d, 118 MB), `-base` (768d, 278 MB), `-large` (1024d, 562 MB) from `Xenova/*` ONNX exports; override with `EXILE_MENTOR_EMBEDDING_MODEL`. The embedder uses `onnxruntime` + `tokenizers` directly (no `fastembed`, which failed under Windows Application Control due to its `mmh3` dependency).
+
+## Explanations and comparisons
+
+- **`explain_item`**: parse (auto locale) → enrich → per line: localized category label, tier info (annotated vs computed, agreement, T#/N), roll positions (min/middle/max/fixed), RePoE match/detail, concept cards ranked by alias specificity, profile fit, evidence refs; properties with localized labels + concepts; focused per-concept evidence retrieval (one short query per primary concept, deduplicated to `evidence_k`); deterministic `summary_text`.
+- **`compare_items`**: mod lines keyed by `(mod_group, template)` when matched, else `(template, category)`; shared lines get paired values, deltas, tier comparison (`tier_better`), profile fits; unique lines listed separately; property deltas from explicit numeric properties; weapon physical DPS = `avg(physical min, max) * attacks per second` only when both properties exist. Explicitly not a PoB simulation.
+- **Profiles**: stored in `<data>/profiles.json`; priorities normalised to concept ids with TR/EN matching; main-skill gem tags (from `gems.tags`) join profile tags for keyword notes.
+
+## MCP tool surface (9 tools)
+
+| Tool | Read-only | Purpose |
+| --- | --- | --- |
+| `parse_item` | yes | structured parse + enrichment |
+| `explain_item` | yes | bilingual line-by-line explanation + evidence |
+| `compare_items` | yes | deterministic comparison |
+| `search_game_data` | yes | entity FTS search with TR expansion |
+| `search_knowledge` | yes | hybrid evidence retrieval |
+| `get_entry` | yes | single-record lookup |
+| `get_mod_pool` | yes | spawnable mods + per-base tiers |
+| `manage_build_profile` | no (destructive, local only) | local build profiles |
+| `get_data_status` | yes | dataset + knowledge freshness/status |
+
+Names follow `verb_noun`; every description states when to use and when not to; arguments are documented in docstrings (used as descriptions); tools return structured JSON (`structuredContent` + text fallback); invalid arguments surface as `ToolError` messages. Resources: `exile-mentor://data/status`, `exile-mentor://glossary/tr-en`, `exile-mentor://knowledge/sources`. Prompts: `item-coach`, `compare-two-items`, `mechanic-tutor`.
 
 ## Data sources and licensing
 
 | Source | What | License / terms | Tier |
 | --- | --- | --- | --- |
-| RePoE fork (`repoe-fork/poe2`) | base items, mods, spawn pools, gems, uniques, keywords | datamined GGG game data; community export | derived facts, attributed |
-| PoE2 Wiki (`poe2wiki.net`) | mechanics and item prose | CC BY-NC-SA 3.0 | separate attributed tier, non-commercial (Week 2) |
-| Official trade API (`pathofexile2.com`) | public item/mod names, trade listings | GGG terms, rate-limited, read-only | optional, cached (Week 2/3) |
-| poe2db.tw | reference links/citations only | no public API | link target only (no scraping) |
+| RePoE fork (`repoe-fork/poe2`) | base items, mods, spawn pools, gems, uniques, keywords | datamined GGG game data; community export (`1.0.0.3.3`) | derived facts, attributed |
+| PoE2 Wiki (`poe2wiki.net`) | mechanics prose + `Version 1.0.0` patch notes | CC BY-NC-SA 3.0 | separate attributed tier, non-commercial |
+| `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms | MIT | bundled, attributed |
+| ExileMentor concepts/additions | 55 concept cards, 41 added terms/class labels | MIT | bundled |
+| `Xenova/multilingual-e5-*` ONNX | local embeddings | MIT model / Apache-2.0 export | downloaded at build time |
+| poe2db.tw | official TR strings observed for locale labels; reference URLs | no public API | link/etiquette only (no scraping) |
 
 Rules:
 
-- Raw downloads are never committed to git; they live in the local data directory.
-- The SQLite database is a derived artifact, rebuilt by `exile-mentor build-db`.
+- Raw downloads and derived databases are never committed to git; they live in the local data directory.
 - GGG ToS-safe: no game-memory reading, no input automation, no login tokens. Only public data and text the user copies from the game.
+- Network use is limited to explicit build commands (`fetch-data`, `build-knowledge` model download) and the optional MCP client side; every MCP tool runs offline.
 
 ## Design decisions
 
-- **No LLM in the core loop.** Parsing, matching and lookups work offline with zero API keys; an LLM (the MCP client) composes prose on top of returned facts and evidence.
-- **SQLite as the single local store.** Fast, portable, inspectable; FTS5 already available for Week 2 hybrid retrieval.
-- **MCP Python SDK v2 (`MCPServer`).** `mcp>=2.0` renamed `FastMCP` to `MCPServer`; the server uses that API with `ToolAnnotations` and `ToolError`.
-- **Tool surface stays small (≤10 tools).** Glama's TDQS penalizes bloated tool sets; each tool has one clear job.
-- **Data freshness is visible.** The manifest stores the RePoE export version and fetch time; `get_data_status` reports it.
+- **No LLM in the core loop.** Parsing, matching, retrieval and explanation prose templates run offline with zero API keys; the MCP client's LLM composes conversational answers on top of returned facts/evidence.
+- **Two local databases.** Facts (`exile_mentor.sqlite`) and prose (`knowledge.sqlite`) stay separate so they keep different licenses and rebuild cadences.
+- **Optional RAG extra with honest degradation.** Core install stays light; `exile-mentor-mcp[rag]` adds LanceDB/onnxruntime/tokenizers; without it retrieval reports `lexical_only` and `explain_item` still works.
+- **Own ONNX E5 embedder.** Avoids `fastembed`'s `mmh3` DLL which Windows Application Control blocked on the dev machine, and keeps the model registry explicit (small/base/large).
+- **MCP Python SDK v2 (`MCPServer`).** `mcp>=2.0`; `ToolAnnotations` and `ToolError` used for accurate hints and actionable errors.
+- **Tool surface stays small (9 tools, target ≤10).** Glama's TDQS penalizes bloated tool sets; each tool has one clear job.
+- **Data freshness is visible.** Manifest + knowledge meta + `get_data_status`.

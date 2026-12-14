@@ -224,6 +224,56 @@ def parse_item_command(
     )
 
 
+@app.command("explain-item")
+def explain_item_command(
+    file: Annotated[str, typer.Argument(help="Clipboard text file, or '-' to read from stdin.")],
+    locale: Annotated[str, typer.Option("--locale", help="Explanation language: tr (default) or en.")] = "tr",
+    profile_id: Annotated[str | None, typer.Option("--profile", help="Optional build profile id.")] = None,
+    no_evidence: Annotated[bool, typer.Option("--no-evidence", help="Skip knowledge-corpus evidence.")] = False,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the full structured JSON.")] = False,
+    data_dir: DataDirOption = None,
+) -> None:
+    """Explain a clipboard item line by line (bilingual, with tiers and evidence)."""
+    from exile_mentor.data.queries import DataNotReadyError, connect
+    from exile_mentor.explain import explain_item
+
+    text = sys.stdin.read() if file == "-" else Path(file).read_text(encoding="utf-8")
+    paths = resolve_paths(data_dir)
+    try:
+        conn = connect(paths)
+    except DataNotReadyError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    try:
+        doc = explain_item(
+            conn,
+            paths,
+            text,
+            locale=locale,
+            profile_id=profile_id,
+            include_evidence=not no_evidence,
+        )
+    except ValueError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    finally:
+        conn.close()
+    if as_json:
+        typer.echo(json.dumps(doc, ensure_ascii=False, indent=2))
+        return
+    typer.echo(doc["summary_text"])
+    evidence = doc.get("evidence") or {}
+    if evidence.get("available") and evidence.get("results"):
+        typer.echo("")
+        typer.echo("Kanıt / Evidence:" if locale.startswith("tr") else "Evidence:")
+        for item in evidence["results"]:
+            snippet = " ".join((item.get("text") or "").split())[:180]
+            typer.echo(
+                f"  [{item.get('source')}] {item.get('title')} :: {item.get('section')} "
+                f"({item.get('license')}) — {snippet}"
+            )
+
+
 @app.command("mcp")
 def mcp_command(
     data_dir: DataDirOption = None,
