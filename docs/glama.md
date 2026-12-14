@@ -5,10 +5,11 @@ Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 ## Current state (2026-12-14)
 
 - Claimed as `alikula37`; categories Games & Gamification, RAG Systems, Search; thumbnail uploaded (`assets/icon.png`).
-- Release **v0.1.1** published from build test `01a275f6-b3a8-759a-8216-430fbaf6af7b` at commit `36d35ae` (25.4s, status success). An earlier auto-generated v0.1.0 (from Glama's inferred `uv sync` spec) is superseded by v0.1.1.
-- Verified in **Try in Browser** (Glama MCP Inspector sandbox): the instance listed Tools (9), Resources (3), Prompts (3), and executing `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` with 124 documents / 1,015 chunks. This also seeds Glama's "recent usage" signal.
-- Discovery score 83%; Server Coherence A (Disambiguation 4/5, Naming Consistency 5/5, Tool Count 5/5, Completeness 4/5); Tool Definition Quality A (avg 4.5/5); License A; Maintenance B. TDQS per-tool ratings are queued.
+- Release **v0.1.2** published from build test `01a2763f-cdb9-7ed1-9b3a-fd574400e3b1` at commit `bf4ef7a` (52.9s, status success) — boss/encounter expansion, `get_boss_guide` (10th tool), refresh/staleness system, section-aware retrieval. Previous releases: v0.1.1 (first verified container, `36d35ae`), v0.1.0 (auto-generated from Glama's inferred `uv sync` spec, superseded).
+- Verified in **Try in Browser** (Glama MCP Inspector sandbox) for v0.1.2: Tools (10), Resources (3), Prompts (4), `get_boss_guide` listed; `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` with 252 documents / 1,841 chunks (196 wiki + 56 glossary), 133 structured boss/encounter/act records, `freshness` summary present; executing `get_boss_guide` for `Count Geonor` returned the structured record (Act 1, Ogham, physical/cold damage, 17 abilities, 4 phases, revision `135700`, CC BY-NC-SA 3.0) and cited evidence passages. Both tool calls seed Glama's "recent usage" signal.
+- Discovery score **92%**; TDQS **4.6/5** average across **10/10 tools graded A** (get_boss_guide 4.9, get_entry 4.9, get_mod_pool 4.7, search_game_data 4.7, parse_item 4.6, get_data_status 4.6, manage_build_profile 4.5, compare_items 4.3, search_knowledge 4.3, explain_item 4.2); Server Coherence A; License A.
 - Hosted **Deploy** (public page button) goes to Glama's workspace subscription page, so hosting was not purchased; the release, listing and sandbox inspector work without it.
+- After each release the repository is re-synced so Glama's README/headCommit reflect `main`; pinned commit SHAs are used in the build form to test a fresh push before the sync worker catches up.
 
 ## How the container works
 

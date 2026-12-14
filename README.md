@@ -133,14 +133,14 @@ Run the server manually with `exile-mentor mcp` (stdio). Streamable HTTP transpo
 
 ### Docker & Glama
 
-Listed on Glama: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp> — claimed, with release **v0.1.1** published on 2026-12-14 (maintainer file: [glama.json](glama.json); build spec and release runbook: [docs/glama.md](docs/glama.md)).
+Listed on Glama: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp> — claimed, with release **v0.1.2** published on 2026-12-14 (maintainer file: [glama.json](glama.json); build spec and release runbook: [docs/glama.md](docs/glama.md)). Discovery score 92%; TDQS 4.6/5 across 10/10 tools graded A.
 
 ```powershell
 docker build -t exile-mentor-mcp .
 docker run --rm -i exile-mentor-mcp          # stdio MCP server; Glama adds the HTTP gateway
 ```
 
-The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus from the bundled PoE2 Wiki snapshot (`--offline`) at build time, so all 9 tools, resources and prompts work inside the container without network access or API keys. In Glama's sandbox (Try in Browser) the released v0.1.1 container was verified with 9 tools, 3 resources, 3 prompts, and `get_data_status` returning `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` (124 documents, 1,015 chunks).
+The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus from the bundled PoE2 Wiki snapshot (`--offline`) at build time, so all 10 tools, 3 resources and 4 prompts work inside the container without network access or API keys. In Glama's sandbox (Try in Browser) the released v0.1.2 container was verified with 10 tools, 3 resources, 4 prompts; `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` (252 documents, 1,841 chunks, 133 structured boss records); and `get_boss_guide("Count Geonor")` returned structured facts plus cited wiki evidence with revision ids.
 
 Hosted deployment ("Deploy" on the public page) links to Glama's workspace subscription settings; publishing the Glama release and the sandbox inspector do not require a paid plan.
 
