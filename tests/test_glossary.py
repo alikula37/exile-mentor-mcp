@@ -78,6 +78,11 @@ def test_find_concepts_detects_aliases_and_turkish_forms() -> None:
     # short aliases must not match inside unrelated words
     assert [c.id for c in find_concepts("Cannot be Frozen")] == ["freeze"]
 
+    # specificity: the specific resistance card comes before the broader card
+    fire_ids = [c.id for c in find_concepts("+34% to Fire Resistance")]
+    assert fire_ids[0] == "fire_resistance"
+    assert "resistance" in fire_ids
+
 
 def test_glossary_lookup_both_directions() -> None:
     en_hits = glossary_lookup("Energy Shield")

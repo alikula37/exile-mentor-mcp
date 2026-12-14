@@ -168,7 +168,9 @@ def test_explain_item_attaches_knowledge_evidence(synthetic_conn, synthetic_db_p
     assert all(r["chunk_id"] and r["license"] and r["attribution"] for r in evidence["results"])
     assert any(r["source"] == "glossary" for r in evidence["results"])
     assert "Bilgi korpusu kanıtları eklendi." in result["summary_text"]
-    assert evidence["query"].startswith("Iron Ring")
+    assert evidence["concepts"][0] == "Life"
+    assert evidence["queries"][0] == "Life"
+    assert all("for_concept" in r for r in evidence["results"])
 
 
 def test_explain_item_validation(synthetic_conn, synthetic_db_paths) -> None:

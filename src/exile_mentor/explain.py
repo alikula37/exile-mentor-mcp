@@ -402,47 +402,73 @@ def _knowledge_evidence(
     *,
     k: int,
 ) -> dict[str, Any]:
+    """Retrieve focused evidence passages, one short query per primary concept.
+
+    Keyword-salad queries over a whole item get dominated by long patch-note
+    pages, so each primary concept (e.g. "Life", "Fire Resistance") is queried
+    on its own and results are de-duplicated until ``k`` passages are collected.
+    """
     concept_names: list[str] = []
     for line in lines:
-        for concept in line.get("concept_objects") or []:
-            if concept.en not in concept_names:
-                concept_names.append(concept.en)
+        concepts = line.get("concepts") or []
+        if not concepts:
+            continue
+        name = concepts[0].get("en")
+        if name and name not in concept_names:
+            concept_names.append(name)
+    concept_names = concept_names[:4]
     base = doc.get("base") or {}
-    parts = [base.get("name") or doc.get("base_name") or doc.get("item_class") or ""]
-    parts.extend(concept_names[:5])
-    parts.append("Path of Exile 2 mechanics")
-    query = " ".join(part for part in parts if part).strip()
+    fallback = base.get("name") or doc.get("base_name") or doc.get("item_class") or "item modifiers"
+    queries = concept_names or [fallback]
     try:
         conn = connect_kb(paths)
     except KnowledgeNotReadyError as exc:
-        return {"available": False, "query": query, "hint": str(exc), "results": []}
+        return {"available": False, "query": " | ".join(queries), "queries": queries, "concepts": concept_names, "hint": str(exc), "results": []}
+    collected: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    modes: list[str] = []
+    models: list[str | None] = []
     try:
-        retrieved = hybrid_search(conn, paths, query, k=k)
+        per_query = max(1, (k + len(queries) - 1) // len(queries))
+        for query in queries:
+            retrieved = hybrid_search(conn, paths, query, k=per_query)
+            modes.append(retrieved["retrieval"]["mode"])
+            models.append(retrieved["retrieval"]["embedding_model"])
+            for result in retrieved["results"]:
+                chunk_id = result["chunk_id"]
+                if chunk_id in seen:
+                    continue
+                seen.add(chunk_id)
+                collected.append(
+                    {
+                        "chunk_id": chunk_id,
+                        "title": result["title"],
+                        "section": result["section"],
+                        "source": result["source"],
+                        "url": result["url"],
+                        "license": result["license"],
+                        "attribution": result["attribution"],
+                        "text": result["text"],
+                        "rrf_score": result["rrf_score"],
+                        "ranks": result["ranks"],
+                        "for_concept": query,
+                    }
+                )
     except Exception as exc:  # noqa: BLE001 - evidence must never break explaining an item
-        return {"available": False, "query": query, "hint": f"{type(exc).__name__}: {exc}", "results": []}
+        return {"available": False, "query": " | ".join(queries), "queries": queries, "concepts": concept_names, "hint": f"{type(exc).__name__}: {exc}", "results": []}
     finally:
         conn.close()
-    evidence = [
-        {
-            "chunk_id": r["chunk_id"],
-            "title": r["title"],
-            "section": r["section"],
-            "source": r["source"],
-            "url": r["url"],
-            "license": r["license"],
-            "attribution": r["attribution"],
-            "text": r["text"],
-            "rrf_score": r["rrf_score"],
-            "ranks": r["ranks"],
-        }
-        for r in retrieved["results"]
-    ]
+    collected.sort(key=lambda item: -item["rrf_score"])
+    mode = "hybrid" if any(m == "hybrid" for m in modes) else "lexical_only"
+    models = [m for m in models if m]
     return {
         "available": True,
-        "query": query,
-        "mode": retrieved["retrieval"]["mode"],
-        "embedding_model": retrieved["retrieval"]["embedding_model"],
-        "results": evidence,
+        "query": " | ".join(queries),
+        "queries": queries,
+        "concepts": concept_names,
+        "mode": mode,
+        "embedding_model": models[0] if models else None,
+        "results": collected[:k],
     }
 
 
@@ -501,9 +527,6 @@ def explain_item(
         if include_evidence
         else {"available": False, "query": None, "hint": "evidence disabled by request", "results": []}
     )
-    for line in lines:
-        line.pop("concept_objects", None)
-
     profile_summary = None
     if profile_ctx is not None:
         profile = profile_ctx["profile"]

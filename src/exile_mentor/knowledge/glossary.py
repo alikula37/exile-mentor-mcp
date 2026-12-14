@@ -187,34 +187,30 @@ def _alias_matches(tokens: list[str], alias_tokens: list[str]) -> list[int]:
 
 
 def find_concepts(text: str) -> list[Concept]:
-    """Return concept cards whose aliases or keyword ids appear in ``text``."""
+    """Return concept cards whose aliases appear in ``text``, most specific first.
+
+    Ranking prefers alias matches over single-word matches, longer (more tokens,
+    more characters) aliases, then earlier position. So "+34% to Fire Resistance"
+    yields ``fire_resistance`` first, ahead of the broader ``resistance`` card.
+    """
     glossary = get_glossary()
     tokens = _tokens(text or "")
     if not tokens:
         return []
-    folded = " " + " ".join(tokens) + " "
-    found: list[tuple[int, Concept]] = []
-    seen: set[str] = set()
+    found: list[tuple[tuple[int, int, int], Concept]] = []
     for concept in glossary.concepts:
-        if concept.id in seen:
-            continue
-        matched_pos: int | None = None
+        best: tuple[int, int, int] | None = None
         for alias in (concept.id, concept.tr, concept.en, *concept.aliases):
             alias_tokens = _tokens(alias)
             hits = _alias_matches(tokens, alias_tokens)
-            if hits:
-                matched_pos = hits[0]
-                break
-        if matched_pos is None:
-            for keyword_id in concept.keyword_ids:
-                kw_tokens = _tokens(keyword_id)
-                if kw_tokens and (" " + " ".join(kw_tokens) + " ") in folded:
-                    matched_pos = 0
-                    break
-        if matched_pos is not None:
-            seen.add(concept.id)
-            found.append((matched_pos, concept))
-    found.sort(key=lambda pair: pair[0])
+            if not hits:
+                continue
+            rank = (-len(alias_tokens), -len(" ".join(alias_tokens)), hits[0])
+            if best is None or rank < best:
+                best = rank
+        if best is not None:
+            found.append((best, concept))
+    found.sort(key=lambda pair: (pair[0], -len(pair[1].en)))
     return [concept for _, concept in found]
 
 
