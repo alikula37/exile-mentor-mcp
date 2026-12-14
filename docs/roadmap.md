@@ -38,6 +38,18 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [x] Suffix-tolerant lookup and query matching (`Yüce Küre` → `Yüce Küresi` → Exalted Orb; `Altın Yüzük` → `Altın Yüzüğü` → Gold Ring)
 - [x] 7 new tests (93 total)
 
+## Week 2.6 — Turkish mod/stat templates + remaining-gap research (done)
+
+- [x] `fetch-tr-mods` CLI: parse poe2db `/tr/` class-page `ModsView` payloads (63 pages) + base-item implicit cards (55 pages), cached under `raw/poedb/`
+- [x] Roll-range-validated alignment to RePoE mod ids (pool key → global key → fuzzy family + roll ranges → domain-unique range; ambiguous entries skipped, never guessed)
+- [x] Bundled `knowledge/data/tr_mod_templates.tsv`: **1,691 rows / 1,616 RePoE mod ids** (item prefix 537, suffix 389, corrupted 74, implicit 264, desecrated 169, flask 52, jewel/misc 206); 54 unresolved duplicate conflicts kept first-seen; translated variants preferred over untranslated English duplicates
+- [x] Enrichment integration: Turkish clipboard mod lines resolve to RePoE mods with per-base tiers and roll checks (`match_details.matched_via = "tr_template"`, `tr_affix`, `tr_display_template`); TR fixture ring now matches **6/6** (implicit rarity → `RingImplicitItemFoundRarityIncrease1`, life T1/8, mana T2/12, fire res T3/8, cold res T3/8, strength T5/8)
+- [x] Individual `/tr/<Gem>` page fallback in `fetch-tr-names`: 129 non-placeholder uncovered gems resolved from page titles → gems 1,240 → **1,415/1,492 (94.8%)**; 4,451 total names
+- [x] poe2db href preserved in `tr_names.tsv` (5th column) so external links keep working case (`The_Masters_Reach`)
+- [x] `get_entry` external references for poe2db-only entities absent from RePoE (18 uniques): `found=false` + `external_matches` (TR name, English name, TR base, poe2db URL); `expand_query` still translates them
+- [x] `NOTICE.md` + LICENSE clarification: code MIT; NC-derived data files separated and attributed
+- [x] 10 new tests (103 total)
+
 ## Week 3 — Evidence, packaging, distribution (next)
 
 - [ ] Evaluation harness (`exile-mentor eval`): TR/EN item fixtures, mechanics questions, PoE1-trap refusal set
@@ -49,8 +61,10 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 
 ## Known data gaps
 
-- **TR mod text**: Turkish clipboard mod lines are parsed and the base resolves via the bundled TR name map (`Altın Yüzüğü` → `Gold Ring`, `resolved_by: tr_name`), but Turkish mod lines are not mapped to English RePoE templates yet; they are flagged `locale_mod_text_untranslated`. English clipboard text (or an English annotated capture) is needed for tier matching. A natural next step would be harvesting Turkish mod/stat strings from poe2db `/tr/` mod pages and building a TR→EN template map.
-- **TR name coverage gaps**: 18 poe2db uniques whose slugs are absent from RePoE's `uniques.json` (e.g. The Master's Reach, Caged Mammoth, Vow of Noama), ~250 unused/DNT/legacy gems not listed on poe2db's gem pages, and quest/hidden items without class pages. TR names for base/unique/gem entities are harvested from poe2db `/tr/` pages; a refresh command is available (`fetch-tr-names --refresh --out ...`).
+- **TR mod text**: Turkish clipboard mod lines are resolved through the bundled TR template map (`tr_mod_templates.tsv`) with the same roll-range validation as English lines; 1,188/1,833 active class-pool mods (64.8%) are mapped. Ambiguous harvest entries (916 normal + 399 unmatched) were skipped rather than guessed; residual mismatches are jewel mods whose RePoE `1.0.0.3.3` stat ranges differ from current poe2db values, complex multi-stat families, and mods present on only one side. Unmatched lines report `no_template_match`.
+- **poe2db-only uniques (18)**: present on poe2db `/tr/` but absent from RePoE's `uniques.json` (e.g. The Master's Reach, Caged Mammoth, Vow of Noama, Horns of Bynden). `get_entry` returns `external_matches` (TR/EN name, TR base type, poe2db URL) instead of pretending they exist locally; no stats are available for them locally.
+- **Gem coverage**: 1,415/1,492 DB gems have TR names (94.8%); 129 gems absent from poe2db's gem index pages were resolved from individual `/tr/<Gem>` pages; 74 DNT/UNUSED/OLD placeholder gems and other legacy/unreleased entries remain uncovered on purpose.
+- **Licensing**: `tr_names.tsv` and `tr_mod_templates.tsv` derive from poe2db `/tr/` pages (CC BY-NC-SA 3.0; game strings © GGG) and are kept separate from MIT code/data; see `NOTICE.md`. Refresh commands regenerate both files.
 - Rune, enchant and jewel "enhancement" lines are not linked to item mod records; unique modifier lines are not linked to unique items in RePoE's `uniques.json`.
 - Multi-line mods whose text line count differs from their stat count are skipped for matching rather than guessed.
 - Some community clipboard fixtures come from a different game patch than the `1.0.0.3.3` export (base renames such as "Expert ..." prefixes, changed roll ranges); the parser still parses them and enrichment reports out-of-range matches as low confidence instead of hiding them.

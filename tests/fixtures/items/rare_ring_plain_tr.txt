@@ -13,4 +13,4 @@ Maksimum cana +130
 Maksimum manaya +150
 Ateş Direncine %34
 Soğuk Direncine %33
-Güce +17
+Kuvvete +17

@@ -286,12 +286,25 @@ def fetch_tr_names_command(
     ] = False,
 ) -> None:
     """Harvest Turkish base-item, currency, gem and unique names from poe2db /tr/ pages."""
+    from exile_mentor.data.queries import DataNotReadyError, connect
     from exile_mentor.knowledge.tr_names import harvest_tr_names, write_tr_names_tsv
 
     paths = resolve_paths(data_dir)
-    entries, summary = harvest_tr_names(
-        paths, refresh=refresh, progress=lambda msg: console.print(f"  {msg}", soft_wrap=True)
-    )
+    conn = None
+    try:
+        conn = connect(paths)
+    except DataNotReadyError:
+        conn = None
+    try:
+        entries, summary = harvest_tr_names(
+            paths,
+            refresh=refresh,
+            conn=conn,
+            progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
+        )
+    finally:
+        if conn is not None:
+            conn.close()
     target = out or (paths.root / "tr_names.tsv")
     write_tr_names_tsv(entries, target)
     console.print(f"rows       : {summary.rows}  {summary.counts}", soft_wrap=True)
@@ -300,6 +313,56 @@ def fetch_tr_names_command(
         f"failed {len(summary.pages_failed)} {list(summary.pages_failed)}",
         soft_wrap=True,
     )
+    if summary.extra_gem_pages:
+        console.print(
+            f"gem pages  : {summary.extra_gems_resolved}/{summary.extra_gem_pages} resolved individually "
+            f"(failures: {len(summary.gem_failures)} {list(summary.gem_failures)[:5]})",
+            soft_wrap=True,
+        )
+    console.print(f"written    : {target}", soft_wrap=True)
+
+
+@app.command("fetch-tr-mods")
+def fetch_tr_mods_command(
+    data_dir: DataDirOption = None,
+    out: Annotated[
+        Path | None,
+        typer.Option("--out", help="Output TSV path (default: <data-dir>/tr_mod_templates.tsv)."),
+    ] = None,
+    refresh: Annotated[
+        bool, typer.Option("--refresh", help="Re-download cached poe2db /tr/ class pages.")
+    ] = False,
+) -> None:
+    """Harvest Turkish mod/stat templates from poe2db ModsView payloads and align them to RePoE mod ids."""
+    from exile_mentor.data.queries import connect
+    from exile_mentor.knowledge.tr_mods import harvest_tr_mod_templates, write_tr_mod_templates_tsv
+
+    paths = resolve_paths(data_dir)
+    conn = connect(paths)
+    try:
+        rows, summary = harvest_tr_mod_templates(
+            paths,
+            conn,
+            refresh=refresh,
+            progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
+        )
+    finally:
+        conn.close()
+    target = out or (paths.root / "tr_mod_templates.tsv")
+    write_tr_mod_templates_tsv(rows, target)
+    console.print(
+        f"rows       : {summary.rows} across {summary.mod_ids} RePoE mod ids "
+        f"(conflicts: {summary.conflicts})",
+        soft_wrap=True,
+    )
+    console.print(
+        f"pages      : {summary.pages} total, fetched {summary.pages_fetched}, cached {summary.pages_cached}, "
+        f"failed {len(summary.pages_failed)} {list(summary.pages_failed)}",
+        soft_wrap=True,
+    )
+    for group, values in summary.entry_stats.items():
+        console.print(f"  {group:<12} {values}", soft_wrap=True)
+    console.print(f"by domain  : {summary.mapped_by_domain_gen}", soft_wrap=True)
     console.print(f"written    : {target}", soft_wrap=True)
 
 

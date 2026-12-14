@@ -64,8 +64,29 @@ def test_parse_unique_page_pairs_unique_name_and_base_type() -> None:
     )
     parsed = parse_unique_page(html)
     assert parsed["perandus_seal"] == TrNameEntry(
-        kind="unique", slug="perandus_seal", tr_name="Perandus M\u00fchr\u00fc", tr_base="Alt\u0131n Y\u00fcz\u00fc\u011f\u00fc"
+        kind="unique",
+        slug="perandus_seal",
+        tr_name="Perandus M\u00fchr\u00fc",
+        tr_base="Alt\u0131n Y\u00fcz\u00fc\u011f\u00fc",
+        href="Perandus_Seal",
     )
+    assert parse_base_page(
+        '<a class="whiteitem Ring" href="Golden_Hoop">Altin</a>'
+    )["golden_hoop"].href == "Golden_Hoop"
+    assert parse_gem_page('<a class="gemitem" href="/tr/Armour_Explosion">X</a>')[
+        "armour_explosion"
+    ].href == "Armour_Explosion"
+
+
+def test_poedb_page_slug_and_title_helper() -> None:
+    from exile_mentor.knowledge.tr_names import poedb_page_slug, title_from_html
+
+    assert poedb_page_slug("Cadigan's Masterwork") == "Cadigans_Masterwork"
+    assert poedb_page_slug("Covenant of Beidat") == "Covenant_of_Beidat"
+    assert poedb_page_slug("M\u00f3rrigan\u2019s Insight") == "M\u00f3rrigans_Insight"
+    html = "<html><head><title>\u00c7apa D\u00fc\u015f\u00fcrme - PoE2DB, Path of Exile Wiki tr</title></head></html>"
+    assert title_from_html(html) == "\u00c7apa D\u00fc\u015f\u00fcrme - PoE2DB, Path of Exile Wiki tr"
+    assert title_from_html("<html></html>") is None
 
 
 def test_bundled_tr_names_dataset_and_lookup() -> None:
@@ -128,3 +149,32 @@ def test_synthetic_kernel_integrates_tr_names(synthetic_conn) -> None:
 
     expanded = expand_query("Demir Y\u00fcz\u00fc\u011f\u00fc")
     assert any(m["source"] == "tr_name" and m["en"].lower() == "iron ring" for m in expanded["matches"])
+
+
+def test_poe2db_only_unique_returns_external_reference(synthetic_conn) -> None:
+    # "Üstadın Eli" (The Master's Reach) is a poe2db unique that is absent from RePoE's uniques.json.
+    result = get_entry(synthetic_conn, "\u00dcstad\u0131n Eli")
+    assert result["found"] is False
+    assert result["external_matches"]
+    external = result["external_matches"][0]
+    assert external["kind"] == "unique"
+    assert external["name_tr"] == "\u00dcstad\u0131n Eli"
+    assert external["name_en"] == "The Masters Reach"
+    assert external["poedb_url"] == "https://poe2db.tw/tr/The_Masters_Reach"
+    assert "not present" in external["note"].lower()
+    # expand_query also maps the Turkish name to English for wiki/search queries
+    expanded = expand_query("\u00dcstad\u0131n Eli")
+    assert any(m["source"] == "tr_name" and m["en"] == "The Masters Reach" for m in expanded["matches"])
+
+
+def test_individual_gem_pages_extend_gem_coverage() -> None:
+    names = get_tr_names()
+    # Gems resolved from their individual /tr/<Gem> pages (not listed on poe2db gem index pages)
+    assert names.name_for("gem", "Anchor Drop") == "\u00c7apa D\u00fc\u015f\u00fcrme"
+    assert names.name_for("gem", "Arctic Cyclone") == "Arktik Siklon"
+    assert names.name_for("gem", "Rapid Reposition") == "H\u0131zl\u0131 Konumlanma"
+    # DNT / UNUSED placeholders stay unresolved on purpose
+    assert names.name_for("gem", "[DNT-UNUSED] Arcane Archery") is None
+    # Unique href preserves poe2db casing for external links
+    external = [e for e in names.unique_by_slug.values() if e.slug == "the_masters_reach"]
+    assert external and external[0].href == "The_Masters_Reach"

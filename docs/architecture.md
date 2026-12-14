@@ -52,7 +52,8 @@ flowchart LR
 | Parser | `exile_mentor.parser.item_text`, `locales` | clipboard text → `ParsedItem` (plain + annotated, EN/TR labels, auto locale detection) |
 | Enrichment | `exile_mentor.parser.enrich` | base resolution (incl. glossary translation), template + roll matching, tiers, confidence, unmatched reasons |
 | Glossary | `exile_mentor.knowledge.glossary` | bundled EN↔TR terms + concept cards, Turkish-aware folding, suffix-tolerant matching, query expansion |
-| TR entity names | `exile_mentor.knowledge.tr_names` | bundled poe2db `/tr/` names (base items, currencies, gems, uniques), slug alignment, suffix-tolerant TR lookup/query matching, harvest + TSV writer |
+| TR entity names | `exile_mentor.knowledge.tr_names` | bundled poe2db `/tr/` names (base items, currencies, gems, uniques), slug alignment, suffix-tolerant TR lookup/query matching, individual gem-page fallback, harvest + TSV writer |
+| TR mod templates | `exile_mentor.knowledge.tr_mods` | poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mod ids, bundled TR template lookup used by enrichment |
 | Corpus | `exile_mentor.knowledge.corpus` | PoE2 Wiki fetch, wikitext cleaner, chunker, glossary documents, `knowledge.sqlite` + vector build |
 | Embeddings | `exile_mentor.knowledge.embedder` | model registry + download, ONNX E5 embedder (query/passage prefixes, mean pooling, L2 norm) |
 | Vector store | `exile_mentor.knowledge.vector_store` | LanceDB table wrapper (cosine search, source filter) |
@@ -149,6 +150,20 @@ Integration points:
 - profile `main_skill` accepts a Turkish gem name and resolves its gem tags;
 - lookups are suffix-tolerant in both directions on the last word (`Yüce Küre` ↔ `Yüce Küresi`, `Altın Yüzük` ↔ `Altın Yüzüğü`).
 
+## Turkish mod/stat templates
+
+`exile-mentor fetch-tr-mods` parses the `new ModsView({...})` JSON payload embedded in 63 poe2db `/tr/` class pages (the "Modifiers Calc" data) plus the `implicitMod` cards on 55 base-item class pages, then aligns every entry to a RePoE mod id:
+
+1. **Pool key** — family name (`ModFamilyList`) + generation type (`1=prefix, 2=suffix, 5=corrupted`) + required level inside the page's class pool from `mod_pools`.
+2. **Global key** — same key across the whole domain (item / flask / misc-jewels / desecrated) for shared mods and RePoE pool lag.
+3. **Fuzzy family + roll-range** — camel-case token overlap or substring family names (e.g. `CriticalStrikeMultiplier` ↔ `SpellCriticalStrikeMultiplier`, `PhysicalDamage` ↔ `LocalAddedPhysicalDamage`) validated against display-scaled stat ranges; only accepted when unique.
+4. **Unique range** — exact roll-range match unique across the whole (domain, generation type, level) scope; family name can narrow multiple range matches.
+5. **Implicits** — implicit cards are paired with `base_items.implicits` by order when counts agree (range-validated), otherwise by unique range match; granted-skill divs are ignored.
+
+Anything ambiguous or unmatched is skipped and counted (normal: 916 ambiguous / 399 unmatched of 8,959 entries; overall 1,416 unambiguous mappings). The Turkish stat HTML is rendered to a `#` template (`Span.mods-value` → `#`, `ndash` → `-`, `<br>` → line split) and normalised with the same `normalize_template` used by the parser, so `Maksimum cana +130` → `maksimum cana #` matches `IncreasedLife1/8`. When the same mod appears both untranslated (English) and translated on different pages, the translated variant wins (54 genuine conflicts kept first-seen).
+
+Bundled file `knowledge/data/tr_mod_templates.tsv` (attributed, CC BY-NC-SA 3.0): 1,691 rows for 1,616 RePoE mod ids — item prefix 537 / suffix 389 / corrupted 74 / implicit 264, desecrated 169, flask 52 (20 prefix + 19 suffix + 13 implicit), misc-jewels 206. During enrichment, `_match_tr_template` looks up the parsed line's template, restricts candidates to the base pool (or desecrated/implicit pools), validates roll ranges with the existing scoring, and marks `match_details.matched_via = "tr_template"`, `tr_affix`, `tr_display_template`.
+
 ## Explanations and comparisons
 
 - **`explain_item`**: parse (auto locale) → enrich → per line: localized category label, tier info (annotated vs computed, agreement, T#/N), roll positions (min/middle/max/fixed), RePoE match/detail, concept cards ranked by alias specificity, profile fit, evidence refs; properties with localized labels + concepts; focused per-concept evidence retrieval (one short query per primary concept, deduplicated to `evidence_k`); deterministic `summary_text`.
@@ -180,7 +195,7 @@ Names follow `verb_noun`; every description states when to use and when not to; 
 | `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms | MIT | bundled, attributed |
 | ExileMentor concepts/additions | 55 concept cards, 41 added terms/class labels | MIT | bundled |
 | `Xenova/multilingual-e5-*` ONNX | local embeddings | MIT model / Apache-2.0 export | downloaded at build time |
-| poe2db.tw /tr/ | TR entity names (4,322 rows in `tr_names.tsv`) and official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data file; robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names`, cached under `raw/poedb/` |
+| poe2db.tw /tr/ | TR entity names (4,451 rows in `tr_names.tsv`, incl. 129 individual gem pages) and TR mod/stat templates (1,691 rows / 1,616 RePoE mods in `tr_mod_templates.tsv`); official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data files (not MIT, see NOTICE.md); robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names` / `fetch-tr-mods`, cached under `raw/poedb/` |
 
 Rules:
 

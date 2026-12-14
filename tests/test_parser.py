@@ -269,7 +269,7 @@ def test_turkish_clipboard_structure_and_locale_detection() -> None:
         "Maksimum manaya +150",
         "Ateş Direncine %34",
         "Soğuk Direncine %33",
-        "Güce +17",
+        "Kuvvete +17",
     ]
     assert all(m.category == "explicit" for m in item.mods)
 

@@ -123,12 +123,15 @@ def create_server(paths: Paths | None = None) -> MCPServer:
         Use this when the user pastes an item copied from the game (Ctrl+C) or asks what the
         lines of a specific item mean. Accepts plain or annotated (advanced item description)
         clipboard layouts in English or Turkish; structural labels are normalised to canonical
-        English keys. Deterministic and offline: it resolves the base type, matches every mod
-        line to a RePoE mod record (template + value range check), attaches per-base tier,
-        family size, required level, roll ranges and a confidence label, and returns an explicit
-        reason for lines that cannot be matched (runes, enchants, unique modifiers, Turkish mod
-        text not yet mapped to English templates, or lines missing from the dataset). Not for
-        listing every mod a base can roll: use get_mod_pool for that.
+        English keys and Turkish mod lines are resolved through the bundled Turkish mod/stat
+        template map (poe2db ModsView + implicit cards, aligned to RePoE mod ids), with the same
+        roll-range validation as English lines (match_details.matched_via = "tr_template",
+        tr_affix, tr_display_template). Deterministic and offline: it resolves the base type
+        (including Turkish entity names), matches every mod line to a RePoE mod record, attaches
+        per-base tier, family size, required level, roll ranges and a confidence label, and
+        returns an explicit reason for lines that cannot be matched (runes, enchants, unique
+        modifiers, or lines missing from the dataset). Not for listing every mod a base can
+        roll: use get_mod_pool for that.
 
         Args:
             item_text: Raw clipboard text captured with Ctrl+C in Path of Exile 2.
@@ -288,11 +291,14 @@ def create_server(paths: Paths | None = None) -> MCPServer:
         """Explain a Path of Exile 2 clipboard item line by line, with evidence (TR/EN).
 
         This is the primary tool when a user pastes an item and asks what it does, whether it
-        is good, or what its lines mean. It combines the deterministic parser/enrichment (base
-        resolution, mod matches, per-base tiers, roll positions, unmatched reasons) with curated
-        bilingual concept cards, the EN<->TR glossary and hybrid-retrieved PoE2 Wiki/glossary
-        evidence passages. Every line carries match, tier, roll, concept and citation fields,
-        and a ready-to-read localized `summary_text`. Never invents mechanics, prices or DPS.
+        is good, or what its lines mean. Works for English and Turkish clipboard items: Turkish
+        base names resolve through bundled Turkish entity names and Turkish mod lines resolve
+        through bundled Turkish mod/stat templates (e.g. "Maksimum cana +130" -> IncreasedLife8
+        T1/8). It combines the deterministic parser/enrichment (base resolution, mod matches,
+        per-base tiers, roll positions, unmatched reasons) with curated bilingual concept cards,
+        the EN<->TR glossary and hybrid-retrieved PoE2 Wiki/glossary evidence passages. Every
+        line carries match, tier, roll, concept and citation fields, and a ready-to-read
+        localized `summary_text`. Never invents mechanics, prices or DPS.
 
         Args:
             item_text: Raw clipboard text (Ctrl+C) in English or Turkish; locale auto-detected.
@@ -558,11 +564,42 @@ def create_server(paths: Paths | None = None) -> MCPServer:
     @server.resource(
         "exile-mentor://knowledge/sources",
         name="Knowledge sources",
-        description="Knowledge-corpus sources, counts and licenses (poe2wiki CC BY-NC-SA 3.0; glossary MIT).",
+        description="Knowledge-corpus, Turkish name/mod data and glossary sources, counts and licenses.",
         mime_type="application/json",
     )
     def knowledge_sources_resource() -> str:
-        return json.dumps(get_knowledge_status(data_paths), ensure_ascii=False, indent=2)
+        from exile_mentor.knowledge.tr_mods import (
+            TR_MODS_ATTRIBUTION,
+            TR_MODS_LICENSE,
+            get_tr_mod_templates,
+        )
+        from exile_mentor.knowledge.tr_names import (
+            TR_NAMES_ATTRIBUTION,
+            TR_NAMES_LICENSE,
+            get_tr_names,
+        )
+
+        tr_names = get_tr_names()
+        tr_mods = get_tr_mod_templates()
+        counts: dict[str, int] = {}
+        for entry in tr_names.entries:
+            counts[entry.kind] = counts.get(entry.kind, 0) + 1
+        payload = get_knowledge_status(data_paths)
+        payload["tr_names"] = {
+            "rows": len(tr_names.entries),
+            "by_kind": counts,
+            "license": TR_NAMES_LICENSE,
+            "attribution": TR_NAMES_ATTRIBUTION,
+            "file": "exile_mentor/knowledge/data/tr_names.tsv",
+        }
+        payload["tr_mod_templates"] = {
+            "rows": len(tr_mods.templates),
+            "mod_ids": len(tr_mods.by_mod_id),
+            "license": TR_MODS_LICENSE,
+            "attribution": TR_MODS_ATTRIBUTION,
+            "file": "exile_mentor/knowledge/data/tr_mod_templates.tsv",
+        }
+        return json.dumps(payload, ensure_ascii=False, indent=2)
 
     # ------------------------------------------------------------------ prompts
 

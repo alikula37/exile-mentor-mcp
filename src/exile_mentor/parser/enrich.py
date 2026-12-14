@@ -245,11 +245,16 @@ def _candidate_public(candidate: _Candidate) -> dict[str, Any]:
 
 def _match_one(
     parsed: ItemMod,
-    index: dict[str, list[_Candidate]],
+    index: dict[str, list[_Candidate]] | None = None,
     *,
     allowed_generation_types: tuple[str, ...] | None = None,
+    candidates_override: list[_Candidate] | None = None,
+    check_affix: bool = True,
 ) -> tuple[_Candidate | None, dict[str, Any]]:
-    candidates = list(index.get(parsed.template, []))
+    if candidates_override is not None:
+        candidates = list(candidates_override)
+    else:
+        candidates = list((index or {}).get(parsed.template, []))
     if allowed_generation_types is not None:
         filtered = [c for c in candidates if c.generation_type in allowed_generation_types]
         if filtered:
@@ -261,7 +266,7 @@ def _match_one(
     scored: list[tuple[tuple[Any, ...], _Candidate, dict[str, Any]]] = []
     for cand in candidates:
         fit = _rolls_fit(cand, values)
-        affix_ok = bool(parsed.affix) and cand.name.lower() == parsed.affix.lower()
+        affix_ok = check_affix and bool(parsed.affix) and cand.name.lower() == parsed.affix.lower()
         tier_ok = (
             parsed.tier is not None and cand.tier is not None and parsed.tier == cand.tier
         )
@@ -279,7 +284,7 @@ def _match_one(
         )
         details = {
             "roll_in_range": fit,
-            "affix_agrees": affix_ok if parsed.affix else None,
+            "affix_agrees": (affix_ok if parsed.affix else None) if check_affix else None,
             "tier_agrees_with_annotation": tier_ok if parsed.tier is not None else None,
             "range_agrees_with_annotation": range_ok,
         }
@@ -290,7 +295,7 @@ def _match_one(
     fit = details["roll_in_range"]
     if fit is False:
         confidence = "low_values_out_of_range"
-    elif parsed.affix and not details["affix_agrees"]:
+    elif check_affix and parsed.affix and not details["affix_agrees"]:
         confidence = "low_affix_mismatch"
     elif ambiguous:
         confidence = "medium_ambiguous"
@@ -305,6 +310,49 @@ def _match_one(
             {"mod_id": c.mod_id, "name": c.name, "tier": c.tier, "required_level": c.required_level}
             for _, c, _ in scored[1:4]
         ]
+    return best, details
+
+
+def _match_tr_template(
+    parsed: ItemMod,
+    search_index: dict[str, list[_Candidate]],
+    *,
+    allowed_generation_types: tuple[str, ...] | None = None,
+) -> tuple[_Candidate | None, dict[str, Any]]:
+    """Resolve a Turkish clipboard mod line through the bundled TR template map."""
+    from exile_mentor.knowledge.tr_mods import get_tr_mod_templates
+
+    templates = get_tr_mod_templates()
+    refs = templates.lookup(parsed.template)
+    if not refs:
+        return None, {"unmatched_reason": "no_template_match"}
+    line_indices: dict[str, set[int]] = {}
+    for ref in refs:
+        line_indices.setdefault(ref.mod_id, set()).add(ref.line_index)
+    candidates: list[_Candidate] = []
+    for cands in search_index.values():
+        for cand in cands:
+            allowed_lines = line_indices.get(cand.mod_id)
+            if allowed_lines is None:
+                continue
+            if cand.line_count and cand.line_index is not None and cand.line_index not in allowed_lines:
+                continue
+            candidates.append(cand)
+    if not candidates:
+        return None, {"unmatched_reason": "no_template_match"}
+    best, details = _match_one(
+        parsed,
+        allowed_generation_types=allowed_generation_types,
+        candidates_override=candidates,
+        check_affix=False,
+    )
+    if best is None:
+        return None, details
+    details["matched_via"] = "tr_template"
+    ref = templates.template_for(best.mod_id, best.line_index or 0)
+    if ref is not None:
+        details["tr_affix"] = ref.tr_name or None
+        details["tr_display_template"] = ref.tr_display
     return best, details
 
 
@@ -343,12 +391,16 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
         elif category in ("implicit",):
             candidate, details = _match_one(parsed, indexes["implicit"])
             if candidate is None:
+                candidate, details = _match_tr_template(parsed, indexes["implicit"])
+            if candidate is None:
                 unmatched_reason = "no_template_match"
         elif category in ("explicit", "crafted", "fractured"):
             if "pool" not in indexes:
                 indexes["pool"] = _pool_index(conn, base_row["id"], ("prefix", "suffix"))
             if not parsed.annotated and category == "explicit":
                 imp_candidate, imp_details = _match_one(parsed, indexes["implicit"])
+                if imp_candidate is None:
+                    imp_candidate, imp_details = _match_tr_template(parsed, indexes["implicit"])
                 if imp_candidate is not None and imp_details.get("roll_in_range") is not False:
                     candidate, details = imp_candidate, imp_details
                     final_category = "implicit"
@@ -362,6 +414,10 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
                     search_index = indexes["pool"]
                 candidate, details = _match_one(parsed, search_index, allowed_generation_types=allowed)
                 if candidate is None:
+                    candidate, details = _match_tr_template(
+                        parsed, search_index, allowed_generation_types=allowed
+                    )
+                if candidate is None:
                     unmatched_reason = "no_template_match"
         elif category == "desecrated":
             if "desecrated" not in indexes:
@@ -372,12 +428,14 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
             search_index = _merge_indexes(indexes["pool"], indexes["desecrated"])
             candidate, details = _match_one(parsed, search_index, allowed_generation_types=allowed)
             if candidate is None:
+                candidate, details = _match_tr_template(
+                    parsed, search_index, allowed_generation_types=allowed
+                )
+            if candidate is None:
                 unmatched_reason = "no_template_match"
         else:
             unmatched_reason = "unsupported_category"
 
-        if candidate is None and item.locale == "tr" and unmatched_reason == "no_template_match":
-            unmatched_reason = "locale_mod_text_untranslated"
         if candidate is not None:
             matched += 1
         if parsed.tier is not None and candidate is not None and candidate.tier is not None:

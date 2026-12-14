@@ -178,3 +178,37 @@ def test_explain_item_validation(synthetic_conn, synthetic_db_paths) -> None:
         explain_item(synthetic_conn, synthetic_db_paths, ITEM_TEXT, locale="de", include_evidence=False)
     with pytest.raises(ValueError, match="evidence_k"):
         explain_item(synthetic_conn, synthetic_db_paths, ITEM_TEXT, evidence_k=0)
+
+
+def test_explain_turkish_clipboard_item_end_to_end(synthetic_conn, synthetic_db_paths) -> None:
+    text = (
+        "Eşya Sınıfı: Yüzükler\n"
+        "Nadirlik: Nadir\n"
+        "Kader Döngüsü\n"
+        "Demir Yüzüğü\n"
+        "--------\n"
+        "Gerektirdiği: Seviye 20\n"
+        "--------\n"
+        "Eşya Seviyesi: 20\n"
+        "--------\n"
+        "Maksimum cana +15\n"
+        "Kuvvete +6\n"
+    )
+    result = explain_item(
+        synthetic_conn, synthetic_db_paths, text, locale="tr", include_evidence=False
+    )
+    assert result["input_locale"] == "tr"
+    assert result["locale"] == "tr"
+    assert result["base"]["name"] == "Iron Ring"
+    assert result["base"]["resolved_by"] == "tr_name"
+    life, strength = result["lines"]
+    assert life["match"]["mod_id"] == "IncreasedLife1"
+    assert life["match_details"]["matched_via"] == "tr_template"
+    assert life["tier"]["computed"] == 1
+    assert life["tier"]["label"] == "T1/1 (bu base'deki en iyi tier)"
+    assert [c["id"] for c in life["concepts"]] == ["life"]
+    assert "Can havuzundur" in life["explanation"]
+    assert strength["match"]["mod_id"] == "Strength1"
+    assert "Eşleşen mod satırı: 2/2." in result["summary_text"]
+    # Turkish line concept matching still works on the parsed text itself
+    assert result["enrichment"]["mods_matched"] == 2
