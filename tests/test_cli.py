@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from typer.testing import CliRunner
 
 from exile_mentor import __version__
 from exile_mentor.cli import app
+
+FIXTURES = Path(__file__).parent / "fixtures" / "items"
 
 
 def test_version() -> None:
@@ -17,3 +22,57 @@ def test_info_reports_paths(tmp_path) -> None:
     assert result.exit_code == 0
     assert str(tmp_path) in result.output
     assert "database  : no" in result.output
+
+
+def test_parse_item_json_with_synthetic_kernel(synthetic_db_paths, tmp_path) -> None:
+    item_file = tmp_path / "ring.txt"
+    item_file.write_text(
+        "Item Class: Rings\nRarity: Rare\nTest Ring\nIron Ring\n--------\n"
+        "Item Level: 20\n--------\n15 to maximum Life\n",
+        encoding="utf-8",
+    )
+    result = CliRunner().invoke(
+        app,
+        ["parse-item", str(item_file), "--json", "--data-dir", str(synthetic_db_paths.root)],
+    )
+    assert result.exit_code == 0, result.output
+    doc = json.loads(result.stdout)
+    assert doc["base"]["name"] == "Iron Ring"
+    assert doc["mods"][0]["match"]["mod_id"] == "IncreasedLife1"
+    assert doc["enrichment"]["mods_matched"] == 1
+
+
+def test_parse_item_human_output_mentions_matches(synthetic_db_paths) -> None:
+    result = CliRunner().invoke(
+        app,
+        [
+            "parse-item",
+            str(FIXTURES / "rare_ring_plain_en.txt"),
+            "--data-dir",
+            str(synthetic_db_paths.root),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "Doom Loop" in result.output
+    assert "Gold Ring" in result.output or "not resolved" in result.output
+
+
+def test_parse_item_without_kernel_shows_parse_only(tmp_path) -> None:
+    result = CliRunner().invoke(
+        app,
+        ["parse-item", str(FIXTURES / "rare_ring_plain_en.txt"), "--data-dir", str(tmp_path)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "parse-only" in result.output
+    assert "+130 to maximum Life" in result.output
+
+
+def test_parse_item_json_without_kernel_marks_unavailable(tmp_path) -> None:
+    result = CliRunner().invoke(
+        app,
+        ["parse-item", str(FIXTURES / "rare_ring_plain_en.txt"), "--json", "--data-dir", str(tmp_path)],
+    )
+    assert result.exit_code == 0, result.output
+    doc = json.loads(result.stdout)
+    assert doc["base"] is None
+    assert doc["enrichment"] == {"available": False}

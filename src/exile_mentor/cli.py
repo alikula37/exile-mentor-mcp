@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import json
+import sys
+from pathlib import Path
 from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.table import Table
 
 from exile_mentor import __version__
 from exile_mentor.config import resolve_paths
@@ -88,6 +92,92 @@ def build_db(data_dir: DataDirOption = None) -> None:
     )
     for table, count in summary.counts.items():
         console.print(f"  {table:<18} {count:>8}", soft_wrap=True)
+
+
+@app.command("parse-item")
+def parse_item_command(
+    file: Annotated[str, typer.Argument(help="Clipboard text file, or '-' to read from stdin.")],
+    data_dir: DataDirOption = None,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the full structured JSON.")] = False,
+) -> None:
+    """Parse a Path of Exile 2 clipboard item and show matched data-kernel facts."""
+    from exile_mentor.data.queries import connect
+    from exile_mentor.parser import parse_item_text
+    from exile_mentor.parser.enrich import enrich_item
+
+    if file == "-":
+        text = sys.stdin.read()
+    else:
+        text = Path(file).read_text(encoding="utf-8")
+    parsed = parse_item_text(text)
+    paths = resolve_paths(data_dir)
+    doc: dict | None = None
+    if paths.db.exists():
+        conn = connect(paths)
+        try:
+            doc = enrich_item(conn, parsed)
+        finally:
+            conn.close()
+
+    if as_json:
+        payload = doc if doc is not None else {**parsed.to_dict(), "base": None, "enrichment": {"available": False}}
+        typer.echo(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+
+    if doc is None:
+        console.print("[yellow]data kernel not built[/yellow] — showing parse-only output (run build-db).", soft_wrap=True)
+        console.print(f"{parsed.rarity or '?'} {parsed.name or parsed.base_name or '?'} | ilvl {parsed.item_level}", soft_wrap=True)
+        for mod in parsed.mods:
+            console.print(f"  [{mod.category}] {mod.text}", soft_wrap=True)
+        return
+
+    base = doc["base"]
+    header = f"{doc['rarity'] or '?'} · {doc['name'] or doc['base_name'] or '?'}"
+    if doc.get("base_name") and doc.get("name") != doc.get("base_name"):
+        header += f" ({doc['base_name']})"
+    console.print(header, soft_wrap=True)
+    if base:
+        console.print(
+            f"base: {base['name']} [{base['item_class_name'] or base['item_class']}] "
+            f"drop level {base['drop_level']} (resolved by {base['resolved_by']})",
+            soft_wrap=True,
+        )
+    else:
+        console.print("base: [yellow]not resolved in local data[/yellow]", soft_wrap=True)
+    console.print(
+        f"item level: {doc['item_level']}  sockets: {doc['sockets']}  flags: {doc['flags']}",
+        soft_wrap=True,
+    )
+
+    table = Table(title="Mods", show_lines=False)
+    table.add_column("Category")
+    table.add_column("Text")
+    table.add_column("Matched mod")
+    table.add_column("Tier")
+    table.add_column("Confidence")
+    for mod in doc["mods"]:
+        match = mod["match"]
+        if match:
+            tier = f"T{mod['tier_annotated']}" if mod["tier_annotated"] is not None else ""
+            if match["tier"] is not None:
+                tier += f" (data T{match['tier']}/{match['family_size']})"
+            table.add_row(
+                mod["category"],
+                mod["text"],
+                f"{match['mod_id']} ({match['name']})" if match["name"] else match["mod_id"],
+                tier.strip(),
+                mod["match_details"]["confidence"],
+            )
+        else:
+            table.add_row(mod["category"], mod["text"], "—", "", mod["unmatched_reason"] or "unmatched")
+    console.print(table)
+    enrichment = doc["enrichment"]
+    console.print(
+        f"matched {enrichment['mods_matched']}/{enrichment['mods_total']} mod lines; "
+        f"annotated tiers agreeing with data: {enrichment['annotated_tiers_agreeing']}/"
+        f"{enrichment['annotated_tiers_checked']}",
+        soft_wrap=True,
+    )
 
 
 @app.command("mcp")
