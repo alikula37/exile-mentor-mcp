@@ -332,7 +332,7 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
         unmatched_reason: str | None = None
 
         if category in ("rune", "enchant", "unique", "enhancement"):
-            unmatched_reason = UNMATCHED_REASONS[category]
+            unmatched_reason = category
         elif base_row is None:
             unmatched_reason = "base_not_resolved"
         elif category in ("implicit",):
