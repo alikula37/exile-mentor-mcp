@@ -28,6 +28,11 @@ _EPS = 0.011
 
 UNMATCHED_REASONS = {
     "no_template_match": "No mod in the matched data pool has the same normalised stat template.",
+    "locale_mod_text_untranslated": (
+        "The clipboard text is in Turkish. Base and structure were resolved, but Turkish mod lines "
+        "are not yet mapped to the English RePoE mod templates; copy the item in English (or use an "
+        "annotated clipboard layout recognized by the parser) for mod-tier matching."
+    ),
     "base_not_resolved": "The item's base type could not be resolved, so pool-scoped mod matching was skipped.",
     "unsupported_category": "This mod category is not covered by the current matcher.",
     "rune": "Runes are socketables tracked outside RePoE item mods; no mod record is linked to this line.",
@@ -371,6 +376,8 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
         else:
             unmatched_reason = "unsupported_category"
 
+        if candidate is None and item.locale == "tr" and unmatched_reason == "no_template_match":
+            unmatched_reason = "locale_mod_text_untranslated"
         if candidate is not None:
             matched += 1
         if parsed.tier is not None and candidate is not None and candidate.tier is not None:

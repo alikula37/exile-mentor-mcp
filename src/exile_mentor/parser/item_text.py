@@ -8,10 +8,12 @@ Two clipboard layouts exist in the wild and both are supported:
   (Tier: 1) — Damage, Physical }`` line precedes its stat lines, and rolls are
   written as ``value(min-max)``.
 
+English and Turkish labels are recognized (see :mod:`exile_mentor.parser.locales`).
 The parser never guesses about game balance. It extracts structure (item
 header, properties, requirements, sockets, item level, flags, mod blocks,
-prose) and normalises every mod line into a comparable ``#`` template so the
-data layer can attach tiers and ranges.
+prose), stores canonical English keys for the structural fields, and normalises
+every mod line into a comparable ``#`` template so the data layer can attach
+tiers and ranges.
 """
 
 from __future__ import annotations
@@ -20,25 +22,44 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from exile_mentor.parser.locales import (
+    canonical_flag_word,
+    canonical_header_key,
+    canonical_item_class,
+    canonical_property_key,
+    canonical_rarity,
+    canonical_requirement_flag,
+    canonical_requirement_name,
+    canonical_trailing_tag,
+    detect_locale,
+    is_requirements_starter,
+    map_annotation_label,
+    parse_granted_skill_line,
+    parse_item_level_line,
+    parse_note_line,
+    parse_sockets_line,
+    strip_requirements_starter,
+)
 from exile_mentor.textnorm import collapse_space, normalize_template
 
 SEPARATOR_RE = re.compile(r"^-{8,}\s*$")
-_HEADER_RE = re.compile(r"^(Item Class|Rarity):\s*(.*)$")
-_KV_RE = re.compile(r"^(?P<key>[A-Z][A-Za-z0-9 /()'%.-]*?):\s*(?P<value>.*)$")
-_TRAILING_TAG_RE = re.compile(
-    r"\s+\((rune|enchant|implicit|crafted|fractured|desecrated)\)\s*$", re.IGNORECASE
-)
+_KV_RE = re.compile(r"^(?P<key>[^:{}]{1,60}?):\s*(?P<value>.*)$")
+_TRAILING_TAG_RE = re.compile(r"\s+\(([^()]+)\)\s*$")
 _ROLL_RE = re.compile(
-    r"(?<![\w.])([+-]?\d+(?:\.\d+)?)\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)"
+    r"(?<![\w.])([+-]?\d+(?:\.\d+)?)\((-?\d+(?:\.\d+)?)\s*[-–—]\s*(-?\d+(?:\.\d+)?)\)"
 )
 _PAREN_RE = re.compile(r"\(([^()]*)\)")
 _ANNOTATION_SPLIT_RE = re.compile(r"\s+[—–]\s+|\s+-\s+")
-_ANNOTATION_HEAD_RE = re.compile(
-    r'^(?P<label>[A-Za-z ]+?)(?:\s+"(?P<affix>[^"]*)")?(?:\s+\(Tier:\s*(?P<tier>\d+)\))?$'
+_TIER_RE = re.compile(r"\(\s*(?:Tier|Kadem|Basamak|Seviye)\s*:\s*(\d+)\s*\)", re.IGNORECASE)
+_QUOTED_RE = re.compile(r'"([^"]*)"')
+_REQ_A_RE = re.compile(
+    r"^(?P<name>[^\W\d_]+)\s*:?\s*(?P<value>[+-]?\d+)(?:\s*\((?P<flag>[^()]+)\))?$",
+    re.UNICODE,
 )
-_REQ_A_RE = re.compile(r"^(Level|Str|Dex|Int)\s*:?\s*([+-]?\d+)(?:\s*\((augmented|unmet)\))?$")
-_REQ_B_RE = re.compile(r"^(\d+)(?:\s*\((augmented|unmet)\))?\s*(Str|Dex|Int)$")
-
+_REQ_B_RE = re.compile(
+    r"^(?P<value>\d+)(?:\s*\((?P<flag>[^()]+)\))?\s*(?P<name>[^\W\d_]+)$",
+    re.UNICODE,
+)
 FLAG_WORDS = {"corrupted", "split", "mirrored", "unidentified", "fractured", "sanctified"}
 
 PLAIN_MOD_TAGS = ("rune", "enchant", "implicit", "crafted", "fractured", "desecrated")
@@ -164,7 +185,6 @@ STAT_PREFIXES = (
     "Supported ",
     "Socketed ",
     "Movement ",
-    "Attacks ",
     "Modifiers ",
     "Rolling ",
     "Travel ",
@@ -187,18 +207,14 @@ STAT_PREFIXES = (
     "Aftershock ",
     "Shapeshift ",
     "Shapeshifting ",
-    "Presence ",
-    "Companions ",
     "Banner ",
     "Warcry ",
     "Meta ",
     "Persistent ",
     "Channelling ",
-    "Fire ",
-    "Cold ",
-    "Lightning ",
-    "Chaos ",
 )
+
+SUPPORTED_LOCALES = ("en", "tr")
 
 
 def _num(value: str | float | int) -> int | float:
@@ -301,32 +317,6 @@ def _split_notes(line: str) -> tuple[str, list[str]]:
     return parts[0].strip(), [p.strip() for p in re.split(r"\s+[—–]\s+|\s+-\s+", parts[1]) if p.strip()]
 
 
-def _map_annotation_label(label: str) -> tuple[str, str | None]:
-    low = label.strip().lower()
-    generation_type: str | None = None
-    if "prefix" in low:
-        generation_type = "prefix"
-    elif "suffix" in low:
-        generation_type = "suffix"
-    if low.startswith("implicit"):
-        return "implicit", None
-    if low.startswith("unique"):
-        return "unique", None
-    if low.startswith("enhancement"):
-        return "enhancement", None
-    if low.startswith("crafted"):
-        return "crafted", generation_type
-    if low.startswith("fractured"):
-        return "fractured", generation_type
-    if low.startswith("desecrated"):
-        return "desecrated", generation_type
-    if low.startswith("sanctified"):
-        return "sanctified", generation_type
-    if low in ("prefix modifier", "suffix modifier"):
-        return "explicit", generation_type
-    return re.sub(r"[^a-z0-9]+", "_", low).strip("_") or "explicit", generation_type
-
-
 @dataclass
 class _Annotation:
     category: str
@@ -345,14 +335,13 @@ def _parse_annotation(line: str) -> _Annotation | None:
     parts = [p.strip() for p in _ANNOTATION_SPLIT_RE.split(inner) if p.strip()]
     if not parts:
         return None
-    head = _ANNOTATION_HEAD_RE.match(parts[0])
-    if head:
-        label = head.group("label") or ""
-        affix = head.group("affix")
-        tier = int(head.group("tier")) if head.group("tier") else None
-    else:
-        label, affix, tier = parts[0], None, None
-    category, generation_type = _map_annotation_label(label)
+    head = parts[0]
+    affix_match = _QUOTED_RE.search(head)
+    affix = affix_match.group(1) if affix_match else None
+    tier_match = _TIER_RE.search(head)
+    tier = int(tier_match.group(1)) if tier_match else None
+    label = _TIER_RE.sub("", _QUOTED_RE.sub("", head)).strip()
+    category, generation_type = map_annotation_label(label)
     tags: list[str] = []
     notes: list[str] = []
     for part in parts[1:]:
@@ -364,7 +353,8 @@ def _parse_annotation(line: str) -> _Annotation | None:
 
 
 def _looks_like_stat(line: str) -> bool:
-    if _TRAILING_TAG_RE.search(line):
+    tag_match = _TRAILING_TAG_RE.search(line)
+    if tag_match and canonical_trailing_tag(tag_match.group(1)):
         return True
     if re.search(r"\d", line):
         return True
@@ -413,8 +403,10 @@ def _parse_plain_mod_section(lines: list[str]) -> list[ItemMod]:
         body = stripped
         tag_match = _TRAILING_TAG_RE.search(stripped)
         if tag_match:
-            category = tag_match.group(1).lower()
-            body = stripped[: tag_match.start()].rstrip()
+            canonical_tag = canonical_trailing_tag(tag_match.group(1))
+            if canonical_tag:
+                category = canonical_tag
+                body = stripped[: tag_match.start()].rstrip()
         stat_part, notes = _split_notes(body)
         cleaned, rolls = _extract_rolls(stat_part)
         text = collapse_space(cleaned)
@@ -433,11 +425,11 @@ def _parse_plain_mod_section(lines: list[str]) -> list[ItemMod]:
     return mods
 
 
-def _parse_property(line: str) -> ItemProperty:
+def _parse_property(line: str, canonical_key: str | None = None) -> ItemProperty:
     match = _KV_RE.match(line.strip())
     if not match:  # pragma: no cover - callers check _KV_RE first
         return ItemProperty(key="", value=line.strip(), raw=line.strip())
-    key = match.group("key").strip()
+    key = canonical_key or canonical_property_key(match.group("key")) or match.group("key").strip()
     value = match.group("value").strip()
     flags = [f.strip().lower() for f in _PAREN_RE.findall(value) if f.strip()]
     value_wo_flags = _PAREN_RE.sub("", value).strip()
@@ -448,32 +440,38 @@ def _parse_property(line: str) -> ItemProperty:
 def _parse_requirements(lines: list[str]) -> list[Requirement]:
     chunks: list[str] = []
     for line in lines:
-        body = re.sub(r"^(Requires|Requirements):\s*", "", line.strip()).strip()
+        body = strip_requirements_starter(line) if is_requirements_starter(line) else line.strip()
         if not body:
             continue
         chunks.extend(part.strip() for part in body.split(",") if part.strip())
     result: list[Requirement] = []
     for chunk in chunks:
         match = _REQ_A_RE.match(chunk)
-        if match:
-            name, value, flag = match.group(1), int(match.group(2)), match.group(3)
+        if match and canonical_requirement_name(match.group("name")):
+            name = canonical_requirement_name(match.group("name")) or "Other"
+            value: int | None = int(match.group("value"))
+            raw_flag = match.group("flag")
         else:
-            match = _REQ_B_RE.match(chunk)
-            if match:
-                name, value, flag = match.group(3), int(match.group(1)), match.group(2)
+            match_b = _REQ_B_RE.match(chunk)
+            if match_b and canonical_requirement_name(match_b.group("name")):
+                name = canonical_requirement_name(match_b.group("name")) or "Other"
+                value = int(match_b.group("value"))
+                raw_flag = match_b.group("flag")
             else:
                 flags = [f.lower() for f in _PAREN_RE.findall(chunk)]
                 text = _PAREN_RE.sub("", chunk).strip()
+                flag_canon = [canonical_requirement_flag(f) for f in flags]
                 result.append(
                     Requirement(
                         name="Other",
                         value=None,
                         text=text,
-                        augmented="augmented" in flags,
-                        unmet="unmet" in flags,
+                        augmented="augmented" in flag_canon,
+                        unmet="unmet" in flag_canon,
                     )
                 )
                 continue
+        flag = canonical_requirement_flag(raw_flag)
         result.append(
             Requirement(
                 name=name,
@@ -490,8 +488,16 @@ def _parse_requirements(lines: list[str]) -> list[Requirement]:
 
 
 def parse_item_text(text: str, locale: str = "en") -> ParsedItem:
-    """Parse Path of Exile 2 clipboard item text into a structured item."""
+    """Parse Path of Exile 2 clipboard item text into a structured item.
+
+    ``locale`` is ``en``, ``tr`` or ``auto`` (detect from header labels).
+    """
     normalized = text.replace("\ufeff", "").replace("\r\n", "\n").replace("\r", "\n")
+    resolved_locale = detect_locale(normalized) if locale in ("auto", "") else locale.lower()
+    if resolved_locale not in SUPPORTED_LOCALES:
+        raise ValueError(
+            f"Unsupported locale {locale!r}. Expected one of: auto, {', '.join(SUPPORTED_LOCALES)}."
+        )
     raw_lines = normalized.split("\n")
 
     blocks: list[list[str]] = [[]]
@@ -502,21 +508,24 @@ def parse_item_text(text: str, locale: str = "en") -> ParsedItem:
             blocks[-1].append(line.rstrip())
 
     header_lines = [line.strip() for line in blocks[0] if line.strip()]
-    item_class: str | None = None
+    item_class_raw: str | None = None
     rarity: str | None = None
     name_lines: list[str] = []
     for line in header_lines:
-        match = _HEADER_RE.match(line)
-        if match:
-            if match.group(1) == "Item Class":
-                item_class = match.group(2).strip()
-            else:
-                rarity = match.group(2).strip()
+        header_kind = None
+        header_value = ""
+        if ":" in line:
+            raw_key, raw_value = line.split(":", 1)
+            header_kind = canonical_header_key(raw_key)
+            header_value = raw_value.strip()
+        if header_kind == "item_class":
+            item_class_raw = header_value
+        elif header_kind == "rarity":
+            rarity = canonical_rarity(header_value) or header_value.title() or None
         else:
             name_lines.append(line)
+    item_class = canonical_item_class(item_class_raw) if item_class_raw else None
 
-    if rarity:
-        rarity = rarity.title()
     if rarity in ("Rare", "Unique"):
         if len(name_lines) >= 2:
             name, base_name = name_lines[0], name_lines[1]
@@ -559,25 +568,29 @@ def parse_item_text(text: str, locale: str = "en") -> ParsedItem:
             continue
         first = lines[0]
 
-        if first.startswith("Requires:") or first == "Requirements:":
+        if is_requirements_starter(first):
             requirements.extend(_parse_requirements(lines))
             continue
-        if len(lines) == 1 and first.startswith("Item Level:"):
-            level_match = re.search(r"\d+", first)
-            if level_match:
-                item_level = int(level_match.group(0))
+        if len(lines) == 1:
+            level = parse_item_level_line(first)
+            if level is not None:
+                item_level = level
+                continue
+            socket_tokens = parse_sockets_line(first)
+            if socket_tokens is not None:
+                sockets = socket_tokens
+                continue
+            note_value = parse_note_line(first)
+            if note_value is not None:
+                note = note_value
+                continue
+        flag_words = [canonical_flag_word(line) for line in lines]
+        if all(word in FLAG_WORDS for word in flag_words):
+            flags.extend(word for word in flag_words if word is not None)
             continue
-        if len(lines) == 1 and first.startswith("Sockets:"):
-            sockets = first.split(":", 1)[1].split()
-            continue
-        if len(lines) == 1 and first.startswith("Note:"):
-            note = first.split(":", 1)[1].strip()
-            continue
-        if all(line.lower().rstrip(".") in FLAG_WORDS for line in lines):
-            flags.extend(line.lower().rstrip(".") for line in lines)
-            continue
-        if all(line.startswith("Grants Skill:") for line in lines):
-            granted_skills.extend(line.split(":", 1)[1].strip() for line in lines)
+        granted = [parse_granted_skill_line(line) for line in lines]
+        if all(skill is not None for skill in granted):
+            granted_skills.extend(skill for skill in granted if skill is not None)
             continue
         if any(line.startswith("{") and line.endswith("}") for line in lines):
             if content_kind == "equipment":
@@ -587,21 +600,20 @@ def parse_item_text(text: str, locale: str = "en") -> ParsedItem:
             continue
 
         kv_matches = [_KV_RE.match(line) for line in lines]
-        known_keys = [
-            m.group("key").strip()
-            for m in kv_matches
-            if m and m.group("key").strip() in KNOWN_PROPERTY_KEYS
+        canonical_keys = [
+            canonical_property_key(m.group("key")) if m else None for m in kv_matches
         ]
-        if known_keys:
-            for line, kv in zip(lines, kv_matches, strict=True):
-                if kv and kv.group("key").strip() in KNOWN_PROPERTY_KEYS:
-                    properties.append(_parse_property(line))
+        known = [key for key in canonical_keys if key in KNOWN_PROPERTY_KEYS]
+        if known:
+            for line, key in zip(lines, canonical_keys, strict=True):
+                if key in KNOWN_PROPERTY_KEYS:
+                    properties.append(_parse_property(line, key))
                 else:
                     properties_misc.append(line)
             continue
         if all(kv is not None for kv in kv_matches) and content_kind != "equipment":
-            for line in lines:
-                properties.append(_parse_property(line))
+            for line, key in zip(lines, canonical_keys, strict=True):
+                properties.append(_parse_property(line, key))
             continue
 
         if content_kind == "equipment":
@@ -628,6 +640,6 @@ def parse_item_text(text: str, locale: str = "en") -> ParsedItem:
         note=note,
         granted_skills=granted_skills,
         prose_sections=prose_sections,
-        locale=locale,
+        locale=resolved_locale,
         raw_text=text,
     )

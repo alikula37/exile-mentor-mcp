@@ -251,3 +251,68 @@ def test_unknown_annotation_label_is_kept_not_dropped() -> None:
 def test_garbage_input_does_not_raise(text: str) -> None:
     item = parse_item_text(text)
     assert item.raw_text == text
+
+
+def test_turkish_clipboard_structure_and_locale_detection() -> None:
+    item = parse_item_text(_load("rare_ring_plain_tr.txt"), locale="auto")
+    assert item.locale == "tr"
+    assert item.item_class == "Rings"
+    assert item.rarity == "Rare"
+    assert item.name == "Kader Döngüsü"
+    assert item.base_name == "Altın Yüzüğü"
+    assert item.content_kind == "equipment"
+    assert item.item_level == 80
+    assert [(r.name, r.value, r.text) for r in item.requirements] == [("Level", 65, "Seviye 65")]
+    assert [m.text for m in item.mods] == [
+        "Bulunan eşyalar için %12 artırılmış eşya nadirliği",
+        "Maksimum cana +130",
+        "Maksimum manaya +150",
+        "Ateş Direncine %34",
+        "Soğuk Direncine %33",
+        "Güce +17",
+    ]
+    assert all(m.category == "explicit" for m in item.mods)
+
+
+def test_turkish_annotated_and_flags() -> None:
+    text = (
+        "Eşya Sınıfı: Kemerler\n"
+        "Nadirlik: Eşsiz\n"
+        "Avcı\n"
+        "Ağır Kemer\n"
+        "--------\n"
+        "Gerektirdiği: Seviye 50\n"
+        "--------\n"
+        "Eşya Seviyesi: 82\n"
+        "--------\n"
+        "Kalite: +20% (artırılmış)\n"
+        "--------\n"
+        "{ Ön Ek Değiştiricisi \"Sağlam\" (Tier: 2) — Yaşam }\n"
+        "+40(35-45) azami Can\n"
+        "--------\n"
+        "Bozulmuş\n"
+        "--------\n"
+        "Not: ~fiyat 2 divine\n"
+    )
+    item = parse_item_text(text, locale="tr")
+    assert item.rarity == "Unique"
+    assert item.item_class == "Belts"
+    assert item.name == "Avcı"
+    assert item.base_name == "Ağır Kemer"
+    assert item.item_level == 82
+    assert item.flags == ["corrupted"]
+    assert item.note == "~fiyat 2 divine"
+    props = {p.key: p for p in item.properties}
+    assert props["Quality"].value == "+20%"
+    mod = item.mods[0]
+    assert mod.category == "explicit"
+    assert mod.generation_type == "prefix"
+    assert mod.affix == "Sağlam"
+    assert mod.tier == 2
+    assert mod.tags == ["Yaşam"]
+    assert mod.rolls[0].value == 40 and mod.rolls[0].min == 35 and mod.rolls[0].max == 45
+
+
+def test_unsupported_locale_raises() -> None:
+    with pytest.raises(ValueError, match="Unsupported locale"):
+        parse_item_text("x", locale="de")

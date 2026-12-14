@@ -1,0 +1,16 @@
+Eşya Sınıfı: Yüzükler
+Nadirlik: Nadir
+Kader Döngüsü
+Altın Yüzüğü
+--------
+Gerektirdiği: Seviye 65
+--------
+Eşya Seviyesi: 80
+--------
+Bulunan eşyalar için %12 artırılmış eşya nadirliği
+--------
+Maksimum cana +130
+Maksimum manaya +150
+Ateş Direncine %34
+Soğuk Direncine %33
+Güce +17

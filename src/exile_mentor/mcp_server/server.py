@@ -89,21 +89,22 @@ def create_server(paths: Paths | None = None) -> MCPServer:
     )
 
     @server.tool(annotations=_READ_ONLY)
-    def parse_item(item_text: str, locale: str = "en") -> dict[str, Any]:
+    def parse_item(item_text: str, locale: str = "auto") -> dict[str, Any]:
         """Parse Path of Exile 2 clipboard item text and attach data-kernel facts.
 
         Use this when the user pastes an item copied from the game (Ctrl+C) or asks what the
         lines of a specific item mean. Accepts plain or annotated (advanced item description)
-        clipboard layouts in English. Deterministic and offline: it resolves the base type,
-        matches every mod line to a RePoE mod record (template + value range check), attaches
-        per-base tier, family size, required level, roll ranges and a confidence label, and
-        returns an explicit reason for lines that cannot be matched (runes, enchants, unique
-        modifiers, or lines missing from the dataset). Not for listing every mod a base can
-        roll: use get_mod_pool for that.
+        clipboard layouts in English or Turkish; structural labels are normalised to canonical
+        English keys. Deterministic and offline: it resolves the base type, matches every mod
+        line to a RePoE mod record (template + value range check), attaches per-base tier,
+        family size, required level, roll ranges and a confidence label, and returns an explicit
+        reason for lines that cannot be matched (runes, enchants, unique modifiers, Turkish mod
+        text not yet mapped to English templates, or lines missing from the dataset). Not for
+        listing every mod a base can roll: use get_mod_pool for that.
 
         Args:
             item_text: Raw clipboard text captured with Ctrl+C in Path of Exile 2.
-            locale: Clipboard language hint; only "en" is parsed today.
+            locale: "auto" (default, detects from header labels), "en" or "tr".
 
         Returns:
             Structured item: item_class, rarity, name, base_name, content_kind (equipment, gem
@@ -112,11 +113,14 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             template, rolls, match, match_details, unmatched_reason), base (resolved base item
             or null) and enrichment (counts summary). Source refs point at RePoE records.
         """
-        if locale.lower() not in ("en", "en-us", "en-gb"):
+        normalized_locale = locale.strip().lower()
+        if normalized_locale in ("en-us", "en-gb"):
+            normalized_locale = "en"
+        if normalized_locale not in ("auto", "en", "tr"):
             raise ToolError(
-                f"Unsupported locale {locale!r}: only English ('en') clipboard items are parsed today."
+                f"Unsupported locale {locale!r}: expected 'auto', 'en' or 'tr'."
             )
-        parsed = parse_item_text(item_text, locale="en")
+        parsed = parse_item_text(item_text, locale=normalized_locale)
         try:
             conn = connect(data_paths)
         except DataNotReadyError as exc:

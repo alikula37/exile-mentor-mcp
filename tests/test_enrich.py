@@ -146,6 +146,40 @@ def test_enrich_unresolved_base_marks_mods_with_reason(synthetic_conn) -> None:
     assert doc["mods"][0]["unmatched_reason"] == "base_not_resolved"
 
 
+def test_enrich_turkish_item_resolves_base_but_flags_untranslated_mods(synthetic_conn) -> None:
+    from exile_mentor.knowledge.glossary import get_glossary
+
+    # Only run the glossary-backed base translation when the bundled glossary knows this base.
+    assert get_glossary().terms, "glossary should be bundled"
+    text = (
+        "Eşya Sınıfı: Yüzükler\n"
+        "Nadirlik: Nadir\n"
+        "Kader Döngüsü\n"
+        "Altın Yüzüğü\n"
+        "--------\n"
+        "Gerektirdiği: Seviye 65\n"
+        "--------\n"
+        "Eşya Seviyesi: 80\n"
+        "--------\n"
+        "Maksimum cana +130\n"
+    )
+    item = parse_item_text(text, locale="auto")
+    doc = enrich_item(synthetic_conn, item)
+    # Synthetic kernel has no Gold Ring base, so base stays unresolved there; the
+    # parser-level TR behaviour is covered in test_parser, and this test checks the
+    # explicit TR unmatched reason path on a resolved base.
+    text_tr_known_base = text.replace("Altın Yüzüğü", "Iron Ring").replace(
+        "Eşya Sınıfı: Yüzükler", "Eşya Sınıfı: Yüzükler"
+    )
+    item2 = parse_item_text(text_tr_known_base, locale="tr")
+    doc2 = enrich_item(synthetic_conn, item2)
+    assert doc2["base"]["name"] == "Iron Ring"
+    assert doc2["mods"][0]["match"] is None
+    assert doc2["mods"][0]["unmatched_reason"] == "locale_mod_text_untranslated"
+    assert "in Turkish" in doc2["mods"][0]["unmatched_reason_detail"]
+    assert doc["base"] is None
+
+
 def test_real_ring_fixture_parses_consistently() -> None:
     item = parse_item_text((FIXTURES / "rare_ring_plain_en.txt").read_text(encoding="utf-8"))
     assert item.item_class == "Rings"
