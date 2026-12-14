@@ -174,12 +174,26 @@ def build_profile_context(
     skill_tags: list[str] = []
     main_skill = (profile.get("main_skill") or "").strip()
     if main_skill:
-        row = conn.execute(
-            "SELECT tags FROM gems WHERE name = ? COLLATE NOCASE ORDER BY id LIMIT 1", (main_skill,)
-        ).fetchone()
-        if row is not None:
+        from exile_mentor.knowledge.tr_names import lookup_tr_entity, slugify
+
+        rows: list[Any] = []
+        # Accept Turkish gem names too ("Zırh Patlaması" -> Armour Explosion).
+        for tr_entry in lookup_tr_entity(main_skill):
+            if tr_entry.kind != "gem":
+                continue
+            for gem_row in conn.execute("SELECT name, tags FROM gems ORDER BY id").fetchall():
+                if slugify(gem_row["name"]) == tr_entry.slug:
+                    rows.append(gem_row)
+            if rows:
+                break
+        if not rows:
+            rows = conn.execute(
+                "SELECT name, tags FROM gems WHERE name = ? COLLATE NOCASE ORDER BY id LIMIT 1",
+                (main_skill,),
+            ).fetchall()
+        if rows:
             try:
-                skill_tags = [str(t) for t in json.loads(row["tags"] or "[]")]
+                skill_tags = [str(t) for t in json.loads(rows[0]["tags"] or "[]")]
             except json.JSONDecodeError:
                 skill_tags = []
     effective_tags = sorted(tags | set(skill_tags))

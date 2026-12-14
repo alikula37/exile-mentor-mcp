@@ -52,6 +52,7 @@ flowchart LR
 | Parser | `exile_mentor.parser.item_text`, `locales` | clipboard text → `ParsedItem` (plain + annotated, EN/TR labels, auto locale detection) |
 | Enrichment | `exile_mentor.parser.enrich` | base resolution (incl. glossary translation), template + roll matching, tiers, confidence, unmatched reasons |
 | Glossary | `exile_mentor.knowledge.glossary` | bundled EN↔TR terms + concept cards, Turkish-aware folding, suffix-tolerant matching, query expansion |
+| TR entity names | `exile_mentor.knowledge.tr_names` | bundled poe2db `/tr/` names (base items, currencies, gems, uniques), slug alignment, suffix-tolerant TR lookup/query matching, harvest + TSV writer |
 | Corpus | `exile_mentor.knowledge.corpus` | PoE2 Wiki fetch, wikitext cleaner, chunker, glossary documents, `knowledge.sqlite` + vector build |
 | Embeddings | `exile_mentor.knowledge.embedder` | model registry + download, ONNX E5 embedder (query/passage prefixes, mean pooling, L2 norm) |
 | Vector store | `exile_mentor.knowledge.vector_store` | LanceDB table wrapper (cosine search, source filter) |
@@ -127,6 +128,27 @@ Built by `exile-mentor build-knowledge`:
 
 Model registry: `multilingual-e5-small` (default, 384d, 118 MB), `-base` (768d, 278 MB), `-large` (1024d, 562 MB) from `Xenova/*` ONNX exports; override with `EXILE_MENTOR_EMBEDDING_MODEL`. The embedder uses `onnxruntime` + `tokenizers` directly (no `fastembed`, which failed under Windows Application Control due to its `mmh3` dependency).
 
+## Turkish entity names
+
+`exile-mentor fetch-tr-names` downloads 61 public poe2db `/tr/` pages (class pages with `whiteitem` and `item_currency` anchors, gem pages with `gemitem`/`gem_red|blue|green` anchors, and `Unique_item` with `uniqueName`/`uniqueTypeLine` spans), caches the HTML under `raw/poedb/`, and writes `knowledge/data/tr_names.tsv`:
+
+| kind | rows | examples |
+| --- | --- | --- |
+| `base_item` | 2,339 | `Gold Ring` → `Altın Yüzüğü`, `Iron Ring` → `Demir Yüzüğü` |
+| `currency` | 271 | `Exalted Orb` → `Yüce Küresi`, `Chaos Orb` → `Kaos Küresi` |
+| `gem` | 1,202 | `Armour Explosion` → `Zırh Patlaması`, `Herald of Ice` → `Buz Elçisi` |
+| `unique` | 510 (+ TR base type) | `Perandus Seal` → `Perandus Mührü`, `Headhunter` → `Kelle Avcısı` |
+
+Alignment: the poe2db href slug (last path segment) and the RePoE English name are both normalised with `slugify()` (lower-case ASCII alnum runs joined by `_`, apostrophes dropped) and compared. This avoids reconstructing English names from slugs (lossy for apostrophes) when matching real records.
+
+Integration points:
+- `entity_fts.alt_names` includes the TR name for base items, gems and uniques at `build-db` time, so Turkish queries hit FTS directly;
+- `resolve_base` matches TR names by slug (`resolved_by: "tr_name"`) for base/currency/gem names;
+- `get_entry` accepts Turkish names (base, currency, unique, gem) and returns `matched_tr_name`;
+- `expand_query` adds TR-name matches with `source: "tr_name"` so English wiki/BM25 search also benefits;
+- profile `main_skill` accepts a Turkish gem name and resolves its gem tags;
+- lookups are suffix-tolerant in both directions on the last word (`Yüce Küre` ↔ `Yüce Küresi`, `Altın Yüzük` ↔ `Altın Yüzüğü`).
+
 ## Explanations and comparisons
 
 - **`explain_item`**: parse (auto locale) → enrich → per line: localized category label, tier info (annotated vs computed, agreement, T#/N), roll positions (min/middle/max/fixed), RePoE match/detail, concept cards ranked by alias specificity, profile fit, evidence refs; properties with localized labels + concepts; focused per-concept evidence retrieval (one short query per primary concept, deduplicated to `evidence_k`); deterministic `summary_text`.
@@ -158,7 +180,7 @@ Names follow `verb_noun`; every description states when to use and when not to; 
 | `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms | MIT | bundled, attributed |
 | ExileMentor concepts/additions | 55 concept cards, 41 added terms/class labels | MIT | bundled |
 | `Xenova/multilingual-e5-*` ONNX | local embeddings | MIT model / Apache-2.0 export | downloaded at build time |
-| poe2db.tw | official TR strings observed for locale labels; reference URLs | no public API | link/etiquette only (no scraping) |
+| poe2db.tw /tr/ | TR entity names (4,322 rows in `tr_names.tsv`) and official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data file; robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names`, cached under `raw/poedb/` |
 
 Rules:
 

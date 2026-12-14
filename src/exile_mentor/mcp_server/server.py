@@ -62,10 +62,12 @@ line-by-line explanation with tiers, roll positions, concept cards and cited evi
 `parse_item` when the caller needs only the structured parse/enrichment payload.
 2. "What can roll on X?" / "what is T1 life on rings?": `get_mod_pool` with optional \
 item_level, generation_type, contains and max_tier filters.
-3. One entity (base item, unique, gem, keyword, item class, mod): `get_entry`. Pass `kind` to \
-disambiguate.
-4. Free-form Turkish or English search over names: `search_game_data` expands Turkish terms to \
-English via the bundled glossary and returns a `lookup` hint for `get_entry`.
+3. One entity (base item, unique, gem, keyword, item class, mod): `get_entry` accepts ids, \
+English names and bundled Turkish names (e.g. "Altın Yüzüğü", "Zırh Patlaması", "Kelle Avcısı"). \
+Pass `kind` to disambiguate.
+4. Free-form Turkish or English search over names: `search_game_data` matches bundled Turkish \
+entity names directly (4,322 names for base items, currencies, gems, uniques) and expands other \
+Turkish terms to English via the glossary; returns a `lookup` hint for `get_entry`.
 5. Mechanics questions / "why is this stat good?": `search_knowledge` returns evidence passages \
 with citations and licenses; quote or summarise them and keep the citations.
 6. Two items: `compare_items` pairs mod groups, reports value/tier deltas and computes weapon \
@@ -173,21 +175,24 @@ def create_server(paths: Paths | None = None) -> MCPServer:
         """Look up one Path of Exile 2 game-data record by id or name.
 
         Use this for "what is X?" questions about a single entity: a base item (e.g. "Gold
-        Ring"), a unique item identity ("Headhunter"), a skill or support gem ("Herald of
-        Ice", kind="gem"), a keyword ("Life"), an item class ("Rings") or a mod ("IncreasedLife8",
-        kind="mod"). With kind="auto" the lookup tries exact ids first, then exact names in the
-        order base item, unique, gem, keyword, item class, mod; the first exact match wins and
-        any other exact matches are listed in other_matches. When nothing matches exactly, near
-        matches are returned in candidates together with found=false.
+        Ring" or "Altın Yüzüğü"), a unique item identity ("Headhunter" or "Kelle Avcısı"), a
+        skill or support gem ("Herald of Ice" or "Buz Elçisi", kind="gem"), a keyword ("Life"),
+        an item class ("Rings") or a mod ("IncreasedLife8", kind="mod"). With kind="auto" the
+        lookup tries exact ids first, then exact English names, then bundled Turkish entity
+        names (poe2db /tr/ names, suffix-tolerant: "Yüce Küre" finds "Yüce Küresi" -> Exalted
+        Orb). The first exact match wins and other exact matches are listed in other_matches.
+        When nothing matches, near matches are returned in candidates together with found=false.
 
         Args:
-            query: Record id (e.g. "Metadata/Items/Rings/FourRing10") or display name.
+            query: Record id (e.g. "Metadata/Items/Rings/FourRing10"), English display name or
+                bundled Turkish name.
             kind: One of auto, base_item, unique, gem, keyword, item_class, mod.
 
         Returns:
             found, kind, entry (kind-specific fields; base items include resolved implicits and
-            mod-pool counts, gems include resolved recommended supports), and source (dataset,
-            ref, data_version, poe2db reference_url). Not found: found=false plus candidates.
+            mod-pool counts, gems include resolved recommended supports), source (dataset, ref,
+            data_version, poe2db reference_url) and, for Turkish lookups, matched_tr_name.
+            Not found: found=false plus candidates.
         """
         conn = _require_conn(data_paths)
         try:
@@ -368,10 +373,11 @@ def create_server(paths: Paths | None = None) -> MCPServer:
         """Search structured Path of Exile 2 game data with Turkish-aware query expansion.
 
         Searches base items, unique identities, gems, keywords, item classes and mods in one
-        FTS5 index. Turkish queries are expanded to English with the bundled glossary (e.g.
-        "yüzükte can" -> Life + Ring), so English-only game data is reachable from Turkish.
-        Results carry a `lookup` hint for the get_entry tool. Use search_knowledge for
-        mechanics prose instead.
+        FTS5 index. Bundled Turkish entity names are indexed alongside English names (e.g.
+        "Demir Yüzüğü" finds Iron Ring, "Zırh Patlaması" finds Armour Explosion) and other
+        Turkish words are expanded to English with the bundled glossary (e.g. "yüzükte can" ->
+        Life + Ring), so English-only game data is reachable from Turkish. Results carry a
+        `lookup` hint for the get_entry tool. Use search_knowledge for mechanics prose instead.
 
         Args:
             query: Free-form English or Turkish search text.
@@ -466,7 +472,8 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             class_name: Character class, e.g. Sorceress.
             ascendancy: Ascendancy, e.g. Stormweaver.
             level: Character level 1-100.
-            main_skill: Main skill gem name (its gem tags are used for profile notes).
+            main_skill: Main skill gem name in English or Turkish (e.g. "Arc" or a bundled TR
+                gem name such as "Zırh Patlaması"); its gem tags are used for profile notes.
             priorities: Priority concepts in EN or TR (e.g. ["life", "ateş direnci"]).
             tags: Extra preference tags (e.g. ["spell", "lightning"]).
             notes: Free-form note (max 500 chars).

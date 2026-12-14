@@ -8,12 +8,13 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**Week 2 complete** — 9 MCP tools, bilingual EN↔TR glossary + concept cards, PoE2 Wiki knowledge corpus, hybrid retrieval (BM25 + multilingual-E5 ONNX embeddings + LanceDB + RRF), build profiles, resources and prompts. 86 tests, all core features run offline without any API key.
+**Week 2 complete (+ Turkish entity names layer)** — 9 MCP tools, bilingual EN↔TR glossary + concept cards, **4,322 Turkish names for base items, currencies, gems and uniques**, PoE2 Wiki knowledge corpus, hybrid retrieval (BM25 + multilingual-E5 ONNX embeddings + LanceDB + RRF), build profiles, resources and prompts. 93 tests, all core features run offline without any API key.
 
 | Week | Scope | Status |
 | --- | --- | --- |
 | 1 | RePoE 1.0 ingest → SQLite, item parser, DB-backed enrichment, `parse_item`, `get_entry`, `get_mod_pool`, `get_data_status` | done |
 | 2 | Bilingual glossary/concepts, TR clipboard labels, PoE2 Wiki corpus, hybrid retrieval, `search_game_data`, `search_knowledge`, `explain_item`, `compare_items`, `manage_build_profile`, MCP resources + prompts | done |
+| 2.5 | Turkish entity names (`fetch-tr-names`): base items, currencies, gems, uniques harvested from poe2db `/tr/` pages, bundled and wired into search, lookup, base resolution and profiles | done |
 | 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, web "Item Lab", Glama listing, PyPI release | next |
 
 See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architecture.md).
@@ -25,9 +26,9 @@ See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architect
 | `explain_item` | **Primary tool.** Bilingual line-by-line explanation of a pasted item: category labels (Ön Ek / Son Ek / Örtük …), per-base tier with in-text tier agreement, roll positions, concept cards, profile fits, unmatched reasons, and cited evidence passages. Returns structured JSON plus a ready-to-read `summary_text`. |
 | `compare_items` | Deterministic two-item comparison: shared mod lines paired by mod group + template with value/tier deltas, lines only in A or B, property diffs, and weapon physical DPS computed only from explicit properties (not a PoB simulation). |
 | `parse_item` | Raw `Ctrl+C` item text (plain or annotated, English or Turkish labels) → structured item, resolved base, mod matches with tier/family size, roll ranges, confidence, and explicit `unmatched_reason`. |
-| `search_game_data` | One FTS5 search over base items, uniques, gems, keywords, item classes and mods. Turkish queries are expanded to English with the bundled glossary (`"yüzükte can"` → Life + Ring). |
+| `search_game_data` | One FTS5 search over base items, uniques, gems, keywords, item classes and mods. Turkish queries match directly against bundled Turkish names (`"Demir Yüzüğü"` → Iron Ring, `"Zırh Patlaması"` → Armour Explosion) and are expanded to English via the glossary + name map (`"yüzükte can"` → Life + Ring). |
 | `search_knowledge` | Hybrid BM25 + dense retrieval (Reciprocal Rank Fusion) over PoE2 Wiki mechanics/patch notes and glossary documents. Returns cited evidence passages with licenses; degrades explicitly to `lexical_only` when dense retrieval is unavailable. |
-| `get_entry` | Look up one record by id or name (base item, unique, gem, keyword, item class, mod). Returns `other_matches` / `candidates` instead of guessing. |
+| `get_entry` | Look up one record by id, English name or Turkish name (base item, unique, gem, keyword, item class, mod). Turkish lookup is suffix-tolerant (`"Yüce Küre"` → `Yüce Küresi` → Exalted Orb, `"Zırh Patlaması"` → Armour Explosion) and reports `matched_tr_name`. Returns `other_matches` / `candidates` instead of guessing. |
 | `get_mod_pool` | Mods that can spawn on a base item, grouped by generation type, with per-base tiers, required level, roll ranges and stats. Filters: `item_level`, `generation_type`, `contains`, `max_tier`. |
 | `manage_build_profile` | Local build profiles (class, ascendancy, level, main skill, priorities, tags). Priorities accept Turkish or English (`"Can"` → `life`, `"ateş direnci"` → `fire_resistance`); profiles feed profile-aware notes in `explain_item` / `compare_items`. |
 | `get_data_status` | Dataset version, fetch/build timestamps, row counts, knowledge-corpus status and interpretation notes. |
@@ -70,8 +71,14 @@ Local data (raw downloads, SQLite databases, vectors, embedding model, profiles)
 
 ```powershell
 exile-mentor fetch-data        # RePoE JSON files + manifest (version, SHA-256, timestamps)
-exile-mentor build-db          # SQLite game-data kernel (~16 s, ~182 MB)
+exile-mentor build-db          # SQLite game-data kernel (~16 s, ~182 MB; indexes bundled TR names too)
 exile-mentor build-knowledge   # PoE2 Wiki pages + glossary -> chunks, FTS5, embeddings, LanceDB
+```
+
+The Turkish entity-name dataset ships bundled (`knowledge/data/tr_names.tsv`, 4,322 rows). To refresh it from poe2db's Turkish pages (cached under `raw/poedb/`):
+
+```powershell
+exile-mentor fetch-tr-names --refresh --out src/exile_mentor/knowledge/data/tr_names.tsv
 ```
 
 `build-knowledge` fetches ~68 curated PoE2 Wiki pages (mechanics + `Version 1.0.0` patch notes), adds 56 bilingual glossary/concept documents, chunks them (~1000 chunks), and builds the vector index. The default embedding model is `multilingual-e5-small` (quantized ONNX, 118 MB, 384 dims) downloaded once from Hugging Face into the data directory; set `EXILE_MENTOR_EMBEDDING_MODEL=multilingual-e5-base` or `-large` for higher quality (278 MB / 562 MB).
@@ -127,10 +134,11 @@ src/exile_mentor/
     embedder.py          ONNX E5 embedder with model download + manifest
     vector_store.py      LanceDB wrapper
     retrieval.py         BM25 + dense + RRF hybrid retrieval with explicit degradation
-    data/                tr_en_glossary.tsv, concepts.yaml (bundled, attributed)
+    tr_names.py          poe2db /tr/ harvest, slug alignment, TR name lookup + query matching
+    data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv (bundled, attributed)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 9 tools, 3 resources, 3 prompts
-tests/                   86 tests + real clipboard fixtures (EN annotated/plain, TR)
+tests/                   93 tests + real clipboard fixtures (EN annotated/plain, TR)
 docs/                    architecture, roadmap
 ```
 
@@ -140,6 +148,7 @@ docs/                    architecture, roadmap
 | --- | --- | --- |
 | [RePoE fork for PoE 2](https://github.com/repoe-fork/poe2) | base items, mods, spawn pools, gems, uniques, keywords (`1.0.0.3.3`) | datamined GGG game data, attributed |
 | [PoE2 Wiki](https://www.poe2wiki.net/) | mechanics pages + `Version 1.0.0` patch notes | CC BY-NC-SA 3.0, attributed, separate tier, non-commercial |
+| [poe2db.tw](https://poe2db.tw/tr/) `/tr/` pages | Turkish names for base items (2,339), currencies (271), gems (1,202) and uniques (510, with Turkish base types) — 4,322 rows | CC BY-NC-SA 3.0, attributed, separate data file; game strings © GGG |
 | [poe2-turkce-yama](https://github.com/EsintisiYeter/poe2-turkce-yama) `sozluk.tsv` | base EN→TR terminology (351 base terms) | MIT |
 | ExileMentor concept cards & additions | 55 bilingual concept cards + 41 added terms/class labels (392 terms total) | MIT |
 | [Xenova/multilingual-e5-*](https://huggingface.co/Xenova/multilingual-e5-small) | local ONNX embeddings downloaded at build time | MIT (model) / Apache-2.0 (ONNX export) |
@@ -148,7 +157,9 @@ Game data and item names remain the intellectual property of Grinding Gear Games
 
 ### Known limits (honest)
 
-- **Turkish clipboard mod text** parses structurally and its base resolves through glossary aliases (`Altın Yüzüğü` → `Gold Ring`), but Turkish mod lines are not yet mapped to English RePoE templates, so mod-tier matching needs the English clipboard text. Unmatched lines say so explicitly (`locale_mod_text_untranslated`).
+- **Turkish names coverage** (bundled `tr_names.tsv`, 4,322 rows mapped to RePoE entities by href slug): base items 3,950/5,500 named base rows, gems 1,240/1,492, uniques 498/517. Gaps are mostly unused/DNT/legacy gems, quest/hidden items, and 18 poe2db uniques whose names/slugs do not exist in RePoE's `uniques.json` (e.g. "Üstadın Eli" / The Master's Reach, "Caged Mammoth").
+- **Turkish clipboard mod text** parses structurally and its base resolves through the full TR name map (`Altın Yüzüğü` → `Gold Ring`), but Turkish mod lines are not yet mapped to English RePoE templates, so mod-tier matching needs the English clipboard text. Unmatched lines say so explicitly (`locale_mod_text_untranslated`).
+- poe2db `/tr/` pages are read-only public wiki pages (robots.txt allows them; `/marked` and history paths are disallowed and never requested); HTML is cached under `raw/poedb/` and only derived names are bundled, with attribution and CC BY-NC-SA 3.0 terms.
 - Rune, enchant, unique-modifier and jewel-enhancement lines are not linked to item mod records in RePoE; they are parsed and flagged with a reason.
 - Profile notes are keyword/concept matches, not DPS/EHP simulation. Use Path of Building for full calculations.
 - Default embedding model is the small quantized E5 (fast, 118 MB); switch via `EXILE_MENTOR_EMBEDDING_MODEL` for higher retrieval quality.

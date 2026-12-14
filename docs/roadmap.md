@@ -29,6 +29,15 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [x] MCP resources (`data/status`, `glossary/tr-en`, `knowledge/sources`) and prompts (`item-coach`, `compare-two-items`, `mechanic-tutor`)
 - [x] `build-knowledge` and `explain-item` CLI commands, docs update (86 tests)
 
+## Week 2.5 — Turkish entity names (done)
+
+- [x] `fetch-tr-names` CLI: harvest poe2db `/tr/` class + unique pages (cached under `raw/poedb/`, 61 pages) → 4,322 rows: 2,339 base items, 271 currencies, 1,202 gems, 510 uniques (with Turkish base types)
+- [x] Bundled `knowledge/data/tr_names.tsv` (attributed, CC BY-NC-SA 3.0 poe2db wiki pages; official TR localization strings)
+- [x] Slug alignment against RePoE English names (`slugify`), coverage: base items 3,950/5,500 named base rows, gems 1,240/1,492, uniques 498/517
+- [x] Integration: TR names in the entity FTS index (`alt_names`), `get_entry` Turkish lookup with `matched_tr_name`, `resolve_base` (`Demir Yüzüğü` → Iron Ring, `resolved_by: tr_name`), `expand_query` (`tr_name` matches), profile `main_skill` accepts Turkish gem names
+- [x] Suffix-tolerant lookup and query matching (`Yüce Küre` → `Yüce Küresi` → Exalted Orb; `Altın Yüzük` → `Altın Yüzüğü` → Gold Ring)
+- [x] 7 new tests (93 total)
+
 ## Week 3 — Evidence, packaging, distribution (next)
 
 - [ ] Evaluation harness (`exile-mentor eval`): TR/EN item fixtures, mechanics questions, PoE1-trap refusal set
@@ -40,8 +49,8 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 
 ## Known data gaps
 
-- **TR mod text**: Turkish clipboard mod lines are parsed and the base resolves via glossary aliases, but Turkish mod lines are not mapped to English RePoE templates yet; they are flagged `locale_mod_text_untranslated`. English clipboard text (or an English annotated capture) is needed for tier matching.
-- **TR base/unique/gem names**: only common base/class aliases are bundled (e.g. `Altın Yüzüğü` → `Gold Ring`, class labels); there is no official bulk TR name export in the current sources.
+- **TR mod text**: Turkish clipboard mod lines are parsed and the base resolves via the bundled TR name map (`Altın Yüzüğü` → `Gold Ring`, `resolved_by: tr_name`), but Turkish mod lines are not mapped to English RePoE templates yet; they are flagged `locale_mod_text_untranslated`. English clipboard text (or an English annotated capture) is needed for tier matching. A natural next step would be harvesting Turkish mod/stat strings from poe2db `/tr/` mod pages and building a TR→EN template map.
+- **TR name coverage gaps**: 18 poe2db uniques whose slugs are absent from RePoE's `uniques.json` (e.g. The Master's Reach, Caged Mammoth, Vow of Noama), ~250 unused/DNT/legacy gems not listed on poe2db's gem pages, and quest/hidden items without class pages. TR names for base/unique/gem entities are harvested from poe2db `/tr/` pages; a refresh command is available (`fetch-tr-names --refresh --out ...`).
 - Rune, enchant and jewel "enhancement" lines are not linked to item mod records; unique modifier lines are not linked to unique items in RePoE's `uniques.json`.
 - Multi-line mods whose text line count differs from their stat count are skipped for matching rather than guessed.
 - Some community clipboard fixtures come from a different game patch than the `1.0.0.3.3` export (base renames such as "Expert ..." prefixes, changed roll ranges); the parser still parses them and enrichment reports out-of-range matches as low confidence instead of hiding them.

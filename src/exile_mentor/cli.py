@@ -274,6 +274,35 @@ def explain_item_command(
             )
 
 
+@app.command("fetch-tr-names")
+def fetch_tr_names_command(
+    data_dir: DataDirOption = None,
+    out: Annotated[
+        Path | None,
+        typer.Option("--out", help="Output TSV path (default: <data-dir>/tr_names.tsv)."),
+    ] = None,
+    refresh: Annotated[
+        bool, typer.Option("--refresh", help="Re-download cached poe2db /tr/ pages.")
+    ] = False,
+) -> None:
+    """Harvest Turkish base-item, currency, gem and unique names from poe2db /tr/ pages."""
+    from exile_mentor.knowledge.tr_names import harvest_tr_names, write_tr_names_tsv
+
+    paths = resolve_paths(data_dir)
+    entries, summary = harvest_tr_names(
+        paths, refresh=refresh, progress=lambda msg: console.print(f"  {msg}", soft_wrap=True)
+    )
+    target = out or (paths.root / "tr_names.tsv")
+    write_tr_names_tsv(entries, target)
+    console.print(f"rows       : {summary.rows}  {summary.counts}", soft_wrap=True)
+    console.print(
+        f"pages      : fetched {summary.pages_fetched}, cached {summary.pages_cached}, "
+        f"failed {len(summary.pages_failed)} {list(summary.pages_failed)}",
+        soft_wrap=True,
+    )
+    console.print(f"written    : {target}", soft_wrap=True)
+
+
 @app.command("mcp")
 def mcp_command(
     data_dir: DataDirOption = None,

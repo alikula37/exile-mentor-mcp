@@ -262,6 +262,11 @@ def expand_query(query: str) -> dict[str, Any]:
         add(term.en, "glossary", term.tr)
     for concept in find_concepts(query):
         add(concept.en, "concept", concept.tr)
+    # Turkish entity names (base items, uniques, gems) matched against poe2db names.
+    from exile_mentor.knowledge.tr_names import match_tr_names_in_query
+
+    for entry, english_name in match_tr_names_in_query(query):
+        add(english_name, "tr_name", entry.tr_name)
     return {"original": query, "english_terms": english, "matches": matches}
 
 
