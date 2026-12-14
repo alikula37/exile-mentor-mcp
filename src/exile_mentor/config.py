@@ -33,6 +33,30 @@ class Paths:
     def db(self) -> Path:
         return self.root / "exile_mentor.sqlite"
 
+    @property
+    def raw_wiki(self) -> Path:
+        return self.root / "raw" / "wiki"
+
+    @property
+    def wiki_manifest(self) -> Path:
+        return self.root / "raw" / "wiki_manifest.json"
+
+    @property
+    def kb_db(self) -> Path:
+        return self.root / "knowledge.sqlite"
+
+    @property
+    def vectors_dir(self) -> Path:
+        return self.root / "vectors"
+
+    @property
+    def models_dir(self) -> Path:
+        return self.root / "models"
+
+    @property
+    def profiles_path(self) -> Path:
+        return self.root / "profiles.json"
+
 
 def resolve_paths(data_dir: str | os.PathLike[str] | None = None) -> Paths:
     if data_dir is not None:

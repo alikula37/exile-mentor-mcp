@@ -52,6 +52,9 @@ def info(data_dir: DataDirOption = None) -> None:
     console.print(f"data dir  : {paths.root}", soft_wrap=True)
     console.print(f"raw repoe : {'yes' if paths.raw_repoe.exists() else 'no'}", soft_wrap=True)
     console.print(f"database  : {'yes' if paths.db.exists() else 'no'}", soft_wrap=True)
+    console.print(f"knowledge : {'yes' if paths.kb_db.exists() else 'no'}", soft_wrap=True)
+    console.print(f"vectors   : {'yes' if paths.vectors_dir.exists() else 'no'}", soft_wrap=True)
+    console.print(f"profiles  : {'yes' if paths.profiles_path.exists() else 'no'}", soft_wrap=True)
 
 
 @app.command("fetch-data")
@@ -92,6 +95,47 @@ def build_db(data_dir: DataDirOption = None) -> None:
     )
     for table, count in summary.counts.items():
         console.print(f"  {table:<18} {count:>8}", soft_wrap=True)
+
+
+@app.command("build-knowledge")
+def build_knowledge_command(
+    data_dir: DataDirOption = None,
+    no_embeddings: Annotated[
+        bool, typer.Option("--no-embeddings", help="Skip dense embeddings (lexical FTS5 only).")
+    ] = False,
+    no_wiki: Annotated[
+        bool, typer.Option("--no-wiki", help="Skip fetching PoE2 Wiki pages (glossary docs only).")
+    ] = False,
+    model: Annotated[
+        str | None,
+        typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
+    ] = None,
+) -> None:
+    """Build the knowledge corpus: PoE2 Wiki pages + glossary -> chunks, FTS5 and vectors."""
+    from exile_mentor.knowledge.corpus import build_knowledge
+
+    paths = resolve_paths(data_dir)
+    summary = build_knowledge(
+        paths,
+        progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
+        embed=not no_embeddings,
+        model_name=model,
+        fetch_wiki=not no_wiki,
+    )
+    console.print(f"knowledge    : {summary.kb_path}", soft_wrap=True)
+    console.print(
+        f"documents    : {summary.documents} (wiki {summary.wiki_documents}, glossary {summary.glossary_documents})",
+        soft_wrap=True,
+    )
+    console.print(f"chunks       : {summary.chunks}  vectors: {summary.vectors}  mode: {summary.mode}", soft_wrap=True)
+    if summary.embedding_model:
+        console.print(f"embedding    : {summary.embedding_model}", soft_wrap=True)
+    if summary.embedding_error:
+        console.print(f"note         : {summary.embedding_error}", soft_wrap=True)
+    console.print(
+        f"built in     : {summary.duration_s}s  size: {summary.kb_bytes / (1024 * 1024):.1f} MB",
+        soft_wrap=True,
+    )
 
 
 @app.command("parse-item")
