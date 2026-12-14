@@ -13,23 +13,52 @@ from exile_mentor.mcp_server import create_server
 
 FIXTURES = Path(__file__).parent / "fixtures" / "items"
 
+EXPECTED_TOOLS = {
+    "parse_item",
+    "explain_item",
+    "compare_items",
+    "search_game_data",
+    "search_knowledge",
+    "get_entry",
+    "get_mod_pool",
+    "manage_build_profile",
+    "get_data_status",
+}
+
 
 def _ring_text() -> str:
     return (FIXTURES / "rare_ring_plain_en.txt").read_text(encoding="utf-8")
 
 
-def test_server_exposes_week1_tools_with_readonly_annotations(synthetic_db_paths) -> None:
+SYNTHETIC_ITEM = (
+    "Item Class: Rings\n"
+    "Rarity: Rare\n"
+    "Test Ring\n"
+    "Iron Ring\n"
+    "--------\n"
+    "Item Level: 20\n"
+    "--------\n"
+    "2 to something\n"
+    "15 to maximum Life\n"
+)
+
+
+def test_server_exposes_week2_tools_annotations_and_schemas(synthetic_db_paths) -> None:
     import asyncio
 
     server = create_server(synthetic_db_paths)
     tools = asyncio.run(server.list_tools())
     by_name = {t.name: t for t in tools}
-    assert set(by_name) == {"parse_item", "get_entry", "get_mod_pool", "get_data_status"}
-    for tool in tools:
+    assert set(by_name) == EXPECTED_TOOLS
+    for name, tool in by_name.items():
         assert tool.annotations is not None
-        assert tool.annotations.read_only_hint is True
-        assert tool.annotations.destructive_hint is False
         assert tool.description and len(tool.description) > 80
+        if name == "manage_build_profile":
+            assert tool.annotations.read_only_hint is False
+            assert tool.annotations.destructive_hint is True
+        else:
+            assert tool.annotations.read_only_hint is True
+            assert tool.annotations.destructive_hint is False
     assert set(by_name["get_mod_pool"].input_schema["properties"]) == {
         "base",
         "item_level",
@@ -37,25 +66,22 @@ def test_server_exposes_week1_tools_with_readonly_annotations(synthetic_db_paths
         "contains",
         "max_tier",
     }
+    assert set(by_name["explain_item"].input_schema["properties"]) == {
+        "item_text",
+        "locale",
+        "profile_id",
+        "include_evidence",
+        "evidence_k",
+    }
     assert by_name["get_mod_pool"].input_schema["required"] == ["base"]
+    assert by_name["explain_item"].input_schema["required"] == ["item_text"]
 
 
 def test_parse_item_tool_enriches_item(synthetic_db_paths) -> None:
     import asyncio
 
     server = create_server(synthetic_db_paths)
-    text = (
-        "Item Class: Rings\n"
-        "Rarity: Rare\n"
-        "Test Ring\n"
-        "Iron Ring\n"
-        "--------\n"
-        "Item Level: 20\n"
-        "--------\n"
-        "2 to something\n"
-        "15 to maximum Life\n"
-    )
-    result = asyncio.run(server.call_tool("parse_item", {"item_text": text}))
+    result = asyncio.run(server.call_tool("parse_item", {"item_text": SYNTHETIC_ITEM}))
     assert result.is_error is False
     data = result.structured_content
     assert data["base"]["name"] == "Iron Ring"
@@ -65,7 +91,7 @@ def test_parse_item_tool_enriches_item(synthetic_db_paths) -> None:
     assert data["mods"][1]["match"]["mod_id"] == "IncreasedLife1"
 
     with pytest.raises(ToolError, match="Unsupported locale"):
-        asyncio.run(server.call_tool("parse_item", {"item_text": text, "locale": "de"}))
+        asyncio.run(server.call_tool("parse_item", {"item_text": SYNTHETIC_ITEM, "locale": "de"}))
 
 
 def test_parse_item_without_database_returns_parsed_facts_and_hint(tmp_path) -> None:
@@ -74,8 +100,7 @@ def test_parse_item_without_database_returns_parsed_facts_and_hint(tmp_path) -> 
     from exile_mentor.config import resolve_paths
 
     server = create_server(resolve_paths(tmp_path))
-    text = _ring_text()
-    result = asyncio.run(server.call_tool("parse_item", {"item_text": text}))
+    result = asyncio.run(server.call_tool("parse_item", {"item_text": _ring_text()}))
     assert result.is_error is False
     data = result.structured_content
     assert data["name"] == "Doom Loop"
@@ -90,6 +115,116 @@ def test_parse_item_without_database_returns_parsed_facts_and_hint(tmp_path) -> 
 
     with pytest.raises(ToolError, match="build-db"):
         asyncio.run(server.call_tool("get_entry", {"query": "Iron Ring"}))
+
+
+def test_explain_compare_and_profile_tools(synthetic_db_paths) -> None:
+    import asyncio
+
+    server = create_server(synthetic_db_paths)
+
+    explained = asyncio.run(
+        server.call_tool(
+            "explain_item",
+            {"item_text": SYNTHETIC_ITEM, "locale": "tr", "include_evidence": False},
+        )
+    )
+    assert explained.is_error is False
+    data = explained.structured_content
+    assert data["locale"] == "tr"
+    assert data["base"]["name"] == "Iron Ring"
+    assert data["lines"][1]["category_label"] == "Açık Değiştirici (Explicit)"
+    assert data["lines"][1]["tier"]["computed"] == 1
+    assert "Can havuzundur" in data["lines"][1]["explanation"]
+    assert data["evidence"]["available"] is False
+    assert "summary_text" in data
+
+    with pytest.raises(ToolError, match="Invalid explain_item argument"):
+        asyncio.run(server.call_tool("explain_item", {"item_text": SYNTHETIC_ITEM, "locale": "de"}))
+
+    profile = asyncio.run(
+        server.call_tool(
+            "manage_build_profile",
+            {
+                "action": "set",
+                "class_name": "Sorceress",
+                "main_skill": "Test Skill",
+                "priorities": ["Can", "ateş direnci"],
+            },
+        )
+    )
+    assert profile.is_error is False
+    assert profile.structured_content["profile"]["priorities"] == ["life", "fire_resistance"]
+
+    personalized = asyncio.run(
+        server.call_tool(
+            "explain_item",
+            {
+                "item_text": SYNTHETIC_ITEM,
+                "locale": "tr",
+                "profile_id": "default",
+                "include_evidence": False,
+            },
+        )
+    )
+    assert personalized.structured_content["profile"]["lines_with_priority_hits"] == 1
+    assert personalized.structured_content["lines"][1]["profile_fit"]["priority_hits"][0]["id"] == "life"
+
+    compared = asyncio.run(
+        server.call_tool(
+            "compare_items",
+            {"item_text_a": SYNTHETIC_ITEM, "item_text_b": SYNTHETIC_ITEM, "locale": "en"},
+        )
+    )
+    assert compared.is_error is False
+    summary = compared.structured_content["summary"]
+    assert summary["same_base"] is True
+    assert summary["shared_mods"] == 2
+    assert summary["mod_value_advantage"] == {"a": 0, "b": 0, "equal": 2}
+    assert "Comparison:" in compared.structured_content["summary_text"]
+
+    listed = asyncio.run(server.call_tool("manage_build_profile", {"action": "list"}))
+    assert listed.structured_content["count"] == 1
+    deleted = asyncio.run(server.call_tool("manage_build_profile", {"action": "delete"}))
+    assert deleted.structured_content["deleted"] is True
+    with pytest.raises(ToolError, match="Invalid manage_build_profile argument"):
+        asyncio.run(server.call_tool("manage_build_profile", {"action": "explode"}))
+
+
+def test_search_game_data_and_search_knowledge_tools(synthetic_db_paths) -> None:
+    import asyncio
+
+    from exile_mentor.knowledge.corpus import build_knowledge
+
+    server = create_server(synthetic_db_paths)
+    found = asyncio.run(server.call_tool("search_game_data", {"query": "yüzükte can"}))
+    assert found.is_error is False
+    data = found.structured_content
+    assert "life" in [t.lower() for t in data["expansion"]["english_terms"]]
+    assert data["count"] >= 1
+    assert any(r["title"] == "Iron Ring" for r in data["results"])
+
+    with pytest.raises(ToolError, match="Invalid search_game_data argument"):
+        asyncio.run(server.call_tool("search_game_data", {"query": "x", "kind": "bogus"}))
+
+    with pytest.raises(ToolError, match="build-knowledge"):
+        asyncio.run(server.call_tool("search_knowledge", {"query": "energy shield"}))
+
+    build_knowledge(synthetic_db_paths, embed=False, fetch_wiki=False)
+    knowledge = asyncio.run(server.call_tool("search_knowledge", {"query": "Spirit", "k": 3}))
+    assert knowledge.is_error is False
+    result = knowledge.structured_content
+    assert result["retrieval"]["mode"] == "lexical_only"
+    assert 1 <= len(result["results"]) <= 3
+    assert result["results"][0]["license"] in ("MIT", "CC BY-NC-SA 3.0")
+
+    with pytest.raises(ToolError, match="k must be"):
+        asyncio.run(server.call_tool("search_knowledge", {"query": "spirit", "k": 0}))
+    with pytest.raises(ToolError, match="source must be"):
+        asyncio.run(server.call_tool("search_knowledge", {"query": "spirit", "source": "bogus"}))
+
+    status = asyncio.run(server.call_tool("get_data_status", {}))
+    assert status.structured_content["knowledge"]["ready"] is True
+    assert status.structured_content["knowledge"]["mode"] == "lexical_only"
 
 
 def test_get_entry_and_mod_pool_tools(synthetic_db_paths) -> None:
@@ -125,7 +260,7 @@ def test_get_entry_and_mod_pool_tools(synthetic_db_paths) -> None:
         asyncio.run(server.call_tool("get_mod_pool", {"base": "Iron Ring", "generation_type": "bogus"}))
 
 
-def test_stdio_server_roundtrip_with_real_cli(synthetic_db_paths) -> None:
+def test_stdio_server_roundtrip_including_resources_and_prompts(synthetic_db_paths) -> None:
     import asyncio
 
     async def run() -> None:
@@ -143,25 +278,52 @@ def test_stdio_server_roundtrip_with_real_cli(synthetic_db_paths) -> None:
                 assert init.server_info is not None
                 assert init.server_info.name == "exile-mentor"
                 tools = await session.list_tools()
-                assert {t.name for t in tools.tools} == {
-                    "parse_item",
-                    "get_entry",
-                    "get_mod_pool",
-                    "get_data_status",
-                }
+                assert {t.name for t in tools.tools} == EXPECTED_TOOLS
+
                 status = await session.call_tool("get_data_status", {})
                 assert status.is_error is False
                 assert status.structured_content["data_version"] == "9.9.9"
+                assert status.structured_content["knowledge"]["ready"] is False
 
                 parsed = await session.call_tool("parse_item", {"item_text": _ring_text()})
                 assert parsed.is_error is False
                 assert parsed.structured_content["name"] == "Doom Loop"
-                # Gold Ring does not exist in the tiny synthetic kernel, so base stays unresolved.
                 assert parsed.structured_content["base"] is None
+
+                explained = await session.call_tool(
+                    "explain_item",
+                    {"item_text": SYNTHETIC_ITEM, "locale": "en", "include_evidence": False},
+                )
+                assert explained.is_error is False
+                assert explained.structured_content["summary_text"].startswith("**Test Ring (Iron Ring)**")
 
                 bad = await session.call_tool("get_mod_pool", {"base": "Iron Ring", "generation_type": "bogus"})
                 assert bad.is_error is True
                 assert "Invalid get_mod_pool argument" in bad.content[0].text
+
+                resources = await session.list_resources()
+                uris = {str(r.uri) for r in resources.resources}
+                assert uris == {
+                    "exile-mentor://data/status",
+                    "exile-mentor://glossary/tr-en",
+                    "exile-mentor://knowledge/sources",
+                }
+                glossary = await session.read_resource("exile-mentor://glossary/tr-en")
+                assert "Energy Shield" in glossary.contents[0].text
+                data_status = await session.read_resource("exile-mentor://data/status")
+                assert '"ready": true' in data_status.contents[0].text
+
+                prompts = await session.list_prompts()
+                assert {p.name for p in prompts.prompts} == {
+                    "item-coach",
+                    "compare-two-items",
+                    "mechanic-tutor",
+                }
+                prompt = await session.get_prompt(
+                    "item-coach", {"item_text": SYNTHETIC_ITEM, "locale": "tr"}
+                )
+                assert "explain_item" in prompt.messages[0].content.text
+                assert "Turkish" in prompt.messages[0].content.text
 
     asyncio.run(run())
 
