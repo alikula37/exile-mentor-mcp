@@ -3,7 +3,7 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
-## 0.2.0 — public beta (in progress)
+## 0.2.0 — 2026-12-15 (public beta)
 
 - **One-command setup**: `exile-mentor setup` downloads a checksum-verified data pack
   when available and falls back to a local RePoE/wiki build; `exile-mentor doctor`
@@ -18,10 +18,15 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   auto-merge PR. Live dry run on 2026-12-15 detected RePoE `1.0.0.4`, 17 changed wiki
   pages and 2 new boss/encounter pages, refreshed TR datasets and rebuilt the corpus
   (203 raw pages → 198 wiki docs, 254 total docs / 1,855 chunks, 135 structured boss
-  records) with no manual data edits. No-op refresh runs preserve snapshot/manifest
-  timestamps to avoid empty daily PRs. Wiki API retry/backoff handles Cloudflare 429s.
-- **Data packs**: release assets contain the built game kernel + lexical knowledge
-  corpus with `SHA256SUMS`, enabling fast first-run setup.
+  records) with no manual data edits; the auto-refresh PR #4 was created and merged
+  automatically (and a follow-up no-op run made no PR). No-op refresh runs preserve
+  snapshot/manifest timestamps (incl. poedb `checked_at`) to avoid empty daily PRs.
+  Wiki API retry/backoff handles Cloudflare 429s.
+- **Data packs**: release assets contain the built game kernel, lexical knowledge
+  corpus and RePoE provenance manifest with a matching `.sha256` asset (required;
+  unverified packs are rejected), enabling fast first-run setup with a local-build
+  fallback. Data packs are also installable from a mirror/local test server via
+  `EXILE_MENTOR_DATA_PACK_URL`.
 - **Boss quality**: `coverage` metrics + clearer field-level missing-data reporting,
   `preparation` split into `wiki_stated` / `derived_only` / `missing`, version-history
   caveats, labelled `derived_advice` heuristics; 135 structured records. Boss guides
