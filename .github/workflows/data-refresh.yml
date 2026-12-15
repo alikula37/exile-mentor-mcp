@@ -19,12 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
       AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Configure data directory
+        shell: bash
+        run: echo "EXILE_MENTOR_DATA_DIR=$RUNNER_TEMP/exile-data" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
