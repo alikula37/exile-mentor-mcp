@@ -26,7 +26,8 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   nDCG 0.944; template 100%); citation integrity 645/645 = 100% in both modes.
   Added lexical vs dense/hybrid comparison (1,856 local vectors with
   `multilingual-e5-small`) and manual Linux CI workflow `.github/workflows/eval-hybrid.yml`;
-  run `49554266243` reproduced the tuned hybrid result exactly.
+  runs `49554266243` (commit `3890c31`) and v0.3.0 release verification
+  `49572273794` (commit `429d083`) reproduced the tuned hybrid result exactly.
 - Added `exile-mentor eval-answers`: LLM-as-judge answer-level evaluation through
   OpenCode CLI. v0.3.0 expands gold to **50 answer cases × 2 cheap student models**
   (`deepseek-v4.1-flash`, `qwen3.8-flash`), 12 calibration rows, two primary cheap

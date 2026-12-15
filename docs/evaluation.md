@@ -233,7 +233,10 @@ local hybrid report exactly (artifact `eval-hybrid-report`: all-query Hit@5 100%
 MRR 0.991 / nDCG 0.957; curated Hit@5 100% / MRR 0.988 / nDCG 0.944; template
 Hit@5 100% / nDCG 1.000; 0 failures; citation integrity 645/645 = 100%). The
 pre-tuning run `49542507944` at commit `824defb` had reproduced the earlier 96.1%
-Hit@5 / 0.915 nDCG result on Linux.
+Hit@5 / 0.915 nDCG result on Linux. v0.3.0 release verification run `49572273794`
+on commit `429d083` reproduced the tuned hybrid metrics exactly (all-query Hit@5
+100% / MRR 0.991 / nDCG 0.957; curated 100% / 0.988 / 0.944; template 100%; 0
+failures; 645/645 citations).
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 
