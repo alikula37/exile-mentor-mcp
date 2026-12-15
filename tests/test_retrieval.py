@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import httpx
-import numpy as np
 import pytest
 import respx
 
@@ -35,6 +34,7 @@ class _FakeEmbedder:
     dim = 16
 
     def embed(self, texts: list[str], *, kind: str = "passage", batch_size: int = 16):
+        np = pytest.importorskip("numpy")
         rows = []
         for text in texts:
             vec = np.zeros(self.dim, dtype=np.float32)
