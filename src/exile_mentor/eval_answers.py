@@ -14,15 +14,21 @@ agreement (Cohen's kappa). This is explicitly LLM-as-judge, not human ground tru
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
+import math
 import os
+import random
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +52,28 @@ DEFAULT_JUDGE_MODELS = (
 )
 DIMENSIONS = ("grounded", "limitation_handling", "language_ok")
 LANG_NAMES = {"en": "English", "tr": "Turkish"}
+
+
+def classify_error(error: str | None) -> str | None:
+    """Classify an OpenCode/parse error string into a stable category."""
+    if not error:
+        return None
+    text = str(error).casefold()
+    if "timeout after" in text or "timed out" in text:
+        return "timeout"
+    if "winerror 206" in text or "too long" in text or "çok uzun" in text:
+        return "argv_too_long"
+    if "invalid json" in text or "missing boolean" in text:
+        return "invalid_json"
+    if "empty model output" in text:
+        return "empty_output"
+    if "exit_code=" in text:
+        return "process_error"
+    if "filenotfounderror" in text or "winerror" in text:
+        return "spawn_error"
+    if "json" in text and "decode" in text:
+        return "invalid_json"
+    return "other"
 
 
 def resolve_opencode_cli(explicit: str | os.PathLike[str] | None = None) -> str:
@@ -272,6 +300,154 @@ def _fixture_text(gold_dir: Path, fixture_name: str) -> str:
     return fixture_path.read_text(encoding="utf-8")
 
 
+class _StdioMCPClient:
+    """Small async wrapper around an initialized MCP ClientSession."""
+
+    def __init__(self, session: Any, init_result: Any) -> None:
+        self.session = session
+        self.init_result = init_result
+
+    async def call_tool(
+        self, name: str, arguments: dict[str, Any], *, timeout: float = 60.0
+    ) -> dict[str, Any]:
+        result = await asyncio.wait_for(self.session.call_tool(name, arguments), timeout=timeout)
+        if result.is_error:
+            texts = [
+                str(getattr(item, "text", "") or "")
+                for item in (getattr(result, "content", None) or [])
+            ]
+            raise RuntimeError(
+                f"MCP tool {name} returned is_error: {' '.join(text for text in texts if text)[:300]}"
+            )
+        structured = getattr(result, "structured_content", None)
+        if isinstance(structured, dict):
+            return structured
+        texts = [
+            str(getattr(item, "text", "") or "")
+            for item in (getattr(result, "content", None) or [])
+        ]
+        joined = "\n".join(text for text in texts if text).strip()
+        if joined:
+            try:
+                parsed = json.loads(joined)
+                if isinstance(parsed, dict):
+                    return parsed
+            except json.JSONDecodeError:
+                pass
+            return {"raw_text": joined}
+        return {}
+
+
+@asynccontextmanager
+async def open_stdio_tool_client(
+    paths: Paths,
+    *,
+    timeout: float = 60.0,
+    python_executable: str | None = None,
+):
+    """Spawn `python -m exile_mentor mcp` over real MCP stdio and initialize a session."""
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    env = os.environ.copy()
+    env["EXILE_MENTOR_DATA_DIR"] = str(paths.root)
+    env["PYTHONIOENCODING"] = "utf-8"
+    params = StdioServerParameters(
+        command=python_executable or sys.executable,
+        args=["-m", "exile_mentor", "mcp"],
+        env=env,
+    )
+    async with stdio_client(params) as (read_stream, write_stream):
+        async with ClientSession(read_stream, write_stream) as session:
+            init = await session.initialize()
+            yield _StdioMCPClient(session, init)
+
+
+def _mcp_call_spec(
+    gold_dir: Path, call: dict[str, Any]
+) -> tuple[str, str, dict[str, Any], dict[str, Any]]:
+    """Map one answer-eval tool_call record to (direct_name, MCP name, direct_args, MCP args)."""
+    tool = call.get("tool")
+    arguments = {key: value for key, value in call.items() if key not in ("tool", "fixture")}
+    if tool == "explain_item":
+        item_text = call.get("item_text") or _fixture_text(gold_dir, call["fixture"])
+        mcp_arguments = {
+            "item_text": item_text,
+            "locale": call.get("locale", "en"),
+            "include_evidence": bool(call.get("include_evidence", False)),
+            "evidence_k": int(call.get("evidence_k", 2)),
+        }
+        if call.get("profile_id") is not None:
+            mcp_arguments["profile_id"] = call["profile_id"]
+        return tool, "explain_item", arguments, mcp_arguments
+    if tool == "boss_guide":
+        return (
+            tool,
+            "get_boss_guide",
+            arguments,
+            {
+                "boss": call["boss"],
+                "locale": call.get("locale", "en"),
+                "evidence_k": int(call.get("evidence_k", 2)),
+            },
+        )
+    if tool == "search_knowledge":
+        return (
+            tool,
+            "search_knowledge",
+            arguments,
+            {
+                "query": call["query"],
+                "k": int(call.get("k", 3)),
+                "source": call.get("source", "poe2wiki"),
+            },
+        )
+    if tool == "search_game_data":
+        return (
+            tool,
+            "search_game_data",
+            arguments,
+            {
+                "query": call["query"],
+                "kind": call.get("kind", "auto"),
+                "limit": int(call.get("limit", 5)),
+            },
+        )
+    if tool == "get_entry":
+        return (
+            tool,
+            "get_entry",
+            arguments,
+            {"query": call["query"], "kind": call.get("kind", "auto")},
+        )
+    raise ValueError(f"Unsupported answer-eval tool: {tool}")
+
+
+async def _build_contexts_over_stdio(
+    paths: Paths,
+    gold_dir: Path,
+    cases: list[dict[str, Any]],
+    *,
+    timeout: float = 60.0,
+) -> dict[str, dict[str, Any]]:
+    """Build all deterministic tool contexts through a real MCP stdio client/server session."""
+    contexts: dict[str, dict[str, Any]] = {}
+    async with open_stdio_tool_client(paths, timeout=timeout) as client:
+        for case in cases:
+            try:
+                outputs: list[dict[str, Any]] = []
+                for call in case.get("tool_calls") or []:
+                    tool, mcp_name, arguments, mcp_arguments = _mcp_call_spec(gold_dir, call)
+                    result = await client.call_tool(mcp_name, mcp_arguments, timeout=timeout)
+                    outputs.append(
+                        {"tool": tool, "arguments": arguments, "result": result}
+                    )
+                contexts[case["id"]] = {"tool_outputs": outputs}
+            except Exception as exc:  # noqa: BLE001
+                contexts[case["id"]] = {"error": f"{type(exc).__name__}: {exc}"}
+    return contexts
+
+
 def build_tool_context(
     paths: Paths,
     gold_dir: Path,
@@ -418,6 +594,148 @@ def cohen_kappa(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
     }
 
 
+class _EvalCache:
+    """Append-only JSONL response cache for resumable OpenCode evaluation runs."""
+
+    def __init__(self, path: Path | None) -> None:
+        self.path = Path(path) if path is not None else None
+        self.lock = threading.Lock()
+        self._entries: dict[str, dict[str, Any]] = {}
+        self.hits = 0
+        self.misses = 0
+        self.writes = 0
+        if self.path and self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                try:
+                    record = json.loads(stripped)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(record, dict) and record.get("key"):
+                    self._entries[str(record["key"])] = record
+
+    @property
+    def enabled(self) -> bool:
+        return self.path is not None
+
+    @staticmethod
+    def key(kind: str, model: str, prompt: str) -> str:
+        return hashlib.sha256(f"{kind}\0{model}\0{prompt}".encode()).hexdigest()
+
+    def get(self, kind: str, model: str, prompt: str) -> dict[str, Any] | None:
+        if not self.enabled:
+            return None
+        key = self.key(kind, model, prompt)
+        with self.lock:
+            record = self._entries.get(key)
+            response = record.get("response") if record else None
+            if not isinstance(response, dict) or response.get("error"):
+                self.misses += 1
+                return None
+            self.hits += 1
+            cached = dict(response)
+            cached["cache_hit"] = True
+            return cached
+
+    def put(self, kind: str, model: str, prompt: str, response: dict[str, Any]) -> None:
+        if not self.enabled:
+            return
+        key = self.key(kind, model, prompt)
+        cleaned = dict(response)
+        cleaned.pop("cache_hit", None)
+        record = {
+            "key": key,
+            "kind": kind,
+            "model": model,
+            "created_at": utc_now(),
+            "response": cleaned,
+        }
+        with self.lock:
+            self._entries[key] = record
+            self.writes += 1
+            assert self.path is not None
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
+                handle.flush()
+
+    def summary(self) -> dict[str, Any]:
+        with self.lock:
+            return {
+                "enabled": self.enabled,
+                "path": str(self.path) if self.path else None,
+                "hits": self.hits,
+                "misses": self.misses,
+                "writes": self.writes,
+                "entries": len(self._entries),
+            }
+
+
+def _student_response(
+    cli_path: str,
+    student: str,
+    prompt: str,
+    *,
+    cwd: Path,
+    cache: _EvalCache | None,
+) -> dict[str, Any]:
+    if cache is not None:
+        cached = cache.get("student", student, prompt)
+        if cached is not None:
+            return cached
+    response = call_opencode(cli_path, student, prompt, cwd=cwd)
+    response = dict(response)
+    response["cache_hit"] = False
+    if cache is not None and not response.get("error"):
+        cache.put("student", student, prompt, response)
+    return response
+
+
+def exact_mcnemar_p(a_only: int, b_only: int) -> float:
+    """Two-sided exact McNemar p-value (binomial test on discordant pairs)."""
+    if a_only < 0 or b_only < 0:
+        raise ValueError("discordant counts must be non-negative")
+    discordant = a_only + b_only
+    if discordant == 0:
+        return 1.0
+    tail = sum(math.comb(discordant, k) for k in range(min(a_only, b_only) + 1)) / (2**discordant)
+    return round(min(1.0, 2.0 * tail), 6)
+
+
+def paired_bootstrap_difference(
+    values_a: list[float],
+    values_b: list[float],
+    *,
+    seed: int = 42,
+    resamples: int = 2000,
+) -> dict[str, Any]:
+    """Deterministic paired bootstrap interval for mean(a - b) on aligned cases."""
+    if len(values_a) != len(values_b):
+        raise ValueError("paired samples must have equal length")
+    n = len(values_a)
+    if n == 0:
+        return {"n": 0, "value": None, "low": None, "high": None}
+    diffs = [float(a) - float(b) for a, b in zip(values_a, values_b, strict=True)]
+    rng = random.Random(seed)
+    samples: list[float] = []
+    for _ in range(resamples):
+        total = 0.0
+        for _ in range(n):
+            total += diffs[rng.randrange(n)]
+        samples.append(total / n)
+    samples.sort()
+    low = samples[max(0, int(0.025 * resamples))]
+    high = samples[min(resamples - 1, int(0.975 * resamples))]
+    return {
+        "n": n,
+        "value": round(sum(diffs) / n, 4),
+        "low": round(low, 4),
+        "high": round(high, 4),
+    }
+
+
 def _judge_verdict(
     cli_path: str,
     model: str,
@@ -428,19 +746,33 @@ def _judge_verdict(
     context: dict[str, Any] | list[Any] | str,
     answer: str,
     cwd: Path,
+    cache: _EvalCache | None = None,
 ) -> dict[str, Any]:
     prompt = judge_prompt(case_id, lang, question, context, answer)
     last: dict[str, Any] = {}
     for attempt in range(1, 3):
-        response = call_opencode(cli_path, model, prompt, cwd=cwd, attempts=1)
+        cache_hit = False
+        response: dict[str, Any] | None = None
+        if cache is not None:
+            cached = cache.get("judge", model, prompt)
+            if cached is not None:
+                response = cached
+                cache_hit = True
+        if response is None:
+            response = call_opencode(cli_path, model, prompt, cwd=cwd, attempts=1)
+            response = dict(response)
+            response["cache_hit"] = False
         verdict = parse_judgement(response.get("text") or "", case_id)
         verdict["judge_model"] = model
         verdict["judge_duration_s"] = response.get("duration_s")
         verdict["judge_error"] = response.get("error")
         verdict["judge_tokens"] = response.get("tokens")
         verdict["judge_cost"] = response.get("cost", 0.0)
+        verdict["cache_hit"] = cache_hit
         last = verdict
         if not verdict.get("parse_error") and not response.get("error"):
+            if cache is not None and not cache_hit:
+                cache.put("judge", model, prompt, response)
             return verdict
         if attempt == 1:
             prompt = prompt + "\n\nYour previous reply was invalid. Reply with ONLY the requested JSON object."
@@ -448,6 +780,95 @@ def _judge_verdict(
 
 
 # --------------------------------------------------------------------------- evaluation
+
+
+_NUMBER_RE = re.compile(r"(?<![\w.])[+-]?\d+(?:\.\d+)?%?")
+_CITATION_ID_RE = re.compile(
+    r"(?:poe2wiki:\d+#\d+|glossary:[A-Za-z0-9_:#.\-]+|Metadata/[A-Za-z0-9_/.\-]+)"
+)
+
+
+def _normalize_number_token(token: str) -> str:
+    raw = token.strip().rstrip("%").lstrip("+")
+    try:
+        number = float(raw)
+    except ValueError:
+        return raw
+    if number.is_integer():
+        return str(int(number))
+    return f"{number:.12g}"
+
+
+def deterministic_answer_checks(answer: str, context: dict[str, Any]) -> dict[str, Any]:
+    """Heuristic exact-token checks for numbers and citation IDs (not semantic truth)."""
+    answer = answer or ""
+    context_text = INSTRUCTIONS + "\n" + json.dumps(
+        context, ensure_ascii=False, sort_keys=True
+    )
+    context_numbers = {
+        _normalize_number_token(match) for match in _NUMBER_RE.findall(context_text)
+    }
+    answer_without_ids = _CITATION_ID_RE.sub(
+        " ", re.sub(r"https?://\S+", " ", answer)
+    )
+    answer_numbers = _NUMBER_RE.findall(answer_without_ids)
+    unsupported_numbers = sorted(
+        {
+            token
+            for token in answer_numbers
+            if _normalize_number_token(token) not in context_numbers
+        }
+    )
+    citation_ids = _CITATION_ID_RE.findall(answer)
+    unsupported_ids = sorted({cid for cid in citation_ids if cid not in context_text})
+    return {
+        "numeric_tokens": len(answer_numbers),
+        "unsupported_numbers": unsupported_numbers[:25],
+        "unsupported_number_count": len(unsupported_numbers),
+        "citation_ids": sorted(set(citation_ids)),
+        "unsupported_ids": unsupported_ids[:25],
+        "unsupported_id_count": len(unsupported_ids),
+    }
+
+
+def _deterministic_summary(
+    result_rows: list[dict[str, Any]], students: list[str]
+) -> dict[str, Any]:
+    per_student: dict[str, Any] = {}
+    for student in students:
+        subset = [row for row in result_rows if row["student_model"] == student]
+        num_cases = [row for row in subset if row.get("deterministic_checks", {}).get("unsupported_number_count", 0)]
+        id_cases = [row for row in subset if row.get("deterministic_checks", {}).get("unsupported_id_count", 0)]
+        examples = [
+            {
+                "case_id": row["case_id"],
+                "unsupported_numbers": row["deterministic_checks"].get("unsupported_numbers", []),
+                "unsupported_ids": row["deterministic_checks"].get("unsupported_ids", []),
+            }
+            for row in subset
+            if row.get("deterministic_checks", {}).get("unsupported_number_count", 0)
+            or row.get("deterministic_checks", {}).get("unsupported_id_count", 0)
+        ][:15]
+        per_student[student] = {
+            "cases": len(subset),
+            "cases_with_unsupported_numbers": len(num_cases),
+            "total_unsupported_numbers": sum(
+                row["deterministic_checks"].get("unsupported_number_count", 0) for row in subset
+            ),
+            "cases_with_unsupported_ids": len(id_cases),
+            "total_unsupported_ids": sum(
+                row["deterministic_checks"].get("unsupported_id_count", 0) for row in subset
+            ),
+            "examples": examples,
+        }
+    return {
+        "method": (
+            "Heuristic exact-token check: numeric tokens and citation IDs found in the answer "
+            "are compared against server instructions + deterministic tool context. It is not "
+            "semantic ground truth and may flag harmless formatting/number differences."
+        ),
+        "students": per_student,
+    }
 
 
 def load_answer_gold(gold_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -470,14 +891,71 @@ def _run_parallel(func: Any, items: list[Any], max_workers: int) -> list[Any]:
 
 
 def _verdict_summary(verdict: dict[str, Any]) -> dict[str, Any]:
+    parse_error = verdict.get("parse_error")
+    judge_error = verdict.get("judge_error")
     return {
         "grounded": verdict.get("grounded"),
         "limitation_handling": verdict.get("limitation_handling"),
         "language_ok": verdict.get("language_ok"),
         "unsupported_claims": verdict.get("unsupported_claims") or [],
         "reason": verdict.get("reason") or "",
-        "parse_error": verdict.get("parse_error"),
-        "judge_error": verdict.get("judge_error"),
+        "parse_error": parse_error,
+        "judge_error": judge_error,
+        "error_type": classify_error(parse_error or judge_error),
+        "judge_duration_s": verdict.get("judge_duration_s"),
+    }
+
+
+def _error_summary(
+    result_rows: list[dict[str, Any]], judge_models: list[str]
+) -> dict[str, Any]:
+    answer_errors: list[dict[str, Any]] = []
+    answer_types: dict[str, int] = {}
+    for row in result_rows:
+        if not row.get("answer_error"):
+            continue
+        err_type = row.get("answer_error_type") or classify_error(row.get("answer_error")) or "other"
+        answer_types[err_type] = answer_types.get(err_type, 0) + 1
+        answer_errors.append(
+            {
+                "student_model": row.get("student_model"),
+                "case_id": row.get("case_id"),
+                "error_type": err_type,
+                "error": row.get("answer_error"),
+                "duration_s": row.get("answer_duration_s"),
+            }
+        )
+    judge_errors: list[dict[str, Any]] = []
+    judge_types: dict[str, int] = {}
+    for row in result_rows:
+        for judge in judge_models:
+            verdict = row.get("verdicts", {}).get(judge) or {}
+            parse_error = verdict.get("parse_error")
+            judge_error = verdict.get("judge_error")
+            if not parse_error and not judge_error:
+                continue
+            err_type = (
+                verdict.get("error_type")
+                or classify_error(parse_error or judge_error)
+                or "other"
+            )
+            judge_types[err_type] = judge_types.get(err_type, 0) + 1
+            judge_errors.append(
+                {
+                    "student_model": row.get("student_model"),
+                    "case_id": row.get("case_id"),
+                    "judge": judge,
+                    "error_type": err_type,
+                    "error": judge_error or parse_error,
+                }
+            )
+    return {
+        "student_answer_errors": len(answer_errors),
+        "student_answer_errors_by_type": answer_types,
+        "student_answer_error_cases": answer_errors[:50],
+        "judge_errors": len(judge_errors),
+        "judge_errors_by_type": judge_types,
+        "judge_error_cases": judge_errors[:50],
     }
 
 
@@ -521,14 +999,46 @@ def _summarize_student(
         else None
     )
     by_category: dict[str, dict[str, Any]] = {}
-    for category in sorted({row["category"] for row in result_rows}):
-        subset = [row for row in result_rows if row["category"] == category]
+    for category in sorted({row.get("category", "unknown") for row in result_rows}):
+        subset = [
+            row for row in result_rows if row.get("category", "unknown") == category
+        ]
         by_category[category] = {
             "cases": len(subset),
             "consensus_pass": wilson_interval(
                 sum(1 for row in subset if row["consensus"].get("all_pass")), len(subset)
             ),
         }
+
+    def _complete(row: dict[str, Any]) -> bool:
+        if row.get("answer_error"):
+            return False
+        for judge in judge_models:
+            verdict = row["verdicts"].get(judge) or {}
+            if any(verdict.get(dim) is None for dim in DIMENSIONS):
+                return False
+        return True
+
+    complete_rows = [row for row in result_rows if _complete(row)]
+    complete_n = len(complete_rows)
+    completed_only: dict[str, Any] = {
+        "cases": complete_n,
+        "excluded": n - complete_n,
+        "excluded_case_ids": [row["case_id"] for row in result_rows if not _complete(row)],
+        "grounded": wilson_interval(
+            sum(1 for row in complete_rows if row["consensus"].get("grounded")), complete_n
+        ),
+        "limitation_handling": wilson_interval(
+            sum(1 for row in complete_rows if row["consensus"].get("limitation_handling")),
+            complete_n,
+        ),
+        "language_ok": wilson_interval(
+            sum(1 for row in complete_rows if row["consensus"].get("language_ok")), complete_n
+        ),
+        "all_pass": wilson_interval(
+            sum(1 for row in complete_rows if row["consensus"].get("all_pass")), complete_n
+        ),
+    }
     return {
         "cases": n,
         "grounded": by_dim["grounded"],
@@ -537,6 +1047,7 @@ def _summarize_student(
         "consensus_all_pass": wilson_interval(consensus_pass, n),
         "mean_judge_all_pass": round(mean_judge_pass, 4) if mean_judge_pass is not None else None,
         "by_category": by_category,
+        "completed_only": completed_only,
     }
 
 
@@ -673,6 +1184,65 @@ def _sensitivity_summary(
     }
 
 
+def _paired_comparisons(
+    result_rows: list[dict[str, Any]], students: list[str]
+) -> list[dict[str, Any]]:
+    """Paired bootstrap CI and exact McNemar test comparing students on the same cases."""
+    if len(students) < 2:
+        return []
+    by_student = {
+        student: {row["case_id"]: row for row in result_rows if row["student_model"] == student}
+        for student in students
+    }
+    comparisons: list[dict[str, Any]] = []
+    for index, model_a in enumerate(students):
+        for model_b in students[index + 1 :]:
+            common = sorted(set(by_student[model_a]) & set(by_student[model_b]))
+            metrics: dict[str, Any] = {}
+            for metric in ("all_pass", *DIMENSIONS):
+                values_a: list[bool] = []
+                values_b: list[bool] = []
+                for case_id in common:
+                    row_a = by_student[model_a][case_id]
+                    row_b = by_student[model_b][case_id]
+                    values_a.append(bool(row_a["consensus"].get(metric)))
+                    values_b.append(bool(row_b["consensus"].get(metric)))
+                a_only = sum(1 for a, b in zip(values_a, values_b, strict=True) if a and not b)
+                b_only = sum(1 for a, b in zip(values_a, values_b, strict=True) if b and not a)
+                both_pass = sum(1 for a, b in zip(values_a, values_b, strict=True) if a and b)
+                both_fail = sum(
+                    1 for a, b in zip(values_a, values_b, strict=True) if not a and not b
+                )
+                diff = paired_bootstrap_difference(
+                    [float(value) for value in values_a],
+                    [float(value) for value in values_b],
+                )
+                n = len(common)
+                metrics[metric] = {
+                    "a_rate": round(sum(values_a) / n, 4) if n else None,
+                    "b_rate": round(sum(values_b) / n, 4) if n else None,
+                    "diff_a_minus_b": diff["value"],
+                    "ci_low": diff["low"],
+                    "ci_high": diff["high"],
+                    "counts": {
+                        "both_pass": both_pass,
+                        "a_only": a_only,
+                        "b_only": b_only,
+                        "both_fail": both_fail,
+                    },
+                    "mcnemar_p": exact_mcnemar_p(a_only, b_only),
+                }
+            comparisons.append(
+                {
+                    "model_a": model_a,
+                    "model_b": model_b,
+                    "cases": len(common),
+                    "metrics": metrics,
+                }
+            )
+    return comparisons
+
+
 def run_answer_eval(
     paths: Paths | None = None,
     *,
@@ -683,8 +1253,12 @@ def run_answer_eval(
     opencode_cli: str | None = None,
     max_workers: int = 3,
     calibration_only: bool = False,
+    cache_path: str | os.PathLike[str] | None = None,
+    transport: str = "direct",
 ) -> dict[str, Any]:
     """Run the LLM answer-level evaluation. WARNING: makes paid/free OpenCode model calls."""
+    if transport not in ("direct", "stdio"):
+        raise ValueError("transport must be 'direct' or 'stdio'")
     resolved = paths or resolve_paths()
     gold_path = Path(gold_dir) if gold_dir is not None else resolve_gold_dir_for_answers()
     cases, calibration_rows = load_answer_gold(gold_path)
@@ -695,9 +1269,10 @@ def run_answer_eval(
     if len(primary_judges) < 1:
         raise ValueError("En az bir judge modeli gerekli.")
     cli_path = resolve_opencode_cli(opencode_cli)
+    cache = _EvalCache(Path(cache_path) if cache_path is not None else None)
     work_dir = Path(tempfile.mkdtemp(prefix="exile-mentor-llm-eval-"))
     report: dict[str, Any] = {
-        "schema": 1,
+        "schema": 2,
         "generated_at": utc_now(),
         "exile_mentor_version": __version__,
         "git_commit": _git_commit(),
@@ -708,15 +1283,20 @@ def run_answer_eval(
         "judge_models": judges,
         "opencode_cli": cli_path,
         "gold_dir": str(gold_path),
+        "transport": transport,
         "cases": len(cases),
         "calibration_cases": len(calibration_rows),
         "calibration": {},
         "students": {},
+        "paired_comparisons": [],
+        "deterministic_checks": {},
+        "error_summary": {},
         "inter_judge_agreement": {},
         "sensitivity": {},
         "raw_results": [],
         "calibration_results": [],
         "usage": {"calls": 0, "errors": 0, "total_cost": 0.0, "calls_by_model": {}},
+        "cache": cache.summary(),
     }
 
     def track(model: str, response: dict[str, Any]) -> None:
@@ -741,8 +1321,13 @@ def run_answer_eval(
             context=row["tool_context"],
             answer=row["candidate_answer"],
             cwd=work_dir,
+            cache=cache,
         )
-        track(judge, {"error": verdict.get("judge_error"), "cost": verdict.get("judge_cost", 0.0)})
+        if not verdict.get("cache_hit"):
+            track(
+                judge,
+                {"error": verdict.get("judge_error"), "cost": verdict.get("judge_cost", 0.0)},
+            )
         return {"id": row["id"], "judge": judge, "verdict": verdict, "expected": row["expected"]}
 
     cal_tasks = [(row, judge) for row in calibration_rows for judge in judges]
@@ -797,31 +1382,38 @@ def run_answer_eval(
     ]
 
     if calibration_only:
+        report["cache"] = cache.summary()
         return report
 
     # 2) build deterministic tool contexts
-    game_conn = connect(resolved)
-    kb_conn = connect_kb(resolved)
     contexts: dict[str, dict[str, Any]] = {}
-    try:
-        for case in cases:
-            try:
-                context = build_tool_context(
-                    resolved, gold_path, case, game_conn=game_conn, kb_conn=kb_conn
-                )
-                contexts[case["id"]] = context
-            except Exception as exc:  # noqa: BLE001
-                contexts[case["id"]] = {"error": f"{type(exc).__name__}: {exc}"}
-    finally:
-        game_conn.close()
-        kb_conn.close()
+    if transport == "stdio":
+        contexts = asyncio.run(_build_contexts_over_stdio(resolved, gold_path, cases))
+    else:
+        game_conn = connect(resolved)
+        kb_conn = connect_kb(resolved)
+        try:
+            for case in cases:
+                try:
+                    context = build_tool_context(
+                        resolved, gold_path, case, game_conn=game_conn, kb_conn=kb_conn
+                    )
+                    contexts[case["id"]] = context
+                except Exception as exc:  # noqa: BLE001
+                    contexts[case["id"]] = {"error": f"{type(exc).__name__}: {exc}"}
+        finally:
+            game_conn.close()
+            kb_conn.close()
 
     # 3) student answers
     def generate(student: str, case: dict[str, Any]) -> dict[str, Any]:
         context = contexts.get(case["id"]) or {}
         prompt = student_prompt(case, context)
-        response = call_opencode(cli_path, student, prompt, cwd=work_dir)
-        track(student, response)
+        response = _student_response(
+            cli_path, student, prompt, cwd=work_dir, cache=cache
+        )
+        if not response.get("cache_hit"):
+            track(student, response)
         return {
             "student": student,
             "case": case,
@@ -852,8 +1444,13 @@ def run_answer_eval(
             context=item["context"],
             answer=item["answer"],
             cwd=work_dir,
+            cache=cache,
         )
-        track(judge, {"error": verdict.get("judge_error"), "cost": verdict.get("judge_cost", 0.0)})
+        if not verdict.get("cache_hit"):
+            track(
+                judge,
+                {"error": verdict.get("judge_error"), "cost": verdict.get("judge_cost", 0.0)},
+            )
         return {
             "student": item["student"],
             "case_id": case["id"],
@@ -882,6 +1479,8 @@ def run_answer_eval(
             "student_model": item["student"],
             "answer": item["answer"],
             "answer_error": (item["response"].get("error") or None),
+            "answer_error_type": classify_error(item["response"].get("error")),
+            "answer_duration_s": item["response"].get("duration_s"),
             "context_sha256": hashlib.sha256(
                 json.dumps(item["context"], ensure_ascii=False, sort_keys=True).encode("utf-8")
             ).hexdigest(),
@@ -889,6 +1488,9 @@ def run_answer_eval(
                 judge: _verdict_summary(verdicts.get(judge, {})) for judge in judges
             },
             "consensus": consensus,
+            "deterministic_checks": deterministic_answer_checks(
+                item["answer"], item["context"]
+            ),
         }
         rows_by_student[item["student"]].append(row)
         report["raw_results"].append(row)
@@ -897,10 +1499,14 @@ def run_answer_eval(
         report["students"][student] = _summarize_student(
             rows_by_student[student], primary_judges
         )
+    report["paired_comparisons"] = _paired_comparisons(report["raw_results"], students)
+    report["deterministic_checks"] = _deterministic_summary(report["raw_results"], students)
+    report["error_summary"] = _error_summary(report["raw_results"], primary_judges)
     report["inter_judge_agreement"] = _agreement(report["raw_results"], primary_judges)
     report["sensitivity"] = _sensitivity_summary(
         report["raw_results"], students, sensitivity
     )
+    report["cache"] = cache.summary()
     report["contexts"] = {
         case_id: {
             "bytes": len(json.dumps(ctx, ensure_ascii=False)),
@@ -957,6 +1563,10 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
             f"- Sensitivity judge model(s): {', '.join(f'`{m}`' for m in sensitivity_judges)}"
         )
     lines.append(
+        f"- Tool transport: `{report.get('transport', 'direct')}` "
+        "(direct = in-process Python; stdio = real MCP client/server round-trip)"
+    )
+    lines.append(
         f"- Cases: {report.get('cases')} answer cases × {len(report.get('student_models', []))} "
         f"students; judge calibration rows: {report.get('calibration_cases')}"
     )
@@ -965,23 +1575,136 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         f"{report.get('usage', {}).get('errors')} errors, reported cost "
         f"${report.get('usage', {}).get('total_cost', 0):.4f}"
     )
+    error_summary = report.get("error_summary") or {}
+    if error_summary:
+        lines.append(
+            f"- Errors in answer cases: student answer errors "
+            f"{error_summary.get('student_answer_errors', 0)}, judge verdict errors "
+            f"{error_summary.get('judge_errors', 0)} (error-inclusive and completed-only results "
+            "reported separately below)."
+        )
+    cache_info = report.get("cache") or {}
+    if cache_info.get("enabled"):
+        lines.append(
+            f"- Response cache: `{cache_info.get('path')}` — {cache_info.get('hits')} hits, "
+            f"{cache_info.get('misses')} misses, {cache_info.get('writes')} new writes "
+            f"({cache_info.get('entries')} entries)."
+        )
     lines.append("")
     lines.append("## Student answer results (consensus = primary judges agree pass)")
     lines.append("")
     lines.append(
-        "| Student model | Cases | Grounded | Limitation handling | Language | All pass (unanimous) | Mean judge all-pass |"
+        "| Student model | Cases | Grounded | Limitation handling | Language | "
+        "All pass (error-inclusive) | Completed-only all-pass | Mean judge all-pass |"
     )
-    lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
     for model, summary in (report.get("students") or {}).items():
+        completed = summary.get("completed_only") or {}
+        completed_metric = completed.get("all_pass")
+        completed_cell = _metric_cell(completed_metric) if completed_metric else "n/a"
+        if completed_metric:
+            completed_cell += f" (n={completed.get('cases')})"
         lines.append(
             f"| `{model}` | {summary.get('cases')} | "
             f"{_metric_cell(summary.get('grounded'))} | "
             f"{_metric_cell(summary.get('limitation_handling'))} | "
             f"{_metric_cell(summary.get('language_ok'))} | "
             f"{_metric_cell(summary.get('consensus_all_pass'))} | "
+            f"{completed_cell} | "
             f"{_pct(summary.get('mean_judge_all_pass'))} |"
         )
     lines.append("")
+    lines.append(
+        "Error-inclusive counts student timeouts/empty answers and unusable judge verdicts as failures. "
+        "Completed-only excludes those cases (excluded counts are in the JSON report)."
+    )
+    lines.append("")
+    deterministic = report.get("deterministic_checks") or {}
+    if deterministic.get("students"):
+        lines.append("## Deterministic heuristic checks (numeric / citation tokens)")
+        lines.append("")
+        lines.append(
+            "Heuristic exact-token presence checks against server instructions + tool context; "
+            "not semantic ground truth and may flag harmless formatting/number differences."
+        )
+        lines.append("")
+        lines.append(
+            "| Student model | Cases | Cases with unmatched numbers | Unmatched numbers | "
+            "Cases with unmatched IDs | Unmatched IDs |"
+        )
+        lines.append("| --- | --- | --- | --- | --- | --- |")
+        for model, stats in (deterministic.get("students") or {}).items():
+            lines.append(
+                f"| `{model}` | {stats.get('cases')} | "
+                f"{stats.get('cases_with_unsupported_numbers')} | "
+                f"{stats.get('total_unsupported_numbers')} | "
+                f"{stats.get('cases_with_unsupported_ids')} | "
+                f"{stats.get('total_unsupported_ids')} |"
+            )
+        lines.append("")
+        for model, stats in (deterministic.get("students") or {}).items():
+            for example in (stats.get("examples") or [])[:5]:
+                details = []
+                if example.get("unsupported_numbers"):
+                    details.append(f"numbers={example['unsupported_numbers']}")
+                if example.get("unsupported_ids"):
+                    details.append(f"ids={example['unsupported_ids']}")
+                lines.append(
+                    f"- `{model}` / `{example.get('case_id')}`: {', '.join(details)}"
+                )
+        lines.append("")
+    paired = report.get("paired_comparisons") or []
+    if paired:
+        lines.append("## Paired comparison (same cases; diff = A − B)")
+        lines.append("")
+        lines.append(
+            "| A vs B | Metric | A | B | Diff [95% paired bootstrap CI] | Exact McNemar p | A-only / B-only |"
+        )
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for comparison in paired:
+            pair = f"`{comparison.get('model_a')}` vs `{comparison.get('model_b')}`"
+            for metric in ("all_pass", *DIMENSIONS):
+                stats = (comparison.get("metrics") or {}).get(metric) or {}
+                diff_value = stats.get("diff_a_minus_b")
+                if diff_value is None:
+                    diff_cell = "n/a"
+                else:
+                    diff_cell = (
+                        f"{100 * float(diff_value):+.1f} pp "
+                        f"[{100 * float(stats.get('ci_low')):+.1f}, "
+                        f"{100 * float(stats.get('ci_high')):+.1f}]"
+                    )
+                counts = stats.get("counts") or {}
+                lines.append(
+                    f"| {pair} | {metric} | {_pct(stats.get('a_rate'))} | "
+                    f"{_pct(stats.get('b_rate'))} | {diff_cell} | "
+                    f"{stats.get('mcnemar_p')} | "
+                    f"{counts.get('a_only', 0)} / {counts.get('b_only', 0)} |"
+                )
+        lines.append("")
+    if error_summary:
+        lines.append("## Reliability / error summary")
+        lines.append("")
+        lines.append("| Kind | Count | By type |")
+        lines.append("| --- | --- | --- |")
+        student_types = error_summary.get("student_answer_errors_by_type") or {}
+        judge_types = error_summary.get("judge_errors_by_type") or {}
+        lines.append(
+            f"| Student answer errors | {error_summary.get('student_answer_errors', 0)} | "
+            f"{', '.join(f'{k}={v}' for k, v in student_types.items()) or '—'} |"
+        )
+        lines.append(
+            f"| Judge verdict errors | {error_summary.get('judge_errors', 0)} | "
+            f"{', '.join(f'{k}={v}' for k, v in judge_types.items()) or '—'} |"
+        )
+        lines.append("")
+        for item in (error_summary.get("student_answer_error_cases") or [])[:10]:
+            lines.append(
+                f"- Student error: `{item.get('student_model')}` / `{item.get('case_id')}` "
+                f"({item.get('error_type')}) — {str(item.get('error'))[:160]}"
+            )
+        if error_summary.get("student_answer_error_cases"):
+            lines.append("")
     lines.append("## Judge calibration (hand-labelled calibration rows)")
     lines.append("")
     lines.append("| Judge model | Grounded acc. | Limitation acc. | Language acc. | Full exact |")
@@ -1029,7 +1752,7 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
     lines.append("")
     sensitivity = report.get("sensitivity") or {}
     if sensitivity.get("judges"):
-        lines.append("## Third-judge sensitivity check")
+        lines.append("## Sensitivity judge check")
         lines.append("")
         lines.append(
             "Sensitivity judge(s) score every student answer independently; they do not change "
@@ -1143,6 +1866,13 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         "examples); calibration accuracy and inter-judge Cohen's kappa are reported above. "
         "**LLM judges are not human ground truth**; judge prompt/model bias, stochasticity and "
         "small sample size remain."
+    )
+    lines.append(
+        "- Error-inclusive pass rates treat student timeouts/empty answers and unusable judge "
+        "verdicts as failures; completed-only pass rates exclude those cases and are reported "
+        "with the error counts above. Paired comparisons use aligned cases, a deterministic "
+        "paired percentile bootstrap (2000 resamples, seed 42) and the exact two-sided McNemar "
+        "binomial test on discordant pairs."
     )
     lines.append(
         f"- Cases use {report.get('cases')} curated prompts covering items, bosses, mechanics, "

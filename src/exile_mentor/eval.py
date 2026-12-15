@@ -143,6 +143,38 @@ def ndcg_at_k(relevant_ranks: list[int], expected_count: int, *, k: int) -> floa
     return dcg / idcg if idcg else 0.0
 
 
+def graded_ndcg_at_k(
+    grades_by_position: list[float], ideal_grades: list[float], *, k: int
+) -> float:
+    """Graded-relevance nDCG@k using exponential gains (2^grade - 1).
+
+    ``grades_by_position`` contains the grade at each ranked result position
+    (0 for non-relevant, 1 for secondary, 2 for primary in this harness).
+    ``ideal_grades`` lists the available grades; the top ``k`` are used for IDCG.
+    """
+    if k <= 0 or not ideal_grades:
+        return 0.0
+
+    def _gain(grade: float) -> float:
+        return (2.0 ** float(grade) - 1.0) if grade > 0 else 0.0
+
+    grades = [float(grade) for grade in grades_by_position[:k]]
+    if len(grades) < k:
+        grades.extend([0.0] * (k - len(grades)))
+    dcg = sum(
+        _gain(grade) / math.log2(rank + 1)
+        for rank, grade in enumerate(grades, start=1)
+        if grade > 0
+    )
+    ideal = sorted((float(grade) for grade in ideal_grades), reverse=True)[:k]
+    idcg = sum(
+        _gain(grade) / math.log2(rank + 1)
+        for rank, grade in enumerate(ideal, start=1)
+        if grade > 0
+    )
+    return dcg / idcg if idcg else 0.0
+
+
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -566,13 +598,25 @@ def evaluate_retrieval(
     for query in queries:
         expected_titles = list(dict.fromkeys(query.get("expected_titles") or []))
         expected_set = set(expected_titles)
+        secondary_titles = list(
+            dict.fromkeys(
+                title
+                for title in (query.get("secondary_titles") or [])
+                if title not in expected_set
+            )
+        )
+        grade_by_title = {title: 2.0 for title in expected_titles}
+        grade_by_title.update({title: 1.0 for title in secondary_titles})
+        ideal_grades = [2.0] * len(expected_titles) + [1.0] * len(secondary_titles)
         row = {
             "id": query["id"],
             "query": query["query"],
             "lang": query.get("lang", "en"),
             "category": query.get("category", "mechanics"),
             "source": query.get("source", "curated"),
+            "query_type": query.get("query_type", "general"),
             "expected_titles": expected_titles,
+            "secondary_titles": secondary_titles,
         }
         try:
             search = hybrid_search(
@@ -614,13 +658,19 @@ def evaluate_retrieval(
         # (at the rank where the page first appears).
         relevant_positions: list[int] = []
         seen_titles: set[str] = set()
+        grades_by_position: list[float] = [0.0] * len(titles)
         for idx, title in enumerate(titles):
-            if title in expected_set and title not in seen_titles:
-                relevant_positions.append(idx + 1)
+            if title in grade_by_title and title not in seen_titles:
+                grades_by_position[idx] = grade_by_title[title]
                 seen_titles.add(title)
+                if title in expected_set:
+                    relevant_positions.append(idx + 1)
         first_rank = relevant_positions[0] if relevant_positions else None
         mrr = round(1.0 / first_rank, 4) if first_rank else 0.0
         ndcg = round(ndcg_at_k(relevant_positions, len(expected_set), k=k), 4)
+        graded_ndcg = round(
+            graded_ndcg_at_k(grades_by_position, ideal_grades, k=k), 4
+        )
         hit1 = first_rank == 1
         hit5 = first_rank is not None
         citation_errors: list[str] = []
@@ -660,6 +710,7 @@ def evaluate_retrieval(
                 "hit_at_5": hit5,
                 "mrr_at_5": mrr,
                 "ndcg_at_5": ndcg,
+                "graded_ndcg_at_5": graded_ndcg,
             }
         )
 
@@ -667,13 +718,23 @@ def evaluate_retrieval(
         valid = [r for r in selected if "error" not in r]
         n = len(valid)
         if not n:
-            return {"queries": len(selected), "hit_at_1": None, "hit_at_5": None, "mrr_at_5": None, "ndcg_at_5": None}
+            return {
+                "queries": len(selected),
+                "hit_at_1": None,
+                "hit_at_5": None,
+                "mrr_at_5": None,
+                "ndcg_at_5": None,
+                "graded_ndcg_at_5": None,
+            }
         return {
             "queries": n,
             "hit_at_1": round(sum(1 for r in valid if r.get("hit_at_1")) / n, 4),
             "hit_at_5": round(sum(1 for r in valid if r.get("hit_at_5")) / n, 4),
             "mrr_at_5": round(sum(float(r.get("mrr_at_5") or 0) for r in valid) / n, 4),
             "ndcg_at_5": round(sum(float(r.get("ndcg_at_5") or 0) for r in valid) / n, 4),
+            "graded_ndcg_at_5": round(
+                sum(float(r.get("graded_ndcg_at_5") or 0) for r in valid) / n, 4
+            ),
         }
 
     valid_rows = [r for r in rows if "error" not in r]
@@ -681,6 +742,7 @@ def evaluate_retrieval(
     hit5 = sum(1 for r in valid_rows if r.get("hit_at_5"))
     mrr_values = [float(r.get("mrr_at_5") or 0) for r in valid_rows]
     ndcg_values = [float(r.get("ndcg_at_5") or 0) for r in valid_rows]
+    graded_ndcg_values = [float(r.get("graded_ndcg_at_5") or 0) for r in valid_rows]
     by_lang = {
         lang: _agg([r for r in rows if r.get("lang") == lang])
         for lang in sorted({r.get("lang") for r in rows})
@@ -688,6 +750,10 @@ def evaluate_retrieval(
     by_category = {
         category: _agg([r for r in rows if r.get("category") == category])
         for category in sorted({r.get("category") for r in rows})
+    }
+    by_query_type = {
+        query_type: _agg([r for r in rows if r.get("query_type") == query_type])
+        for query_type in sorted({r.get("query_type") for r in rows})
     }
 
     def _summary(subset: list[dict[str, Any]]) -> dict[str, Any]:
@@ -699,6 +765,7 @@ def evaluate_retrieval(
                 "hit_at_5": wilson_interval(0, 0),
                 "mrr_at_5": bootstrap_mean_interval([]),
                 "ndcg_at_5": bootstrap_mean_interval([]),
+                "graded_ndcg_at_5": bootstrap_mean_interval([]),
             }
         return {
             "queries": len(valid),
@@ -706,6 +773,9 @@ def evaluate_retrieval(
             "hit_at_5": wilson_interval(sum(1 for r in valid if r.get("hit_at_5")), len(valid)),
             "mrr_at_5": bootstrap_mean_interval([float(r.get("mrr_at_5") or 0) for r in valid]),
             "ndcg_at_5": bootstrap_mean_interval([float(r.get("ndcg_at_5") or 0) for r in valid]),
+            "graded_ndcg_at_5": bootstrap_mean_interval(
+                [float(r.get("graded_ndcg_at_5") or 0) for r in valid]
+            ),
         }
 
     by_source = {
@@ -722,9 +792,11 @@ def evaluate_retrieval(
         "hit_at_5": wilson_interval(hit5, len(valid_rows)),
         "mrr_at_5": bootstrap_mean_interval(mrr_values),
         "ndcg_at_5": bootstrap_mean_interval(ndcg_values),
+        "graded_ndcg_at_5": bootstrap_mean_interval(graded_ndcg_values),
         "citation_integrity": wilson_interval(citation_ok, citation_total),
         "by_lang": by_lang,
         "by_category": by_category,
+        "by_query_type": by_query_type,
         "by_source": by_source,
         "failures": failures,
         "query_results": rows,
@@ -1527,23 +1599,42 @@ def render_markdown(report: dict[str, Any]) -> str:
     if retrieval:
         lines.append("## Retrieval breakdown")
         lines.append("")
-        lines.append("| Slice | Queries | Hit@1 | Hit@5 | MRR@5 | nDCG@5 |")
-        lines.append("| --- | --- | --- | --- | --- | --- |")
+        lines.append("| Slice | Queries | Hit@1 | Hit@5 | MRR@5 | nDCG@5 | Graded nDCG@5 |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
         for lang, m in (retrieval.get("by_lang") or {}).items():
+            graded = m.get("graded_ndcg_at_5")
             lines.append(
                 f"| lang={lang} | {m['queries']} | {_pct(m['hit_at_1'])} | "
-                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} |"
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | "
+                f"{graded:.3f} |" if isinstance(graded, (int, float)) else
+                f"| lang={lang} | {m['queries']} | {_pct(m['hit_at_1'])} | "
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | — |"
             )
         for cat, m in (retrieval.get("by_category") or {}).items():
+            graded = m.get("graded_ndcg_at_5")
             lines.append(
                 f"| category={cat} | {m['queries']} | {_pct(m['hit_at_1'])} | "
-                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} |"
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | "
+                f"{graded:.3f} |" if isinstance(graded, (int, float)) else
+                f"| category={cat} | {m['queries']} | {_pct(m['hit_at_1'])} | "
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | — |"
+            )
+        for query_type, m in (retrieval.get("by_query_type") or {}).items():
+            graded = m.get("graded_ndcg_at_5")
+            lines.append(
+                f"| query_type={query_type} | {m['queries']} | {_pct(m['hit_at_1'])} | "
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | "
+                f"{graded:.3f} |" if isinstance(graded, (int, float)) else
+                f"| query_type={query_type} | {m['queries']} | {_pct(m['hit_at_1'])} | "
+                f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} | — |"
             )
         for source, m in (retrieval.get("by_source") or {}).items():
+            graded = (m.get("graded_ndcg_at_5") or {}).get("value")
+            graded_cell = f"{graded:.3f}" if isinstance(graded, (int, float)) else "—"
             lines.append(
                 f"| source={source} | {m['queries']} | {_pct(m['hit_at_1']['value'])} | "
                 f"{_pct(m['hit_at_5']['value'])} | {m['mrr_at_5']['value']:.3f} | "
-                f"{m['ndcg_at_5']['value']:.3f} |"
+                f"{m['ndcg_at_5']['value']:.3f} | {graded_cell} |"
             )
         lines.append("")
 
@@ -1626,9 +1717,11 @@ def render_markdown(report: dict[str, Any]) -> str:
     )
     lines.append(
         "- Use `--retrieval-mode lexical` (default/Glama mode) or `hybrid` (requires the "
-        "`[rag]` extra and built vectors). The lexical baseline runs on 129 queries; the "
-        "curated subset is the primary headline and the 30 template queries are reported "
-        "separately in the breakdown."
+        "`[rag]` extra and built vectors). Retrieval gold includes curated entity/mechanics "
+        "queries, template queries and an open-ended paraphrase/scenario slice; the curated "
+        "subset remains the primary headline and template/open_ended sources are reported "
+        "separately in the breakdown. Open-ended queries may carry primary (gain 2) and "
+        "secondary (gain 1) page labels; graded nDCG@5 uses exponential gains (2^grade - 1)."
     )
     lines.append(
         "- Confidence intervals: Wilson 95% for proportions, deterministic percentile "

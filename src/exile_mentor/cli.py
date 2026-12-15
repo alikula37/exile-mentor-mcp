@@ -260,6 +260,20 @@ def eval_answers_command(
         str | None,
         typer.Option("--opencode-cli", help="Path to opencode-cli executable."),
     ] = None,
+    cache_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--cache",
+            help="JSONL response cache/resume file (successful OpenCode calls are reused).",
+        ),
+    ] = None,
+    transport: Annotated[
+        str,
+        typer.Option(
+            "--transport",
+            help="Tool context transport: direct (in-process, default) or stdio (real MCP client/server).",
+        ),
+    ] = "direct",
     max_workers: Annotated[
         int, typer.Option("--max-workers", help="Parallel OpenCode calls (default 3).")
     ] = 3,
@@ -308,6 +322,8 @@ def eval_answers_command(
         opencode_cli=opencode_cli,
         max_workers=max_workers,
         calibration_only=calibration_only,
+        cache_path=cache_path,
+        transport=transport,
     )
     if out_json is not None:
         out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -329,12 +345,19 @@ def eval_answers_command(
         )
     for model, summary in (report.get("students") or {}).items():
         pass_rate = (summary.get("consensus_all_pass") or {}).get("value")
-        table.add_row(
-            f"student: {model}",
+        completed = (summary.get("completed_only") or {}).get("all_pass") or {}
+        completed_rate = completed.get("value")
+        detail = (
             f"consensus pass {100 * pass_rate:.1f}% ({summary.get('cases')})"
             if pass_rate is not None
-            else "n/a",
+            else "n/a"
         )
+        if completed_rate is not None:
+            detail += (
+                f"; completed-only {100 * completed_rate:.1f}% "
+                f"({completed.get('successes')}/{completed.get('n')})"
+            )
+        table.add_row(f"student: {model}", detail)
     sensitivity_report = report.get("sensitivity") or {}
     for judge, payload in (sensitivity_report.get("per_judge") or {}).items():
         comparison = payload.get("vs_primary_consensus") or {}

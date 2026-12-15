@@ -158,6 +158,18 @@ def synthetic_db_paths(synthetic_paths):
     return synthetic_paths
 
 
+@pytest.fixture(scope="module")
+def full_corpus_paths(tmp_path_factory):
+    """Synthetic game kernel + bundled full offline wiki/glossary corpus (lexical only)."""
+    from exile_mentor.knowledge.corpus import build_knowledge
+
+    paths = resolve_paths(tmp_path_factory.mktemp("full-corpus"))
+    write_synthetic_raw(paths)
+    build_database(paths)
+    build_knowledge(paths, embed=False, offline=True)
+    return paths
+
+
 @pytest.fixture
 def synthetic_conn(synthetic_db_paths):
     conn = connect(synthetic_db_paths)

@@ -4,6 +4,7 @@ import pytest
 
 from exile_mentor.eval import (
     bootstrap_mean_interval,
+    graded_ndcg_at_k,
     load_gold,
     ndcg_at_k,
     resolve_gold_dir,
@@ -23,6 +24,17 @@ def test_ndcg_at_k_bounds_and_known_values() -> None:
     # An expected page can only contribute once; duplicate chunks cannot inflate nDCG.
     assert 0.0 <= ndcg_at_k([1, 2], 1, k=5) <= 1.0
     assert ndcg_at_k([1], 1, k=5) <= 1.0
+
+
+def test_graded_ndcg_at_k_values() -> None:
+    assert graded_ndcg_at_k([2, 1], [2, 1], k=5) == pytest.approx(1.0)
+    assert graded_ndcg_at_k([], [2], k=5) == 0.0
+    assert graded_ndcg_at_k([0, 0], [2, 1], k=5) == 0.0
+    assert graded_ndcg_at_k([2], [], k=5) == 0.0
+    primary_first = graded_ndcg_at_k([2, 0], [2, 1], k=5)
+    secondary_first = graded_ndcg_at_k([1, 0], [2, 1], k=5)
+    assert 0.0 < secondary_first < primary_first < 1.0
+    assert graded_ndcg_at_k([0, 2, 1], [2, 1], k=5) < 1.0
 
 
 def test_wilson_interval_bounds() -> None:
@@ -69,9 +81,20 @@ def test_gold_sets_are_well_formed() -> None:
         assert query["query"].strip()
         assert query["expected_titles"]
         assert query["lang"] in ("en", "tr", "mixed")
-        assert query.get("source", "curated") in ("curated", "template")
+        assert query.get("source", "curated") in ("curated", "template", "open_ended")
     assert len(gold["retrieval"]) >= 100
     assert sum(1 for row in gold["retrieval"] if row.get("source", "curated") == "curated") >= 90
+    open_ended = [row for row in gold["retrieval"] if row.get("source") == "open_ended"]
+    assert len(open_ended) >= 60
+    assert {row["lang"] for row in open_ended} == {"en", "tr"}
+    assert any(row.get("secondary_titles") for row in open_ended)
+    assert any(len(row["expected_titles"]) >= 2 for row in open_ended)
+    for row in open_ended:
+        assert row.get("query_type")
+        assert not set(row["expected_titles"]) & set(row.get("secondary_titles") or [])
+        query_cf = row["query"].casefold()
+        for title in row["expected_titles"]:
+            assert title.casefold() not in query_cf, f"{row['id']} leaks {title!r}"
     assert any(case["kind"] == "boss_not_found" for case in gold["abstention"])
     assert any(case["kind"] == "boss_missing_explicit" for case in gold["abstention"])
 
@@ -135,8 +158,8 @@ def test_answer_gold_sets_are_well_formed() -> None:
     from exile_mentor.eval_answers import DIMENSIONS, load_answer_gold
 
     cases, calibration = load_answer_gold(resolve_gold_dir())
-    assert len(cases) >= 50
-    assert len(calibration) >= 12
+    assert len(cases) >= 150
+    assert len(calibration) >= 40
     assert len({row["id"] for row in cases}) == len(cases)
     assert len({row["id"] for row in calibration}) == len(calibration)
     categories = {row["category"] for row in cases}
@@ -225,6 +248,182 @@ def test_call_opencode_sends_prompt_on_stdin(monkeypatch, tmp_path) -> None:
     assert response["error"] is None
     assert captured["kwargs"]["input"] == prompt
     assert prompt not in " ".join(captured["cmd"])
+
+
+def test_answer_error_classification_and_completed_only() -> None:
+    from exile_mentor.eval_answers import (
+        _error_summary,
+        _summarize_student,
+        classify_error,
+    )
+
+    assert classify_error(None) is None
+    assert classify_error("timeout after 180s") == "timeout"
+    assert classify_error("exit_code=1; stderr=x") == "process_error"
+    assert classify_error("invalid JSON from judge") == "invalid_json"
+    assert (
+        classify_error("FileNotFoundError: [WinError 206] Dosya adı veya uzantısı çok uzun")
+        == "argv_too_long"
+    )
+    assert classify_error("empty model output (events=0)") == "empty_output"
+
+    pass_verdict = {
+        "grounded": True,
+        "limitation_handling": True,
+        "language_ok": True,
+        "parse_error": None,
+        "judge_error": None,
+    }
+    rows = [
+        {
+            "student_model": "s",
+            "case_id": "ok",
+            "answer_error": None,
+            "verdicts": {"j1": pass_verdict, "j2": pass_verdict},
+            "consensus": {"grounded": True, "limitation_handling": True, "language_ok": True, "all_pass": True},
+        },
+        {
+            "student_model": "s",
+            "case_id": "timeout",
+            "answer_error": "timeout after 180s",
+            "answer_error_type": "timeout",
+            "answer_duration_s": 360.0,
+            "verdicts": {"j1": pass_verdict, "j2": pass_verdict},
+            "consensus": {"grounded": False, "limitation_handling": False, "language_ok": False, "all_pass": False},
+        },
+        {
+            "student_model": "s",
+            "case_id": "judge_missing",
+            "answer_error": None,
+            "verdicts": {"j1": {**pass_verdict, "grounded": None}, "j2": pass_verdict},
+            "consensus": {"grounded": False, "limitation_handling": True, "language_ok": True, "all_pass": False},
+        },
+    ]
+    summary = _summarize_student(rows, ["j1", "j2"])
+    assert summary["cases"] == 3
+    assert summary["consensus_all_pass"]["successes"] == 1
+    assert summary["consensus_all_pass"]["n"] == 3
+    completed = summary["completed_only"]
+    assert completed["cases"] == 1
+    assert completed["excluded"] == 2
+    assert set(completed["excluded_case_ids"]) == {"timeout", "judge_missing"}
+    assert completed["all_pass"]["successes"] == 1
+    assert completed["all_pass"]["n"] == 1
+    errors = _error_summary(rows, ["j1", "j2"])
+    assert errors["student_answer_errors"] == 1
+    assert errors["student_answer_errors_by_type"] == {"timeout": 1}
+    # The synthetic judge row has grounded=None but no parse_error/judge_error string, so it is
+    # not counted as a judge infrastructure error; real parse failures carry parse_error.
+    assert errors["judge_errors"] == 0
+
+
+def test_paired_stats_and_comparisons() -> None:
+    from exile_mentor.eval_answers import (
+        _paired_comparisons,
+        exact_mcnemar_p,
+        paired_bootstrap_difference,
+    )
+
+    assert exact_mcnemar_p(0, 0) == 1.0
+    assert exact_mcnemar_p(5, 0) == pytest.approx(0.0625)
+    assert exact_mcnemar_p(0, 5) == pytest.approx(0.0625)
+    assert exact_mcnemar_p(10, 0) == pytest.approx(0.001953)
+    assert exact_mcnemar_p(1, 4) == pytest.approx(0.375)
+    with pytest.raises(ValueError):
+        exact_mcnemar_p(-1, 0)
+
+    constant = paired_bootstrap_difference([1.0, 1.0, 1.0], [0.0, 0.0, 0.0])
+    assert constant == {"n": 3, "value": 1.0, "low": 1.0, "high": 1.0}
+    assert paired_bootstrap_difference([], [])["value"] is None
+    with pytest.raises(ValueError):
+        paired_bootstrap_difference([1.0], [1.0, 0.0])
+
+    def row(student: str, case_id: str, passed: bool) -> dict:
+        return {
+            "student_model": student,
+            "case_id": case_id,
+            "consensus": {
+                "grounded": passed,
+                "limitation_handling": passed,
+                "language_ok": passed,
+                "all_pass": passed,
+            },
+        }
+
+    rows = [
+        row("a", "c1", True),
+        row("a", "c2", True),
+        row("a", "c3", False),
+        row("a", "c4", False),
+        row("b", "c1", True),
+        row("b", "c2", False),
+        row("b", "c3", False),
+        row("b", "c4", False),
+    ]
+    comparisons = _paired_comparisons(rows, ["a", "b"])
+    assert len(comparisons) == 1
+    comparison = comparisons[0]
+    assert comparison["cases"] == 4
+    overall = comparison["metrics"]["all_pass"]
+    assert overall["a_rate"] == 0.5 and overall["b_rate"] == 0.25
+    assert overall["diff_a_minus_b"] == 0.25
+    assert overall["ci_low"] <= overall["diff_a_minus_b"] <= overall["ci_high"]
+    assert overall["mcnemar_p"] == 1.0
+    assert overall["counts"] == {"both_pass": 1, "a_only": 1, "b_only": 0, "both_fail": 2}
+
+
+def test_eval_cache_and_student_response_resume(monkeypatch, tmp_path) -> None:
+    from exile_mentor import eval_answers
+
+    cache_path = tmp_path / "cache.jsonl"
+    cache = eval_answers._EvalCache(cache_path)
+    assert cache.enabled
+    assert cache.get("student", "model-x", "p1") is None
+    fake = {"text": "answer", "tokens": {}, "cost": 0.0, "error": None, "cache_hit": False}
+    cache.put("student", "model-x", "p1", fake)
+    reloaded = eval_answers._EvalCache(cache_path)
+    cached = reloaded.get("student", "model-x", "p1")
+    assert cached is not None and cached["text"] == "answer" and cached["cache_hit"] is True
+    assert reloaded.summary()["hits"] == 1
+
+    calls = {"n": 0}
+
+    def fake_call(*args, **kwargs):  # noqa: ANN001
+        calls["n"] += 1
+        return {"text": "live", "tokens": {}, "cost": 0.0, "error": None, "duration_s": 0.1}
+
+    monkeypatch.setattr(eval_answers, "call_opencode", fake_call)
+    resume_cache = eval_answers._EvalCache(tmp_path / "resume.jsonl")
+    first = eval_answers._student_response(
+        "cli", "model-x", "prompt", cwd=tmp_path, cache=resume_cache
+    )
+    second = eval_answers._student_response(
+        "cli", "model-x", "prompt", cwd=tmp_path, cache=resume_cache
+    )
+    assert calls["n"] == 1
+    assert first["text"] == "live" and first["cache_hit"] is False
+    assert second["text"] == "live" and second["cache_hit"] is True
+    assert resume_cache.summary()["hits"] == 1
+    disabled = eval_answers._EvalCache(None)
+    assert disabled.enabled is False and disabled.get("student", "m", "p") is None
+
+
+def test_deterministic_answer_checks_flags_unmatched_numbers_and_ids() -> None:
+    from exile_mentor.eval_answers import deterministic_answer_checks
+
+    context = {
+        "boss": {"name": "Test Boss", "resistances": [{"value": "30%"}], "chunk_id": "poe2wiki:123#004"}
+    }
+    good = deterministic_answer_checks("Test Boss has 30% resistance (poe2wiki:123#004).", context)
+    assert good["unsupported_number_count"] == 0
+    assert good["unsupported_id_count"] == 0
+    bad = deterministic_answer_checks(
+        "Test Boss has 75% resistance and absorbs 200 damage (poe2wiki:999#001).", context
+    )
+    assert set(bad["unsupported_numbers"]) == {"75%", "200"}
+    assert bad["unsupported_ids"] == ["poe2wiki:999#001"]
+    assert bad["unsupported_number_count"] == 2
+    assert bad["unsupported_id_count"] == 1
 
 
 def test_answer_sensitivity_summary_keeps_primary_consensus() -> None:
