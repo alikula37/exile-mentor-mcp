@@ -49,7 +49,7 @@ def wiki_api_get(
     response.raise_for_status()
     return response
 
-#: Curated mechanics + patch-notes pages (matched to the RePoE 1.0.0.3.3 era).
+#: Curated mechanics + patch-notes pages (matched to the RePoE 1.0.0.4 era).
 CORE_WIKI_PAGES: tuple[str, ...] = (
     "Path of Exile 2",
     "Damage",

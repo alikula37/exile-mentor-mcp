@@ -1520,11 +1520,27 @@ def refresh_all(
             previous=previous,
         )
         if previous:
-            before = {key: value for key, value in previous.items() if key != "generated_at"}
-            after = {
-                key: value for key, value in sources_manifest.items() if key != "generated_at"
-            }
-            if before != after:
+            def _stable_manifest(manifest_data: dict[str, Any]) -> dict[str, Any]:
+                stable = {
+                    key: value
+                    for key, value in manifest_data.items()
+                    if key != "generated_at"
+                }
+                if isinstance(stable.get("poedb"), dict):
+                    stable["poedb"] = {
+                        key: value
+                        for key, value in stable["poedb"].items()
+                        if key != "checked_at"
+                    }
+                return stable
+
+            if _stable_manifest(previous) == _stable_manifest(sources_manifest):
+                sources_manifest["generated_at"] = (
+                    previous.get("generated_at") or sources_manifest.get("generated_at")
+                )
+                if previous.get("poedb") and sources_manifest.get("poedb"):
+                    sources_manifest["poedb"] = previous["poedb"]
+            else:
                 sources_manifest["generated_at"] = utc_now()
         elif not sources_manifest.get("generated_at"):
             sources_manifest["generated_at"] = utc_now()

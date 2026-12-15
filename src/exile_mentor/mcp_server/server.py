@@ -1,6 +1,6 @@
 """ExileMentor MCP server (MCP Python SDK v2, ``MCPServer``).
 
-Week 2 tool surface (9 tools):
+Tool surface (10 tools):
 
 * ``parse_item`` — clipboard item text -> structured, DB-enriched facts
 * ``explain_item`` — bilingual, evidence-first line-by-line explanation

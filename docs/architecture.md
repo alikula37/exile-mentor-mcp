@@ -31,7 +31,7 @@ flowchart LR
     K --> H[hybrid retrieval<br/>BM25 + dense + RRF]
     L --> H
     H --> X
-    I --> M[MCP server<br/>9 tools · 3 resources · 3 prompts]
+    I --> M[MCP server<br/>10 tools · 3 resources · 4 prompts]
     Q --> M
     H --> M
     X --> M
