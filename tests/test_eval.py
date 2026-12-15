@@ -135,7 +135,7 @@ def test_answer_gold_sets_are_well_formed() -> None:
     from exile_mentor.eval_answers import DIMENSIONS, load_answer_gold
 
     cases, calibration = load_answer_gold(resolve_gold_dir())
-    assert len(cases) >= 20
+    assert len(cases) >= 50
     assert len(calibration) >= 12
     assert len({row["id"] for row in cases}) == len(cases)
     assert len({row["id"] for row in calibration}) == len(calibration)
@@ -143,10 +143,14 @@ def test_answer_gold_sets_are_well_formed() -> None:
     assert {
         "item",
         "boss",
+        "boss_missing",
         "mechanics",
         "unknown_boss",
+        "unknown_item",
+        "unknown_currency",
         "out_of_scope_price",
         "out_of_scope_dps",
+        "out_of_scope_drop_rate",
         "poe1_trap",
     } <= categories
     for case in cases:
@@ -193,6 +197,51 @@ def test_answer_judgement_parsing_and_kappa() -> None:
     assert "SERVER INSTRUCTIONS" in student and "Turkish" in student
     judge = judge_prompt("c1", "tr", "Soru?", {"tool_outputs": []}, "Cevap")
     assert "SERVER INSTRUCTIONS" in judge and "limitation_handling" in judge
+
+
+def test_answer_sensitivity_summary_keeps_primary_consensus() -> None:
+    from exile_mentor.eval_answers import _sensitivity_summary
+
+    def verdict(grounded: bool) -> dict:
+        return {
+            "grounded": grounded,
+            "limitation_handling": True,
+            "language_ok": True,
+        }
+
+    rows = [
+        {
+            "student_model": "student-a",
+            "case_id": "both-pass",
+            "category": "item",
+            "verdicts": {"j1": verdict(True), "j2": verdict(True), "j3": verdict(True)},
+            "consensus": {"all_pass": True},
+        },
+        {
+            "student_model": "student-a",
+            "case_id": "primary-only",
+            "category": "item",
+            "verdicts": {"j1": verdict(True), "j2": verdict(True), "j3": verdict(False)},
+            "consensus": {"all_pass": True},
+        },
+        {
+            "student_model": "student-a",
+            "case_id": "sensitivity-only",
+            "category": "boss",
+            "verdicts": {"j1": verdict(False), "j2": verdict(True), "j3": verdict(True)},
+            "consensus": {"all_pass": False},
+        },
+    ]
+    summary = _sensitivity_summary(rows, ["student-a"], ["j3"])
+    judge = summary["per_judge"]["j3"]
+    assert judge["per_student"]["student-a"]["all_pass"]["value"] == pytest.approx(2 / 3, abs=1e-3)
+    counts = judge["vs_primary_consensus"]["counts"]
+    assert counts == {"both_pass": 1, "primary_only": 1, "sensitivity_only": 1, "both_fail": 0}
+    assert judge["vs_primary_consensus"]["disagreement_count"] == 2
+    assert summary["strict_all_judges_pass"]["student-a"]["value"] == pytest.approx(
+        1 / 3, abs=1e-3
+    )
+    assert _sensitivity_summary(rows, ["student-a"], [])["judges"] == []
 
 
 def test_derived_advice_deduplicates_damage_types() -> None:

@@ -247,7 +247,14 @@ def eval_answers_command(
     ] = None,
     judge_models: Annotated[
         str | None,
-        typer.Option("--judge-models", help="Comma-separated OpenCode models acting as judges."),
+        typer.Option("--judge-models", help="Comma-separated OpenCode models acting as primary judges."),
+    ] = None,
+    sensitivity_judges: Annotated[
+        str | None,
+        typer.Option(
+            "--sensitivity-judges",
+            help="Comma-separated extra judge model(s) for sensitivity analysis (not in primary consensus).",
+        ),
     ] = None,
     opencode_cli: Annotated[
         str | None,
@@ -287,11 +294,17 @@ def eval_answers_command(
         if judge_models
         else list(DEFAULT_JUDGE_MODELS)
     )
+    sensitivity = (
+        [part.strip() for part in sensitivity_judges.split(",") if part.strip()]
+        if sensitivity_judges
+        else None
+    )
     report = run_answer_eval(
         paths,
         gold_dir=gold_dir,
         student_models=students,
         judge_models=judges,
+        sensitivity_judges=sensitivity,
         opencode_cli=opencode_cli,
         max_workers=max_workers,
         calibration_only=calibration_only,
@@ -320,6 +333,15 @@ def eval_answers_command(
             f"student: {model}",
             f"consensus pass {100 * pass_rate:.1f}% ({summary.get('cases')})"
             if pass_rate is not None
+            else "n/a",
+        )
+    sensitivity_report = report.get("sensitivity") or {}
+    for judge, payload in (sensitivity_report.get("per_judge") or {}).items():
+        comparison = payload.get("vs_primary_consensus") or {}
+        table.add_row(
+            f"sensitivity: {judge}",
+            f"agreement {100 * comparison['agreement']:.1f}% (kappa {comparison.get('kappa')})"
+            if comparison.get("agreement") is not None
             else "n/a",
         )
     console.print(table)

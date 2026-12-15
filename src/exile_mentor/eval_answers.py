@@ -564,12 +564,119 @@ def _agreement(
     }
 
 
+def _single_judge_summary(
+    result_rows: list[dict[str, Any]], judge: str
+) -> dict[str, Any]:
+    """Summarize one judge's all-pass and per-dimension verdicts for a subset of rows."""
+    n = len(result_rows)
+    by_dim: dict[str, Any] = {}
+    for dim in DIMENSIONS:
+        ok = sum(1 for row in result_rows if (row["verdicts"].get(judge) or {}).get(dim) is True)
+        usable = sum(
+            1
+            for row in result_rows
+            if (row["verdicts"].get(judge) or {}).get(dim) is not None
+        )
+        by_dim[dim] = wilson_interval(ok, usable or n)
+    pass_count = 0
+    usable_rows = 0
+    for row in result_rows:
+        verdict = row["verdicts"].get(judge) or {}
+        if all(verdict.get(dim) is not None for dim in DIMENSIONS):
+            usable_rows += 1
+            if all(bool(verdict.get(dim)) for dim in DIMENSIONS):
+                pass_count += 1
+    return {
+        "cases": n,
+        "grounded": by_dim["grounded"],
+        "limitation_handling": by_dim["limitation_handling"],
+        "language_ok": by_dim["language_ok"],
+        "all_pass": wilson_interval(pass_count, usable_rows or n),
+    }
+
+
+def _sensitivity_summary(
+    result_rows: list[dict[str, Any]],
+    students: list[str],
+    sensitivity_judges: list[str],
+) -> dict[str, Any]:
+    """Compare extra sensitivity judges against the primary consensus without changing it."""
+    if not sensitivity_judges:
+        return {"judges": [], "per_judge": {}, "strict_all_judges_pass": {}}
+    per_judge: dict[str, Any] = {}
+    for judge in sensitivity_judges:
+        per_student: dict[str, Any] = {}
+        for student in students:
+            subset = [row for row in result_rows if row["student_model"] == student]
+            per_student[student] = _single_judge_summary(subset, judge)
+        pairs: list[tuple[bool, bool]] = []
+        counts = {"both_pass": 0, "primary_only": 0, "sensitivity_only": 0, "both_fail": 0}
+        disagreements: list[dict[str, Any]] = []
+        for row in result_rows:
+            primary_pass = bool(row["consensus"].get("all_pass"))
+            verdict = row["verdicts"].get(judge) or {}
+            if not all(verdict.get(dim) is not None for dim in DIMENSIONS):
+                continue
+            sens_pass = all(bool(verdict.get(dim)) for dim in DIMENSIONS)
+            pairs.append((primary_pass, sens_pass))
+            if primary_pass and sens_pass:
+                counts["both_pass"] += 1
+            elif primary_pass and not sens_pass:
+                counts["primary_only"] += 1
+            elif sens_pass and not primary_pass:
+                counts["sensitivity_only"] += 1
+            else:
+                counts["both_fail"] += 1
+            if primary_pass != sens_pass:
+                disagreements.append(
+                    {
+                        "student_model": row["student_model"],
+                        "case_id": row["case_id"],
+                        "category": row["category"],
+                        "primary_pass": primary_pass,
+                        "sensitivity_pass": sens_pass,
+                        "reason": str(verdict.get("reason") or "")[:240],
+                    }
+                )
+        per_judge[judge] = {
+            "per_student": per_student,
+            "vs_primary_consensus": {
+                **cohen_kappa(pairs),
+                "counts": counts,
+                "disagreements": disagreements[:25],
+                "disagreement_count": len(disagreements),
+            },
+        }
+    strict_per_student: dict[str, Any] = {}
+    for student in students:
+        subset = [row for row in result_rows if row["student_model"] == student]
+        strict_pass = 0
+        usable = 0
+        for row in subset:
+            verdict_values: list[bool] = []
+            for judge in sensitivity_judges:
+                verdict = row["verdicts"].get(judge) or {}
+                if all(verdict.get(dim) is not None for dim in DIMENSIONS):
+                    verdict_values.append(all(bool(verdict.get(dim)) for dim in DIMENSIONS))
+            if verdict_values:
+                usable += 1
+                if row["consensus"].get("all_pass") and all(verdict_values):
+                    strict_pass += 1
+        strict_per_student[student] = wilson_interval(strict_pass, usable or len(subset))
+    return {
+        "judges": sensitivity_judges,
+        "per_judge": per_judge,
+        "strict_all_judges_pass": strict_per_student,
+    }
+
+
 def run_answer_eval(
     paths: Paths | None = None,
     *,
     gold_dir: str | os.PathLike[str] | None = None,
     student_models: list[str] | None = None,
     judge_models: list[str] | None = None,
+    sensitivity_judges: list[str] | None = None,
     opencode_cli: str | None = None,
     max_workers: int = 3,
     calibration_only: bool = False,
@@ -579,8 +686,10 @@ def run_answer_eval(
     gold_path = Path(gold_dir) if gold_dir is not None else resolve_gold_dir_for_answers()
     cases, calibration_rows = load_answer_gold(gold_path)
     students = list(student_models or DEFAULT_STUDENT_MODELS)
-    judges = list(judge_models or DEFAULT_JUDGE_MODELS)
-    if len(judges) < 1:
+    primary_judges = list(judge_models or DEFAULT_JUDGE_MODELS)
+    sensitivity = [m for m in (sensitivity_judges or []) if m not in primary_judges]
+    judges = primary_judges + sensitivity
+    if len(primary_judges) < 1:
         raise ValueError("En az bir judge modeli gerekli.")
     cli_path = resolve_opencode_cli(opencode_cli)
     work_dir = Path(tempfile.mkdtemp(prefix="exile-mentor-llm-eval-"))
@@ -591,6 +700,8 @@ def run_answer_eval(
         "git_commit": _git_commit(),
         "data": _data_snapshot(resolved),
         "student_models": students,
+        "primary_judge_models": primary_judges,
+        "sensitivity_judge_models": sensitivity,
         "judge_models": judges,
         "opencode_cli": cli_path,
         "gold_dir": str(gold_path),
@@ -599,6 +710,7 @@ def run_answer_eval(
         "calibration": {},
         "students": {},
         "inter_judge_agreement": {},
+        "sensitivity": {},
         "raw_results": [],
         "calibration_results": [],
         "usage": {"calls": 0, "errors": 0, "total_cost": 0.0, "calls_by_model": {}},
@@ -665,7 +777,7 @@ def run_answer_eval(
             }
             for row in calibration_rows
         ],
-        judges,
+        primary_judges,
     )
     report["calibration"] = {
         "judges": cal_by_judge,
@@ -758,7 +870,7 @@ def run_answer_eval(
     for item in student_raw:
         case = item["case"]
         verdicts = verdict_index.get((item["student"], case["id"]), {})
-        consensus = _consensus(verdicts, judges)
+        consensus = _consensus(verdicts, primary_judges)
         row = {
             "case_id": case["id"],
             "lang": case.get("lang", "en"),
@@ -779,8 +891,13 @@ def run_answer_eval(
         report["raw_results"].append(row)
 
     for student in students:
-        report["students"][student] = _summarize_student(rows_by_student[student], judges)
-    report["inter_judge_agreement"] = _agreement(report["raw_results"], judges)
+        report["students"][student] = _summarize_student(
+            rows_by_student[student], primary_judges
+        )
+    report["inter_judge_agreement"] = _agreement(report["raw_results"], primary_judges)
+    report["sensitivity"] = _sensitivity_summary(
+        report["raw_results"], students, sensitivity
+    )
     report["contexts"] = {
         case_id: {
             "bytes": len(json.dumps(ctx, ensure_ascii=False)),
@@ -829,7 +946,13 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         f"{data.get('chunks')} chunks / {data.get('bosses')} bosses"
     )
     lines.append(f"- Student models: {', '.join(f'`{m}`' for m in report.get('student_models', []))}")
-    lines.append(f"- Judge models: {', '.join(f'`{m}`' for m in report.get('judge_models', []))}")
+    primary_judges = report.get("primary_judge_models") or report.get("judge_models", [])
+    sensitivity_judges = report.get("sensitivity_judge_models") or []
+    lines.append(f"- Primary judge models: {', '.join(f'`{m}`' for m in primary_judges)}")
+    if sensitivity_judges:
+        lines.append(
+            f"- Sensitivity judge model(s): {', '.join(f'`{m}`' for m in sensitivity_judges)}"
+        )
     lines.append(
         f"- Cases: {report.get('cases')} answer cases × {len(report.get('student_models', []))} "
         f"students; judge calibration rows: {report.get('calibration_cases')}"
@@ -840,7 +963,7 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         f"${report.get('usage', {}).get('total_cost', 0):.4f}"
     )
     lines.append("")
-    lines.append("## Student answer results (consensus = all judges agree pass)")
+    lines.append("## Student answer results (consensus = primary judges agree pass)")
     lines.append("")
     lines.append(
         "| Student model | Cases | Grounded | Limitation handling | Language | All pass (unanimous) | Mean judge all-pass |"
@@ -901,6 +1024,69 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
                 f"{_pct((cat.get('consensus_pass') or {}).get('value'))} |"
             )
     lines.append("")
+    sensitivity = report.get("sensitivity") or {}
+    if sensitivity.get("judges"):
+        lines.append("## Third-judge sensitivity check")
+        lines.append("")
+        lines.append(
+            "Sensitivity judge(s) score every student answer independently; they do not change "
+            "the primary consensus above. Reported separately so readers can see judge-model dependence."
+        )
+        lines.append("")
+        lines.append(
+            "| Sensitivity judge | Student model | Grounded | Limitation | Language | Judge all-pass |"
+        )
+        lines.append("| --- | --- | --- | --- | --- | --- |")
+        for judge, payload in (sensitivity.get("per_judge") or {}).items():
+            for model, summary in (payload.get("per_student") or {}).items():
+                lines.append(
+                    f"| `{judge}` | `{model}` | {_metric_cell(summary.get('grounded'))} | "
+                    f"{_metric_cell(summary.get('limitation_handling'))} | "
+                    f"{_metric_cell(summary.get('language_ok'))} | "
+                    f"{_metric_cell(summary.get('all_pass'))} |"
+                )
+        lines.append("")
+        lines.append(
+            "| Sensitivity judge | Primary vs sensitivity | n | Agreement | Cohen's kappa | "
+            "Both pass | Primary only | Sensitivity only | Both fail |"
+        )
+        lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for judge, payload in (sensitivity.get("per_judge") or {}).items():
+            comparison = payload.get("vs_primary_consensus") or {}
+            counts = comparison.get("counts") or {}
+            lines.append(
+                f"| `{judge}` | all answers | {comparison.get('n')} | "
+                f"{_pct(comparison.get('agreement'))} | "
+                f"{comparison.get('kappa') if comparison.get('kappa') is not None else 'n/a'} | "
+                f"{counts.get('both_pass', 0)} | {counts.get('primary_only', 0)} | "
+                f"{counts.get('sensitivity_only', 0)} | {counts.get('both_fail', 0)} |"
+            )
+        lines.append("")
+        strict = sensitivity.get("strict_all_judges_pass") or {}
+        if strict:
+            lines.append("Strict all-judges pass (primary consensus **and** every sensitivity judge):")
+            lines.append("")
+            lines.append("| Student model | Strict all-judges pass |")
+            lines.append("| --- | --- |")
+            for model, metric in strict.items():
+                lines.append(f"| `{model}` | {_metric_cell(metric)} |")
+            lines.append("")
+        disagreement_notes = []
+        for judge, payload in (sensitivity.get("per_judge") or {}).items():
+            comparison = payload.get("vs_primary_consensus") or {}
+            for item in comparison.get("disagreements") or []:
+                disagreement_notes.append(
+                    f"- `{item.get('student_model')}` / `{item.get('case_id')}` "
+                    f"({item.get('category')}) — primary={item.get('primary_pass')}, "
+                    f"`{judge}`={item.get('sensitivity_pass')}: {item.get('reason', '')[:160]}"
+                )
+        if disagreement_notes:
+            lines.append("Primary-vs-sensitivity disagreements (sample):")
+            lines.append("")
+            lines.extend(disagreement_notes[:15])
+            if len(disagreement_notes) > 15:
+                lines.append(f"- … and {len(disagreement_notes) - 15} more (see JSON report).")
+            lines.append("")
     failures = []
     for row in report.get("raw_results") or []:
         if not row.get("consensus", {}).get("all_pass"):
@@ -936,21 +1122,30 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         "tool-call round-trip but does not test transport/async client quirks."
     )
     lines.append(
-        "- Two independent cheap OpenCode models judge each answer on three binary dimensions: "
-        "`grounded` (no claims outside the provided context), `limitation_handling` (missing/"
-        "out-of-scope data explicitly acknowledged, no invented prices/DPS/drop rates/phases), "
-        "and `language_ok`. Consensus pass requires both judges to pass all three dimensions."
+        f"- Primary consensus uses {len(primary_judges)} independent cheap OpenCode model(s); each "
+        "answer is judged on three binary dimensions: `grounded` (no claims outside the provided context), "
+        "`limitation_handling` (missing/out-of-scope data explicitly acknowledged, no invented "
+        "prices/DPS/drop rates/phases), and `language_ok`. Consensus pass requires every primary "
+        "judge to pass all three dimensions."
+    )
+    if sensitivity_judges:
+        lines.append(
+            f"- {len(sensitivity_judges)} additional sensitivity judge model(s) score every answer "
+            "without changing primary consensus; their per-student pass rates and agreement with "
+            "primary consensus are reported separately above."
+        )
+    lines.append(
+        f"- Judges are calibrated on {report.get('calibration_cases')} hand-authored calibration "
+        "rows (truthful, fabricated, missing-data, price, DPS, language and unmatched-mod "
+        "examples); calibration accuracy and inter-judge Cohen's kappa are reported above. "
+        "**LLM judges are not human ground truth**; judge prompt/model bias, stochasticity and "
+        "small sample size remain."
     )
     lines.append(
-        "- Judges are calibrated on 12 hand-authored calibration rows (truthful, fabricated, "
-        "missing-data, price, DPS, language and unmatched-mod examples); calibration accuracy "
-        "and inter-judge Cohen's kappa are reported above. **LLM judges are not human ground "
-        "truth**; judge prompt/model bias, stochasticity and small sample size remain."
-    )
-    lines.append(
-        "- Cases use curated prompts only (20 cases) covering items, bosses, mechanics, unknown "
-        "entities, PoE1 traps, missing structured fields and out-of-scope price/DPS/drop-rate "
-        "questions. Expand case count and add a human spot-check before external accuracy claims."
+        f"- Cases use {report.get('cases')} curated prompts covering items, bosses, mechanics, "
+        "unknown entities, PoE1 traps, missing structured fields and out-of-scope "
+        "price/DPS/drop-rate questions. A human spot-check is still pending before external "
+        "accuracy claims."
     )
     lines.append("")
     return "\n".join(lines) + "\n"
