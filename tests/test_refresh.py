@@ -354,6 +354,80 @@ def test_refresh_all_offline_rebuilds_kb_and_manifest_without_network(
     assert report["stale_layers"] == []
     assert report["layers"]["knowledge_corpus"]["status"] == "fresh"
     assert report["layers"]["boss_data"]["status"] == "fresh"
+    first_generated = manifest["generated_at"]
+    again = refresh.refresh_all(
+        synthetic_db_paths,
+        online=False,
+        update_bundled=True,
+        bundled_dir=bundle,
+        embed=False,
+    )
+    unchanged = load_sources_manifest(bundle / MANIFEST_FILE)
+    assert unchanged is not None
+    assert unchanged["generated_at"] == first_generated
+    assert again["actions"]["wiki_and_knowledge"]["updated"] is False
+
+
+def test_refresh_wiki_snapshot_is_noop_when_unchanged(tmp_path: Path, monkeypatch) -> None:
+    from exile_mentor.knowledge import corpus, wiki_catalog
+
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    raw_page = {
+        "pageid": 1,
+        "title": "Test Boss",
+        "revid": 10,
+        "timestamp": "2026-01-01T00:00:00Z",
+        "raw": "{{MonsterBox|name=Test Boss}}\n'''Test Boss''' is a boss.",
+        "categories": ["Category:Pinnacle bosses"],
+    }
+    catalog = {
+        "core_pages": list(wiki_catalog.CORE_WIKI_PAGES),
+        "boss_pages": ["Test Boss"],
+        "categories": {},
+        "by_category": {},
+        "page_types": {"Test Boss": "pinnacle_boss"},
+        "game_version": "1.0.0",
+        "game_version_page": "Version 1.0.0",
+        "game_version_release_date": None,
+    }
+    snapshot = corpus.build_wiki_snapshot(
+        [raw_page],
+        missing=[],
+        catalog=catalog,
+        captured_at="2026-01-01T00:00:00Z",
+    )
+    corpus.write_wiki_snapshot(snapshot, bundle / WIKI_SNAPSHOT_FILE)
+    monkeypatch.setattr(wiki_catalog, "catalog_titles", lambda: ("Test Boss",))
+    monkeypatch.setattr(
+        wiki_catalog,
+        "discover_boss_encounter_pages",
+        lambda client=None, request_delay=0.0: {
+            "boss_pages": ["Test Boss"],
+            "page_types": {"Test Boss": "pinnacle_boss"},
+            "categories": {},
+            "by_category": {},
+        },
+    )
+    monkeypatch.setattr(
+        wiki_catalog,
+        "probe_wiki_latest_version",
+        lambda client=None: {
+            "page_title": "Version 1.0.0",
+            "version": "1.0.0",
+            "release_date": None,
+        },
+    )
+    monkeypatch.setattr(corpus, "fetch_wiki_raw_pages", lambda *args, **kwargs: ([raw_page], []))
+    paths = resolve_paths(tmp_path / "data")
+    result = refresh.refresh_wiki_snapshot(paths, bundle)
+    assert result["updated"] is False
+    assert result["captured_at"] == "2026-01-01T00:00:00Z"
+    changed_page = {**raw_page, "revid": 11, "raw": raw_page["raw"] + "\nChanged."}
+    monkeypatch.setattr(corpus, "fetch_wiki_raw_pages", lambda *args, **kwargs: ([changed_page], []))
+    changed = refresh.refresh_wiki_snapshot(paths, bundle)
+    assert changed["updated"] is True
+    assert changed["captured_at"] != "2026-01-01T00:00:00Z"
 
 
 def test_freshness_cache_and_status_summary(tmp_path: Path, monkeypatch) -> None:

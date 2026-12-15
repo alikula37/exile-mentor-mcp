@@ -30,6 +30,16 @@ def test_latest_data_pack_asset_prefers_pack_and_checksum() -> None:
                 200,
                 json=[
                     {
+                        "tag_name": "v0.1.9",
+                        "html_url": "https://github.com/alikula37/exile-mentor-mcp/releases/tag/v0.1.9",
+                        "assets": [
+                            {
+                                "name": "exile-mentor-data-0.1.9.zip",
+                                "browser_download_url": "https://example.invalid/no-checksum.zip",
+                            },
+                        ],
+                    },
+                    {
                         "tag_name": "v0.2.0",
                         "html_url": "https://github.com/alikula37/exile-mentor-mcp/releases/tag/v0.2.0",
                         "assets": [
@@ -42,7 +52,7 @@ def test_latest_data_pack_asset_prefers_pack_and_checksum() -> None:
                                 "browser_download_url": "https://example.invalid/pack.zip.sha256",
                             },
                         ],
-                    }
+                    },
                 ],
             )
         )
@@ -50,6 +60,20 @@ def test_latest_data_pack_asset_prefers_pack_and_checksum() -> None:
     assert asset is not None
     assert asset.name == "exile-mentor-data-0.2.0.zip"
     assert asset.checksum_url == "https://example.invalid/pack.zip.sha256"
+    assert asset.version == "0.2.0"
+
+
+def test_latest_data_pack_asset_env_override(monkeypatch) -> None:
+    monkeypatch.setenv(
+        install.PACK_URL_ENV,
+        "http://127.0.0.1:9999/exile-mentor-data-0.2.0.zip",
+    )
+    monkeypatch.delenv(install.PACK_SHA256_URL_ENV, raising=False)
+    asset = install.latest_data_pack_asset()
+    assert asset is not None
+    assert asset.name == "exile-mentor-data-0.2.0.zip"
+    assert asset.url == "http://127.0.0.1:9999/exile-mentor-data-0.2.0.zip"
+    assert asset.checksum_url == "http://127.0.0.1:9999/exile-mentor-data-0.2.0.zip.sha256"
     assert asset.version == "0.2.0"
 
 
@@ -110,6 +134,27 @@ def test_download_data_pack_rejects_bad_checksum(synthetic_db_paths, tmp_path) -
             assert "checksum" in str(exc)
         else:
             raise AssertionError("bad checksum should fail")
+
+
+def test_download_data_pack_requires_checksum(synthetic_db_paths, tmp_path) -> None:
+    build_knowledge(synthetic_db_paths, embed=False, fetch_wiki=False)
+    target = resolve_paths(tmp_path / "target")
+    try:
+        install.download_data_pack(
+            target,
+            asset=install.DataPackAsset(
+                name="pack.zip",
+                url="https://example.invalid/pack.zip",
+                checksum_url=None,
+                version=None,
+                release_url=None,
+            ),
+        )
+    except ValueError as exc:
+        assert "sha256" in str(exc)
+    else:
+        raise AssertionError("missing checksum should fail")
+    assert not target.db.exists()
 
 
 def test_export_data_pack_contains_databases_and_checksum(synthetic_db_paths, tmp_path) -> None:

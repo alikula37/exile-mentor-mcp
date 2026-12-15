@@ -426,6 +426,9 @@ def test_build_knowledge_offline_populates_boss_tables_and_lookup(synthetic_db_p
         assert guide_en["derived_advice"]
         assert all(item["kind"] == "derived_heuristic" for item in guide_en["derived_advice"])
         assert any("damage" in item["text"].lower() for item in guide_en["derived_advice"])
+        assert guide_en["preparation"]["status"] in ("wiki_stated", "derived_only")
+        assert guide_en["preparation"]["derived"] == guide_en["derived_advice"]
+        assert isinstance(guide_en["preparation"]["wiki_stated"], list)
 
         missing = boss_guide(conn, synthetic_db_paths, "Totally Unknown Boss", locale="en", evidence_k=2)
         assert missing["found"] is False

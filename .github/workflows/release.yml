@@ -5,15 +5,17 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  publish-pypi:
-    name: Test and publish to PyPI
+  verify:
+    name: Verify + build distributions
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment: pypi
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -22,8 +24,8 @@ jobs:
           cache: pip
       - name: Install
         run: |
-          python -m pip install --upgrade pip build ruff pytest
-          pip install -e .
+          python -m pip install --upgrade pip build
+          pip install -e ".[dev]"
       - name: Check tag matches package version
         run: |
           python - <<'PY'
@@ -43,47 +45,101 @@ jobs:
           pytest -q
       - name: Build
         run: python -m build
-      - name: Publish to PyPI (Trusted Publishing)
+      - name: Verify distributions
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          wheels = glob.glob('dist/*.whl')
+          sdists = glob.glob('dist/*.tar.gz')
+          assert wheels and sdists, 'missing wheel or sdist'
+          with zipfile.ZipFile(wheels[-1]) as archive:
+              names = set(archive.namelist())
+              required = {
+                  'exile_mentor/knowledge/data/tr_names.tsv',
+                  'exile_mentor/knowledge/data/tr_mod_templates.tsv',
+                  'exile_mentor/knowledge/data/tr_en_glossary.tsv',
+                  'exile_mentor/knowledge/data/concepts.yaml',
+                  'exile_mentor/knowledge/data/wiki_snapshot.json',
+                  'exile_mentor/knowledge/data/sources_manifest.json',
+              }
+              missing = required - names
+              assert not missing, f'missing wheel data: {sorted(missing)}'
+              metadata = archive.read(
+                  next(n for n in names if n.endswith('.dist-info/METADATA'))
+              ).decode('utf-8', 'replace')
+              assert 'License-Expression: MIT' in metadata
+          print(f'distributions OK: {wheels[-1]}')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  publish-pypi:
+    name: Publish to PyPI (Trusted Publishing)
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
 
   data-pack:
     name: Build data pack + GitHub release
-    needs: publish-pypi
+    needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: Install built wheel
         run: |
           python -m pip install --upgrade pip
-          pip install .
-      - name: Build kernel and lexical corpus
+          python -m pip install dist/*.whl
+      - name: Fetch RePoE data
         env:
           EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
-        run: |
-          exile-mentor fetch-data
-          exile-mentor build-db
-          exile-mentor build-knowledge --no-embeddings --offline
-      - name: Build signed data pack
+        run: exile-mentor fetch-data
+      - name: Build game kernel
+        env:
+          EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
+        run: exile-mentor build-db
+      - name: Build knowledge corpus (lexical/offline)
+        env:
+          EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
+        run: exile-mentor build-knowledge --no-embeddings --offline
+      - name: Export data pack
         env:
           EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          if [ -z "$VERSION" ]; then VERSION="0.2.0"; fi
           exile-mentor data-pack --out dist-data --version "$VERSION"
-      - name: Create GitHub release
+          ls -lh dist-data
+      - name: Verify data pack checksum
+        run: |
+          cd dist-data
+          sha256sum -c *.sha256
+      - name: Create GitHub release + attach data pack
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
           files: |
             dist-data/*
-      - uses: actions/upload-artifact@v7
-        with:
-          name: data-pack
-          path: dist-data/*

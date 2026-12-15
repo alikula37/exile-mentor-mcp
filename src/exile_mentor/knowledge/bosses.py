@@ -1413,6 +1413,7 @@ def boss_guide(
         )
         result["coverage"] = None
         result["derived_advice"] = []
+        result["preparation"] = None
         return result
 
     record = lookup["entry"]
@@ -1505,6 +1506,11 @@ def boss_guide(
         )
     coverage = _coverage(record)
     derived_advice = _derived_advice(record, lang)
+    preparation = {
+        "status": "wiki_stated" if prep else ("derived_only" if derived_advice else "missing"),
+        "wiki_stated": prep,
+        "derived": derived_advice,
+    }
     return {
         "found": True,
         "query": boss,
@@ -1512,6 +1518,7 @@ def boss_guide(
         "boss": record,
         "missing_structured_fields": missing_fields,
         "coverage": coverage,
+        "preparation": preparation,
         "derived_advice": derived_advice,
         "evidence": {
             "available": evidence_available,

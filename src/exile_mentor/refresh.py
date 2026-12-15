@@ -1263,8 +1263,20 @@ def refresh_wiki_snapshot(
         "game_version_page": version_title,
         "game_version_release_date": (latest_version or {}).get("release_date"),
     }
-    snapshot = build_wiki_snapshot(raw_pages, missing=missing, catalog=catalog)
-    write_wiki_snapshot(snapshot, snapshot_path)
+    candidate = build_wiki_snapshot(
+        raw_pages,
+        missing=missing,
+        catalog=catalog,
+        captured_at=str(existing.get("captured_at") or "") or None,
+    )
+    unchanged = bool(existing) and candidate == existing
+    if unchanged:
+        snapshot = existing
+    else:
+        if existing and existing.get("captured_at"):
+            candidate["captured_at"] = utc_now()
+        snapshot = candidate
+        write_wiki_snapshot(snapshot, snapshot_path)
     return {
         "file": str(snapshot_path),
         "pages": len(raw_pages),
@@ -1272,6 +1284,7 @@ def refresh_wiki_snapshot(
         "boss_pages": len(boss_pages),
         "captured_at": snapshot.get("captured_at"),
         "categories": discovery.get("by_category") or {},
+        "updated": not unchanged,
     }
 
 
@@ -1461,7 +1474,6 @@ def refresh_all(
                     wiki_action = refresh_wiki_snapshot(
                         paths, bundle_dir, client=http, progress=notify
                     )
-                    wiki_action["updated"] = True
                 except Exception as exc:  # noqa: BLE001 - rebuild from the existing snapshot
                     wiki_action = {"updated": False, "error": f"{type(exc).__name__}: {exc}"}
                     report["warnings"].append(
@@ -1504,8 +1516,18 @@ def refresh_all(
             repoe_data_version=manifest.version,
             poedb=poedb_baseline,
             glossary_upstream_sha256=glossary_upstream_sha,
+            generated_at=(previous or {}).get("generated_at"),
             previous=previous,
         )
+        if previous:
+            before = {key: value for key, value in previous.items() if key != "generated_at"}
+            after = {
+                key: value for key, value in sources_manifest.items() if key != "generated_at"
+            }
+            if before != after:
+                sources_manifest["generated_at"] = utc_now()
+        elif not sources_manifest.get("generated_at"):
+            sources_manifest["generated_at"] = utc_now()
         write_sources_manifest(sources_manifest, bundle_dir / MANIFEST_FILE)
         report["actions"]["sources_manifest"] = {
             "file": str(bundle_dir / MANIFEST_FILE),

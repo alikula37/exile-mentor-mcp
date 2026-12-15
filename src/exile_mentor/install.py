@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 import zipfile
@@ -25,6 +26,8 @@ USER_AGENT = "exile-mentor-mcp/0.2 (+https://github.com/alikula37/exile-mentor-m
 REPO_API = "https://api.github.com/repos/alikula37/exile-mentor-mcp"
 DATA_PACK_PREFIX = "exile-mentor-data-"
 DATA_PACK_SUFFIX = ".zip"
+PACK_URL_ENV = "EXILE_MENTOR_DATA_PACK_URL"
+PACK_SHA256_URL_ENV = "EXILE_MENTOR_DATA_PACK_SHA256_URL"
 
 
 @dataclass(frozen=True)
@@ -50,7 +53,25 @@ def _http(client: httpx.Client | None = None) -> tuple[httpx.Client, bool]:
 
 
 def latest_data_pack_asset(client: httpx.Client | None = None) -> DataPackAsset | None:
-    """Find a published ``exile-mentor-data-*.zip`` GitHub release asset."""
+    """Find a published, checksum-paired ``exile-mentor-data-*.zip`` release asset.
+
+    Set ``EXILE_MENTOR_DATA_PACK_URL`` (and optionally
+    ``EXILE_MENTOR_DATA_PACK_SHA256_URL``) to use a mirror or local test server.
+    """
+    override = os.environ.get(PACK_URL_ENV, "").strip()
+    if override:
+        name = override.rstrip("/").rsplit("/", 1)[-1] or (DATA_PACK_PREFIX + "custom" + DATA_PACK_SUFFIX)
+        checksum_override = os.environ.get(PACK_SHA256_URL_ENV, "").strip() or override + ".sha256"
+        match = re.match(
+            rf"^{re.escape(DATA_PACK_PREFIX)}(.+){re.escape(DATA_PACK_SUFFIX)}$", name
+        )
+        return DataPackAsset(
+            name=name,
+            url=override,
+            checksum_url=checksum_override,
+            version=match.group(1) if match else None,
+            release_url=None,
+        )
     http, own = _http(client)
     try:
         response = http.get(f"{REPO_API}/releases", params={"per_page": 20})
@@ -59,26 +80,23 @@ def latest_data_pack_asset(client: httpx.Client | None = None) -> DataPackAsset 
         if not isinstance(releases, list):
             return None
         for release in releases:
+            if release.get("draft") or release.get("prerelease"):
+                continue
             assets = release.get("assets") or []
             by_name = {str(asset.get("name")): asset for asset in assets}
-            checksums = None
-            for name in by_name:
-                if name.endswith(DATA_PACK_SUFFIX) and name.startswith(DATA_PACK_PREFIX):
-                    checksums = next(
-                        (
-                            str(asset.get("browser_download_url"))
-                            for other, asset in by_name.items()
-                            if other.startswith(name) and other.endswith(".sha256")
-                        ),
-                        None,
-                    )
-                    return DataPackAsset(
-                        name=name,
-                        url=str(by_name[name].get("browser_download_url")),
-                        checksum_url=checksums,
-                        version=str(release.get("tag_name") or "").lstrip("v") or None,
-                        release_url=str(release.get("html_url") or "") or None,
-                    )
+            for name, asset in by_name.items():
+                if not (name.startswith(DATA_PACK_PREFIX) and name.endswith(DATA_PACK_SUFFIX)):
+                    continue
+                checksum_asset = by_name.get(f"{name}.sha256")
+                if checksum_asset is None:
+                    continue
+                return DataPackAsset(
+                    name=name,
+                    url=str(asset.get("browser_download_url")),
+                    checksum_url=str(checksum_asset.get("browser_download_url")),
+                    version=str(release.get("tag_name") or "").lstrip("v") or None,
+                    release_url=str(release.get("html_url") or "") or None,
+                )
         return None
     finally:
         if own:
@@ -115,18 +133,17 @@ def download_data_pack(
         if selected is None:
             notify("yayınlanmış veri paketi bulunamadı; yerel build'e geçilecek")
             return None
+        if not selected.checksum_url:
+            raise ValueError("Veri paketi için .sha256 asset'i yok; bütünlük doğrulanamadı.")
         payload = _download_bytes(selected.url, client=http, progress=notify)
-        if selected.checksum_url:
-            checksum_text = _download_bytes(
-                selected.checksum_url, client=http, progress=lambda _m: None
-            ).decode("utf-8", "replace").strip()
-            expected = checksum_text.split()[0] if checksum_text else ""
-            actual = hashlib.sha256(payload).hexdigest()
-            if not expected or expected != actual:
-                raise ValueError("Veri paketi checksum doğrulaması başarısız.")
-            notify("veri paketi checksum doğrulandı")
-        else:
-            notify("uyarı: veri paketi için .sha256 asset'i yok; checksum atlandı")
+        checksum_text = _download_bytes(
+            selected.checksum_url, client=http, progress=lambda _m: None
+        ).decode("utf-8", "replace").strip()
+        expected = checksum_text.split()[0] if checksum_text else ""
+        actual = hashlib.sha256(payload).hexdigest()
+        if not expected or expected != actual:
+            raise ValueError("Veri paketi checksum doğrulaması başarısız.")
+        notify("veri paketi checksum doğrulandı")
         paths.root.mkdir(parents=True, exist_ok=True)
         tmpdir = Path(tempfile.mkdtemp(prefix="exile-mentor-pack-", dir=str(paths.root)))
         try:

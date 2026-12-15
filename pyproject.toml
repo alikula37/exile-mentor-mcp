@@ -31,11 +31,12 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"
+Homepage = "https://github.com/alikula37/exile-mentor-mcp"
 Repository = "https://github.com/alikula37/exile-mentor-mcp"
 Issues = "https://github.com/alikula37/exile-mentor-mcp/issues"
 Changelog = "https://github.com/alikula37/exile-mentor-mcp/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/alikula37/exile-mentor-mcp/tree/main/docs"
+Glama = "https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"
 
 [project.optional-dependencies]
 rag = [
@@ -66,13 +67,19 @@ packages = ["src/exile_mentor"]
 include = [
   "/src",
   "/tests",
+  "/docs",
   "/README.md",
+  "/CHANGELOG.md",
+  "/NOTICE.md",
+  "/SECURITY.md",
+  "/CONTRIBUTING.md",
+  "/Dockerfile",
   "/pyproject.toml",
 ]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 exclude = [".venv", "data"]
 
 [tool.ruff.lint]
