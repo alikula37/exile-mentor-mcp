@@ -127,12 +127,15 @@ to reproduce the comparison on Linux with the `[rag]` extra.
   Cohen's kappa and observed agreement between the two judges (reported separately
   for calibration and answer cases).
 - **Composite server eval score (project-defined):**
-  `0.45 × factual accuracy + 0.35 × retrieval nDCG@5 + 0.20 × evidence/trust`,
-  where factual accuracy = average(item fact accuracy, boss value F1) and
-  evidence/trust = average(abstention case accuracy, grounding+citation pass rate,
-  localization pass rate). **This weighting is a project choice, not an industry
-  benchmark.** The answer-level LLM-judge score is reported separately and is not
-  folded into this composite.
+  `0.45 × factual accuracy + 0.35 × retrieval nDCG@5 (all queries, including the
+  template slice) + 0.20 × evidence/trust`, where factual accuracy = average(item
+  fact accuracy, boss value F1) and evidence/trust = average(abstention case
+  accuracy, grounding+citation pass rate, localization pass rate). The headline
+  retrieval metrics above use curated queries only; the composite deliberately uses
+  the harder all-query nDCG, which is why its retrieval component (89.4%) is lower
+  than the curated nDCG (92.2%). **This weighting is a project choice, not an
+  industry benchmark.** The answer-level LLM-judge score is reported separately and
+  is not folded into this composite.
 
 ### Uncertainty
 
@@ -145,6 +148,11 @@ to reproduce the comparison on Linux with the `[rag]` extra.
   report so results can be audited and re-run.
 
 ## Baseline results (2026-12-15)
+
+These measurements were generated on `main` at the commit recorded in each report
+header. The evaluation harness, LLM-judge command and eval-driven fixes are currently
+on `main` and are **not yet part of the published PyPI `0.2.1` artifact**; cut a new
+release after review.
 
 Full reports:
 - Server-side lexical baseline: [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.md) + [`evals/results/v0.2.1-baseline.json`](../evals/results/v0.2.1-baseline.json)

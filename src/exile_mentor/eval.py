@@ -1476,18 +1476,19 @@ def render_markdown(report: dict[str, Any]) -> str:
     if "retrieval_hit_rate_at_5" in head:
         m = head["retrieval_hit_rate_at_5"]
         lines.append(
-            f"| Retrieval HitRate@5 | {_pct(m['value'])} | "
-            f"{_pct_range(m)} | {m['n']} queries | at least one expected page in top 5 |"
+            f"| Retrieval HitRate@5 (curated) | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} queries | at least one expected page in top 5; "
+            "all/template slice in breakdown |"
         )
         m = head["retrieval_mrr_at_5"]
         lines.append(
-            f"| Retrieval MRR@5 | {m['value']:.3f} | {_num_range(m)} | "
+            f"| Retrieval MRR@5 (curated) | {m['value']:.3f} | {_num_range(m)} | "
             f"{m['n']} queries | bootstrap CI |"
         )
         m = head["retrieval_ndcg_at_5"]
         lines.append(
-            f"| Retrieval nDCG@5 | {m['value']:.3f} | {_num_range(m)} | "
-            f"{m['n']} queries | binary relevance |"
+            f"| Retrieval nDCG@5 (curated) | {m['value']:.3f} | {_num_range(m)} | "
+            f"{m['n']} queries | binary relevance; all/template slice in breakdown |"
         )
     if "abstention_case_accuracy" in head:
         m = head["abstention_case_accuracy"]
@@ -1512,7 +1513,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append("")
         lines.append(
             "Composite formula: `0.45 × factual accuracy (item fact accuracy and boss value F1) + "
-            "0.35 × retrieval nDCG@5 + 0.20 × evidence/trust (abstention, grounding, localization)`."
+            "0.35 × retrieval nDCG@5 (all queries, including the template slice) + "
+            "0.20 × evidence/trust (abstention, grounding, localization)`."
         )
         lines.append(
             f"Components: fact `{_pct(c['components']['factual_accuracy'])}`, "
@@ -1611,20 +1613,22 @@ def render_markdown(report: dict[str, Any]) -> str:
         "for retrieval, and explicit unknown/missing-data cases."
     )
     lines.append(
-        "- Item gold cases are deterministic fixtures checked against RePoE mod text/stat "
-        "expectations; boss labels are transcribed from the bundled wiki `MonsterBox` "
-        "source (including empty fields); retrieval relevance is binary at page-title level. "
-        "These sets are currently single-annotator curated, not a double-blind human study."
+        "- Gold sets mix curated fixtures, value-variant item cases within the same mod-tier "
+        "ranges, hand-checked empty-field boss records, supplementary boss labels from an "
+        "independent raw-wikitext MonsterBox/section parser (only independently agreeing "
+        "records were added), and retrieval queries split into curated vs template sources. "
+        "There is still no human adjudicator or double-annotator agreement."
     )
     lines.append(
-        "- The harness evaluates server outputs (structured facts, citations, retrieval), "
-        "not the prose of an arbitrary MCP client LLM. Client-side answer hallucination "
-        "requires a separate rubric/LLM-judge or human evaluation."
+        "- This server-side harness evaluates deterministic outputs (facts, citations, "
+        "retrieval); end-to-end client-LLM prose is measured separately by the LLM-judge "
+        "answer suite (`exile-mentor eval-answers`, documented in `docs/evaluation.md`)."
     )
     lines.append(
-        "- Retrieval here is measured in `lexical_only` mode when dense vectors/RAG are "
-        "unavailable (the same mode as the Glama container). Dense/hybrid numbers require "
-        "the `[rag]` extra and a built vector index."
+        "- Use `--retrieval-mode lexical` (default/Glama mode) or `hybrid` (requires the "
+        "`[rag]` extra and built vectors). The lexical baseline runs on 129 queries; the "
+        "curated subset is the primary headline and the 30 template queries are reported "
+        "separately in the breakdown."
     )
     lines.append(
         "- Confidence intervals: Wilson 95% for proportions, deterministic percentile "
