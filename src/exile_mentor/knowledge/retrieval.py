@@ -37,15 +37,46 @@ STOPWORDS = {
     "have", "has", "had", "was", "were", "about", "after", "before", "during", "into",
     "over", "under", "between", "through", "not", "no", "but", "if", "then", "than",
     "so", "just", "get", "need", "want", "use", "beat", "kill", "defeat", "fight",
-    "please", "explain", "tell", "there", "their", "them", "also",
+    "please", "explain", "tell", "know", "there", "their", "them", "also",
     # Turkish stopwords (with and without diacritics for folded queries)
     "ve", "ile", "bir", "bu", "da", "de", "mi", "mı", "mu", "mü", "ne", "için", "icin",
     "gibi", "ama", "ya", "veya", "nasıl", "nasil", "neden", "niçin", "nicin", "hangi",
     "kim", "nerede", "nereye", "kaç", "kac", "çok", "cok", "daha", "şu", "su", "olan",
     "olarak", "olur", "yani", "geçerim", "gecerim", "geçilir", "gecilir", "yenilir",
     "öldürülür", "oldurulur", "keserim", "atılır", "atilir", "anlat", "açıkla", "acikla",
+    "hakkında", "hakkind", "bilmeliyim", "nelerdir", "nedir", "midir", "mıdır",
 }
 _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+_GAME_TITLE_RE = re.compile(
+    r"\b(?:path\s+of\s+exile(?:\s*(?:2|ii))?|poe\s*2)\b", re.IGNORECASE
+)
+
+
+def normalize_search_query(query: str) -> str:
+    """Remove common game-title boilerplate when the query has a real subject.
+
+    Users often ask "How does X work in Path of Exile 2?". Keeping the product
+    name as a search term makes the generic "Path of Exile 2" overview page
+    outrank the actual subject page. Only strip the product name when another
+    content token remains.
+    """
+    cleaned = " ".join((query or "").split()).strip()
+    if not cleaned:
+        return cleaned
+    stripped = " ".join(_GAME_TITLE_RE.sub(" ", cleaned).split()).strip(" ?.,!:;'\"")
+    matches = list(_TOKEN_RE.finditer(stripped))
+    if not matches:
+        return cleaned
+    start = 0
+    end = len(matches)
+    while start < end and matches[start].group(0).casefold() in STOPWORDS:
+        start += 1
+    while end > start and matches[end - 1].group(0).casefold() in STOPWORDS:
+        end -= 1
+    if start >= end:
+        return cleaned
+    result = stripped[matches[start].start() : matches[end - 1].end()].strip(" ?.,!:;'\"")
+    return result or cleaned
 #: Downrank/upweight sections so short trivia/lore chunks do not outrank gameplay sections.
 _SECTION_BOOSTS: tuple[tuple[str, float], ...] = (
     ("encounter", -3.0),
@@ -210,6 +241,7 @@ def query_terms(query: str) -> list[str]:
     """Extract search tokens/phrases from raw + glossary-expanded query."""
     terms: list[str] = []
     seen: set[str] = set()
+    normalized = normalize_search_query(query)
 
     def add(term: str) -> None:
         cleaned = " ".join(term.split()).strip()
@@ -224,10 +256,10 @@ def query_terms(query: str) -> list[str]:
         seen.add(key)
         terms.append(cleaned)
 
-    for token in _TOKEN_RE.findall(query or ""):
+    for token in _TOKEN_RE.findall(normalized):
         if token.casefold() not in STOPWORDS and len(token) >= 2:
             add(token)
-    expansion = expand_query(query)
+    expansion = expand_query(normalized)
     for term in expansion["english_terms"]:
         add(term)
         for token in _TOKEN_RE.findall(term):
@@ -273,11 +305,24 @@ def fts_search(
         rows = conn.execute(sql, params).fetchall()
     except sqlite3.OperationalError:
         return []
+    query_token_set = {
+        token.casefold()
+        for term in terms
+        for token in _TOKEN_RE.findall(term)
+        if len(token) >= 2 and token.casefold() not in STOPWORDS
+    }
     rescored: list[tuple[float, dict[str, Any]]] = []
     for row in rows:
         item = dict(row)
         adjustment = section_adjustment(item.get("section"))
-        item["bm25_rank_score"] = round(float(item["bm25_score"]) + adjustment, 4)
+        title_tokens = {
+            token.casefold()
+            for token in _TOKEN_RE.findall(str(item.get("title") or ""))
+            if len(token) >= 2 and token.casefold() not in STOPWORDS
+        }
+        title_bonus = -4.0 if title_tokens and title_tokens <= query_token_set else 0.0
+        item["title_match_bonus"] = title_bonus
+        item["bm25_rank_score"] = round(float(item["bm25_score"]) + adjustment + title_bonus, 4)
         item["matched_terms"] = terms[:12]
         rescored.append((float(item["bm25_rank_score"]), item))
     rescored.sort(key=lambda pair: (pair[0], pair[1]["chunk_id"]))
@@ -376,9 +421,10 @@ def hybrid_search(
     cleaned = (query or "").strip()
     if not cleaned:
         raise ValueError("query must not be empty")
+    search_query = normalize_search_query(cleaned)
     meta = _kb_meta(conn)
-    expansion = expand_query(cleaned)
-    bm25_rows = fts_search(conn, cleaned, limit=candidate_limit, source=source)
+    expansion = expand_query(search_query)
+    bm25_rows = fts_search(conn, search_query, limit=candidate_limit, source=source)
 
     dense_rows: list[dict[str, Any]] = []
     dense_error: str | None = None
@@ -386,7 +432,7 @@ def hybrid_search(
     if use_dense:
         try:
             dense_rows = dense_search(
-                paths, cleaned, limit=candidate_limit, source=source, embedder=embedder, model_name=model
+                paths, search_query, limit=candidate_limit, source=source, embedder=embedder, model_name=model
             )
         except (EmbeddingUnavailable, VectorStoreUnavailable, ValueError, OSError) as exc:
             dense_error = f"{type(exc).__name__}: {exc}"

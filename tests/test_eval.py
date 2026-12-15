@@ -79,6 +79,26 @@ def test_gold_sets_are_well_formed() -> None:
 def test_glossary_suffix_expansion_for_short_nouns() -> None:
     expansion = expand_query("Rünler ne işe yarar?")
     assert any(match["en"].lower() == "rune" for match in expansion["matches"])
+    trading = expand_query("Ticaret nasıl yapılır?")
+    assert any(match["en"].lower() == "trading" for match in trading["matches"])
+
+
+def test_search_query_normalization_strips_game_title_boilerplate() -> None:
+    from exile_mentor.knowledge.retrieval import normalize_search_query
+
+    assert normalize_search_query("What should I know about Gem in Path of Exile 2?") == "Gem"
+    assert (
+        normalize_search_query("Path of Exile 2'de Equipment hakkında ne bilmeliyim?")
+        == "Equipment"
+    )
+    assert (
+        normalize_search_query("How does Energy Shield recharge work?")
+        == "Energy Shield recharge work"
+    )
+    assert normalize_search_query("Atziri's Temple nerede?") == "Atziri's Temple"
+    # Do not strip when the query is only the game/product name.
+    assert normalize_search_query("Path of Exile 2") == "Path of Exile 2"
+    assert normalize_search_query("poe2") == "poe2"
 
 
 def test_rare_unknown_base_is_not_fuzzily_resolved(synthetic_conn) -> None:

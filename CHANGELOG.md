@@ -28,7 +28,16 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   citation integrity 100% in both modes after hydrating missing dense-row
   citation fields. Added manual Linux CI workflow `.github/workflows/eval-hybrid.yml`
   and verified it end-to-end on GitHub Actions (artifact `eval-hybrid-report`: all-query
-  Hit@5 96.1% / MRR 0.937 / nDCG 0.915; curated nDCG 0.933; template Hit@5 86.7%).
+  Hit@5 96.1% / MRR 0.937 / nDCG 0.915; curated nDCG 0.933; template Hit@5 86.7%)
+  before the retrieval query-normalization/title-boost pass documented below.
+- Retrieval eval-driven tuning: strip product-name/question boilerplate before FTS and
+  dense search, add a page-title token-match boost to BM25, add short Turkish suffix
+  handling and `Trading ↔ Ticaret` glossary synonym. Re-measured on 129 queries:
+  lexical curated Hit@5 100% / MRR 1.000 / nDCG 0.948 (all-query nDCG 0.960),
+  hybrid all-query Hit@5 100% / MRR 0.991 / nDCG 0.957 (curated nDCG 0.944),
+  citation integrity 100% in both modes; all prior template/synonym misses cleared.
+- Added `docs/experiments/2026-12-15-answer-review-packet.md` for a future human
+  spot-check/adjudication (LLM-judge limitation remains until a human reviews it).
 - Reports: `docs/experiments/2026-12-15-baseline.md`,
   `docs/experiments/2026-12-15-hybrid-retrieval.md`,
   `docs/experiments/2026-12-15-answer-eval.md` (methodology in

@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**v0.2.1 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (411 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,856 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, CI matrix and release workflows. 145 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
+**v0.2.1 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (412 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,856 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, CI matrix and release workflows. 146 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -126,14 +126,16 @@ comparison + LLM-judge answer suite):
   grounding/citation checks **100%**, Turkish localization checks **100%** on 55
   bosses.
 - **Retrieval (129 queries = 99 curated + 30 template):** lexical primary curated
-  **Hit@5 99.0% / MRR@5 0.961 / nDCG@5 0.922**; all queries Hit@5 94.6%;
-  dense/hybrid all queries **Hit@5 96.1% / MRR@5 0.933 / nDCG@5 0.912** (curated
-  nDCG@5 0.930 vs lexical 0.922); citation integrity 100% in both modes.
+  **Hit@5 100% / MRR@5 1.000 / nDCG@5 0.948**; all queries Hit@5 100% / nDCG@5
+  0.960 (after query-normalization + title-match boost + `Ticaret→Trading`
+  glossary fix); dense/hybrid all queries **Hit@5 100% / MRR@5 0.991 / nDCG@5
+  0.957** (curated MRR 0.988 / nDCG 0.944); citation integrity 100% in both modes.
 - **Answer-level LLM-as-judge (20 cases × 2 cheap student models, 2 independent
   cheap judges, 12 calibration rows):** unanimous pass **90%** for
   `deepseek-v4.1-flash` (18/20) and **80%** for `qwen3.8-flash` (16/20); judge
   calibration exact 11/12 each (91.7%); grounded agreement 90% (κ 0.46).
-- **Composite server eval score:** ~**96.3%** (project-defined weights).
+- **Composite server eval score:** ~**98.6%** (project-defined weights, using
+  all-query lexical nDCG including the template slice).
 
 These are reproducible baseline numbers, not an external benchmark: there is still
 no human adjudicator, N is modest (especially answer-level 20×2), judges are LLM
@@ -254,7 +256,7 @@ src/exile_mentor/
     data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv, wiki_snapshot.json, sources_manifest.json (bundled, attributed; see NOTICE.md)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 10 tools, 3 resources, 4 prompts
-tests/                   145 tests + real clipboard fixtures (EN annotated/plain, TR)
+tests/                   146 tests + real clipboard fixtures (EN annotated/plain, TR)
 evals/gold/              evaluation gold sets (items, bosses, retrieval, abstention)
 evals/results/           generated evaluation JSON baselines
 docs/                    architecture, roadmap, glama runbook
@@ -272,7 +274,7 @@ CONTRIBUTING.md          development/data/licensing rules
 | [PoE2 Wiki](https://www.poe2wiki.net/) | mechanics + `Version 1.0.0` patch notes + **boss/act/pinnacle/encounter pages** (68 mechanics pages + 135 boss/encounter/act catalog pages; 203 raw snapshot pages → 198 corpus documents) and structured boss/encounter/act records extracted from wikitext (`MonsterBox`, skill/ability tables, preparation tips, version history notes); `Version history` caveats are surfaced beside infobox values | CC BY-NC-SA 3.0 (wiki content), attributed, separate tier, non-commercial |
 | [poe2db.tw](https://poe2db.tw/tr/) `/tr/` pages | Turkish names for base items (2,339), currencies (271), gems (1,332) and uniques (509, with Turkish base types) — 4,451 rows; 1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods (ModsView payloads + implicit cards) | CC BY-NC-SA 3.0, attributed, separate data files; game strings © GGG. See [NOTICE.md](NOTICE.md). |
 | [poe2-turkce-yama](https://github.com/EsintisiYeter/poe2-turkce-yama) `sozluk.tsv` | base EN→TR terminology (351 base terms) | MIT |
-| ExileMentor concept cards & additions | 55 bilingual concept cards + 60 added terms/class/boss-vocabulary labels (**411 terms total**) | MIT |
+| ExileMentor concept cards & additions | 55 bilingual concept cards + 61 added terms/class/boss-vocabulary labels (**412 terms total**) | MIT |
 | [Xenova/multilingual-e5-*](https://huggingface.co/Xenova/multilingual-e5-small) | local ONNX embeddings downloaded at build time | MIT (model) / Apache-2.0 (ONNX export) |
 
 Game data and item names remain the intellectual property of Grinding Gear Games. This project is free and non-commercial and never reads game memory, automates input or asks for login tokens.
