@@ -41,6 +41,15 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 - **Reports/docs**: regenerated `docs/experiments/2026-12-15-baseline.md`,
   `...-hybrid-retrieval.md`, `...-answer-eval.md`, human review packet and
   `docs/evaluation.md`; raw results in `evals/results/v0.4.0-*.json`.
+- **Release verification**: PyPI `0.4.0` wheel/sdist, GitHub release `v0.4.0`
+  with checksum-verified `exile-mentor-data-0.4.0.zip`/`.sha256` (Release run
+  `49609600410` success); clean PyPI venv install + data-pack `setup` + `doctor`
+  smoke-tested. CI run `49609229811` success; Linux `Hybrid retrieval evaluation`
+  run `49609225905` on commit `732e154` verified the 201-query report (open_ended
+  hybrid Hit@5 62.5% / nDCG 0.4345, curated/template exact, citation 1005/1005).
+  Public Glama listing still showed the earlier `0.3.0` Auto-Release at the time
+  of the v0.4.0 check; verify/sync 0.4.0 via Glama Admin as documented in
+  `docs/glama.md`.
 
 ## 0.3.0 — 2026-12-15 (public beta)
 

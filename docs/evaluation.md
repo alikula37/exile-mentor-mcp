@@ -258,7 +258,12 @@ pre-tuning run `49542507944` at commit `824defb` had reproduced the earlier 96.1
 Hit@5 / 0.915 nDCG result on Linux. v0.3.0 release verification run `49572273794`
 on commit `429d083` reproduced the tuned hybrid metrics exactly (all-query Hit@5
 100% / MRR 0.991 / nDCG 0.957; curated 100% / 0.988 / 0.944; template 100%; 0
-failures; 645/645 citations).
+failures; 645/645 citations). v0.4.0 release verification run `49609225905` on
+commit `732e154` (artifact `eval-hybrid-report`) matched curated/template exactly
+and open-ended within small Linux embedding/ordering variance: open_ended Hit@5
+**62.5%** / MRR 0.431 / nDCG **0.4345** / graded **0.4034** (local 61.1% / 0.421 /
+0.4231 / 0.3955), citation integrity 1005/1005, 27 failures vs 28 locally —
+confirming the hybrid open-ended advantage on Linux too.
 
 ### Open-ended retrieval slice (v0.4.0)
 
