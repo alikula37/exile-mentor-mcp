@@ -148,6 +148,8 @@ def test_hybrid_search_uses_both_legs_with_embedder(kb_hybrid, monkeypatch) -> N
         assert result["results"]
         assert all(r["source"] == "glossary" for r in result["results"])
         assert any("dense" in r["ranks"] for r in result["results"])
+        # Dense-only rows must still carry all citation fields after hydrate.
+        assert all(r.get("attribution") and r.get("license") and r.get("url") for r in result["results"])
     finally:
         conn.close()
 

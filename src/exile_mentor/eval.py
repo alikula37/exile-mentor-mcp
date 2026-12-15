@@ -547,8 +547,16 @@ def _citation_errors(result: dict[str, Any], chunk_ids: set[str]) -> list[str]:
 
 
 def evaluate_retrieval(
-    paths: Paths, kb_conn: sqlite3.Connection, queries: list[dict[str, Any]], *, k: int = 5
+    paths: Paths,
+    kb_conn: sqlite3.Connection,
+    queries: list[dict[str, Any]],
+    *,
+    k: int = 5,
+    retrieval_mode: str = "lexical",
 ) -> dict[str, Any]:
+    if retrieval_mode not in ("lexical", "hybrid"):
+        raise ValueError("retrieval_mode must be 'lexical' or 'hybrid'")
+    use_dense = retrieval_mode == "hybrid"
     chunk_ids = {str(row[0]) for row in kb_conn.execute("SELECT chunk_id FROM chunks").fetchall()}
     rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
@@ -563,11 +571,18 @@ def evaluate_retrieval(
             "query": query["query"],
             "lang": query.get("lang", "en"),
             "category": query.get("category", "mechanics"),
+            "source": query.get("source", "curated"),
             "expected_titles": expected_titles,
         }
         try:
             search = hybrid_search(
-                kb_conn, paths, query["query"], k=k, source="poe2wiki", embedder=None
+                kb_conn,
+                paths,
+                query["query"],
+                k=k,
+                source="poe2wiki",
+                embedder=None,
+                use_dense=use_dense,
             )
         except Exception as exc:  # noqa: BLE001
             failures.append(
@@ -581,7 +596,18 @@ def evaluate_retrieval(
             )
             rows.append({**row, "error": f"{type(exc).__name__}: {exc}", "mrr": 0.0, "ndcg": 0.0})
             continue
-        mode = (search.get("retrieval") or {}).get("mode") or mode
+        actual_mode = (search.get("retrieval") or {}).get("mode") or mode
+        mode = actual_mode or mode
+        if retrieval_mode == "hybrid" and actual_mode != "hybrid":
+            failures.append(
+                {
+                    "suite": "retrieval",
+                    "id": query["id"],
+                    "check": "hybrid_mode",
+                    "expected": "hybrid",
+                    "actual": actual_mode,
+                }
+            )
         results = search.get("results") or []
         titles = [str(item.get("title") or "") for item in results[:k]]
         # Page-level relevance: multiple chunks from the same wiki page count once
@@ -663,10 +689,34 @@ def evaluate_retrieval(
         category: _agg([r for r in rows if r.get("category") == category])
         for category in sorted({r.get("category") for r in rows})
     }
+
+    def _summary(subset: list[dict[str, Any]]) -> dict[str, Any]:
+        valid = [r for r in subset if "error" not in r]
+        if not valid:
+            return {
+                "queries": 0,
+                "hit_at_1": wilson_interval(0, 0),
+                "hit_at_5": wilson_interval(0, 0),
+                "mrr_at_5": bootstrap_mean_interval([]),
+                "ndcg_at_5": bootstrap_mean_interval([]),
+            }
+        return {
+            "queries": len(valid),
+            "hit_at_1": wilson_interval(sum(1 for r in valid if r.get("hit_at_1")), len(valid)),
+            "hit_at_5": wilson_interval(sum(1 for r in valid if r.get("hit_at_5")), len(valid)),
+            "mrr_at_5": bootstrap_mean_interval([float(r.get("mrr_at_5") or 0) for r in valid]),
+            "ndcg_at_5": bootstrap_mean_interval([float(r.get("ndcg_at_5") or 0) for r in valid]),
+        }
+
+    by_source = {
+        source: _summary([r for r in rows if r.get("source") == source])
+        for source in sorted({r.get("source") for r in rows})
+    }
     return {
         "queries": len(queries),
         "evaluated": len(valid_rows),
         "k": k,
+        "requested_retrieval_mode": retrieval_mode,
         "retrieval_mode": mode,
         "hit_at_1": wilson_interval(hit1, len(valid_rows)),
         "hit_at_5": wilson_interval(hit5, len(valid_rows)),
@@ -675,6 +725,7 @@ def evaluate_retrieval(
         "citation_integrity": wilson_interval(citation_ok, citation_total),
         "by_lang": by_lang,
         "by_category": by_category,
+        "by_source": by_source,
         "failures": failures,
         "query_results": rows,
     }
@@ -1182,6 +1233,7 @@ def run_evaluation(
     *,
     gold_dir: str | os.PathLike[str] | None = None,
     suites: list[str] | None = None,
+    retrieval_mode: str = "lexical",
 ) -> dict[str, Any]:
     """Run selected evaluation suites (default: all) and return a JSON-serialisable report."""
     resolved = paths or resolve_paths()
@@ -1201,6 +1253,7 @@ def run_evaluation(
         "git_commit": _git_commit(),
         "gold_dir": str(gold_path),
         "suite_selection": selected,
+        "requested_retrieval_mode": retrieval_mode,
         "data": _data_snapshot(resolved),
         "suites": {},
         "failures": [],
@@ -1222,7 +1275,9 @@ def run_evaluation(
             report["failures"].extend(report["suites"]["bosses"].pop("failures"))
         if "retrieval" in selected:
             assert kb_conn is not None
-            report["suites"]["retrieval"] = evaluate_retrieval(resolved, kb_conn, gold["retrieval"])
+            report["suites"]["retrieval"] = evaluate_retrieval(
+                resolved, kb_conn, gold["retrieval"], retrieval_mode=retrieval_mode
+            )
             report["failures"].extend(report["suites"]["retrieval"].pop("failures"))
         if "abstention" in selected:
             assert game_conn is not None and kb_conn is not None
@@ -1260,12 +1315,19 @@ def build_headline(report: dict[str, Any]) -> dict[str, Any]:
         headline["boss_value_detection"] = bosses["value_detection"]
     retrieval = suites.get("retrieval")
     if retrieval:
-        headline["retrieval_hit_rate_at_1"] = retrieval["hit_at_1"]
-        headline["retrieval_hit_rate_at_5"] = retrieval["hit_at_5"]
-        headline["retrieval_mrr_at_5"] = retrieval["mrr_at_5"]
-        headline["retrieval_ndcg_at_5"] = retrieval["ndcg_at_5"]
+        curated = (retrieval.get("by_source") or {}).get("curated")
+        primary = curated if curated and curated.get("queries") else retrieval
+        headline["retrieval_scope"] = "curated" if primary is curated else "all"
+        headline["retrieval_hit_rate_at_1"] = primary["hit_at_1"]
+        headline["retrieval_hit_rate_at_5"] = primary["hit_at_5"]
+        headline["retrieval_mrr_at_5"] = primary["mrr_at_5"]
+        headline["retrieval_ndcg_at_5"] = primary["ndcg_at_5"]
+        headline["retrieval_all_hit_rate_at_5"] = retrieval["hit_at_5"]
+        headline["retrieval_all_mrr_at_5"] = retrieval["mrr_at_5"]
+        headline["retrieval_all_ndcg_at_5"] = retrieval["ndcg_at_5"]
         headline["retrieval_citation_integrity"] = retrieval["citation_integrity"]
         headline["retrieval_mode"] = retrieval.get("retrieval_mode")
+        headline["retrieval_requested_mode"] = retrieval.get("requested_retrieval_mode")
     abstention = suites.get("abstention")
     if abstention:
         headline["abstention_case_accuracy"] = abstention["case_pass_accuracy"]
@@ -1474,6 +1536,12 @@ def render_markdown(report: dict[str, Any]) -> str:
             lines.append(
                 f"| category={cat} | {m['queries']} | {_pct(m['hit_at_1'])} | "
                 f"{_pct(m['hit_at_5'])} | {m['mrr_at_5']:.3f} | {m['ndcg_at_5']:.3f} |"
+            )
+        for source, m in (retrieval.get("by_source") or {}).items():
+            lines.append(
+                f"| source={source} | {m['queries']} | {_pct(m['hit_at_1']['value'])} | "
+                f"{_pct(m['hit_at_5']['value'])} | {m['mrr_at_5']['value']:.3f} | "
+                f"{m['ndcg_at_5']['value']:.3f} |"
             )
         lines.append("")
 

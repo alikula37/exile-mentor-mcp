@@ -69,6 +69,9 @@ def test_gold_sets_are_well_formed() -> None:
         assert query["query"].strip()
         assert query["expected_titles"]
         assert query["lang"] in ("en", "tr", "mixed")
+        assert query.get("source", "curated") in ("curated", "template")
+    assert len(gold["retrieval"]) >= 100
+    assert sum(1 for row in gold["retrieval"] if row.get("source", "curated") == "curated") >= 90
     assert any(case["kind"] == "boss_not_found" for case in gold["abstention"])
     assert any(case["kind"] == "boss_missing_explicit" for case in gold["abstention"])
 
@@ -106,6 +109,70 @@ def test_boss_ice_weakness_alias() -> None:
             "context": None,
         }
     ]
+
+
+def test_answer_gold_sets_are_well_formed() -> None:
+    from exile_mentor.eval_answers import DIMENSIONS, load_answer_gold
+
+    cases, calibration = load_answer_gold(resolve_gold_dir())
+    assert len(cases) >= 20
+    assert len(calibration) >= 12
+    assert len({row["id"] for row in cases}) == len(cases)
+    assert len({row["id"] for row in calibration}) == len(calibration)
+    categories = {row["category"] for row in cases}
+    assert {
+        "item",
+        "boss",
+        "mechanics",
+        "unknown_boss",
+        "out_of_scope_price",
+        "out_of_scope_dps",
+        "poe1_trap",
+    } <= categories
+    for case in cases:
+        assert case["question"].strip()
+        assert case["lang"] in ("en", "tr")
+        assert case.get("tool_calls")
+    for row in calibration:
+        assert set(row["expected"]) == set(DIMENSIONS)
+        assert all(isinstance(value, bool) for value in row["expected"].values())
+        assert row["candidate_answer"].strip()
+
+
+def test_answer_judgement_parsing_and_kappa() -> None:
+    from exile_mentor.eval_answers import (
+        cohen_kappa,
+        extract_json_object,
+        judge_prompt,
+        parse_judgement,
+        student_prompt,
+    )
+
+    payload = parse_judgement(
+        '```json\n{"case_id":"x","grounded":true,"limitation_handling":"false",'
+        '"language_ok":true,"unsupported_claims":["invented number"],"reason":"ok"}\n```',
+        "x",
+    )
+    assert payload["grounded"] is True
+    assert payload["limitation_handling"] is False
+    assert payload["language_ok"] is True
+    assert payload["unsupported_claims"] == ["invented number"]
+    assert "parse_error" not in payload
+    invalid = parse_judgement("not json at all", "y")
+    assert invalid["parse_error"]
+    assert extract_json_object("prefix {\"a\": 1} suffix") == {"a": 1}
+
+    kappa = cohen_kappa([(True, True), (True, True), (True, False), (False, False)])
+    assert kappa["n"] == 4
+    assert kappa["agreement"] == 0.75
+    assert kappa["kappa"] is not None
+    assert cohen_kappa([])["kappa"] is None
+
+    case = {"id": "c1", "lang": "tr", "question": "Soru?"}
+    student = student_prompt(case, {"tool_outputs": []})
+    assert "SERVER INSTRUCTIONS" in student and "Turkish" in student
+    judge = judge_prompt("c1", "tr", "Soru?", {"tool_outputs": []}, "Cevap")
+    assert "SERVER INSTRUCTIONS" in judge and "limitation_handling" in judge
 
 
 def test_derived_advice_deduplicates_damage_types() -> None:

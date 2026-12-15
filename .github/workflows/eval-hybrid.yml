@@ -1,0 +1,50 @@
+name: Hybrid retrieval evaluation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-hybrid
+  cancel-in-progress: false
+
+jobs:
+  hybrid-eval:
+    name: Hybrid retrieval evaluation (lexical + dense RRF)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Configure data directory
+        shell: bash
+        run: echo "EXILE_MENTOR_DATA_DIR=$RUNNER_TEMP/exile-data" >> "$GITHUB_ENV"
+      - name: Install with RAG extra
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,rag]"
+      - name: Build data and dense vectors
+        run: |
+          mkdir -p "$EXILE_MENTOR_DATA_DIR"
+          exile-mentor fetch-data
+          exile-mentor build-db
+          exile-mentor build-knowledge --offline --data-dir "$EXILE_MENTOR_DATA_DIR"
+      - name: Run hybrid retrieval evaluation
+        run: |
+          mkdir -p eval-out
+          exile-mentor eval --data-dir "$EXILE_MENTOR_DATA_DIR" \
+            --suite retrieval --retrieval-mode hybrid \
+            --out-json eval-out/hybrid-retrieval.json \
+            --out-markdown eval-out/hybrid-retrieval.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-hybrid-report
+          path: eval-out/*
+          if-no-files-found: error

@@ -1,57 +1,129 @@
-{"id": "es_recharge", "lang": "en", "category": "mechanics", "query": "How does Energy Shield recharge after taking damage?", "expected_titles": ["Energy Shield"]}
-{"id": "es_chaos", "lang": "en", "category": "mechanics", "query": "How does chaos damage interact with Energy Shield?", "expected_titles": ["Energy Shield"]}
-{"id": "ignite", "lang": "en", "category": "mechanics", "query": "How does ignite damage work?", "expected_titles": ["Ignite"]}
-{"id": "ailment", "lang": "en", "category": "mechanics", "query": "What are the ailments and how are they applied?", "expected_titles": ["Ailment"]}
-{"id": "freeze", "lang": "en", "category": "mechanics", "query": "How does freeze buildup work?", "expected_titles": ["Freeze"]}
-{"id": "shock", "lang": "en", "category": "mechanics", "query": "What does shock do?", "expected_titles": ["Shock"]}
-{"id": "evasion_deflection", "lang": "en", "category": "mechanics", "query": "What is the difference between evasion and deflection?", "expected_titles": ["Evasion", "Deflection"]}
-{"id": "damage_conversion", "lang": "en", "category": "mechanics", "query": "How does damage conversion work?", "expected_titles": ["Damage conversion"]}
-{"id": "runic_ward", "lang": "en", "category": "mechanics", "query": "What is Runic Ward?", "expected_titles": ["Runic Ward"]}
-{"id": "charms", "lang": "en", "category": "mechanics", "query": "How do charms work?", "expected_titles": ["Charm"]}
-{"id": "stun", "lang": "en", "category": "mechanics", "query": "How does stun buildup work?", "expected_titles": ["Stun"]}
-{"id": "leech", "lang": "en", "category": "mechanics", "query": "How does leech work?", "expected_titles": ["Leech"]}
-{"id": "accuracy", "lang": "en", "category": "mechanics", "query": "What does accuracy affect?", "expected_titles": ["Accuracy"]}
-{"id": "waystone", "lang": "en", "category": "mechanics", "query": "How do waystones and map tiers work?", "expected_titles": ["Waystone", "Endgame"]}
-{"id": "spirit_reservation", "lang": "en", "category": "mechanics", "query": "How does spirit reservation work?", "expected_titles": ["Spirit", "Reservation"]}
-{"id": "crit", "lang": "en", "category": "mechanics", "query": "How does critical hit chance work?", "expected_titles": ["Critical hit"]}
-{"id": "block", "lang": "en", "category": "mechanics", "query": "How does block work?", "expected_titles": ["Block"]}
-{"id": "rarity", "lang": "en", "category": "mechanics", "query": "How does item rarity work?", "expected_titles": ["Rarity"]}
-{"id": "crafting", "lang": "en", "category": "mechanics", "query": "How does crafting work?", "expected_titles": ["Crafting"]}
-{"id": "rune", "lang": "en", "category": "mechanics", "query": "What do runes do?", "expected_titles": ["Rune"]}
-{"id": "soul_core", "lang": "en", "category": "mechanics", "query": "What are soul cores?", "expected_titles": ["Soul core"]}
-{"id": "breach", "lang": "en", "category": "mechanics", "query": "What is the Breach mechanic?", "expected_titles": ["Breach"]}
-{"id": "delirium", "lang": "en", "category": "mechanics", "query": "What is Delirium?", "expected_titles": ["Delirium"]}
-{"id": "expedition", "lang": "en", "category": "mechanics", "query": "What is Expedition?", "expected_titles": ["Expedition"]}
-{"id": "ritual", "lang": "en", "category": "mechanics", "query": "What is Ritual?", "expected_titles": ["Ritual"]}
-{"id": "strongbox", "lang": "en", "category": "mechanics", "query": "How do strongboxes work?", "expected_titles": ["Strongbox"]}
-{"id": "jamanra_res", "lang": "en", "category": "boss", "query": "What are Jamanra, the Abomination's resistances?", "expected_titles": ["Jamanra, the Abomination"]}
-{"id": "geonor_how", "lang": "en", "category": "boss", "query": "How do I beat Count Geonor?", "expected_titles": ["Count Geonor"]}
-{"id": "arbiter_damage", "lang": "en", "category": "boss", "query": "What damage does The Arbiter of Ash deal?", "expected_titles": ["The Arbiter of Ash"]}
-{"id": "xesht_mechanics", "lang": "en", "category": "boss", "query": "What are Xesht, We That Are One's mechanics?", "expected_titles": ["Xesht, We That Are One"]}
-{"id": "zarokh_trial", "lang": "en", "category": "boss", "query": "How does the Zarokh, the Temporal trial work?", "expected_titles": ["Zarokh, the Temporal", "Trial of the Sekhemas"]}
-{"id": "trialmaster", "lang": "en", "category": "boss", "query": "Who is The Trialmaster?", "expected_titles": ["The Trialmaster"]}
-{"id": "atziri_weakness", "lang": "en", "category": "boss", "query": "What is Atziri, the Red Queen weak to?", "expected_titles": ["Atziri, the Red Queen"]}
-{"id": "king_mists", "lang": "en", "category": "boss", "query": "How do I find The King in the Mists?", "expected_titles": ["The King in the Mists"]}
-{"id": "the_beast", "lang": "en", "category": "boss", "query": "What is The Beast encounter?", "expected_titles": ["The Beast"]}
-{"id": "trial_of_chaos", "lang": "en", "category": "boss", "query": "How does The Trial of Chaos work?", "expected_titles": ["The Trial of Chaos"]}
-{"id": "tr_es_recharge", "lang": "tr", "category": "mechanics", "query": "Enerji Kalkanı hasar aldıktan sonra nasıl yenilenir?", "expected_titles": ["Energy Shield"]}
-{"id": "tr_es_chaos", "lang": "tr", "category": "mechanics", "query": "Kaos hasarı Enerji Kalkanı'nı nasıl etkiler?", "expected_titles": ["Energy Shield"]}
-{"id": "tr_poison", "lang": "tr", "category": "mechanics", "query": "Zehir hasarı nasıl işler?", "expected_titles": ["Poison"]}
-{"id": "tr_freeze", "lang": "tr", "category": "mechanics", "query": "Donma nasıl birikir?", "expected_titles": ["Freeze"]}
-{"id": "tr_shock", "lang": "tr", "category": "mechanics", "query": "Şok etkisi ne yapar?", "expected_titles": ["Shock"]}
-{"id": "tr_crit", "lang": "tr", "category": "mechanics", "query": "Kritik vuruş şansı nasıl hesaplanır?", "expected_titles": ["Critical hit"]}
-{"id": "tr_rune", "lang": "tr", "category": "mechanics", "query": "Rünler ne işe yarar?", "expected_titles": ["Rune"]}
-{"id": "tr_spirit", "lang": "tr", "category": "mechanics", "query": "Ruh (Spirit) rezervasyonu nasıl çalışır?", "expected_titles": ["Spirit", "Reservation"]}
-{"id": "tr_armour", "lang": "tr", "category": "mechanics", "query": "Zırh nasıl hasar azaltır?", "expected_titles": ["Armour"]}
-{"id": "tr_block", "lang": "tr", "category": "mechanics", "query": "Engelleme (block) nasıl çalışır?", "expected_titles": ["Block"]}
-{"id": "tr_jamanra", "lang": "tr", "category": "boss", "query": "Jamanra, the Abomination dirençleri ve zayıflığı nedir?", "expected_titles": ["Jamanra, the Abomination"]}
-{"id": "tr_geonor", "lang": "tr", "category": "boss", "query": "Count Geonor nasıl yenilir?", "expected_titles": ["Count Geonor"]}
-{"id": "tr_arbiter", "lang": "tr", "category": "boss", "query": "The Arbiter of Ash hangi hasar türlerini verir?", "expected_titles": ["The Arbiter of Ash"]}
-{"id": "tr_xesht", "lang": "tr", "category": "boss", "query": "Xesht, We That Are One mekanikleri nelerdir?", "expected_titles": ["Xesht, We That Are One"]}
-{"id": "tr_zarokh", "lang": "tr", "category": "boss", "query": "Zarokh, the Temporal sınavı nasıl çalışır?", "expected_titles": ["Zarokh, the Temporal", "Trial of the Sekhemas"]}
-{"id": "tr_trialmaster", "lang": "tr", "category": "boss", "query": "The Trialmaster ile nasıl savaşılır?", "expected_titles": ["The Trialmaster"]}
-{"id": "tr_atziri", "lang": "tr", "category": "boss", "query": "Atziri, the Red Queen zayıflığı nedir?", "expected_titles": ["Atziri, the Red Queen"]}
-{"id": "multi_defences", "lang": "en", "category": "multi", "query": "How do armour, evasion and energy shield reduce damage?", "expected_titles": ["Defences", "Armour", "Evasion", "Energy Shield"]}
-{"id": "multi_ailments", "lang": "en", "category": "multi", "query": "How do ailments like ignite, freeze and shock work?", "expected_titles": ["Ailment", "Ignite", "Freeze", "Shock"]}
-{"id": "multi_atlas", "lang": "en", "category": "multi", "query": "What mechanics are available in the endgame atlas?", "expected_titles": ["Atlas", "Endgame"]}
-{"id": "multi_ascension", "lang": "en", "category": "multi", "query": "How do ascendancy trials work?", "expected_titles": ["Ascension trials", "Trial of the Sekhemas", "The Trial of Chaos"]}
+{"id": "es_recharge", "lang": "en", "category": "mechanics", "query": "How does Energy Shield recharge after taking damage?", "expected_titles": ["Energy Shield"], "source": "curated"}
+{"id": "es_chaos", "lang": "en", "category": "mechanics", "query": "How does chaos damage interact with Energy Shield?", "expected_titles": ["Energy Shield"], "source": "curated"}
+{"id": "ignite", "lang": "en", "category": "mechanics", "query": "How does ignite damage work?", "expected_titles": ["Ignite"], "source": "curated"}
+{"id": "ailment", "lang": "en", "category": "mechanics", "query": "What are the ailments and how are they applied?", "expected_titles": ["Ailment"], "source": "curated"}
+{"id": "freeze", "lang": "en", "category": "mechanics", "query": "How does freeze buildup work?", "expected_titles": ["Freeze"], "source": "curated"}
+{"id": "shock", "lang": "en", "category": "mechanics", "query": "What does shock do?", "expected_titles": ["Shock"], "source": "curated"}
+{"id": "evasion_deflection", "lang": "en", "category": "mechanics", "query": "What is the difference between evasion and deflection?", "expected_titles": ["Evasion", "Deflection"], "source": "curated"}
+{"id": "damage_conversion", "lang": "en", "category": "mechanics", "query": "How does damage conversion work?", "expected_titles": ["Damage conversion"], "source": "curated"}
+{"id": "runic_ward", "lang": "en", "category": "mechanics", "query": "What is Runic Ward?", "expected_titles": ["Runic Ward"], "source": "curated"}
+{"id": "charms", "lang": "en", "category": "mechanics", "query": "How do charms work?", "expected_titles": ["Charm"], "source": "curated"}
+{"id": "stun", "lang": "en", "category": "mechanics", "query": "How does stun buildup work?", "expected_titles": ["Stun"], "source": "curated"}
+{"id": "leech", "lang": "en", "category": "mechanics", "query": "How does leech work?", "expected_titles": ["Leech"], "source": "curated"}
+{"id": "accuracy", "lang": "en", "category": "mechanics", "query": "What does accuracy affect?", "expected_titles": ["Accuracy"], "source": "curated"}
+{"id": "waystone", "lang": "en", "category": "mechanics", "query": "How do waystones and map tiers work?", "expected_titles": ["Waystone", "Endgame"], "source": "curated"}
+{"id": "spirit_reservation", "lang": "en", "category": "mechanics", "query": "How does spirit reservation work?", "expected_titles": ["Spirit", "Reservation"], "source": "curated"}
+{"id": "crit", "lang": "en", "category": "mechanics", "query": "How does critical hit chance work?", "expected_titles": ["Critical hit"], "source": "curated"}
+{"id": "block", "lang": "en", "category": "mechanics", "query": "How does block work?", "expected_titles": ["Block"], "source": "curated"}
+{"id": "rarity", "lang": "en", "category": "mechanics", "query": "How does item rarity work?", "expected_titles": ["Rarity"], "source": "curated"}
+{"id": "crafting", "lang": "en", "category": "mechanics", "query": "How does crafting work?", "expected_titles": ["Crafting"], "source": "curated"}
+{"id": "rune", "lang": "en", "category": "mechanics", "query": "What do runes do?", "expected_titles": ["Rune"], "source": "curated"}
+{"id": "soul_core", "lang": "en", "category": "mechanics", "query": "What are soul cores?", "expected_titles": ["Soul core"], "source": "curated"}
+{"id": "breach", "lang": "en", "category": "mechanics", "query": "What is the Breach mechanic?", "expected_titles": ["Breach"], "source": "curated"}
+{"id": "delirium", "lang": "en", "category": "mechanics", "query": "What is Delirium?", "expected_titles": ["Delirium"], "source": "curated"}
+{"id": "expedition", "lang": "en", "category": "mechanics", "query": "What is Expedition?", "expected_titles": ["Expedition"], "source": "curated"}
+{"id": "ritual", "lang": "en", "category": "mechanics", "query": "What is Ritual?", "expected_titles": ["Ritual"], "source": "curated"}
+{"id": "strongbox", "lang": "en", "category": "mechanics", "query": "How do strongboxes work?", "expected_titles": ["Strongbox"], "source": "curated"}
+{"id": "jamanra_res", "lang": "en", "category": "boss", "query": "What are Jamanra, the Abomination's resistances?", "expected_titles": ["Jamanra, the Abomination"], "source": "curated"}
+{"id": "geonor_how", "lang": "en", "category": "boss", "query": "How do I beat Count Geonor?", "expected_titles": ["Count Geonor"], "source": "curated"}
+{"id": "arbiter_damage", "lang": "en", "category": "boss", "query": "What damage does The Arbiter of Ash deal?", "expected_titles": ["The Arbiter of Ash"], "source": "curated"}
+{"id": "xesht_mechanics", "lang": "en", "category": "boss", "query": "What are Xesht, We That Are One's mechanics?", "expected_titles": ["Xesht, We That Are One"], "source": "curated"}
+{"id": "zarokh_trial", "lang": "en", "category": "boss", "query": "How does the Zarokh, the Temporal trial work?", "expected_titles": ["Zarokh, the Temporal", "Trial of the Sekhemas"], "source": "curated"}
+{"id": "trialmaster", "lang": "en", "category": "boss", "query": "Who is The Trialmaster?", "expected_titles": ["The Trialmaster"], "source": "curated"}
+{"id": "atziri_weakness", "lang": "en", "category": "boss", "query": "What is Atziri, the Red Queen weak to?", "expected_titles": ["Atziri, the Red Queen"], "source": "curated"}
+{"id": "king_mists", "lang": "en", "category": "boss", "query": "How do I find The King in the Mists?", "expected_titles": ["The King in the Mists"], "source": "curated"}
+{"id": "the_beast", "lang": "en", "category": "boss", "query": "What is The Beast encounter?", "expected_titles": ["The Beast"], "source": "curated"}
+{"id": "trial_of_chaos", "lang": "en", "category": "boss", "query": "How does The Trial of Chaos work?", "expected_titles": ["The Trial of Chaos"], "source": "curated"}
+{"id": "tr_es_recharge", "lang": "tr", "category": "mechanics", "query": "Enerji Kalkanı hasar aldıktan sonra nasıl yenilenir?", "expected_titles": ["Energy Shield"], "source": "curated"}
+{"id": "tr_es_chaos", "lang": "tr", "category": "mechanics", "query": "Kaos hasarı Enerji Kalkanı'nı nasıl etkiler?", "expected_titles": ["Energy Shield"], "source": "curated"}
+{"id": "tr_poison", "lang": "tr", "category": "mechanics", "query": "Zehir hasarı nasıl işler?", "expected_titles": ["Poison"], "source": "curated"}
+{"id": "tr_freeze", "lang": "tr", "category": "mechanics", "query": "Donma nasıl birikir?", "expected_titles": ["Freeze"], "source": "curated"}
+{"id": "tr_shock", "lang": "tr", "category": "mechanics", "query": "Şok etkisi ne yapar?", "expected_titles": ["Shock"], "source": "curated"}
+{"id": "tr_crit", "lang": "tr", "category": "mechanics", "query": "Kritik vuruş şansı nasıl hesaplanır?", "expected_titles": ["Critical hit"], "source": "curated"}
+{"id": "tr_rune", "lang": "tr", "category": "mechanics", "query": "Rünler ne işe yarar?", "expected_titles": ["Rune"], "source": "curated"}
+{"id": "tr_spirit", "lang": "tr", "category": "mechanics", "query": "Ruh (Spirit) rezervasyonu nasıl çalışır?", "expected_titles": ["Spirit", "Reservation"], "source": "curated"}
+{"id": "tr_armour", "lang": "tr", "category": "mechanics", "query": "Zırh nasıl hasar azaltır?", "expected_titles": ["Armour"], "source": "curated"}
+{"id": "tr_block", "lang": "tr", "category": "mechanics", "query": "Engelleme (block) nasıl çalışır?", "expected_titles": ["Block"], "source": "curated"}
+{"id": "tr_jamanra", "lang": "tr", "category": "boss", "query": "Jamanra, the Abomination dirençleri ve zayıflığı nedir?", "expected_titles": ["Jamanra, the Abomination"], "source": "curated"}
+{"id": "tr_geonor", "lang": "tr", "category": "boss", "query": "Count Geonor nasıl yenilir?", "expected_titles": ["Count Geonor"], "source": "curated"}
+{"id": "tr_arbiter", "lang": "tr", "category": "boss", "query": "The Arbiter of Ash hangi hasar türlerini verir?", "expected_titles": ["The Arbiter of Ash"], "source": "curated"}
+{"id": "tr_xesht", "lang": "tr", "category": "boss", "query": "Xesht, We That Are One mekanikleri nelerdir?", "expected_titles": ["Xesht, We That Are One"], "source": "curated"}
+{"id": "tr_zarokh", "lang": "tr", "category": "boss", "query": "Zarokh, the Temporal sınavı nasıl çalışır?", "expected_titles": ["Zarokh, the Temporal", "Trial of the Sekhemas"], "source": "curated"}
+{"id": "tr_trialmaster", "lang": "tr", "category": "boss", "query": "The Trialmaster ile nasıl savaşılır?", "expected_titles": ["The Trialmaster"], "source": "curated"}
+{"id": "tr_atziri", "lang": "tr", "category": "boss", "query": "Atziri, the Red Queen zayıflığı nedir?", "expected_titles": ["Atziri, the Red Queen"], "source": "curated"}
+{"id": "multi_defences", "lang": "en", "category": "multi", "query": "How do armour, evasion and energy shield reduce damage?", "expected_titles": ["Defences", "Armour", "Evasion", "Energy Shield"], "source": "curated"}
+{"id": "multi_ailments", "lang": "en", "category": "multi", "query": "How do ailments like ignite, freeze and shock work?", "expected_titles": ["Ailment", "Ignite", "Freeze", "Shock"], "source": "curated"}
+{"id": "multi_atlas", "lang": "en", "category": "multi", "query": "What mechanics are available in the endgame atlas?", "expected_titles": ["Atlas", "Endgame"], "source": "curated"}
+{"id": "multi_ascension", "lang": "en", "category": "multi", "query": "How do ascendancy trials work?", "expected_titles": ["Ascension trials", "Trial of the Sekhemas", "The Trial of Chaos"], "source": "curated"}
+{"id": "life_vs_es", "lang": "en", "category": "multi", "source": "curated", "query": "What is the difference between Life and Energy Shield?", "expected_titles": ["Life", "Energy Shield"]}
+{"id": "mana_reservation", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does mana reservation work?", "expected_titles": ["Reservation", "Mana"]}
+{"id": "quality_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does item quality work?", "expected_titles": ["Quality"]}
+{"id": "currency_items", "lang": "en", "category": "mechanics", "source": "curated", "query": "What are currency items used for?", "expected_titles": ["Currency item"]}
+{"id": "vendor_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does the vendor system work?", "expected_titles": ["Vendor"]}
+{"id": "trading_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does trading work in Path of Exile 2?", "expected_titles": ["Trading"]}
+{"id": "flask_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How do flasks work?", "expected_titles": ["Flask"]}
+{"id": "attributes_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How do attributes affect my character?", "expected_titles": ["Attribute", "Strength", "Dexterity", "Intelligence"]}
+{"id": "leech_recoup", "lang": "en", "category": "mechanics", "source": "curated", "query": "How do leech and recoup work?", "expected_titles": ["Leech", "Recoup"]}
+{"id": "armour_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does armour reduce damage?", "expected_titles": ["Armour"]}
+{"id": "block_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "How does block chance work with shields?", "expected_titles": ["Block"]}
+{"id": "crafting_en", "lang": "en", "category": "mechanics", "source": "curated", "query": "What are the basics of crafting items?", "expected_titles": ["Crafting"]}
+{"id": "bloated_miller_en", "lang": "en", "category": "boss", "source": "curated", "query": "What damage does The Bloated Miller deal?", "expected_titles": ["The Bloated Miller"]}
+{"id": "rotten_druid_en", "lang": "en", "category": "boss", "source": "curated", "query": "How do I beat The Rotten Druid?", "expected_titles": ["The Rotten Druid"]}
+{"id": "rust_king_en", "lang": "en", "category": "boss", "source": "curated", "query": "Who is The Rust King?", "expected_titles": ["The Rust King"]}
+{"id": "executioner_en", "lang": "en", "category": "boss", "source": "curated", "query": "What are The Executioner's attacks?", "expected_titles": ["The Executioner"]}
+{"id": "crowbell_en", "lang": "en", "category": "boss", "source": "curated", "query": "Where is The Crowbell found?", "expected_titles": ["The Crowbell"]}
+{"id": "lachlann_en", "lang": "en", "category": "boss", "source": "curated", "query": "What is Lachlann of Endless Lament's weakness?", "expected_titles": ["Lachlann of Endless Lament"]}
+{"id": "viper_en", "lang": "en", "category": "boss", "source": "curated", "query": "What damage does Viper Napuatzi deal?", "expected_titles": ["Viper Napuatzi"]}
+{"id": "doryani_en", "lang": "en", "category": "boss", "source": "curated", "query": "How do I beat Doryani, Royal Thaumaturge?", "expected_titles": ["Doryani, Royal Thaumaturge"]}
+{"id": "ignagduk_en", "lang": "en", "category": "boss", "source": "curated", "query": "Where is Ignagduk, the Bog Witch?", "expected_titles": ["Ignagduk, the Bog Witch"]}
+{"id": "mektul_en", "lang": "en", "category": "boss", "source": "curated", "query": "What is Mektul, the Forgemaster weak to?", "expected_titles": ["Mektul, the Forgemaster"]}
+{"id": "balbala_en", "lang": "en", "category": "boss", "source": "curated", "query": "What are Balbala, the Traitor's resistances?", "expected_titles": ["Balbala, the Traitor"]}
+{"id": "ketzuli_en", "lang": "en", "category": "boss", "source": "curated", "query": "Who is Ketzuli, High Priest of the Sun?", "expected_titles": ["Ketzuli, High Priest of the Sun"]}
+{"id": "ashar_en", "lang": "en", "category": "boss", "source": "curated", "query": "How does Ashar, the Sand Mother work?", "expected_titles": ["Ashar, the Sand Mother"]}
+{"id": "rootdredge_en", "lang": "en", "category": "boss", "source": "curated", "query": "What is Rootdredge's location?", "expected_titles": ["Rootdredge"]}
+{"id": "quality_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Eşya kalitesi ne işe yarar?", "expected_titles": ["Quality"]}
+{"id": "trading_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Ticaret nasıl yapılır?", "expected_titles": ["Trading"]}
+{"id": "vendor_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Satıcı (vendor) sistemi nasıl çalışır?", "expected_titles": ["Vendor"]}
+{"id": "flask_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Şişeler (flask) nasıl çalışır?", "expected_titles": ["Flask"]}
+{"id": "spell_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Büyü hasarı nasıl hesaplanır?", "expected_titles": ["Spell"]}
+{"id": "projectile_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Mermi (projectile) nasıl çalışır?", "expected_titles": ["Projectile"]}
+{"id": "atlas_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Atlas nedir?", "expected_titles": ["Atlas"]}
+{"id": "recoup_tr", "lang": "tr", "category": "mechanics", "source": "curated", "query": "Recoup (geri kazanım) nasıl çalışır?", "expected_titles": ["Recoup"]}
+{"id": "geonor_phases_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "Count Geonor'un fazları nelerdir?", "expected_titles": ["Count Geonor"]}
+{"id": "doryani_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "Doryani, Royal Thaumaturge nasıl yenilir?", "expected_titles": ["Doryani, Royal Thaumaturge"]}
+{"id": "king_mists_phases_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "The King in the Mists fazları neler?", "expected_titles": ["The King in the Mists"]}
+{"id": "beast_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "The Beast nedir?", "expected_titles": ["The Beast"]}
+{"id": "balbala_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "Balbala, the Traitor zayıflığı nedir?", "expected_titles": ["Balbala, the Traitor"]}
+{"id": "ignagduk_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "Ignagduk, the Bog Witch nerede bulunur?", "expected_titles": ["Ignagduk, the Bog Witch"]}
+{"id": "bloated_miller_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "The Bloated Miller hasarı nedir?", "expected_titles": ["The Bloated Miller"]}
+{"id": "atziri_location_tr", "lang": "tr", "category": "boss", "source": "curated", "query": "Atziri, the Red Queen nerede?", "expected_titles": ["Atziri, the Red Queen"]}
+{"id": "tpl_mechanics_abyss_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Abyss in Path of Exile 2?", "expected_titles": ["Abyss"]}
+{"id": "tpl_mechanics_abyss_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Abyss hakkında ne bilmeliyim?", "expected_titles": ["Abyss"]}
+{"id": "tpl_mechanics_augment_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Augment in Path of Exile 2?", "expected_titles": ["Augment"]}
+{"id": "tpl_mechanics_augment_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Augment hakkında ne bilmeliyim?", "expected_titles": ["Augment"]}
+{"id": "tpl_mechanics_companion_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Companion in Path of Exile 2?", "expected_titles": ["Companion"]}
+{"id": "tpl_mechanics_companion_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Companion hakkında ne bilmeliyim?", "expected_titles": ["Companion"]}
+{"id": "tpl_mechanics_defences_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Defences in Path of Exile 2?", "expected_titles": ["Defences"]}
+{"id": "tpl_mechanics_defences_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Defences hakkında ne bilmeliyim?", "expected_titles": ["Defences"]}
+{"id": "tpl_mechanics_distance_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Distance in Path of Exile 2?", "expected_titles": ["Distance"]}
+{"id": "tpl_mechanics_distance_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Distance hakkında ne bilmeliyim?", "expected_titles": ["Distance"]}
+{"id": "tpl_mechanics_equipment_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Equipment in Path of Exile 2?", "expected_titles": ["Equipment"]}
+{"id": "tpl_mechanics_equipment_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Equipment hakkında ne bilmeliyim?", "expected_titles": ["Equipment"]}
+{"id": "tpl_mechanics_gem_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Gem in Path of Exile 2?", "expected_titles": ["Gem"]}
+{"id": "tpl_mechanics_gem_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Gem hakkında ne bilmeliyim?", "expected_titles": ["Gem"]}
+{"id": "tpl_mechanics_passive_skill_tree_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Passive Skill Tree in Path of Exile 2?", "expected_titles": ["Passive Skill Tree"]}
+{"id": "tpl_mechanics_passive_skill_tree_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Passive Skill Tree hakkında ne bilmeliyim?", "expected_titles": ["Passive Skill Tree"]}
+{"id": "tpl_mechanics_recoup_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Recoup in Path of Exile 2?", "expected_titles": ["Recoup"]}
+{"id": "tpl_mechanics_recoup_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Recoup hakkında ne bilmeliyim?", "expected_titles": ["Recoup"]}
+{"id": "tpl_mechanics_shapeshift_en", "lang": "en", "category": "mechanics", "source": "template", "query": "What should I know about Shapeshift in Path of Exile 2?", "expected_titles": ["Shapeshift"]}
+{"id": "tpl_mechanics_shapeshift_tr", "lang": "tr", "category": "mechanics", "source": "template", "query": "Path of Exile 2'de Shapeshift hakkında ne bilmeliyim?", "expected_titles": ["Shapeshift"]}
+{"id": "tpl_boss_the_rotten_druid_en", "lang": "en", "category": "boss", "source": "template", "query": "What should I know about The Rotten Druid in Path of Exile 2?", "expected_titles": ["The Rotten Druid"]}
+{"id": "tpl_boss_the_rotten_druid_tr", "lang": "tr", "category": "boss", "source": "template", "query": "Path of Exile 2'de The Rotten Druid hakkında ne bilmeliyim?", "expected_titles": ["The Rotten Druid"]}
+{"id": "tpl_boss_the_rust_king_en", "lang": "en", "category": "boss", "source": "template", "query": "What should I know about The Rust King in Path of Exile 2?", "expected_titles": ["The Rust King"]}
+{"id": "tpl_boss_the_rust_king_tr", "lang": "tr", "category": "boss", "source": "template", "query": "Path of Exile 2'de The Rust King hakkında ne bilmeliyim?", "expected_titles": ["The Rust King"]}
+{"id": "tpl_boss_the_executioner_en", "lang": "en", "category": "boss", "source": "template", "query": "What should I know about The Executioner in Path of Exile 2?", "expected_titles": ["The Executioner"]}
+{"id": "tpl_boss_the_executioner_tr", "lang": "tr", "category": "boss", "source": "template", "query": "Path of Exile 2'de The Executioner hakkında ne bilmeliyim?", "expected_titles": ["The Executioner"]}
+{"id": "tpl_boss_the_crowbell_en", "lang": "en", "category": "boss", "source": "template", "query": "What should I know about The Crowbell in Path of Exile 2?", "expected_titles": ["The Crowbell"]}
+{"id": "tpl_boss_the_crowbell_tr", "lang": "tr", "category": "boss", "source": "template", "query": "Path of Exile 2'de The Crowbell hakkında ne bilmeliyim?", "expected_titles": ["The Crowbell"]}
+{"id": "tpl_boss_rattlecage_the_earthbreaker_en", "lang": "en", "category": "boss", "source": "template", "query": "What should I know about Rattlecage, the Earthbreaker in Path of Exile 2?", "expected_titles": ["Rattlecage, the Earthbreaker"]}
+{"id": "tpl_boss_rattlecage_the_earthbreaker_tr", "lang": "tr", "category": "boss", "source": "template", "query": "Path of Exile 2'de Rattlecage, the Earthbreaker hakkında ne bilmeliyim?", "expected_titles": ["Rattlecage, the Earthbreaker"]}

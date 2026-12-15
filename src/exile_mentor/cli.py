@@ -153,6 +153,13 @@ def eval_command(
     out_markdown: Annotated[
         Path | None, typer.Option("--out-markdown", help="Write the Markdown report to this path.")
     ] = None,
+    retrieval_mode: Annotated[
+        str,
+        typer.Option(
+            "--retrieval-mode",
+            help="Retrieval mode for the retrieval suite: lexical (default/CI baseline) or hybrid (needs built vectors + [rag]).",
+        ),
+    ] = "lexical",
     fail_under: Annotated[
         float | None,
         typer.Option("--fail-under", help="Exit 1 if composite eval score is below this fraction (0–1)."),
@@ -164,7 +171,11 @@ def eval_command(
 
     paths = resolve_paths(data_dir)
     suites = [part.strip() for part in suite.split(",") if part.strip()] if suite else None
-    report = run_evaluation(paths, gold_dir=gold_dir, suites=suites)
+    if retrieval_mode not in ("lexical", "hybrid"):
+        raise typer.BadParameter("--retrieval-mode must be 'lexical' or 'hybrid'")
+    report = run_evaluation(
+        paths, gold_dir=gold_dir, suites=suites, retrieval_mode=retrieval_mode
+    )
     if out_json is not None:
         out_json.parent.mkdir(parents=True, exist_ok=True)
         out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -221,6 +232,101 @@ def eval_command(
                 soft_wrap=True,
             )
             raise typer.Exit(code=1)
+
+
+@app.command("eval-answers")
+def eval_answers_command(
+    data_dir: DataDirOption = None,
+    gold_dir: Annotated[
+        str | None,
+        typer.Option("--gold-dir", help="Gold dataset directory (default: evals/gold)."),
+    ] = None,
+    student_models: Annotated[
+        str | None,
+        typer.Option("--student-models", help="Comma-separated OpenCode models simulating the MCP client LLM."),
+    ] = None,
+    judge_models: Annotated[
+        str | None,
+        typer.Option("--judge-models", help="Comma-separated OpenCode models acting as judges."),
+    ] = None,
+    opencode_cli: Annotated[
+        str | None,
+        typer.Option("--opencode-cli", help="Path to opencode-cli executable."),
+    ] = None,
+    max_workers: Annotated[
+        int, typer.Option("--max-workers", help="Parallel OpenCode calls (default 3).")
+    ] = 3,
+    calibration_only: Annotated[
+        bool,
+        typer.Option("--calibration-only", help="Only validate judges on the calibration rows."),
+    ] = False,
+    out_json: Annotated[
+        Path | None, typer.Option("--out-json", help="Write the full JSON report to this path.")
+    ] = None,
+    out_markdown: Annotated[
+        Path | None, typer.Option("--out-markdown", help="Write the Markdown report to this path.")
+    ] = None,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the full report as JSON.")] = False,
+) -> None:
+    """Run LLM-as-judge answer evaluation through OpenCode models (makes model calls)."""
+    from exile_mentor.eval_answers import (
+        DEFAULT_JUDGE_MODELS,
+        DEFAULT_STUDENT_MODELS,
+        render_answer_markdown,
+        run_answer_eval,
+    )
+
+    paths = resolve_paths(data_dir)
+    students = (
+        [part.strip() for part in student_models.split(",") if part.strip()]
+        if student_models
+        else list(DEFAULT_STUDENT_MODELS)
+    )
+    judges = (
+        [part.strip() for part in judge_models.split(",") if part.strip()]
+        if judge_models
+        else list(DEFAULT_JUDGE_MODELS)
+    )
+    report = run_answer_eval(
+        paths,
+        gold_dir=gold_dir,
+        student_models=students,
+        judge_models=judges,
+        opencode_cli=opencode_cli,
+        max_workers=max_workers,
+        calibration_only=calibration_only,
+    )
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if out_markdown is not None:
+        out_markdown.parent.mkdir(parents=True, exist_ok=True)
+        out_markdown.write_text(render_answer_markdown(report), encoding="utf-8")
+    if as_json:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+    table = Table(title="ExileMentor answer-level LLM judge")
+    table.add_column("Model / judge")
+    table.add_column("Skor")
+    for judge, cal in ((report.get("calibration") or {}).get("judges") or {}).items():
+        exact = (cal.get("full_exact") or {}).get("value")
+        table.add_row(
+            f"judge: {judge}",
+            f"calibration exact {100 * exact:.1f}%" if exact is not None else "n/a",
+        )
+    for model, summary in (report.get("students") or {}).items():
+        pass_rate = (summary.get("consensus_all_pass") or {}).get("value")
+        table.add_row(
+            f"student: {model}",
+            f"consensus pass {100 * pass_rate:.1f}% ({summary.get('cases')})"
+            if pass_rate is not None
+            else "n/a",
+        )
+    console.print(table)
+    if out_json:
+        console.print(f"JSON      : {out_json}", soft_wrap=True)
+    if out_markdown:
+        console.print(f"Markdown  : {out_markdown}", soft_wrap=True)
 
 
 @app.command("ui")

@@ -53,9 +53,11 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 
 ## Week 3 — Evidence, packaging, distribution (in progress)
 
-- [x] Evaluation harness (`exile-mentor eval`): 11 item cases, 19 boss records × 4 structured fields, 57 EN/TR retrieval queries, abstention cases, grounding/citation and localization contracts; CI `Evaluation baseline` job with `--fail-under 0.90` and report artifact
-- [x] Baseline report in `docs/experiments/2026-12-15-baseline.md` + `docs/evaluation.md` methodology (HitRate@5 100%, MRR@5 0.971, nDCG@5 0.924, item/boss exact 100% on the current small single-annotator gold set; composite 97.4%)
-- [ ] Evaluation v2: second independent annotator + agreement, ≥25 items / ≥50 bosses / ≥100 queries, end-to-end client-LLM answer hallucination/abstention rubric, dense/hybrid comparison
+- [x] Evaluation harness (`exile-mentor eval`): 26 item cases, 55 boss records × 4 structured fields, 129 EN/TR retrieval queries (99 curated + 30 template), 15 abstention cases, grounding/citation and localization contracts; CI `Evaluation baseline` job with `--fail-under 0.90` and report artifact
+- [x] Baseline reports: `docs/experiments/2026-12-15-baseline.md`, `...-hybrid-retrieval.md`, `...-answer-eval.md` + `docs/evaluation.md` (item/boss/abstention/grounding/localization 100% on the current gold set; curated lexical Hit@5 99.0% / MRR 0.961 / nDCG 0.922; hybrid all-query Hit@5 96.1% / nDCG 0.912; composite ~96.3%)
+- [x] LLM-judge answer-level evaluation via OpenCode (2 cheap students, 2 independent cheap judges, 12 calibration rows): student unanimous pass 90% / 80%; judge calibration 11/12 each (91.7%); grounded agreement 90% (κ 0.46)
+- [x] Dense/hybrid comparison on Linux-verifiable local build (1,856 vectors) + manual CI workflow `.github/workflows/eval-hybrid.yml`
+- [ ] Evaluation hardening: human spot-check/adjudication of judge verdicts + second human annotator agreement, expand answer cases to ≥50, improve generic/template retrieval ranking and Turkish synonym coverage (`Ticaret → Trading`), add third judge/agent sensitivity check
 - [x] Container packaging: repository `Dockerfile` (stdio) + Streamable HTTP transport; bundled offline PoE2 Wiki snapshot (`build-knowledge --offline`) so container builds need no wiki network
 - [x] Glama listing claimed, build spec configured, release published; verified in Glama's Try in Browser sandbox (data kernel + lexical corpus ready)
 - [x] **Refresh/staleness system for league changes**: `sources_manifest.json` provenance; `exile-mentor refresh --check` / `refresh` detects & updates RePoE kernel, poe2db TR names/mod templates (release/league + RePoE alignment + missing mod ids), upstream glossary hash, curated concept cards (review flag), wiki catalog/snapshot (page revisions, category-discovered boss/encounter pages, Cargo latest game version), knowledge corpus and boss data; `get_data_status.freshness`; MediaWiki retry/backoff for Cloudflare 429s

@@ -370,6 +370,7 @@ def hybrid_search(
     rrf_k: int = 60,
     embedder: Any | None = None,
     model_name: str | None = None,
+    use_dense: bool = True,
 ) -> dict[str, Any]:
     """Run BM25 + dense retrieval and fuse with RRF, degrading explicitly to BM25."""
     cleaned = (query or "").strip()
@@ -382,16 +383,55 @@ def hybrid_search(
     dense_rows: list[dict[str, Any]] = []
     dense_error: str | None = None
     model = model_name or (meta.get("embedding_model") or None) or resolve_model_name()
-    try:
-        dense_rows = dense_search(
-            paths, cleaned, limit=candidate_limit, source=source, embedder=embedder, model_name=model
-        )
-    except (EmbeddingUnavailable, VectorStoreUnavailable, ValueError, OSError) as exc:
-        dense_error = f"{type(exc).__name__}: {exc}"
-    except Exception as exc:  # noqa: BLE001 - onnxruntime/lancedb runtime failures
-        dense_error = f"{type(exc).__name__}: {exc}"
+    if use_dense:
+        try:
+            dense_rows = dense_search(
+                paths, cleaned, limit=candidate_limit, source=source, embedder=embedder, model_name=model
+            )
+        except (EmbeddingUnavailable, VectorStoreUnavailable, ValueError, OSError) as exc:
+            dense_error = f"{type(exc).__name__}: {exc}"
+        except Exception as exc:  # noqa: BLE001 - onnxruntime/lancedb runtime failures
+            dense_error = f"{type(exc).__name__}: {exc}"
 
     fused = rrf_fuse({"bm25": bm25_rows, "dense": dense_rows}, k=rrf_k, top_k=k)
+    # Dense rows come from the LanceDB projection, which does not store every
+    # citation field (e.g. attribution). Hydrate missing fields from the SQLite
+    # chunks table so hybrid-only results remain fully citable.
+    missing_ids = sorted(
+        {
+            str(entry.get("chunk_id"))
+            for entry in fused
+            if entry.get("chunk_id") and not entry.get("attribution")
+        }
+    )
+    if missing_ids:
+        placeholders = ",".join("?" for _ in missing_ids)
+        metadata = {
+            str(row["chunk_id"]): row
+            for row in conn.execute(
+                "SELECT c.chunk_id, c.doc_id, d.title, d.source, d.url, d.license, "
+                "d.attribution, c.section, c.text "
+                "FROM chunks c JOIN documents d ON d.doc_id = c.doc_id "
+                f"WHERE c.chunk_id IN ({placeholders})",
+                missing_ids,
+            ).fetchall()
+        }
+        for entry in fused:
+            row = metadata.get(str(entry.get("chunk_id")))
+            if row is None:
+                continue
+            for field in (
+                "doc_id",
+                "title",
+                "source",
+                "url",
+                "license",
+                "attribution",
+                "section",
+                "text",
+            ):
+                if field not in entry or (field != "section" and not entry.get(field)):
+                    entry[field] = row[field]
     mode = "hybrid" if dense_rows else "lexical_only"
     notes = [
         "Results are evidence passages with citations, not asserted facts.",

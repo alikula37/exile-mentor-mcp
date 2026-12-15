@@ -69,8 +69,9 @@ flowchart LR
 | Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
 | Profiles | `exile_mentor.profiles` | local JSON build profiles, TR/EN priority normalisation |
 | MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 10 tools, 3 resources, 4 prompts |
-| CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `eval`, `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
-| Evaluation | `exile_mentor.eval` | gold-set runner for item facts, boss fields, lexical retrieval (HitRate/MRR/nDCG), abstention, grounding/citation and Turkish localization checks; JSON/Markdown reports with Wilson/bootstrap intervals |
+| CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `eval`, `eval-answers`, `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
+| Evaluation | `exile_mentor.eval` | server-output gold-set runner for item facts, boss fields, lexical/hybrid retrieval (HitRate/MRR/nDCG), abstention, grounding/citation and Turkish localization checks; JSON/Markdown reports with Wilson/bootstrap intervals |
+| Answer evaluation | `exile_mentor.eval_answers` | LLM-as-judge harness via OpenCode CLI (cheap student/judge models, 12-row judge calibration, inter-judge Cohen's kappa, JSON/Markdown reports) |
 
 ## Game-data kernel (SQLite schema v2)
 

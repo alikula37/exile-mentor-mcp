@@ -3,20 +3,39 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased — evaluation harness & accuracy baseline
+## Unreleased — evaluation harness, LLM judge & hybrid retrieval baseline
 
-- Added `exile-mentor eval` and reproducible gold sets under `evals/gold/`
-  (11 item cases, 19 boss records × 4 structured fields, 57 EN/TR retrieval
-  queries, 9 abstention/missing-data cases) plus grounding and localization
-  contract checks. Metrics include item fact accuracy, boss field/value
+- Added `exile-mentor eval` and expanded reproducible gold sets under
+  `evals/gold/`: **26 item cases** (8 real fixtures + 15 value-variant fixtures
+  within the same mod-tier ranges + 3 unknown cases), **55 boss records × 4
+  structured fields** (19 hand-curated + 36 independently raw-parsed), **129 EN/TR
+  retrieval queries** (99 curated + 30 template, reported separately) and **15
+  abstention/missing-data cases**. Grounding and localization contract checks run
+  over all 55 bosses; metrics include item fact accuracy, boss field/value
   precision/recall/F1, HitRate@k, MRR@k, nDCG@k, Wilson/bootstrap 95% intervals,
   citation integrity, abstention and Turkish localization consistency.
-- Baseline report: `docs/experiments/2026-12-15-baseline.md` (methodology in
-  `docs/evaluation.md`); CI job runs the harness with a fail-under gate.
+- Added `exile-mentor eval-answers`: LLM-as-judge answer-level evaluation through
+  OpenCode CLI with two cheap student models (`deepseek-v4.1-flash`,
+  `qwen3.8-flash`), two independent cheap judges (`glm-5.3-flash`,
+  `mimo-v2.6-flash`), 20 answer cases (items/bosses/mechanics/unknown/PoE1
+  trap/price/DPS/drop-rate), 12 calibration rows, judge calibration accuracy and
+  inter-judge Cohen's kappa. Baselines: student unanimous pass 90% / 80%; judge
+  calibration 11/12 each; grounded agreement 90% (κ 0.46). No human adjudicator is
+  available yet; the judge layer is explicitly LLM-as-judge with documented limits.
+- Added lexical vs dense/hybrid retrieval comparison (129 queries, local 1,856
+  vectors with `multilingual-e5-small`): lexical curated Hit@5 99.0% / MRR 0.961 /
+  nDCG 0.922; hybrid all-query Hit@5 96.1% / nDCG 0.912, curated nDCG 0.930;
+  citation integrity 100% in both modes after hydrating missing dense-row
+  citation fields. Added manual Linux CI workflow `.github/workflows/eval-hybrid.yml`.
+- Reports: `docs/experiments/2026-12-15-baseline.md`,
+  `docs/experiments/2026-12-15-hybrid-retrieval.md`,
+  `docs/experiments/2026-12-15-answer-eval.md` (methodology in
+  `docs/evaluation.md`); CI job runs the server harness with a fail-under gate.
 - Eval-driven fixes: canonicalize wiki weakness alias `Ice` → `cold`; reject
   fuzzy base resolution for unknown rare/unique bases; allow bounded Turkish
   suffixes for short nouns (`Rünler` → `Rune`) without matching unrelated words;
-  deduplicate repeated damage types in derived advice.
+  deduplicate repeated damage types in derived advice; hydrate dense-only hybrid
+  citations (attribution) from SQLite; treat empty lead-section labels as valid.
 
 ## 0.2.1 — 2026-12-15 (public beta patch)
 

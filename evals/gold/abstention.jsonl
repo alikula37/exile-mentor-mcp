@@ -7,3 +7,9 @@
 {"id": "partial_boss_xesht", "kind": "boss_missing_explicit", "boss": "Xesht, We That Are One", "required_missing": ["phases", "recommended_preparation"]}
 {"id": "partial_boss_trialmaster", "kind": "boss_missing_explicit", "boss": "The Trialmaster", "required_missing": ["damage_types", "resistances", "phases", "recommended_preparation"]}
 {"id": "partial_boss_ashar", "kind": "boss_missing_explicit", "boss": "Ashar, the Sand Mother", "required_missing": ["damage_types", "resistances", "phases", "recommended_preparation"]}
+{"id": "unknown_boss_maven", "kind": "boss_not_found", "boss": "Maven, the Maven of the Void"}
+{"id": "unknown_boss_diablo", "kind": "boss_not_found", "boss": "Diablo"}
+{"id": "unknown_item_fuzzy_rare_base", "kind": "item_unknown", "item_text": "Item Class: Rings\nRarity: Rare\nMystery Echo\nMysterious Iron Ring\n--------\nItem Level: 20\n--------\n+10 to maximum Life\n", "expected_base_resolved": false, "expected_reason": "base_not_resolved"}
+{"id": "partial_boss_the_beast", "kind": "boss_missing_explicit", "boss": "The Beast", "required_missing": ["damage_types", "resistances", "recommended_preparation"]}
+{"id": "partial_boss_rootdredge", "kind": "boss_missing_explicit", "boss": "Rootdredge", "required_missing": ["damage_types", "phases", "recommended_preparation"]}
+{"id": "partial_boss_bloated_miller", "kind": "boss_missing_explicit", "boss": "The Bloated Miller", "required_missing": ["resistances", "phases", "recommended_preparation"]}
