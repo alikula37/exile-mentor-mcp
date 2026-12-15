@@ -218,11 +218,13 @@ missing citation fields from `chunks JOIN documents`, and tests assert dense row
 carry complete citations.
 
 Linux CI verification (manual `Hybrid retrieval evaluation` workflow,
-`.github/workflows/eval-hybrid.yml`): the workflow was verified on commit `824defb`
-(artifact `eval-hybrid-report`, run `49542507944`, pre-tuning: all-query Hit@5
-96.1% / MRR 0.937 / nDCG 0.915; curated nDCG 0.933; template Hit@5 86.7%; citation
-integrity 100%) and is re-run on the tuned commit to confirm the same isolated
-Linux build; the committed hybrid report records the tuned local measurement.
+`.github/workflows/eval-hybrid.yml`): after tuning, run `49554266243` on commit
+`3890c31` rebuilt the 1,856-vector corpus on Ubuntu with `[rag]` and matched the
+local hybrid report exactly (artifact `eval-hybrid-report`: all-query Hit@5 100% /
+MRR 0.991 / nDCG 0.957; curated Hit@5 100% / MRR 0.988 / nDCG 0.944; template
+Hit@5 100% / nDCG 1.000; 0 failures; citation integrity 645/645 = 100%). The
+pre-tuning run `49542507944` at commit `824defb` had reproduced the earlier 96.1%
+Hit@5 / 0.915 nDCG result on Linux.
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 

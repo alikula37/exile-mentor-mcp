@@ -36,6 +36,9 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   lexical curated Hit@5 100% / MRR 1.000 / nDCG 0.948 (all-query nDCG 0.960),
   hybrid all-query Hit@5 100% / MRR 0.991 / nDCG 0.957 (curated nDCG 0.944),
   citation integrity 100% in both modes; all prior template/synonym misses cleared.
+  Linux CI `Hybrid retrieval evaluation` run `49554266243` (commit `3890c31`)
+  reproduced the tuned hybrid report exactly (all nDCG 0.957, curated 0.944,
+  0 failures, 645/645 citations).
 - Added `docs/experiments/2026-12-15-answer-review-packet.md` for a future human
   spot-check/adjudication (LLM-judge limitation remains until a human reviews it).
 - Reports: `docs/experiments/2026-12-15-baseline.md`,
