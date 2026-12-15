@@ -262,8 +262,10 @@ with or endorsed by Grinding Gear Games.
   [docs/release.md](docs/release.md) (project `exile-mentor-mcp`, repo
   `alikula37/exile-mentor-mcp`, workflow `release.yml`, environment `pypi`).
 - Data freshness: `.github/workflows/data-refresh.yml` checks all layers daily, refreshes
-  stale data, validates it, opens an auto-refresh PR and requests auto-merge. For full
-  autonomy enable repo auto-merge/branch protection appropriately or add an
-  `AUTOMATION_PAT` secret (a GITHUB_TOKEN-created PR cannot trigger other workflows).
+  stale data, validates it, opens an auto-refresh PR and enables auto-merge after the
+  required CI checks pass. The repo has auto-merge + `main` branch protection configured;
+  adding an `AUTOMATION_PAT` secret makes PR-triggered CI/auto-merge reliable when using
+  `GITHUB_TOKEN` alone. The workflow was verified live on 2026-12-15 (auto-refresh PR #4
+  created and merged automatically).
 - Glama releases remain a short manual step because Glama currently has no public release
   API; the runbook is in [docs/glama.md](docs/glama.md).

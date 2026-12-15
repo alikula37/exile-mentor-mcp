@@ -104,6 +104,4 @@ jobs:
         env:
           GH_TOKEN: ${{ env.AUTOMATION_TOKEN }}
           PR: ${{ steps.cpr.outputs.pull-request-number }}
-        run: |
-          gh pr merge --auto --squash --delete-branch "$PR" || \
-          gh pr merge --squash --delete-branch "$PR"
+        run: gh pr merge --auto --squash --delete-branch "$PR"

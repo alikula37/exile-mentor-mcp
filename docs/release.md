@@ -37,12 +37,19 @@ recreated or transferred:
   contents; enable **Allow GitHub Actions to create and approve pull requests**
   (needed by `data-refresh.yml` via `GITHUB_TOKEN`).
 - **Settings → General**: enable **Allow auto-merge**.
+- Branch protection on `main` requires the five CI status checks (`Tests (Python
+  3.11)`, `Tests (Python 3.12)`, `Tests (Python 3.13)`, `Optional RAG tests`,
+  `Package + bundled data`) before a PR can merge; admins can still push directly
+  (`enforce_admins=false`). Auto-refresh PRs therefore wait for green CI before
+  auto-merge, and branch deletion happens after checks complete.
 - Labels `automated` and `data` exist for auto-refresh PRs.
 - Optional but recommended: add an `AUTOMATION_PAT` repository secret with a
   fine-grained token (contents + pull-requests write) so PRs created on
-  `automation/data-refresh` trigger CI and the workflow can queue auto-merge
-  safely. Without it the workflow still refreshes, runs lint/tests locally,
-  opens the PR with `GITHUB_TOKEN` and falls back to a direct squash merge.
+  `automation/data-refresh` reliably trigger CI and auto-merge can queue against
+  protected `main`. With only `GITHUB_TOKEN`, the workflow still refreshes, runs
+  lint/tests locally, and opens the PR; if GitHub does not start PR checks for
+  token-created branches, auto-merge stays pending until the token secret is
+  added or a maintainer merges manually.
 
 ## Pre-release verification
 
@@ -111,7 +118,7 @@ still be created. After fixing the PyPI publisher, re-run the failed
 layer is stale it runs `exile-mentor refresh --no-embeddings` (RePoE, poe2db TR
 datasets, glossary, wiki catalog/snapshot, knowledge corpus, boss records),
 runs `ruff` + `pytest`, opens/updates the `automation/data-refresh` PR and
-requests auto-merge (squash, delete branch).
+enables auto-merge (squash, delete branch) after required CI checks pass.
 
 No-op refreshes preserve the snapshot `captured_at` and manifest `generated_at`
 so unchanged upstream data does not create a daily timestamp-only PR. On
