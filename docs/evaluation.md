@@ -164,3 +164,10 @@ See [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.
 for the current measured scores, confidence intervals, breakdowns and failure
 analysis. Raw gold data: [`evals/gold/`](../evals/gold); raw JSON:
 [`evals/results/`](../evals/results).
+
+The baseline was generated on `main` at the commit recorded in the report header
+(after the fixes above) with the knowledge corpus rebuilt from the current source
+(254 documents / 1,856 chunks). The harness and fixes are not yet part of the
+published PyPI `0.2.1` artifact; cut a new release once the baseline is reviewed.
+CI runs the same harness from current source (`setup --build-only`) and fails
+below the 0.90 composite gate, uploading the JSON/Markdown report as an artifact.
