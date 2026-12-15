@@ -54,6 +54,40 @@ jobs:
       - name: RAG tests
         run: pytest -q
 
+  eval:
+    name: Evaluation baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Configure data directory
+        shell: bash
+        run: echo "EXILE_MENTOR_DATA_DIR=$RUNNER_TEMP/exile-data" >> "$GITHUB_ENV"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Set up data
+        run: |
+          mkdir -p "$EXILE_MENTOR_DATA_DIR"
+          exile-mentor setup --data-dir "$EXILE_MENTOR_DATA_DIR"
+      - name: Run evaluation
+        run: |
+          mkdir -p eval-out
+          exile-mentor eval --data-dir "$EXILE_MENTOR_DATA_DIR" \
+            --out-json eval-out/report.json \
+            --out-markdown eval-out/report.md \
+            --fail-under 0.90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-report
+          path: eval-out/*
+          if-no-files-found: error
+
   package:
     name: Package + bundled data
     runs-on: ubuntu-latest

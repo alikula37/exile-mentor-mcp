@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**v0.2.1 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (411 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,855 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, CI matrix and release workflows. 133 tests (2 optional RAG skips in restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
+**v0.2.1 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (411 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,855 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, CI matrix and release workflows. 143 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -105,6 +105,19 @@ Local data (raw downloads, SQLite databases, vectors, embedding model, profiles)
 - override with `--data-dir <path>` or `EXILE_MENTOR_DATA_DIR`
 - default is the OS user-data directory (`%LOCALAPPDATA%\exile-mentor` on Windows)
 
+### Accuracy & evaluation
+
+The repository includes a reproducible evaluation harness (`exile-mentor eval`)
+with curated gold sets in `evals/gold/`, a methodology in
+[docs/evaluation.md](docs/evaluation.md), and a measured baseline report in
+[docs/experiments/2026-12-15-baseline.md](docs/experiments/2026-12-15-baseline.md).
+It reports item fact accuracy, boss structured-field accuracy/F1, retrieval
+HitRate/MRR/nDCG, abstention behaviour, citation/grounding checks and Turkish
+localization consistency with Wilson/bootstrap confidence intervals. The harness
+measures server outputs (facts, citations, retrieval), not an arbitrary MCP
+client's final prose; the limitations and expansion plan are documented in
+`docs/evaluation.md`.
+
 ### Manual data builds (advanced)
 
 ```powershell
@@ -184,7 +197,8 @@ src/exile_mentor/
   explain.py             deterministic bilingual item explanations + cited evidence
   compare.py             deterministic two-item comparison
   profiles.py            local build profiles
-  cli.py                 setup, doctor, ui, mcp-config, data-pack, info, fetch-data, build-db, build-knowledge, refresh, fetch-tr-*, parse-item, explain-item, mcp
+  cli.py                 setup, doctor, ui, mcp-config, eval, data-pack, info, fetch-data, build-db, build-knowledge, refresh, fetch-tr-*, parse-item, explain-item, mcp
+  eval.py                reproducible evaluation harness (items/bosses/retrieval/abstention/contracts)
   install.py             data-pack download/verify/extract + local build fallback + data-pack export
   doctor.py              first-run health checks and actionable fix hints
   ui.py                  dependency-free localhost web UI (item + boss, offline)
@@ -213,7 +227,9 @@ src/exile_mentor/
     data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv, wiki_snapshot.json, sources_manifest.json (bundled, attributed; see NOTICE.md)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 10 tools, 3 resources, 4 prompts
-tests/                   132 tests + real clipboard fixtures (EN annotated/plain, TR)
+tests/                   143 tests + real clipboard fixtures (EN annotated/plain, TR)
+evals/gold/              evaluation gold sets (items, bosses, retrieval, abstention)
+evals/results/           generated evaluation JSON baselines
 docs/                    architecture, roadmap, glama runbook
 .github/                 CI matrix, PyPI release, scheduled data refresh, Dependabot, issue/PR templates
 CHANGELOG.md             release notes

@@ -149,12 +149,48 @@ def map_tr_item_class(label: str) -> str | None:
     return None
 
 
+#: Folded Turkish suffixes allowed after short (3-letter) nouns such as "rün" -> "rünler".
+_SHORT_NOUN_SUFFIXES = frozenset(
+    {
+        "",
+        "a",
+        "e",
+        "i",
+        "u",
+        "in",
+        "un",
+        "nin",
+        "nun",
+        "da",
+        "de",
+        "ta",
+        "te",
+        "dan",
+        "den",
+        "tan",
+        "ten",
+        "ca",
+        "ce",
+        "la",
+        "le",
+        "ya",
+        "ye",
+        "yi",
+        "yu",
+        "lar",
+        "ler",
+    }
+)
+
+
 def _alias_token_matches(token: str, alias_token: str, *, last: bool, min_prefix: int) -> bool:
     if token == alias_token:
         return True
     if not last:
         return False
     if len(alias_token) < min_prefix:
+        if len(alias_token) == 3 and token.startswith(alias_token):
+            return token[len(alias_token) :] in _SHORT_NOUN_SUFFIXES
         return False
     if token.startswith(alias_token):
         return True

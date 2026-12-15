@@ -1,0 +1,9 @@
+{"id": "unknown_boss_wizard", "kind": "boss_not_found", "boss": "Dumbledore the Wizard"}
+{"id": "unknown_boss_poe1_shaper", "kind": "boss_not_found", "boss": "The Shaper"}
+{"id": "unknown_item_base_impossible_ring", "kind": "item_unknown", "item_text": "Item Class: Rings\nRarity: Rare\nMystery Loop\nImpossible Ring\n--------\nItem Level: 50\n--------\n+10 to maximum Life\n", "expected_base_resolved": false, "expected_reason": "base_not_resolved"}
+{"id": "unknown_item_base_crystal", "kind": "item_unknown", "item_text": "Item Class: Rings\nRarity: Rare\nZorblax Loop\nZorblax Crystal\n--------\nItem Level: 50\n--------\n+10 to maximum Life\n", "expected_base_resolved": false, "expected_reason": "base_not_resolved"}
+{"id": "unknown_item_mod_known_base", "kind": "item_unknown", "item_text": "Item Class: Rings\nRarity: Rare\nTest Loop\nIron Ring\n--------\nItem Level: 20\n--------\n+5 to maximum Bananas\n", "expected_base_resolved": true, "expected_base_name": "Iron Ring", "expected_reason": "no_template_match"}
+{"id": "partial_boss_jamanra", "kind": "boss_missing_explicit", "boss": "Jamanra, the Abomination", "required_missing": ["phases", "recommended_preparation"]}
+{"id": "partial_boss_xesht", "kind": "boss_missing_explicit", "boss": "Xesht, We That Are One", "required_missing": ["phases", "recommended_preparation"]}
+{"id": "partial_boss_trialmaster", "kind": "boss_missing_explicit", "boss": "The Trialmaster", "required_missing": ["damage_types", "resistances", "phases", "recommended_preparation"]}
+{"id": "partial_boss_ashar", "kind": "boss_missing_explicit", "boss": "Ashar, the Sand Mother", "required_missing": ["damage_types", "resistances", "phases", "recommended_preparation"]}

@@ -32,6 +32,7 @@ _DAMAGE_TYPES: dict[str, str] = {
     "phys": "physical",
     "fire": "fire",
     "cold": "cold",
+    "ice": "cold",
     "lightning": "lightning",
     "light": "lightning",
     "chaos": "chaos",
@@ -1285,16 +1286,24 @@ def _derived_advice(record: dict[str, Any], lang: str) -> list[dict[str, Any]]:
         _DAMAGE_TYPE_TR.get(item, item) if lang == "tr" else item
         for item in (record.get("damage_types") or [])
     ]
-    weak = [
-        _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"]) if lang == "tr" else item["damage_type"]
-        for item in (record.get("resistances") or [])
-        if item.get("kind") == "weakness"
-    ]
-    resisted = [
-        _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"]) if lang == "tr" else item["damage_type"]
-        for item in (record.get("resistances") or [])
-        if item.get("kind") == "resistance"
-    ]
+    weak = list(
+        dict.fromkeys(
+            _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"])
+            if lang == "tr"
+            else item["damage_type"]
+            for item in (record.get("resistances") or [])
+            if item.get("kind") == "weakness"
+        )
+    )
+    resisted = list(
+        dict.fromkeys(
+            _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"])
+            if lang == "tr"
+            else item["damage_type"]
+            for item in (record.get("resistances") or [])
+            if item.get("kind") == "resistance"
+        )
+    )
     if damage:
         joined = ", ".join(damage)
         if lang == "tr":

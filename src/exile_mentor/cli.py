@@ -136,6 +136,93 @@ def doctor_command(
         raise typer.Exit(code=1)
 
 
+@app.command("eval")
+def eval_command(
+    data_dir: DataDirOption = None,
+    gold_dir: Annotated[
+        str | None,
+        typer.Option("--gold-dir", help="Gold dataset directory (default: evals/gold or bundled data)."),
+    ] = None,
+    suite: Annotated[
+        str | None,
+        typer.Option("--suite", help="Comma-separated suites: items,bosses,retrieval,abstention."),
+    ] = None,
+    out_json: Annotated[
+        Path | None, typer.Option("--out-json", help="Write the full JSON report to this path.")
+    ] = None,
+    out_markdown: Annotated[
+        Path | None, typer.Option("--out-markdown", help="Write the Markdown report to this path.")
+    ] = None,
+    fail_under: Annotated[
+        float | None,
+        typer.Option("--fail-under", help="Exit 1 if composite eval score is below this fraction (0–1)."),
+    ] = None,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the full report as JSON.")] = False,
+) -> None:
+    """Measure item/boss/retrieval accuracy and grounding on the gold set."""
+    from exile_mentor.eval import render_markdown, run_evaluation
+
+    paths = resolve_paths(data_dir)
+    suites = [part.strip() for part in suite.split(",") if part.strip()] if suite else None
+    report = run_evaluation(paths, gold_dir=gold_dir, suites=suites)
+    if out_json is not None:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if out_markdown is not None:
+        out_markdown.parent.mkdir(parents=True, exist_ok=True)
+        out_markdown.write_text(render_markdown(report), encoding="utf-8")
+    if as_json:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        head = report.get("headline") or {}
+        table = Table(title="ExileMentor eval")
+        table.add_column("Metrik")
+        table.add_column("Skor")
+        rows: list[tuple[str, str]] = []
+        if "composite" in head:
+            rows.append(("composite (project index)", f"{100 * head['composite']['value']:.1f}%"))
+        for label, key in (
+            ("item fact accuracy", "item_fact_accuracy"),
+            ("item case exact", "item_case_exact_accuracy"),
+            ("boss field exact", "boss_field_accuracy"),
+            ("retrieval HitRate@5", "retrieval_hit_rate_at_5"),
+            ("abstention cases", "abstention_case_accuracy"),
+            ("grounding + citation checks", "grounding_citation_pass_rate"),
+            ("localization checks", "localization_pass_rate"),
+        ):
+            metric = head.get(key)
+            if metric:
+                rows.append((label, f"{100 * metric['value']:.1f}% ({metric['n']})"))
+        for key, label in (
+            ("retrieval_mrr_at_5", "retrieval MRR@5"),
+            ("retrieval_ndcg_at_5", "retrieval nDCG@5"),
+        ):
+            metric = head.get(key)
+            if metric:
+                rows.append((label, f"{metric['value']:.3f}"))
+        if "boss_value_detection" in head:
+            rows.append(("boss value F1", f"{head['boss_value_detection']['f1']:.3f}"))
+        for label, value in rows:
+            table.add_row(label, value)
+        console.print(table)
+        if report.get("failures"):
+            console.print(f"Uyarı: {len(report['failures'])} kontrol başarısız (detay JSON/Markdown raporda).")
+        if out_json:
+            console.print(f"JSON      : {out_json}", soft_wrap=True)
+        if out_markdown:
+            console.print(f"Markdown  : {out_markdown}", soft_wrap=True)
+    if fail_under is not None:
+        composite = (report.get("headline") or {}).get("composite")
+        if not composite:
+            raise typer.Exit(code=1)
+        if composite["value"] < fail_under:
+            console.print(
+                f"[red]composite {composite['value']:.4f} < fail-under {fail_under:.4f}[/red]",
+                soft_wrap=True,
+            )
+            raise typer.Exit(code=1)
+
+
 @app.command("ui")
 def ui_command(
     data_dir: DataDirOption = None,

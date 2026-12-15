@@ -361,6 +361,15 @@ def enrich_item(conn: sqlite3.Connection, item: ParsedItem) -> dict[str, Any]:
     base_candidates: list[dict[str, Any]] = []
     if item.base_name:
         base_candidates = resolve_base(conn, item.base_name)
+        # Rare/unique items print their exact base type on its own line; do not guess
+        # a generic/partial base from an unknown base name such as "Impossible Ring".
+        if str(item.rarity or "").lower() in ("rare", "unique"):
+            base_candidates = [
+                candidate
+                for candidate in base_candidates
+                if candidate.get("match", candidate.get("resolved_by"))
+                not in ("contained_in_query", "partial")
+            ]
         if item.item_class and base_candidates:
             wanted = item.item_class.lower()
             base_candidates.sort(

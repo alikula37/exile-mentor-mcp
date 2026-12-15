@@ -63,10 +63,14 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/exile_mentor"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"evals/gold" = "exile_mentor/eval_data"
+
 [tool.hatch.build.targets.sdist]
 include = [
   "/src",
   "/tests",
+  "/evals",
   "/docs",
   "/README.md",
   "/CHANGELOG.md",

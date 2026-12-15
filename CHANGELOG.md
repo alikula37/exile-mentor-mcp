@@ -3,6 +3,21 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased — evaluation harness & accuracy baseline
+
+- Added `exile-mentor eval` and reproducible gold sets under `evals/gold/`
+  (11 item cases, 19 boss records × 4 structured fields, 57 EN/TR retrieval
+  queries, 9 abstention/missing-data cases) plus grounding and localization
+  contract checks. Metrics include item fact accuracy, boss field/value
+  precision/recall/F1, HitRate@k, MRR@k, nDCG@k, Wilson/bootstrap 95% intervals,
+  citation integrity, abstention and Turkish localization consistency.
+- Baseline report: `docs/experiments/2026-12-15-baseline.md` (methodology in
+  `docs/evaluation.md`); CI job runs the harness with a fail-under gate.
+- Eval-driven fixes: canonicalize wiki weakness alias `Ice` → `cold`; reject
+  fuzzy base resolution for unknown rare/unique bases; allow bounded Turkish
+  suffixes for short nouns (`Rünler` → `Rune`) without matching unrelated words;
+  deduplicate repeated damage types in derived advice.
+
 ## 0.2.1 — 2026-12-15 (public beta patch)
 
 - Fixes the Glama container release line: the v0.2.0 Glama auto-release had been

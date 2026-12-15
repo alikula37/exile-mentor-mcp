@@ -69,7 +69,8 @@ flowchart LR
 | Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
 | Profiles | `exile_mentor.profiles` | local JSON build profiles, TR/EN priority normalisation |
 | MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 10 tools, 3 resources, 4 prompts |
-| CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
+| CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `eval`, `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
+| Evaluation | `exile_mentor.eval` | gold-set runner for item facts, boss fields, lexical retrieval (HitRate/MRR/nDCG), abstention, grounding/citation and Turkish localization checks; JSON/Markdown reports with Wilson/bootstrap intervals |
 
 ## Game-data kernel (SQLite schema v2)
 
