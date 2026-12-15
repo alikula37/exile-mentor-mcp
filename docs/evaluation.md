@@ -198,6 +198,13 @@ Summary (exact numbers with confidence intervals are in the reports):
   LanceDB lacked the `attribution` citation field; `hybrid_search` now hydrates all
   missing citation fields from `chunks JOIN documents`, and tests assert dense rows
   carry complete citations.
+- Linux CI verification: the manual `Hybrid retrieval evaluation` workflow
+  (run `49542507944` at commit `824defb`, artifact `eval-hybrid-report`) built the
+  same 1,856-vector corpus with `multilingual-e5-small` and reproduced the hybrid
+  result within small variance: all-query Hit@5 96.1% / MRR 0.937 / nDCG 0.915;
+  curated Hit@5 99.0% / MRR 0.963 / nDCG 0.933; template Hit@5 86.7%; citation
+  integrity 100%. The committed local report (generated on Windows with the same
+  model) is slightly lower (all nDCG 0.912); both support the same conclusion.
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 

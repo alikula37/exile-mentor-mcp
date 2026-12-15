@@ -26,7 +26,9 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   vectors with `multilingual-e5-small`): lexical curated Hit@5 99.0% / MRR 0.961 /
   nDCG 0.922; hybrid all-query Hit@5 96.1% / nDCG 0.912, curated nDCG 0.930;
   citation integrity 100% in both modes after hydrating missing dense-row
-  citation fields. Added manual Linux CI workflow `.github/workflows/eval-hybrid.yml`.
+  citation fields. Added manual Linux CI workflow `.github/workflows/eval-hybrid.yml`
+  and verified it end-to-end on GitHub Actions (artifact `eval-hybrid-report`: all-query
+  Hit@5 96.1% / MRR 0.937 / nDCG 0.915; curated nDCG 0.933; template Hit@5 86.7%).
 - Reports: `docs/experiments/2026-12-15-baseline.md`,
   `docs/experiments/2026-12-15-hybrid-retrieval.md`,
   `docs/experiments/2026-12-15-answer-eval.md` (methodology in
