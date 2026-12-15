@@ -66,7 +66,7 @@ concepts:
   - id: evasion
     en: Evasion
     tr: Kaçınma
-    aliases: [evasion, evasion rating, kacinma, kacinma degeri]
+    aliases: [evasion, evasion rating, dodge, dodging, kacinma, kacinma degeri]
     keyword_ids: [Evasion]
     tags: [evasion, defence]
     summary_en: >-
@@ -574,7 +574,7 @@ concepts:
   - id: block
     en: Block
     tr: Blok
-    aliases: [block, block chance, blok, blok sansi]
+    aliases: [block, block chance, ignore a hit, shield is raised, negate hit, blok, blok sansi]
     keyword_ids: [Block]
     tags: [block, defence]
     summary_en: A chance to avoid a hit entirely with a shield or applicable weapon; blocked hits may still have other effects.

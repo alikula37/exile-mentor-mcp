@@ -420,3 +420,18 @@ Enemy Types	Düşman Türleri	boss	boss/encounter query expansion
 Drops	Düşürdüğü Eşyalar	boss	boss/encounter query expansion
 Drop	Düşürdüğü Eşya	boss	boss/encounter query expansion
 Trading	Ticaret	trade	common user synonym for Trading
+Block	Engelle	savunma	colloquial verb: engellemek/engellediğinde (block a hit)
+Accuracy	Değmiyor	hasar	colloquial 'hedefe değmiyor' (attack misses)
+Recoup	Geri Kazan	savunma	colloquial 'hasarı geri kazanmak' (recoup over time)
+Reservation	Kalıcı Buff	savunma	colloquial persistent buff reservation
+Augment	Özel Yuva	item	colloquial augment socket
+Map juicing	İçerik Ekle	harita	colloquial adding content to maps
+Map juicing	Ödül Artır	harita	colloquial increasing map rewards
+Ritual	Kurban Sunak	harita	colloquial ritual altar
+Delirium	Gri Sis	harita	colloquial delirium grey fog
+Summoning Circle	Boss Çağırma	harita	colloquial summoning circle
+Summoning Circle	Çağırma Çemberi	harita	colloquial summoning circle
+Freeze	Hareketsiz Bırak	rahatsızlık	colloquial freeze immobilises targets
+Damage conversion	Hasar Dönüşümü	hasar	synonym for damage conversion
+Damage conversion	Çevir	hasar	colloquial 'hasarı çevirmek' (convert damage)
+Map juicing	Ödülleri Artır	harita	colloquial increasing map rewards (plural object)

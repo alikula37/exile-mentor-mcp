@@ -9,6 +9,9 @@ from exile_mentor.knowledge import corpus, retrieval
 from exile_mentor.knowledge.corpus import WIKI_API_URL, build_knowledge
 from exile_mentor.knowledge.retrieval import (
     KnowledgeNotReadyError,
+    _diversify_fused,
+    _is_version_page_title,
+    _mentions_version_topic,
     build_fts_query,
     connect_kb,
     fts_search,
@@ -182,6 +185,28 @@ def test_rrf_fuse_orders_by_fused_score_and_keeps_provenance() -> None:
     # weight support
     weighted = rrf_fuse({"bm25": bm25, "dense": dense}, k=60, weights={"dense": 2.0}, top_k=3)
     assert weighted[0]["chunk_id"] == "b"
+
+
+def test_version_topic_detection_and_diversity_cap() -> None:
+    assert _is_version_page_title("Version 1.0.0")
+    assert not _is_version_page_title("Energy Shield")
+    assert _mentions_version_topic("What changed in version 1.0.0?")
+    assert _mentions_version_topic("1.0.0 patch notes")
+    assert _mentions_version_topic("Sürüm notları neler?")
+    assert not _mentions_version_topic("How does Energy Shield recharge work?")
+
+    candidates = [
+        {"chunk_id": "a1", "title": "A"},
+        {"chunk_id": "a2", "title": "A"},
+        {"chunk_id": "a3", "title": "A"},
+        {"chunk_id": "b1", "title": "B"},
+        {"chunk_id": "c1", "title": "C"},
+    ]
+    diversified = _diversify_fused(candidates, k=4, cap=2)
+    assert [row["chunk_id"] for row in diversified] == ["a1", "a2", "b1", "c1"]
+    # If there are not enough other pages, overflow fills remaining slots.
+    small = _diversify_fused(candidates[:3], k=3, cap=2)
+    assert [row["chunk_id"] for row in small] == ["a1", "a2", "a3"]
 
 
 def test_query_terms_ignore_question_words_and_section_adjustment_boosts_play_sections() -> None:

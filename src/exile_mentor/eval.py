@@ -1306,11 +1306,15 @@ def run_evaluation(
     gold_dir: str | os.PathLike[str] | None = None,
     suites: list[str] | None = None,
     retrieval_mode: str = "lexical",
+    retrieval_file: str | os.PathLike[str] | None = None,
 ) -> dict[str, Any]:
     """Run selected evaluation suites (default: all) and return a JSON-serialisable report."""
     resolved = paths or resolve_paths()
     gold_path = resolve_gold_dir(gold_dir)
     gold = load_gold(gold_path)
+    retrieval_override = Path(retrieval_file) if retrieval_file is not None else None
+    if retrieval_override is not None:
+        gold["retrieval"] = _load_jsonl(retrieval_override)
     selected = suites or ["items", "bosses", "retrieval", "abstention"]
     unknown_suites = [s for s in selected if s not in ("items", "bosses", "retrieval", "abstention")]
     if unknown_suites:
@@ -1324,6 +1328,7 @@ def run_evaluation(
         "exile_mentor_version": __version__,
         "git_commit": _git_commit(),
         "gold_dir": str(gold_path),
+        "retrieval_file": str(retrieval_override) if retrieval_override is not None else None,
         "suite_selection": selected,
         "requested_retrieval_mode": retrieval_mode,
         "data": _data_snapshot(resolved),

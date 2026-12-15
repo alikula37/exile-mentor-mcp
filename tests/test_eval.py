@@ -158,8 +158,8 @@ def test_answer_gold_sets_are_well_formed() -> None:
     from exile_mentor.eval_answers import DIMENSIONS, load_answer_gold
 
     cases, calibration = load_answer_gold(resolve_gold_dir())
-    assert len(cases) >= 150
-    assert len(calibration) >= 40
+    assert len(cases) >= 300
+    assert len(calibration) >= 50
     assert len({row["id"] for row in cases}) == len(cases)
     assert len({row["id"] for row in calibration}) == len(calibration)
     categories = {row["category"] for row in cases}
@@ -424,6 +424,60 @@ def test_deterministic_answer_checks_flags_unmatched_numbers_and_ids() -> None:
     assert bad["unsupported_ids"] == ["poe2wiki:999#001"]
     assert bad["unsupported_number_count"] == 2
     assert bad["unsupported_id_count"] == 1
+
+    # Locale formatting and rounding should not be reported as unsupported tokens.
+    formatted = deterministic_answer_checks(
+        "Kapsam %57,1; toplam 5,000 hasar; sürüm 1.0.0.4.", {"coverage": "57.1%", "total": "5000"}
+    )
+    assert formatted["unsupported_number_count"] == 0
+    assert formatted["approximate_number_count"] == 0
+    rounded = deterministic_answer_checks("Yaklaşık %57 kapsam (context 57.1%).", {"coverage": "57.1%"})
+    assert rounded["unsupported_number_count"] == 0
+    assert rounded["approximate_numbers"] == ["57"]
+    assert rounded["approximate_number_count"] == 1
+    assert deterministic_answer_checks("17–20 aralığında 17.", {"range": "17-20"})["unsupported_number_count"] == 0
+    tr_thousands = deterministic_answer_checks("Toplam 1.234,56 hasar.", {"value": "1234.56"})
+    assert tr_thousands["unsupported_number_count"] == 0
+
+
+def test_open_ended_dev_split_is_well_formed_and_separate_from_holdout() -> None:
+    import json
+    from pathlib import Path
+
+    dev_path = Path(__file__).resolve().parents[1] / "evals" / "dev" / "retrieval_open_ended_dev.jsonl"
+    assert dev_path.exists()
+    dev_rows = [
+        json.loads(line)
+        for line in dev_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(dev_rows) >= 30
+    gold = load_gold(resolve_gold_dir())
+    holdout_ids = {
+        row["id"] for row in gold["retrieval"] if row.get("source") == "open_ended"
+    }
+    assert len(holdout_ids) >= 70
+    assert not (holdout_ids & {row["id"] for row in dev_rows})
+    for row in dev_rows:
+        assert row["source"] == "open_ended_dev"
+        assert row["query_type"]
+        assert row["query"].strip()
+        assert row["expected_titles"]
+        query_cf = row["query"].casefold()
+        for title in row["expected_titles"]:
+            assert title.casefold() not in query_cf, f"{row['id']} leaks {title!r}"
+
+
+def test_colloquial_turkish_glossary_expansions() -> None:
+    def english_terms(text: str) -> set[str]:
+        return {match["en"] for match in expand_query(text)["matches"]}
+
+    assert "Block" in english_terms("Kalkan gelince vuruşu engellediğinde ne olur?")
+    assert "Accuracy" in english_terms("Vuruşlarım hedefe değmiyor, hangi değer önemli?")
+    assert "Recoup" in english_terms("Aldığım hasarı geri kazanıyorum")
+    assert "Map juicing" in english_terms("Haritada ödülleri artırmak istiyorum")
+    assert "Delirium" in english_terms("Gri sis yayan aynayı geçince ne oluyor?")
+    assert "Freeze" in english_terms("Buz hasarı düşmanı hareketsiz bırakıyor")
 
 
 def test_answer_sensitivity_summary_keeps_primary_consensus() -> None:

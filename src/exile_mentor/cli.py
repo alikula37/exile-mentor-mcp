@@ -147,6 +147,13 @@ def eval_command(
         str | None,
         typer.Option("--suite", help="Comma-separated suites: items,bosses,retrieval,abstention."),
     ] = None,
+    retrieval_file: Annotated[
+        Path | None,
+        typer.Option(
+            "--retrieval-file",
+            help="Optional alternate retrieval JSONL (e.g. evals/dev/retrieval_open_ended_dev.jsonl).",
+        ),
+    ] = None,
     out_json: Annotated[
         Path | None, typer.Option("--out-json", help="Write the full JSON report to this path.")
     ] = None,
@@ -174,7 +181,11 @@ def eval_command(
     if retrieval_mode not in ("lexical", "hybrid"):
         raise typer.BadParameter("--retrieval-mode must be 'lexical' or 'hybrid'")
     report = run_evaluation(
-        paths, gold_dir=gold_dir, suites=suites, retrieval_mode=retrieval_mode
+        paths,
+        gold_dir=gold_dir,
+        suites=suites,
+        retrieval_mode=retrieval_mode,
+        retrieval_file=retrieval_file,
     )
     if out_json is not None:
         out_json.parent.mkdir(parents=True, exist_ok=True)

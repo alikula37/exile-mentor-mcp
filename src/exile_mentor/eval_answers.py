@@ -29,6 +29,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -782,49 +783,130 @@ def _judge_verdict(
 # --------------------------------------------------------------------------- evaluation
 
 
-_NUMBER_RE = re.compile(r"(?<![\w.])[+-]?\d+(?:\.\d+)?%?")
+_NUMBER_RE = re.compile(r"(?<![\w.,])[+-]?\d(?:[\d.,]*\d)?%?")
 _CITATION_ID_RE = re.compile(
     r"(?:poe2wiki:\d+#\d+|glossary:[A-Za-z0-9_:#.\-]+|Metadata/[A-Za-z0-9_/.\-]+)"
 )
 
 
-def _normalize_number_token(token: str) -> str:
-    raw = token.strip().rstrip("%").lstrip("+")
+def _parse_number_token(token: str) -> tuple[Decimal, int] | None:
+    """Parse a locale-tolerant numeric token into (value, decimal_places).
+
+    Supports English/Turkish decimal commas (57.1 / 57,1), thousands separators
+    (1,000 / 1.234,56), optional sign/percent and skips version-like multi-dot
+    tokens (1.0.0.4). Returns None for unparseable tokens.
+    """
+    raw = token.strip()
+    if raw.endswith("%"):
+        raw = raw[:-1]
+    sign = ""
+    if raw.startswith(("+", "-")):
+        if raw[0] == "-":
+            sign = "-"
+        raw = raw[1:]
+    if not raw or not raw[0].isdigit() or not raw[-1].isdigit():
+        return None
+    if raw.count(".") > 1 and raw.count(",") == 0:
+        return None  # version/IP-like token
+    if raw.count(",") > 1 and raw.count(".") == 0 and not re.fullmatch(
+        r"\d{1,3}(?:,\d{3})+", raw
+    ):
+        return None
+    if "." in raw and "," in raw:
+        last_sep = "." if raw.rfind(".") > raw.rfind(",") else ","
+        other = "," if last_sep == "." else "."
+        if raw.count(last_sep) > 1:
+            return None
+        integer_part, decimal_part = raw.rsplit(last_sep, 1)
+        integer_part = integer_part.replace(other, "").replace(last_sep, "")
+        clean = integer_part + "." + decimal_part
+        decimals = len(decimal_part)
+    elif "," in raw:
+        if re.fullmatch(r"\d{1,3}(?:,\d{3})+", raw):
+            clean = raw.replace(",", "")
+            decimals = 0
+        else:
+            clean = raw.replace(",", ".", 1)
+            decimals = len(clean.split(".", 1)[1])
+    elif "." in raw:
+        clean = raw
+        decimals = len(clean.split(".", 1)[1])
+    else:
+        clean = raw
+        decimals = 0
     try:
-        number = float(raw)
-    except ValueError:
-        return raw
-    if number.is_integer():
-        return str(int(number))
-    return f"{number:.12g}"
+        value = Decimal(sign + clean)
+    except InvalidOperation:
+        return None
+    return value, decimals
+
+
+def _numbers_match(answer_value: Decimal, context_value: Decimal, answer_decimals: int, context_decimals: int) -> tuple[bool, bool]:
+    """Return (exact, approximate_rounding) for one answer/context pair."""
+    if answer_value == context_value:
+        return True, False
+    if answer_decimals < context_decimals:
+        quantum = Decimal(1).scaleb(-answer_decimals)
+        try:
+            if context_value.quantize(quantum, rounding=ROUND_HALF_UP) == answer_value:
+                return False, True
+        except InvalidOperation:
+            pass
+    return False, False
 
 
 def deterministic_answer_checks(answer: str, context: dict[str, Any]) -> dict[str, Any]:
-    """Heuristic exact-token checks for numbers and citation IDs (not semantic truth)."""
+    """Heuristic token checks for numbers and citation IDs (not semantic truth).
+
+    Numeric tokens are parsed locale-tolerantly (57.1 / 57,1 / 1,000) and
+    version-like multi-dot tokens are ignored. A rounded answer token (e.g. 57
+    when context says 57.1) is reported separately as approximate, not as an
+    unsupported number; quote/list/hypothetical numbers can still be false
+    positives, so this remains a diagnostic rather than semantic ground truth.
+    """
     answer = answer or ""
     context_text = INSTRUCTIONS + "\n" + json.dumps(
         context, ensure_ascii=False, sort_keys=True
     )
-    context_numbers = {
-        _normalize_number_token(match) for match in _NUMBER_RE.findall(context_text)
-    }
+    context_entries = [
+        parsed
+        for token in _NUMBER_RE.findall(context_text)
+        if (parsed := _parse_number_token(token)) is not None
+    ]
     answer_without_ids = _CITATION_ID_RE.sub(
         " ", re.sub(r"https?://\S+", " ", answer)
     )
-    answer_numbers = _NUMBER_RE.findall(answer_without_ids)
-    unsupported_numbers = sorted(
-        {
-            token
-            for token in answer_numbers
-            if _normalize_number_token(token) not in context_numbers
-        }
-    )
+    answer_tokens = _NUMBER_RE.findall(answer_without_ids)
+    unsupported: set[str] = set()
+    approximate: set[str] = set()
+    for token in answer_tokens:
+        parsed = _parse_number_token(token)
+        if parsed is None:
+            continue
+        value, decimals = parsed
+        exact = False
+        rounded = False
+        for context_value, context_decimals in context_entries:
+            is_exact, is_approx = _numbers_match(
+                value, context_value, decimals, context_decimals
+            )
+            if is_exact:
+                exact = True
+                break
+            rounded = rounded or is_approx
+        if not exact:
+            if rounded:
+                approximate.add(token)
+            else:
+                unsupported.add(token)
     citation_ids = _CITATION_ID_RE.findall(answer)
     unsupported_ids = sorted({cid for cid in citation_ids if cid not in context_text})
     return {
-        "numeric_tokens": len(answer_numbers),
-        "unsupported_numbers": unsupported_numbers[:25],
-        "unsupported_number_count": len(unsupported_numbers),
+        "numeric_tokens": len(answer_tokens),
+        "unsupported_numbers": sorted(unsupported)[:25],
+        "unsupported_number_count": len(unsupported),
+        "approximate_numbers": sorted(approximate)[:25],
+        "approximate_number_count": len(approximate),
         "citation_ids": sorted(set(citation_ids)),
         "unsupported_ids": unsupported_ids[:25],
         "unsupported_id_count": len(unsupported_ids),
@@ -849,11 +931,20 @@ def _deterministic_summary(
             if row.get("deterministic_checks", {}).get("unsupported_number_count", 0)
             or row.get("deterministic_checks", {}).get("unsupported_id_count", 0)
         ][:15]
+        approximate_cases = [
+            row
+            for row in subset
+            if row.get("deterministic_checks", {}).get("approximate_number_count", 0)
+        ]
         per_student[student] = {
             "cases": len(subset),
             "cases_with_unsupported_numbers": len(num_cases),
             "total_unsupported_numbers": sum(
                 row["deterministic_checks"].get("unsupported_number_count", 0) for row in subset
+            ),
+            "cases_with_approximate_numbers": len(approximate_cases),
+            "total_approximate_numbers": sum(
+                row["deterministic_checks"].get("approximate_number_count", 0) for row in subset
             ),
             "cases_with_unsupported_ids": len(id_cases),
             "total_unsupported_ids": sum(
@@ -1630,14 +1721,15 @@ def render_answer_markdown(report: dict[str, Any]) -> str:
         lines.append("")
         lines.append(
             "| Student model | Cases | Cases with unmatched numbers | Unmatched numbers | "
-            "Cases with unmatched IDs | Unmatched IDs |"
+            "Rounded/approx. numbers | Cases with unmatched IDs | Unmatched IDs |"
         )
-        lines.append("| --- | --- | --- | --- | --- | --- |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
         for model, stats in (deterministic.get("students") or {}).items():
             lines.append(
                 f"| `{model}` | {stats.get('cases')} | "
                 f"{stats.get('cases_with_unsupported_numbers')} | "
                 f"{stats.get('total_unsupported_numbers')} | "
+                f"{stats.get('total_approximate_numbers')} | "
                 f"{stats.get('cases_with_unsupported_ids')} | "
                 f"{stats.get('total_unsupported_ids')} |"
             )

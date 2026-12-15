@@ -50,6 +50,25 @@ _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 _GAME_TITLE_RE = re.compile(
     r"\b(?:path\s+of\s+exile(?:\s*(?:2|ii))?|poe\s*2)\b", re.IGNORECASE
 )
+_VERSION_TITLE_RE = re.compile(r"^\s*version\s+\d", re.IGNORECASE)
+_VERSION_QUERY_RE = re.compile(
+    r"\b(?:version|versions|patch|patches|update|updates)\b|\b\d+\.\d+(?:\.\d+)*\b",
+    re.IGNORECASE,
+)
+_VERSION_TR_TOKENS = frozenset({"sürüm", "sürümler", "surum", "surumler", "güncelleme", "guncelleme"})
+
+
+def _is_version_page_title(title: str | None) -> bool:
+    return bool(_VERSION_TITLE_RE.match(str(title or "")))
+
+
+def _mentions_version_topic(query: str | None) -> bool:
+    """True when the user explicitly asks about versions, patches or update notes."""
+    text = str(query or "")
+    if _VERSION_QUERY_RE.search(text):
+        return True
+    tokens = {token.casefold() for token in _TOKEN_RE.findall(text)}
+    return bool(tokens & _VERSION_TR_TOKENS)
 
 
 def normalize_search_query(query: str) -> str:
@@ -299,6 +318,11 @@ def fts_search(
     if source:
         sql += " AND d.source = ?"
         params.append(source)
+    # Patch/version notes pages contain many generic chunks and otherwise pollute
+    # mechanic/boss queries. Exclude them unless the query explicitly asks about
+    # a version, patch or update.
+    if not _mentions_version_topic(query):
+        sql += " AND d.title NOT LIKE 'Version %'"
     sql += " ORDER BY bm25_score LIMIT ?"
     params.append(max(int(limit) * 4, 40))
     try:
@@ -404,6 +428,25 @@ def rrf_fuse(
     return results
 
 
+def _diversify_fused(
+    candidates: list[dict[str, Any]], *, k: int, cap: int = 2
+) -> list[dict[str, Any]]:
+    """Keep at most ``cap`` chunks per page title in the top ``k`` fused results."""
+    selected: list[dict[str, Any]] = []
+    overflow: list[dict[str, Any]] = []
+    title_counts: dict[str, int] = {}
+    for entry in candidates:
+        title_key = str(
+            entry.get("title") or entry.get("doc_id") or entry.get("chunk_id") or ""
+        )
+        if title_counts.get(title_key, 0) < cap:
+            selected.append(entry)
+            title_counts[title_key] = title_counts.get(title_key, 0) + 1
+        else:
+            overflow.append(entry)
+    return (selected + overflow)[:k]
+
+
 def hybrid_search(
     conn: sqlite3.Connection,
     paths: Paths,
@@ -429,17 +472,29 @@ def hybrid_search(
     dense_rows: list[dict[str, Any]] = []
     dense_error: str | None = None
     model = model_name or (meta.get("embedding_model") or None) or resolve_model_name()
+    include_version_docs = _mentions_version_topic(search_query)
     if use_dense:
         try:
+            dense_limit = candidate_limit if include_version_docs else candidate_limit * 2
             dense_rows = dense_search(
-                paths, search_query, limit=candidate_limit, source=source, embedder=embedder, model_name=model
+                paths, search_query, limit=dense_limit, source=source, embedder=embedder, model_name=model
             )
+            if not include_version_docs:
+                dense_rows = [
+                    row for row in dense_rows if not _is_version_page_title(row.get("title"))
+                ][:candidate_limit]
         except (EmbeddingUnavailable, VectorStoreUnavailable, ValueError, OSError) as exc:
             dense_error = f"{type(exc).__name__}: {exc}"
         except Exception as exc:  # noqa: BLE001 - onnxruntime/lancedb runtime failures
             dense_error = f"{type(exc).__name__}: {exc}"
 
-    fused = rrf_fuse({"bm25": bm25_rows, "dense": dense_rows}, k=rrf_k, top_k=k)
+    # Rerank/diversify: fuse a larger candidate pool, then cap repeated chunks per
+    # page in the final top-k so a single verbose page cannot occupy all slots.
+    candidates = rrf_fuse(
+        {"bm25": bm25_rows, "dense": dense_rows}, k=rrf_k, top_k=max(k * 4, k + 12)
+    )
+    diversity_cap = 2
+    fused = _diversify_fused(candidates, k=k, cap=diversity_cap)
     # Dense rows come from the LanceDB projection, which does not store every
     # citation field (e.g. attribution). Hydrate missing fields from the SQLite
     # chunks table so hybrid-only results remain fully citable.
@@ -497,6 +552,7 @@ def hybrid_search(
             "dense_candidates": len(dense_rows),
             "candidate_limit": candidate_limit,
             "rrf_k": rrf_k,
+            "diversity_cap_per_title": diversity_cap,
             "source_filter": source,
         },
         "results": fused,

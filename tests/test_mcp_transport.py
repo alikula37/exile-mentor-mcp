@@ -212,6 +212,24 @@ def test_full_corpus_stdio_all_tools_concurrency_and_context_parity(full_corpus_
     asyncio.run(run())
 
 
+def test_version_pages_filtered_from_normal_retrieval_queries(full_corpus_paths) -> None:
+    from exile_mentor.knowledge.retrieval import connect_kb, fts_search
+
+    conn = connect_kb(full_corpus_paths)
+    try:
+        hits = fts_search(
+            conn, "how does energy shield recharge work", limit=15, source="poe2wiki"
+        )
+        assert hits
+        assert all(not row["title"].startswith("Version ") for row in hits)
+        version_hits = fts_search(
+            conn, "Version 1.0.0 patch notes", limit=15, source="poe2wiki"
+        )
+        assert any(row["title"].startswith("Version ") for row in version_hits)
+    finally:
+        conn.close()
+
+
 def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
