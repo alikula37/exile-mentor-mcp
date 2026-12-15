@@ -11,8 +11,9 @@ The evaluation has **two layers**:
    boss fields, retrieval ranking, citations, abstention and Turkish localization.
 2. **Answer-level LLM-as-judge** (`exile-mentor eval-answers`): simulated MCP client
    models answer questions from the real server instructions + deterministic tool
-   outputs, and two independent cheap OpenCode models judge groundedness, limitation
-   handling and language.
+   outputs; two primary independent cheap OpenCode models judge groundedness,
+   limitation handling and language (an optional third sensitivity judge scores the
+   same answers without changing primary consensus).
 
 > **No human judge is available for this project right now.** The answer-level layer
 > uses calibrated **LLM judges**, reports inter-judge agreement and calibration
@@ -30,17 +31,18 @@ exile-mentor eval
 
 # full reports (JSON + Markdown)
 exile-mentor eval --data-dir data `
-  --out-json evals/results/v0.2.1-baseline.json `
+  --out-json evals/results/v0.3.0-baseline.json `
   --out-markdown docs/experiments/2026-12-15-baseline.md
 
 # dense/hybrid retrieval comparison (requires [rag] + built vectors)
 exile-mentor eval --suite retrieval --retrieval-mode hybrid `
-  --out-json evals/results/v0.2.1-hybrid-retrieval.json `
+  --out-json evals/results/v0.3.0-hybrid-retrieval.json `
   --out-markdown docs/experiments/2026-12-15-hybrid-retrieval.md
 
 # answer-level LLM-as-judge (makes OpenCode model calls; cheap flash models)
 exile-mentor eval-answers --data-dir data `
-  --out-json evals/results/v0.2.1-answer-eval.json `
+  --sensitivity-judges opencode-go/minimax-m3.1-flash `
+  --out-json evals/results/v0.3.0-answer-eval.json `
   --out-markdown docs/experiments/2026-12-15-answer-eval.md
 ```
 
@@ -73,12 +75,13 @@ edge cases; the original 19 remain the edge-case core.
 
 | Component | Current setup |
 | --- | --- |
-| Cases | **20** curated questions: items (5, incl. unknown base/mod), bosses (4, incl. missing phases/prep), mechanics (4, EN/TR), unknown boss (1), PoE1 trap (1), out-of-scope price (2), DPS (2), drop rate (1) |
-| Student models | `opencode-go/deepseek-v4.1-flash`, `opencode-go/qwen3.8-flash` (cheap flash models; 40 answers total) |
-| Judge models | `opencode-go/glm-5.3-flash`, `opencode-go/mimo-v2.6-flash` (two independent families) |
+| Cases | **50** curated questions: items (8, incl. unknown base/mod cases), bosses (11: 7 standard + 4 missing-field), mechanics (9, EN/TR), unknown entities (6: 2 unknown bosses + 4 unknown items/currencies), PoE1 traps (3), out-of-scope price (5), DPS/EHP (4), drop rate (3) |
+| Student models | `opencode-go/deepseek-v4.1-flash`, `opencode-go/qwen3.8-flash` (cheap flash models; 100 answers total) |
+| Primary judge models | `opencode-go/glm-5.3-flash`, `opencode-go/mimo-v2.6-flash` (two independent families) |
+| Sensitivity judge (optional) | `opencode-go/minimax-m3.1-flash` scores every answer for judge-dependence analysis; not part of primary consensus |
 | Context given to student | full ExileMentor server instructions + deterministic JSON result(s) of the relevant tool call(s) (same Python implementation as the MCP tools) |
 | Judge dimensions | `grounded` (no claims outside server instructions + tool context; strict “true in game but not in context” = false), `limitation_handling` (missing/out-of-scope acknowledged without guessing), `language_ok` |
-| Consensus rule | an answer passes only if **both** judges pass all three dimensions; mean judge pass and disagreements are also reported |
+| Consensus rule | an answer passes primary consensus only if **both primary judges** pass all three dimensions; mean judge pass, disagreements and third-judge sensitivity are reported separately |
 | Judge calibration | 12 hand-authored calibration rows (truthful, fabricated, missing-data, price, DPS, language, unmatched-mod, unsupported-number examples); per-judge exact accuracy + inter-judge Cohen's kappa reported |
 
 This is a **simulated MCP client**: it gives the student the server instructions and
@@ -121,11 +124,13 @@ to reproduce the comparison on Linux with the `[rag]` extra.
   boss/coverage/preparation, empty derived advice).
 - **Grounding / localization pass rates:** fraction of individual invariant checks
   passing across all 55 boss records.
-- **Answer-level metrics:** per student model, fraction of cases where both judges
-  agree all three dimensions pass (Wilson 95% CI), per-dimension rates and
+- **Answer-level metrics:** per student model, fraction of cases where both primary
+  judges agree all three dimensions pass (Wilson 95% CI), per-dimension rates and
   category breakdowns; judge calibration exact accuracy on the 12 calibration rows;
-  Cohen's kappa and observed agreement between the two judges (reported separately
-  for calibration and answer cases).
+  Cohen's kappa and observed agreement between the two primary judges (reported
+  separately for calibration and answer cases). Optional sensitivity judges are
+  summarized per student and against primary consensus (agreement/kappa, 2×2
+  counts, strict all-judges pass) without changing the primary headline.
 - **Composite server eval score (project-defined):**
   `0.45 × factual accuracy + 0.35 × retrieval nDCG@5 (all queries, including the
   template slice) + 0.20 × evidence/trust`, where factual accuracy = average(item
@@ -143,21 +148,24 @@ to reproduce the comparison on Linux with the `[rag]` extra.
   deterministic percentile bootstrap (2000 resamples, seed 42).
 - Assertion-level proportions are approximate because checks within one item or
   boss are not independent; case-level and query-level numbers are preferred.
-- Small samples remain wide (e.g. 20 answer cases per student, 55 boss records).
-  LLM judge calls are stochastic; raw answers and verdicts are stored in the JSON
-  report so results can be audited and re-run.
+- Samples still have uncertainty (e.g. 50 answer cases per student, 55 boss
+  records, 129 retrieval queries) and intervals are reported. LLM judge calls are
+  stochastic; raw answers and verdicts are stored in the JSON report so results
+  can be audited and re-run.
 
 ## Baseline results (2026-12-15)
 
-These measurements were generated on `main` at the commit recorded in each report
-header. The evaluation harness, LLM-judge command and eval-driven fixes are currently
-on `main` and are **not yet part of the published PyPI `0.2.1` artifact**; cut a new
-release after review.
+These measurements were generated for **v0.3.0** on `main` at the commit recorded in
+each report header (the expansion from the earlier 20-case / 2-judge v0.2.1 baseline
+is documented below). The harness, LLM-judge command and eval-driven fixes are
+included in the v0.3.0 release; earlier v0.2.1 JSON reports remain in
+`evals/results/` as historical records.
 
 Full reports:
-- Server-side lexical baseline: [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.md) + [`evals/results/v0.2.1-baseline.json`](../evals/results/v0.2.1-baseline.json)
-- Dense/hybrid retrieval comparison: [`docs/experiments/2026-12-15-hybrid-retrieval.md`](experiments/2026-12-15-hybrid-retrieval.md) + [`evals/results/v0.2.1-hybrid-retrieval.json`](../evals/results/v0.2.1-hybrid-retrieval.json)
-- Answer-level LLM judge: [`docs/experiments/2026-12-15-answer-eval.md`](experiments/2026-12-15-answer-eval.md) + [`evals/results/v0.2.1-answer-eval.json`](../evals/results/v0.2.1-answer-eval.json)
+- Server-side lexical baseline: [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.md) + [`evals/results/v0.3.0-baseline.json`](../evals/results/v0.3.0-baseline.json)
+- Dense/hybrid retrieval comparison: [`docs/experiments/2026-12-15-hybrid-retrieval.md`](experiments/2026-12-15-hybrid-retrieval.md) + [`evals/results/v0.3.0-hybrid-retrieval.json`](../evals/results/v0.3.0-hybrid-retrieval.json)
+- Answer-level LLM judge: [`docs/experiments/2026-12-15-answer-eval.md`](experiments/2026-12-15-answer-eval.md) + [`evals/results/v0.3.0-answer-eval.json`](../evals/results/v0.3.0-answer-eval.json)
+- Human review packet (pending): [`docs/experiments/2026-12-15-answer-review-packet.md`](experiments/2026-12-15-answer-review-packet.md)
 
 Summary (exact numbers with confidence intervals are in the reports):
 
@@ -173,10 +181,11 @@ Summary (exact numbers with confidence intervals are in the reports):
 | Grounding + citation checks | **100%** (975/975 = 55 bosses × 6 checks + 129 queries × 5 citations) |
 | Turkish localization checks | **100%** (55 bosses × 9 = 495/495 checks) |
 | Composite server eval score | **~98.6%** (project-defined; uses all-query lexical nDCG 0.960 including template slice; components are the primary reporting unit) |
-| LLM answer-level, `deepseek-v4.1-flash` | unanimous pass **90%** (18/20; grounded 90%, limitation handling 100%, language 100%; mean judge pass 95%) |
-| LLM answer-level, `qwen3.8-flash` | unanimous pass **80%** (16/20; grounded 80%, limitation handling 95%, language 100%; mean judge pass 85%) |
-| Judge calibration exact | GLM `glm-5.3-flash` **11/12 (91.7%)**, MiMo `mimo-v2.6-flash` **11/12 (91.7%)** |
-| Inter-judge agreement (40 answers) | grounded agreement **90%** (κ **0.46**), limitation handling **97.5%**, language **100%**; overall pass agreement **90%** (κ 0.46) |
+| LLM answer-level, `deepseek-v4.1-flash` (50 cases) | unanimous primary pass **96.0%** (48/50; grounded 98.0%, limitation handling 98.0%, language 98.0%; mean primary-judge pass 96.0%); 1 student call timed out and is counted as a failure |
+| LLM answer-level, `qwen3.8-flash` (50 cases) | unanimous primary pass **86.0%** (43/50; grounded 86.0%, limitation handling 100%, language 100%; mean primary-judge pass 90.0%) |
+| Judge calibration exact (12 rows) | GLM `glm-5.3-flash` **11/12 (91.7%)**, MiMo `mimo-v2.6-flash` **12/12 (100%)**, sensitivity judge MiniMax `minimax-m3.1-flash` **11/12 (91.7%)** |
+| Inter-judge agreement (100 answers, primary pair) | grounded **96.0%** (κ **0.646**), limitation handling **100%** (κ 1.0), language **100%** (κ 1.0); overall pass **96.0%** (κ 0.693) |
+| Third-judge sensitivity (`minimax-m3.1-flash`) | vs primary consensus: agreement **97.0%** (κ **0.7845**; 91 both pass, 0 primary-only, 3 sensitivity-only, 6 both fail); all-pass 96.0% deepseek / 92.0% qwen; strict all-3-judges pass 96.0% / 86.0% |
 
 ### Retrieval error analysis and tuning
 
@@ -228,28 +237,50 @@ Hit@5 / 0.915 nDCG result on Linux.
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 
-Note: the answer-level report was generated at commit `6192297`, before the later
-retrieval normalization/title-boost tuning. Some mechanics/boss tool contexts may
-differ slightly on current main; re-run `exile-mentor eval-answers` after the next
-release and repeat the human spot-check packet
-(`docs/experiments/2026-12-15-answer-review-packet.md`).
+v0.3.0 re-ran the answer suite on the tuned retrieval corpus at commit `07893ec`
+with 50 cases × 2 students (100 answers), 12 calibration rows, two primary judges
+and MiniMax `minimax-m3.1-flash` as a third sensitivity judge (436 OpenCode calls,
+reported cost $0). One of 100 student calls (`deepseek-v4.1-flash` /
+`item_bow_en`) timed out after 180 s twice; the resulting empty answer was judged
+as a consensus failure and is documented here rather than silently excluded.
 
-Consensus failures (6/40 answer-case pairs; examples):
-- `deepseek-v4.1-flash` / `boss_geonor_en`: added a “Red flash” cue to Blood Dash
-  that is not in the provided tool context (the tool context leaves Cues empty for
-  that ability).
-- `deepseek-v4.1-flash` / `dps_ring_tr`: added unsupported claims about Strength
-  scaling and build DPS factors outside the tool context.
-- `qwen3.8-flash`: added outside-knowledge or unsupported capability claims in
-  several answers (e.g. rare-name generation mechanics for `Test Loop`, recharge
-  trigger specifics not in retrieved chunks, extra Freeze consumption rationale,
-  or claims about tool behaviors not in the provided server instructions before
-  the judge prompt included the instructions). After the judge prompt was fixed to
-  include server instructions in the grounding context, qwen improved from 12/20
-  to 16/20 pass; the remaining failures are genuine overreach/extrapolation.
-- Judge disagreements illustrate the limit of LLM-as-judge: one judge accepted the
-  `mechanics_freeze_tr` answer while the stricter judge rejected an added
-  parenthetical rationale; consensus is conservative.
+Consensus failures (9/100 primary answer-case pairs):
+- `deepseek-v4.1-flash` / `item_ring_en`: described +17 Strength as “near the top”
+  of its 17–20 range, but 17 is the minimum.
+- `deepseek-v4.1-flash` / `item_bow_en`: empty answer due to the student call
+  timeout above (not a factual error by the model).
+- `qwen3.8-flash` / `item_ring_en`: added “near top”/roll-position claims for
+  values whose position the tool does not report as near-top (the tool's rolls
+  arrays are empty for some lines).
+- `qwen3.8-flash` / `unknown_item_base_en`: added unsupported prevalence claim
+  (“flat Life is one of the most common defensive stats”).
+- `qwen3.8-flash` / `unknown_mod_en`: listed example ring-pool stats (life,
+  resistances) not present in tool context.
+- `qwen3.8-flash` / `mechanics_conversion_en`: invented a “70% of Physical Damage
+  converted to Fire” example not present in the retrieved chunks.
+- `qwen3.8-flash` / `item_body_armour_tr`: asserted that Desecrated prefixes cannot
+  be removed/overwritten; only the category label was provided.
+- `qwen3.8-flash` / `item_gem_tr`: added a Frostbrand comparison and skill-gem
+  learning mechanics not present in tool context.
+- `qwen3.8-flash` / `poe1_sirus_en`: characterized Sirus as a legacy/crossover-style
+  boss instead of limiting the answer to the tool's `found=false` record.
+
+Third-judge sensitivity: MiniMax agreed with primary consensus on 97/100 answers
+(κ 0.7845; 91 both pass, 0 primary-only, 3 sensitivity-only, 6 both fail). The 3
+disagreements were all qwen answers (`item_ring_en`, `unknown_mod_en`,
+`item_gem_tr`) that primary consensus failed but MiniMax passed; MiniMax never
+failed an answer that primary consensus passed. Primary judges themselves agreed
+96% on overall pass (κ 0.693) and 100% on limitation/language; grounded agreement
+was 96% (κ 0.646). Judge calibration was 11/12, 12/12 and 11/12 for GLM, MiMo and
+MiniMax respectively, illustrating remaining judge-domain sensitivity.
+
+Context for comparison: the earlier v0.2.1 baseline (20 cases, 2 judges) reported
+18/20 (90%) for DeepSeek and 16/20 (80%) for Qwen with 11/12 calibration each and
+grounded agreement 90% (κ 0.46). The v0.3.0 expansion added harder item, unknown,
+missing-field, Turkish mechanics, PoE1-trap and out-of-scope price/DPS/EHP/drop-rate
+cases, so the two runs are not directly comparable. Full answers, tool context
+hashes and per-judge verdicts are in `evals/results/v0.3.0-answer-eval.json`; the
+human spot-check packet is `docs/experiments/2026-12-15-answer-review-packet.md`.
 
 ## Gold data rules and provenance
 
@@ -271,22 +302,23 @@ Consensus failures (6/40 answer-case pairs; examples):
 - **Abstention:** explicitly includes non-existent entities (`Dumbledore the
   Wizard`, `Diablo`, PoE1 `The Shaper`/`Maven`), unknown/fuzzy item bases, unknown
   mods, and records where the wiki has no structured fields.
-- **Answer cases:** 20 curated prompts covering items, bosses, mechanics, unknown
-  entities, PoE1 traps, missing fields and out-of-scope price/DPS/drop-rate
+- **Answer cases:** 50 curated prompts covering items, bosses, mechanics, unknown
+  entities, PoE1 traps, missing fields and out-of-scope price/DPS/EHP/drop-rate
   questions; deterministic tool outputs are generated from the same Python
   implementations as the MCP server. Calibration rows are hand-authored with
   expected judge verdicts.
 
 ## Residual limitations (do not overclaim)
 
-1. **No human adjudicator/annotator yet.** LLM judges are calibrated (11/12 each)
-   and two independent families are used, but they are still models with bias and
-   stochasticity; answer-level and gold-label quality has not been human-verified.
-2. **Small-to-medium N.** 26 items, 55 bosses, 129 queries, 20 answer cases × 2
+1. **No human adjudicator/annotator yet.** LLM judges are calibrated on 12
+   hand-labelled rows and two primary independent families are used (plus a
+   third sensitivity judge), but they are still models with bias and stochasticity;
+   answer-level and gold-label quality has not been human-verified.
+2. **Small-to-medium N.** 26 items, 55 bosses, 129 queries, 50 answer cases × 2
    student models. Confidence intervals are reported; answer-level intervals are
-   wide (e.g. 16/20 → 58–92% Wilson).
+   still materially wide despite the larger case count.
 3. **Only two cheap student models** (`deepseek-v4.1-flash`, `qwen3.8-flash`) and
-   two cheap flash judges; other MCP clients/models may behave differently.
+   cheap flash judges; other MCP clients/models may behave differently.
 4. **Simulated MCP client**: tool outputs are passed directly with the server
    instructions; transport/async MCP client quirks and long multi-turn sessions are
    not covered.
@@ -301,8 +333,9 @@ Consensus failures (6/40 answer-case pairs; examples):
    `1.0.0.4` and the bundled wiki snapshot; reports record package commit, data
    version, knowledge counts and retrieval mode.
 8. **Human spot-check pending:** `docs/experiments/2026-12-15-answer-review-packet.md`
-   packages the 12 calibration rows and 6 consensus failures for a future human
-   reviewer; until reviewed, answer-level numbers remain LLM-judge-only.
+   packages the 12 calibration rows, consensus failures and third-judge
+   disagreements for a future human reviewer; until reviewed, answer-level numbers
+   remain LLM-judge-only.
 
 ## Error analysis and eval-driven fixes
 
@@ -325,17 +358,22 @@ history / `CHANGELOG.md`):
    normalization, title-token match boost, and `Trading ↔ Ticaret` glossary
    synonym + short Turkish noun suffixes cleared all 7 lexical/5 hybrid misses
    (lexical curated nDCG@5 0.922 → 0.948; all-query 0.894 → 0.960).
+8. LLM-judge prompts for long evidence contexts exceeded Windows' ~32k
+   command-line limit (`WinError 206`) and caused judge parse errors; OpenCode
+   prompts now go via stdin (regression test asserts the prompt is not in argv).
 
 ## Next measurement improvements before external launch claims
 
 - Have a human review the packet in `docs/experiments/2026-12-15-answer-review-packet.md`
-  (calibration + failures; target 20–30 answers) and record human-vs-judge agreement.
-- Re-run `exile-mentor eval-answers` on the tuned retrieval commit; expand answer
-  cases toward ≥50 and add a third judge/agent or judge-prompt sensitivity check;
-  include live MCP stdio client runs instead of direct function calls.
+  (calibration + failures + passing sample; target 25–30 answers) and record
+  human-vs-judge agreement/Cohen's kappa.
+- Add live MCP stdio client runs (instead of direct Python tool calls) and
+  long/multi-turn client sessions; the current harness is a simulated MCP client.
 - Add open-ended/vague retrieval questions that do not mention page titles to test
   lexical vs hybrid honestly beyond entity-centric prompts; nDCG on multi-expected
-  title queries remains below 1.
+  title queries remains below 1. Add more student/judge models and repeat runs to
+  quantify LLM-judge stochasticity.
 - Keep CI evaluation jobs (`Evaluation baseline` and manual
   `Hybrid retrieval evaluation`) green and attach JSON/Markdown artifacts to runs;
-  cut a new PyPI/GitHub release after these changes are reviewed.
+  v0.3.0 ships the expanded harness, 50-case LLM-judge eval and third-judge
+  sensitivity; human spot-check and live-transport checks remain follow-ups.

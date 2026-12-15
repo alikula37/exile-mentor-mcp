@@ -1,4 +1,4 @@
-# Release checklist (v0.2.x+)
+# Release checklist (v0.3.x+)
 
 This runbook covers the one-time PyPI/GitHub setup and the tag-driven release
 pipeline. The pipeline is `.github/workflows/release.yml`.
@@ -74,8 +74,8 @@ recreated or transferred:
 ## Create the release
 
 ```bash
-git tag -a v0.2.1 -m "v0.2.1 public beta"
-git push origin v0.2.1
+git tag -a v0.3.0 -m "v0.3.0 public beta"
+git push origin v0.3.0
 ```
 
 The tag triggers three independent jobs (after `verify`):
@@ -84,7 +84,7 @@ The tag triggers three independent jobs (after `verify`):
 | --- | --- |
 | `verify` | Checks tag == package version, runs `ruff` + `pytest`, builds wheel + sdist, verifies bundled data/license metadata, uploads `dist`. |
 | `publish-pypi` | Publishes `dist/` to PyPI via `pypa/gh-action-pypi-publish` using the `pypi` environment (OIDC). |
-| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.2.1.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
+| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.3.0.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
 
 `data-pack` does not depend on `publish-pypi`: if PyPI publishing fails (for
 example the pending publisher is missing), the GitHub release and data pack can
@@ -93,9 +93,9 @@ still be created. After fixing the PyPI publisher, re-run the failed
 
 ## Post-release verification
 
-- PyPI JSON shows `0.2.1`: <https://pypi.org/pypi/exile-mentor-mcp/json>
-- GitHub release lists `exile-mentor-data-0.2.1.zip` and
-  `exile-mentor-data-0.2.1.zip.sha256`:
+- PyPI JSON shows `0.3.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
+- GitHub release lists `exile-mentor-data-0.3.0.zip` and
+  `exile-mentor-data-0.3.0.zip.sha256`:
   <https://github.com/alikula37/exile-mentor-mcp/releases>
 - Clean install test:
 
@@ -143,7 +143,7 @@ Then commit the refreshed `src/exile_mentor/knowledge/data/` files.
 
 - The `verify` job rejects tags that do not match `pyproject.toml` version.
 - PyPI does not allow re-uploading an existing filename/version; if a release
-  is broken before being used, prefer a new patch version (`0.2.1`) over
+  is broken before being used, prefer a new version (e.g. `0.3.1`) over
   force-moving tags.
 - Data-pack assets are attached to the GitHub release created from the tag;
   `exile-mentor setup` selects the newest non-draft, non-prerelease release

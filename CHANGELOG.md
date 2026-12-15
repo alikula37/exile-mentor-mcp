@@ -3,7 +3,7 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased — evaluation harness, LLM judge & hybrid retrieval baseline
+## 0.3.0 — 2026-12-15 (public beta)
 
 - Added `exile-mentor eval` and expanded reproducible gold sets under
   `evals/gold/`: **26 item cases** (8 real fixtures + 15 value-variant fixtures
@@ -14,42 +14,47 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   over all 55 bosses; metrics include item fact accuracy, boss field/value
   precision/recall/F1, HitRate@k, MRR@k, nDCG@k, Wilson/bootstrap 95% intervals,
   citation integrity, abstention and Turkish localization consistency.
+  v0.3.0 server baseline: item fact accuracy 100% (478 assertions; 26/26 exact),
+  boss field exact 100% (220 record×field; value F1 1.000), abstention 15/15,
+  grounding+citation 975/975, localization 495/495, composite ~98.6%.
+- Retrieval eval-driven tuning: strip product-name/question boilerplate before FTS
+  and dense search, add a page-title token-match boost to BM25, add short Turkish
+  suffix handling and `Trading ↔ Ticaret` glossary synonym (glossary now 412 terms /
+  61 additions). Re-measured on 129 queries: lexical curated Hit@5 **100%** /
+  MRR@5 **1.000** / nDCG@5 **0.948** (all-query nDCG 0.960); hybrid all-query
+  Hit@5 **100%** / MRR@5 **0.991** / nDCG@5 **0.957** (curated MRR 0.988 /
+  nDCG 0.944; template 100%); citation integrity 645/645 = 100% in both modes.
+  Added lexical vs dense/hybrid comparison (1,856 local vectors with
+  `multilingual-e5-small`) and manual Linux CI workflow `.github/workflows/eval-hybrid.yml`;
+  run `49554266243` reproduced the tuned hybrid result exactly.
 - Added `exile-mentor eval-answers`: LLM-as-judge answer-level evaluation through
-  OpenCode CLI with two cheap student models (`deepseek-v4.1-flash`,
-  `qwen3.8-flash`), two independent cheap judges (`glm-5.3-flash`,
-  `mimo-v2.6-flash`), 20 answer cases (items/bosses/mechanics/unknown/PoE1
-  trap/price/DPS/drop-rate), 12 calibration rows, judge calibration accuracy and
-  inter-judge Cohen's kappa. Baselines: student unanimous pass 90% / 80%; judge
-  calibration 11/12 each; grounded agreement 90% (κ 0.46). No human adjudicator is
+  OpenCode CLI. v0.3.0 expands gold to **50 answer cases × 2 cheap student models**
+  (`deepseek-v4.1-flash`, `qwen3.8-flash`), 12 calibration rows, two primary cheap
+  judges (`glm-5.3-flash`, `mimo-v2.6-flash`) and an optional third sensitivity
+  judge (`minimax-m3.1-flash`), with judge calibration, inter-judge Cohen's kappa,
+  per-category breakdowns and JSON/Markdown reports. Results: primary consensus
+  pass **96.0%** (48/50) DeepSeek and **86.0%** (43/50) Qwen; calibration exact
+  11/12, 12/12 and 11/12; primary grounded agreement 96.0% (κ 0.646), overall pass
+  agreement 96.0% (κ 0.693); sensitivity agreement 97.0% (κ 0.7845; strict
+  all-3-judges pass 96.0% / 86.0%). One DeepSeek student call timed out (counted
+  as a failure; 436 calls, 1 error, reported cost $0). No human adjudicator is
   available yet; the judge layer is explicitly LLM-as-judge with documented limits.
-- Added lexical vs dense/hybrid retrieval comparison (129 queries, local 1,856
-  vectors with `multilingual-e5-small`): lexical curated Hit@5 99.0% / MRR 0.961 /
-  nDCG 0.922; hybrid all-query Hit@5 96.1% / nDCG 0.912, curated nDCG 0.930;
-  citation integrity 100% in both modes after hydrating missing dense-row
-  citation fields. Added manual Linux CI workflow `.github/workflows/eval-hybrid.yml`
-  and verified it end-to-end on GitHub Actions (artifact `eval-hybrid-report`: all-query
-  Hit@5 96.1% / MRR 0.937 / nDCG 0.915; curated nDCG 0.933; template Hit@5 86.7%)
-  before the retrieval query-normalization/title-boost pass documented below.
-- Retrieval eval-driven tuning: strip product-name/question boilerplate before FTS and
-  dense search, add a page-title token-match boost to BM25, add short Turkish suffix
-  handling and `Trading ↔ Ticaret` glossary synonym. Re-measured on 129 queries:
-  lexical curated Hit@5 100% / MRR 1.000 / nDCG 0.948 (all-query nDCG 0.960),
-  hybrid all-query Hit@5 100% / MRR 0.991 / nDCG 0.957 (curated nDCG 0.944),
-  citation integrity 100% in both modes; all prior template/synonym misses cleared.
-  Linux CI `Hybrid retrieval evaluation` run `49554266243` (commit `3890c31`)
-  reproduced the tuned hybrid report exactly (all nDCG 0.957, curated 0.944,
-  0 failures, 645/645 citations).
-- Added `docs/experiments/2026-12-15-answer-review-packet.md` for a future human
-  spot-check/adjudication (LLM-judge limitation remains until a human reviews it).
+- Added `docs/experiments/2026-12-15-answer-review-packet.md` (regenerated from the
+  50-case run) for a future human spot-check/adjudication of calibration rows,
+  consensus failures and third-judge disagreements; the limitation remains until a
+  human reviews it.
 - Reports: `docs/experiments/2026-12-15-baseline.md`,
   `docs/experiments/2026-12-15-hybrid-retrieval.md`,
   `docs/experiments/2026-12-15-answer-eval.md` (methodology in
-  `docs/evaluation.md`); CI job runs the server harness with a fail-under gate.
+  `docs/evaluation.md`); raw JSON in `evals/results/v0.3.0-*.json`; CI job runs the
+  server harness with a fail-under gate.
 - Eval-driven fixes: canonicalize wiki weakness alias `Ice` → `cold`; reject
   fuzzy base resolution for unknown rare/unique bases; allow bounded Turkish
   suffixes for short nouns (`Rünler` → `Rune`) without matching unrelated words;
   deduplicate repeated damage types in derived advice; hydrate dense-only hybrid
-  citations (attribution) from SQLite; treat empty lead-section labels as valid.
+  citations (attribution) from SQLite; treat empty lead-section labels as valid;
+  pass OpenCode prompts via stdin so long evidence contexts do not hit Windows'
+  ~32k command-line limit (`WinError 206`).
 
 ## 0.2.1 — 2026-12-15 (public beta patch)
 

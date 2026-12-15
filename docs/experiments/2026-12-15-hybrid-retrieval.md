@@ -1,7 +1,7 @@
 # ExileMentor Evaluation Report
 
-- Generated: `2026-12-15T13:42:26Z`
-- Package: `0.2.1` (git `56451eb`)
+- Generated: `2026-12-15T14:28:24Z`
+- Package: `0.3.0` (git `eb2b914`)
 - Data: game `1.0.0.4`, knowledge 254 docs / 1856 chunks / 135 structured records, mode `hybrid`
 - Retrieval mode measured: `hybrid`
 
