@@ -83,12 +83,12 @@ class VectorStore:
         source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Return the nearest chunks by cosine similarity (``similarity`` in [0, 1]-ish)."""
-        import numpy as np
-
         if not self.exists():
             raise VectorStoreUnavailable(
                 "Vector index not found. Run `exile-mentor build-knowledge` with the RAG extra installed."
             )
+        import numpy as np
+
         db = self._connect()
         table = db.open_table(self.table_name)
         query = np.asarray(query_vector, dtype=np.float32).reshape(-1)

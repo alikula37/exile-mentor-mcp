@@ -21,13 +21,13 @@ jobs:
     env:
       AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Configure data directory
         shell: bash
         run: echo "EXILE_MENTOR_DATA_DIR=$RUNNER_TEMP/exile-data" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -79,7 +79,7 @@ jobs:
       - name: Create auto-refresh PR
         id: cpr
         if: steps.freshness.outputs.stale == '1'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ env.AUTOMATION_TOKEN }}
           branch: automation/data-refresh
