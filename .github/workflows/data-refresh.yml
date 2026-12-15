@@ -1,0 +1,107 @@
+name: Data refresh
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Check and refresh data
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXILE_MENTOR_DATA_DIR: ${{ runner.temp }}/exile-data
+      AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Check freshness
+        id: freshness
+        shell: bash
+        run: |
+          set +e
+          exile-mentor refresh --check --json > "$RUNNER_TEMP/freshness.json"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/freshness.json"
+          python - <<'PY'
+          import json, os
+          path = os.path.join(os.environ["RUNNER_TEMP"], "freshness.json")
+          report = json.load(open(path, encoding="utf-8"))
+          stale = bool(report.get("stale_layers"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"stale={'1' if stale else '0'}\n")
+          print("stale layers:", report.get("stale_layers"))
+          PY
+      - name: Refresh stale layers
+        if: steps.freshness.outputs.stale == '1'
+        shell: bash
+        run: |
+          set +e
+          set -o pipefail
+          exile-mentor refresh --no-embeddings 2>&1 | tee "$RUNNER_TEMP/refresh.log"
+          code=$?
+          set -e
+          echo "refresh_exit=$code" >> "$GITHUB_ENV"
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::refresh exited $code; partial changes may still be reviewed"
+          fi
+      - name: Validate refreshed tree
+        if: steps.freshness.outputs.stale == '1'
+        run: |
+          ruff check src tests
+          pytest -q
+      - name: Report diff
+        if: steps.freshness.outputs.stale == '1'
+        run: |
+          git status --short
+          git diff --stat
+      - name: Create auto-refresh PR
+        id: cpr
+        if: steps.freshness.outputs.stale == '1'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ env.AUTOMATION_TOKEN }}
+          branch: automation/data-refresh
+          delete-branch: true
+          commit-message: "chore(data): refresh stale game/wiki layers"
+          title: "chore(data): refresh stale game/wiki layers"
+          body: |
+            Automated data refresh detected stale layers and rebuilt the bundled static data.
+
+            - Trigger: scheduled freshness check
+            - Refresh command: `exile-mentor refresh --no-embeddings`
+            - Validation: `ruff check src tests`, `pytest -q`
+            - Review the generated `sources_manifest.json` and snapshot revisions.
+
+            This PR was created by `.github/workflows/data-refresh.yml`.
+          labels: |
+            automated
+            data
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ env.AUTOMATION_TOKEN }}
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+        run: |
+          gh pr merge --auto --squash --delete-branch "$PR" || \
+          gh pr merge --squash --delete-branch "$PR"

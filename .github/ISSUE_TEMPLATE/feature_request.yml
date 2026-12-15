@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new capability, data source, or workflow.
+title: "[feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ExileMentor is evidence-first. Features that invent data or rely on game-memory
+        reading / input automation are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Data source / evidence
+      description: Which public source would back this feature? License/attribution notes?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

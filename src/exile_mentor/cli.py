@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Annotated
@@ -55,6 +56,140 @@ def info(data_dir: DataDirOption = None) -> None:
     console.print(f"knowledge : {'yes' if paths.kb_db.exists() else 'no'}", soft_wrap=True)
     console.print(f"vectors   : {'yes' if paths.vectors_dir.exists() else 'no'}", soft_wrap=True)
     console.print(f"profiles  : {'yes' if paths.profiles_path.exists() else 'no'}", soft_wrap=True)
+
+
+@app.command("setup")
+def setup_command(
+    data_dir: DataDirOption = None,
+    force: Annotated[bool, typer.Option("--force", help="Reinstall data even if DB/KB already exist.")] = False,
+    build_only: Annotated[
+        bool,
+        typer.Option("--build-only", help="Skip the GitHub data-pack download and build from source."),
+    ] = False,
+    with_embeddings: Annotated[
+        bool,
+        typer.Option("--with-embeddings", help="Build the optional dense RAG vectors (requires the [rag] extra)."),
+    ] = False,
+    model: Annotated[
+        str | None,
+        typer.Option("--model", help="Embedding model when --with-embeddings is used."),
+    ] = None,
+) -> None:
+    """One-command data setup for first-time users."""
+    from exile_mentor.install import setup_data
+
+    paths = resolve_paths(data_dir)
+    result = setup_data(
+        paths,
+        download=not build_only,
+        force=force,
+        no_embeddings=not with_embeddings,
+        model_name=model,
+        progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
+    )
+    console.print("")
+    console.print(f"[green]hazır[/green] · veri dizini: {result.get('data_dir')}", soft_wrap=True)
+    if result.get("source") == "data_pack":
+        console.print(f"kaynak      : veri paketi {result.get('asset')} (sha256 doğrulandı)", soft_wrap=True)
+    elif result.get("source") == "existing":
+        console.print("kaynak      : mevcut veri (değiştirilmedi)", soft_wrap=True)
+    kb = result.get("knowledge") or {}
+    if kb:
+        console.print(
+            f"bilgi       : {kb.get('documents')} doküman · {kb.get('chunks')} chunk · "
+            f"{kb.get('bosses')} boss · mode {kb.get('mode')}",
+            soft_wrap=True,
+        )
+    console.print("")
+    console.print("Sonraki adım:", soft_wrap=True)
+    console.print("  exile-mentor doctor", soft_wrap=True)
+    console.print("  exile-mentor ui          # tarayıcıda yerel arayüz", soft_wrap=True)
+    console.print("  exile-mentor mcp-config  # MCP istemcisi için JSON", soft_wrap=True)
+
+
+@app.command("doctor")
+def doctor_command(
+    data_dir: DataDirOption = None,
+    as_json: Annotated[bool, typer.Option("--json", help="Print checks as JSON.")] = False,
+) -> None:
+    """Check Python, data directories, DB/KB, optional RAG deps and freshness."""
+    from exile_mentor.doctor import run_doctor
+
+    paths = resolve_paths(data_dir)
+    report = run_doctor(paths)
+    if as_json:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+        raise typer.Exit(code=0 if report["ok"] else 1)
+    table = Table(title="ExileMentor doctor")
+    table.add_column("Kontrol")
+    table.add_column("Durum")
+    table.add_column("Detay")
+    for item in report["checks"]:
+        style = {"ok": "green", "warn": "yellow", "error": "red"}.get(item["status"], "dim")
+        table.add_row(item["name"], f"[{style}]{item['status']}[/{style}]", item["detail"])
+    console.print(table)
+    if report.get("hints"):
+        console.print("Öneriler:", soft_wrap=True)
+        for hint in report["hints"]:
+            console.print(f"  - {hint}", soft_wrap=True)
+    if not report["ok"]:
+        raise typer.Exit(code=1)
+
+
+@app.command("ui")
+def ui_command(
+    data_dir: DataDirOption = None,
+    host: Annotated[str, typer.Option("--host", help="Bind host (localhost only by default).")] = "127.0.0.1",
+    port: Annotated[int, typer.Option("--port", help="HTTP port.")] = 8766,
+    no_browser: Annotated[bool, typer.Option("--no-browser", help="Do not open the browser.")] = False,
+) -> None:
+    """Run the local, dependency-free web UI."""
+    from exile_mentor.ui import run_ui
+
+    paths = resolve_paths(data_dir)
+    console.print("ExileMentor local UI başlatılıyor…", soft_wrap=True)
+    if not paths.db.exists() or not paths.kb_db.exists():
+        console.print(
+            "[yellow]uyarı: veri eksik görünüyor; önce `exile-mentor setup` çalıştırın.[/yellow]",
+            soft_wrap=True,
+        )
+    run_ui(paths, host=host, port=port, open_browser=not no_browser, progress=lambda msg: console.print(msg, soft_wrap=True))
+
+
+@app.command("mcp-config")
+def mcp_config_command(data_dir: DataDirOption = None) -> None:
+    """Print a ready-to-paste MCP client configuration."""
+    paths = resolve_paths(data_dir)
+    command = shutil.which("exile-mentor") or "exile-mentor"
+    config = {
+        "mcpServers": {
+            "exile-mentor": {
+                "command": command,
+                "args": ["mcp"],
+                "env": {"EXILE_MENTOR_DATA_DIR": str(paths.root)},
+            }
+        }
+    }
+    typer.echo(json.dumps(config, ensure_ascii=False, indent=2))
+    console.print("", soft_wrap=True)
+    console.print("Bu JSON'u MCP istemcinizin (Claude Desktop/Cursor vb.) config dosyasına ekleyin.", soft_wrap=True)
+
+
+@app.command("data-pack")
+def data_pack_command(
+    data_dir: DataDirOption = None,
+    out: Annotated[Path, typer.Option("--out", help="Output directory for the zip + sha256.")] = Path("dist"),
+    version: Annotated[str, typer.Option("--version", help="Data pack/package version string.")] = "0.2.0",
+) -> None:
+    """Create a release-ready data pack zip from built local data (maintainer/CI use)."""
+    from exile_mentor.install import export_data_pack
+
+    paths = resolve_paths(data_dir)
+    result = export_data_pack(paths, out, version=version)
+    console.print(f"data pack   : {result['path']}", soft_wrap=True)
+    console.print(f"checksum    : {result['checksum_path']}", soft_wrap=True)
+    console.print(f"sha256      : {result['sha256']}", soft_wrap=True)
+    console.print(f"size        : {result['bytes'] / (1024 * 1024):.1f} MB", soft_wrap=True)
 
 
 @app.command("fetch-data")

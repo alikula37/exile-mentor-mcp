@@ -44,6 +44,9 @@ flowchart LR
 | Layer | Module | Responsibility |
 | --- | --- | --- |
 | Config | `exile_mentor.config` | data directory resolution + paths (game DB, KB, vectors, models, profiles) |
+| Setup/install | `exile_mentor.install` | GitHub data-pack discovery/download/checksum/extract, local build fallback, release data-pack export |
+| Doctor | `exile_mentor.doctor` | Python/data/RAG/freshness checks with actionable fix hints |
+| Local UI | `exile_mentor.ui` | dependency-free threaded HTTP server + localhost web interface for items/bosses |
 | Text normalisation | `exile_mentor.textnorm` | `[Key|Display]` markup stripping, `#` template normalisation |
 | Fetch | `exile_mentor.data.fetch` | download RePoE JSON files, record version + SHA-256 manifest, reuse unchanged files |
 | Store | `exile_mentor.data.schema`, `build` | SQLite schema v2, deterministic atomic ingest, unified entity FTS index |
@@ -66,7 +69,7 @@ flowchart LR
 | Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
 | Profiles | `exile_mentor.profiles` | local JSON build profiles, TR/EN priority normalisation |
 | MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 10 tools, 3 resources, 4 prompts |
-| CLI | `exile_mentor.cli` | `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
+| CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
 
 ## Game-data kernel (SQLite schema v2)
 
@@ -178,6 +181,47 @@ Bundled file `knowledge/data/tr_mod_templates.tsv` (attributed, CC BY-NC-SA 3.0)
 - **Guide** (`get_boss_guide`): looks up the structured record, attaches boss-document chunks ordered by section priority (Encounter/Phase/Skills/Abilities/Mechanics/Preparation first), fills remaining slots with hybrid retrieval hits, reports `missing_structured_fields` and version-history caveats, and generates a deterministic localized `summary_text` (`tr`/`en`). `get_entry(kind="boss"|"encounter")` and `kind="auto"` fallback return the raw structured record; `boss-coach` prompt plus server instructions route the client LLM to cite passages and never invent mechanics/resistances/phases.
 - **Known caveat**: wiki `MonsterBox` resistance values can lag behind patch notes (e.g. Arbiter of Ash, Xesht). The extractor quotes relevant version-history notes and sets `resistance_field_may_be_stale`; the guide summary warns to read the cited passages before treating the infobox value as current.
 
+## First-run setup, data packs and local UI
+
+The wheel is intentionally small: it contains code + bundled attribution/provenance files
+(TR datasets, glossary, concept cards, wiki snapshot, sources manifest) but **not** the
+~182 MB game-data kernel. `exile-mentor setup`:
+
+1. creates the data directory;
+2. looks for a GitHub Release data pack (`exile-mentor-data-*.zip`) and verifies its
+   `.sha256` asset;
+3. extracts `exile_mentor.sqlite`, `knowledge.sqlite` and optional `vectors/` atomically
+   into the data dir and validates the kernel;
+4. falls back to `fetch-data → build-db → build-knowledge --offline` if no pack/checksum
+   is available;
+5. prints next steps (`doctor`, `ui`, `mcp-config`).
+
+`exile-mentor ui` runs a stdlib `ThreadingHTTPServer` bound to `127.0.0.1` by default,
+serving an inline HTML/JS interface with `/api/item`, `/api/boss`, `/api/status` and
+`/health`. Item/boss requests use the same deterministic engine and evidence; there is no
+LLM or outbound request. The UI returns a clear `409 + hint` when data is missing.
+`exile-mentor mcp-config` prints a ready-to-paste `mcpServers` JSON block.
+
+Release workflow builds `exile-mentor-data-<version>.zip` + `.sha256` after a successful
+PyPI publish and attaches them to the GitHub release. The data pack contains the lexical
+knowledge corpus (no dense vectors) so setup is fast and deterministic; users who want
+dense retrieval install `[rag]` and rebuild with `build-knowledge`.
+
+## Automation and releases
+
+| Workflow | Trigger | Purpose |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | push/PR | Python 3.11–3.13 test matrix, optional RAG job, ruff, wheel + bundled-data verification |
+| `.github/workflows/release.yml` | `v*` tag | tag/version check, tests, build, PyPI Trusted Publishing, GitHub release + data pack assets |
+| `.github/workflows/data-refresh.yml` | daily schedule / manual | `refresh --check`; if stale, refresh all layers (no embeddings), run ruff/tests, open auto-refresh PR, request/direct auto-merge |
+
+The scheduled refresh is the league-change mechanism: it compares RePoE/poedb/glossary/
+wiki/Cargo versions and revisions, rebuilds the bundled snapshot/TR/glossary/manifest and
+KB, then lands the update through a PR. `AUTOMATION_PAT` (with repo permission) is
+recommended if branch protection/required checks must trigger; otherwise the workflow
+runs its checks locally and may use `GITHUB_TOKEN` with repo auto-merge enabled.
+Glama releases remain a manual step because no public release API is currently available.
+
 ## Refresh & staleness (league readiness)
 
 `sources_manifest.json` records provenance for the bundled static layers. `exile_mentor.refresh` checks each layer locally and (online) against upstream:
@@ -241,6 +285,8 @@ Rules:
 - **No LLM in the core loop.** Parsing, matching, retrieval and explanation prose templates run offline with zero API keys; the MCP client's LLM composes conversational answers on top of returned facts/evidence.
 - **Two local databases.** Facts (`exile_mentor.sqlite`) and prose (`knowledge.sqlite`) stay separate so they keep different licenses and rebuild cadences.
 - **Optional RAG extra with honest degradation.** Core install stays light; `exile-mentor-mcp[rag]` adds LanceDB/onnxruntime/tokenizers; without it retrieval reports `lexical_only` and `explain_item` still works.
+- **Two user entry points.** MCP for AI clients, and a dependency-free localhost UI for non-technical users. Both read the same deterministic engine; neither requires an API key.
+- **Data packs for onboarding.** PyPI wheels stay small; first-run setup downloads a checksum-verified kernel+KB pack (or builds locally from bundled provenance sources). Release automation attaches the pack to GitHub Releases.
 - **Own ONNX E5 embedder.** Avoids `fastembed`'s `mmh3` DLL which Windows Application Control blocked on the dev machine, and keeps the model registry explicit (small/base/large).
 - **MCP Python SDK v2 (`MCPServer`).** `mcp>=2.0`; `ToolAnnotations` and `ToolError` used for accurate hints and actionable errors.
 - **Tool surface stays small (10 tools, within Glama's 3–15 TDQS sweet spot).** Each tool has one clear job; boss guidance was added as `get_boss_guide` instead of overloading item tools.

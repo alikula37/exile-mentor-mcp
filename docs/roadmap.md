@@ -60,10 +60,13 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [x] **Refresh/staleness system for league changes**: `sources_manifest.json` provenance; `exile-mentor refresh --check` / `refresh` detects & updates RePoE kernel, poe2db TR names/mod templates (release/league + RePoE alignment + missing mod ids), upstream glossary hash, curated concept cards (review flag), wiki catalog/snapshot (page revisions, category-discovered boss/encounter pages, Cargo latest game version), knowledge corpus and boss data; `get_data_status.freshness`; MediaWiki retry/backoff for Cloudflare 429s
 - [x] **Boss/encounter corpus + structured data**: wiki catalog expanded to 201 raw pages (68 mechanics/patch + 133 boss/encounter/act pages; 196 wiki docs, 252 total docs, 1,841 chunks); `bosses`/`bosses_fts` tables in knowledge.sqlite with 133 structured records (damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, tables, version-history caveats, revision citations); `get_boss_guide` tool, `get_entry(kind="boss"|"encounter")` + auto fallback, `boss-coach` prompt, updated server instructions; `MonsterBox`/skill-table/tips/version-history extraction with no guessing
 - [x] **Retrieval tuning**: boss tables/skills/tips appended to citable documents; English/Turkish question stopwords; section-aware BM25 ranking (Encounter/Phase/Skills/Preparation boosted, Trivia/Videos/Lore downranked); boss/encounter vocabulary added to glossary (411 terms)
+- [x] **v0.2.0 onboarding**: `exile-mentor setup` (checksum-verified data pack / local fallback), `doctor`, `mcp-config`, dependency-free local `ui`, data pack export + release workflow; Python 3.11+ (3.10 EOL)
+- [x] **Automation/trust**: CI matrix (3.11–3.13), RAG-extra CI, PyPI Trusted Publishing workflow, daily data freshness refresh workflow with auto-refresh PR + auto-merge request, Dependabot config + patched lockfile, pure-MIT LICENSE, SECURITY/CONTRIBUTING/CHANGELOG/issue templates
+- [x] **Boss data honesty**: `coverage` + missing-field reporting, version-history caveats, clearly-labelled `derived_advice`, field-level metrics; not marketed as a complete strategy guide
 - [ ] Optional auth token for hosted Streamable HTTP transport; Glama hosted "Deploy Server" needs a Glama workspace subscription (not purchased)
-- [ ] Web "Item Lab": line-by-line breakdown, evidence panel, retrieval debug (BM25 vs dense vs RRF), eval dashboard
-- [ ] PyPI release, README TR/EN
-- [ ] Dependabot triage for the `rag` extra / lockfile (CI failures from Dependabot uv update runs)
+- [ ] Web "Item Lab" rich version (line-by-line breakdown, retrieval debug BM25 vs dense vs RRF, eval dashboard)
+- [ ] v0.2.0 PyPI publish + final GitHub release/tag (pending PyPI Trusted Publisher configuration) and LinkedIn beta launch
+- [ ] Evaluation harness + gold set (`docs/experiments/`)
 
 ## Known data gaps
 

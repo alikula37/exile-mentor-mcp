@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests
+        run: pytest -q
+
+  rag:
+    name: Optional RAG tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install with RAG extra
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,rag]"
+      - name: RAG tests
+        run: pytest -q
+
+  package:
+    name: Package + bundled data
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+      - name: Verify wheel data and metadata
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          wheels = glob.glob('dist/*.whl')
+          assert wheels, 'no wheel built'
+          with zipfile.ZipFile(wheels[-1]) as z:
+              names = set(z.namelist())
+              required = {
+                  'exile_mentor/knowledge/data/tr_names.tsv',
+                  'exile_mentor/knowledge/data/tr_mod_templates.tsv',
+                  'exile_mentor/knowledge/data/tr_en_glossary.tsv',
+                  'exile_mentor/knowledge/data/concepts.yaml',
+                  'exile_mentor/knowledge/data/wiki_snapshot.json',
+                  'exile_mentor/knowledge/data/sources_manifest.json',
+              }
+              missing = required - names
+              assert not missing, f'missing wheel data: {sorted(missing)}'
+              print(f'wheel OK: {len(names)} files, bundled data present')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*

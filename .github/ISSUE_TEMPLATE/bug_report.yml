@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible issue in the MCP server, CLI, UI, or data.
+title: "[bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Do not include account credentials, cookies, or private data.
+  - type: input
+    id: version
+    attributes:
+      label: ExileMentor version
+      description: Output of `exile-mentor --version` or the PyPI/Docker tag.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - MCP tool
+        - Local UI
+        - CLI
+        - Data/build/refresh
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run ...
+        2. Paste ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: `exile-mentor doctor --json`
+      description: Redact absolute user paths if you prefer.
+      render: json
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / logs
+      description: OS, Python version, MCP client, data version, relevant tool output.

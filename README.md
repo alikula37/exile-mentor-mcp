@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**Boss/encounter expansion + refresh/staleness system** — **10 MCP tools**, bilingual EN↔TR glossary (411 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods**. The PoE2 Wiki corpus now includes **boss/act/pinnacle/encounter pages** (201 raw pages in the bundled snapshot → 196 wiki documents, **133 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 252 total documents / 1,841 chunks), hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF), build profiles, resources and prompts. A provenance manifest plus `exile-mentor refresh --check` / `refresh` detects and updates stale layers (RePoE kernel, poe2db TR datasets, upstream glossary, concept cards, wiki catalog/snapshot, knowledge corpus, boss data) when a new league/patch lands. 122 tests, all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
+**v0.2.0 public beta (release candidate)** — **10 MCP tools**, bilingual EN↔TR glossary (411 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods**. The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (201 raw pages in the bundled snapshot → 196 wiki documents, **133 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 252 total documents / 1,841 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, CI matrix and release workflows. 130 tests (2 optional RAG skips in restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 | 2 | Bilingual glossary/concepts, TR clipboard labels, PoE2 Wiki corpus, hybrid retrieval, `search_game_data`, `search_knowledge`, `explain_item`, `compare_items`, `manage_build_profile`, MCP resources + prompts | done |
 | 2.5 | Turkish entity names (`fetch-tr-names`): base items, currencies, gems (incl. 129 individual gem pages), uniques harvested from poe2db `/tr/` pages, bundled and wired into search, lookup, base resolution and profiles | done |
 | 2.6 | Turkish mod/stat templates (`fetch-tr-mods`): poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mods, bundled `tr_mod_templates.tsv`, integrated into enrichment for TR clipboard lines | done |
-| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, web "Item Lab", PyPI release | in progress (container + Glama + refresh + boss data done; eval harness, Item Lab, PyPI next) |
+| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, local UI, PyPI release, CI/CD + auto-refresh automation | in progress (container + Glama + refresh + boss data + local UI + CI done; PyPI publish + final v0.2.0 release, eval harness) |
 
 See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architecture.md).
 
@@ -60,27 +60,58 @@ Base: Gold Ring (Rings) · drop level 40
 Eşleşen mod satırı: 6/6. Bilgi korpusu kanıtları eklendi.
 ```
 
-## Quick start (development)
+## Quick start (v0.2.0 beta)
+
+Requirements: **Python 3.11+** (3.10 is EOL) and network access only for the first data setup.
+
+### Non-technical: local web UI
 
 ```powershell
-uv sync --extra dev --extra rag
-uv run exile-mentor info
+pipx install exile-mentor-mcp    # or: pip install --user exile-mentor-mcp
+exile-mentor setup --yes         # verified data pack, or local RePoE/wiki build fallback
+exile-mentor ui                  # opens http://127.0.0.1:8766/
+exile-mentor doctor              # one-screen health check with fix hints
 ```
 
-- `rag` extra installs the optional dense-retrieval stack (`lancedb`, `onnxruntime`, `tokenizers`, `numpy`, `pyarrow`). Without it everything still works in lexical-only mode and says so.
-- On Windows machines with Application Control policies that block `uv`'s venv launcher, create the venv with `python -m venv .venv` and install with `uv pip install -e ".[dev,rag]" --python .venv\Scripts\python.exe`.
+`setup` first looks for a checksum-verified GitHub Release data pack (game kernel + lexical knowledge corpus). If none is available it downloads RePoE JSON and builds the kernel/corpus locally from the bundled wiki snapshot. The local UI is dependency-free, binds to localhost and never sends your item text to a model or network service.
+
+### MCP client
+
+```powershell
+exile-mentor mcp-config          # copy/paste JSON for Claude Desktop, Cursor, etc.
+```
+
+The server itself does not contain an LLM: deterministic facts, structured boss records, citations and localized summaries come from ExileMentor; the MCP client's model writes the conversational answer. See [Connect an MCP client](#connect-an-mcp-client) below.
+
+### Glama Try in Browser (temporary demo)
+
+Try the released container from the Glama listing. This opens a **temporary MCP Inspector sandbox** (debug UI, raw tool JSON) and expires automatically; it is not a chatbot and does not provide a permanent hosted endpoint. Natural-language answers require connecting the server to an MCP client. Hosted deployment on Glama requires a workspace subscription.
+
+### Development
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1        # Windows
+pip install -e ".[dev]"
+exile-mentor setup --build-only
+ruff check src tests
+pytest -q
+```
+
+The optional `rag` extra installs the dense-retrieval stack (`lancedb`, `onnxruntime`, `tokenizers`, `numpy`, `pyarrow`). Core/UI work without it in explicitly-degraded `lexical_only` mode. On Windows machines with Application Control policies that block a native DLL, tests skip the optional hybrid cases and `doctor` reports the missing module.
 
 Local data (raw downloads, SQLite databases, vectors, embedding model, profiles) stays in the local data directory:
 
 - override with `--data-dir <path>` or `EXILE_MENTOR_DATA_DIR`
 - default is the OS user-data directory (`%LOCALAPPDATA%\exile-mentor` on Windows)
 
-### Build the data kernel and the knowledge corpus
+### Manual data builds (advanced)
 
 ```powershell
 exile-mentor fetch-data        # RePoE JSON files + manifest (version, SHA-256, timestamps)
 exile-mentor build-db          # SQLite game-data kernel (~16 s, ~182 MB; indexes bundled TR names too)
 exile-mentor build-knowledge   # PoE2 Wiki pages + glossary -> chunks, FTS5, embeddings, LanceDB
+exile-mentor data-pack --out dist --version 0.2.0   # release-ready zip + sha256
 ```
 
 The Turkish datasets ship bundled: `knowledge/data/tr_names.tsv` (4,451 entity names) and `knowledge/data/tr_mod_templates.tsv` (1,691 mod/stat templates for 1,616 RePoE mods). To refresh them from poe2db's Turkish pages (cached under `raw/poedb/`):
@@ -153,7 +184,10 @@ src/exile_mentor/
   explain.py             deterministic bilingual item explanations + cited evidence
   compare.py             deterministic two-item comparison
   profiles.py            local build profiles
-  cli.py                 info, fetch-data, build-db, build-knowledge, refresh, fetch-tr-*, parse-item, explain-item, mcp
+  cli.py                 setup, doctor, ui, mcp-config, data-pack, info, fetch-data, build-db, build-knowledge, refresh, fetch-tr-*, parse-item, explain-item, mcp
+  install.py             data-pack download/verify/extract + local build fallback + data-pack export
+  doctor.py              first-run health checks and actionable fix hints
+  ui.py                  dependency-free localhost web UI (item + boss, offline)
   refresh.py             staleness checks + refresh orchestration (RePoE, poe2db, glossary, wiki, KB, boss data)
   data/
     fetch.py             RePoE fetch + manifest
@@ -179,8 +213,12 @@ src/exile_mentor/
     data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv, wiki_snapshot.json, sources_manifest.json (bundled, attributed; see NOTICE.md)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 10 tools, 3 resources, 4 prompts
-tests/                   122 tests + real clipboard fixtures (EN annotated/plain, TR)
+tests/                   132 tests + real clipboard fixtures (EN annotated/plain, TR)
 docs/                    architecture, roadmap, glama runbook
+.github/                 CI matrix, PyPI release, scheduled data refresh, Dependabot, issue/PR templates
+CHANGELOG.md             release notes
+SECURITY.md              private vulnerability reporting and scope
+CONTRIBUTING.md          development/data/licensing rules
 ```
 
 ## Data sources and licensing
@@ -203,10 +241,28 @@ Game data and item names remain the intellectual property of Grinding Gear Games
 - poe2db `/tr/` pages are read-only public wiki pages (`robots.txt` allows them; `/marked` and history paths are never requested); HTML is cached under `raw/poedb/` and only derived names/templates are bundled, with attribution and CC BY-NC-SA 3.0 terms — see [NOTICE.md](NOTICE.md) (these two data files are not MIT).
 - Rune, enchant, unique-modifier and jewel-enhancement lines are not linked to item mod records in RePoE; they are parsed and flagged with a reason.
 - **Boss/encounter data limits**: structured fields are extracted deterministically from current wiki wikitext — damage types are present on ~1/3 of boss pages, resistances on ~half, and wiki infoboxes can lag behind patch notes (e.g. Arbiter of Ash / Xesht version-history resistance changes are detected and surfaced as caveats rather than silently trusted). "Recommended preparation" is only filled from explicit wiki tips tables (`Useful tips` on trial pages / tips sections); otherwise it is reported missing and the answer must lean on cited mechanics/encounter passages. Structured boss data covers 133 boss/encounter/act records; 5 short prose-only stubs are kept in the snapshot for identity but skipped as corpus documents.
-- **Staleness & hosted container**: freshness is verified by `exile-mentor refresh --check` (online) and recorded in `freshness.json`; MCP tools stay offline and read the built databases/snapshot. The Glama container ships the lexical-only corpus (`--no-embeddings`); dense hybrid retrieval (`[rag]` extra: ONNX E5 + LanceDB) is available locally/with a custom image but adds image size and build CPU time. Wiki API calls are paced/retried for Cloudflare 429s.
+- **Staleness & hosted container**: freshness is verified by `exile-mentor refresh --check` (online) and recorded in `freshness.json`; MCP tools stay offline and read the built databases/snapshot. The Glama container ships the lexical-only corpus (`--no-embeddings`); dense hybrid retrieval (`[rag]` extra: ONNX E5 + LanceDB) is available locally/with a custom image but adds image size and build CPU time. Wiki API calls are paced/retried for Cloudflare 429s. Scheduled GitHub Actions check/refresh automation is included, but new-league data quality still benefits from a maintainer glance at the generated PR.
+- **First-run data**: PyPI wheels intentionally do not contain the ~182 MB game-data kernel. `exile-mentor setup` downloads a checksum-verified data pack or builds locally; first run therefore needs network and may take a little while. The local UI binds to `127.0.0.1` only and has no authentication — do not expose it to the internet without an auth/reverse proxy.
+- **Boss guide scope**: 133 structured records with field-level coverage; missing damage/resistance/preparation fields are explicit. Derived advice is labelled and is not wiki copy. It is not a complete strategy guide and does not simulate your character.
 - Profile notes are keyword/concept matches, not DPS/EHP simulation. Use Path of Building for full calculations.
 - Default embedding model is the small quantized E5 (fast, 118 MB); switch via `EXILE_MENTOR_EMBEDDING_MODEL` for higher retrieval quality.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Code is **MIT** — see [LICENSE](LICENSE). Bundled game/wiki-derived data has its own
+licenses: PoE2 Wiki + poe2db Turkish datasets are **CC BY-NC-SA 3.0** (non-commercial,
+attributed; see [NOTICE.md](NOTICE.md)). Independent community project, not affiliated
+with or endorsed by Grinding Gear Games.
+
+## Automation & releases
+
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, RAG-extra job, wheel/data verification)
+- PyPI: `.github/workflows/release.yml` on `v*` tags via Trusted Publishing (maintainer
+  must configure a pending publisher on PyPI: project `exile-mentor-mcp`, GitHub repo
+  `alikula37/exile-mentor-mcp`, workflow `release.yml`, environment `pypi`)
+- Data freshness: `.github/workflows/data-refresh.yml` checks all layers daily, refreshes
+  stale data, validates it, opens an auto-refresh PR and requests auto-merge. For full
+  autonomy enable repo auto-merge/branch protection appropriately or add an
+  `AUTOMATION_PAT` secret (a GITHUB_TOKEN-created PR cannot trigger other workflows).
+- Glama releases remain a short manual step because Glama currently has no public release
+  API; the runbook is in [docs/glama.md](docs/glama.md).

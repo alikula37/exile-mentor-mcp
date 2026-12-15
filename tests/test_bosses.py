@@ -421,6 +421,11 @@ def test_build_knowledge_offline_populates_boss_tables_and_lookup(synthetic_db_p
         assert guide_en["found"] is True
         assert "damage types: physical, chaos" in guide_en["summary_text"]
         assert guide_en["boss"]["encounter"] == "Breach"
+        assert guide_en["coverage"]["fields"]["damage_types"] is True
+        assert guide_en["coverage"]["missing"]
+        assert guide_en["derived_advice"]
+        assert all(item["kind"] == "derived_heuristic" for item in guide_en["derived_advice"])
+        assert any("damage" in item["text"].lower() for item in guide_en["derived_advice"])
 
         missing = boss_guide(conn, synthetic_db_paths, "Totally Unknown Boss", locale="en", evidence_k=2)
         assert missing["found"] is False

@@ -1,7 +1,13 @@
 # Data sources, attribution and licenses
 
 ExileMentor's **source code** is licensed under the MIT License (see [LICENSE](LICENSE)).
-Bundled data files and runtime-fetched datasets keep their own licenses and attributions, listed below.
+The MIT license covers code only; bundled data files and runtime-fetched datasets keep
+their own licenses and attributions, listed below. `LICENSE` therefore contains the
+standard MIT text and this notice is the authoritative data-license description.
+
+Release **data packs** (`exile-mentor-data-*.zip`) contain the derived game kernel and
+knowledge corpus; they carry the same source licenses as the bundled files and may not be
+used commercially where CC BY-NC-SA 3.0 applies.
 
 ## Bundled data files (`src/exile_mentor/knowledge/data/`)
 

@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        patterns:
+          - "pytest*"
+          - "ruff"
+          - "respx"
+          - "httpx"
+      runtime-dependencies:
+        patterns:
+          - "mcp*"
+          - "pydantic*"
+          - "typer*"
+          - "rich*"
+          - "pyyaml"
+          - "platformdirs"
+      rag-dependencies:
+        patterns:
+          - "lancedb"
+          - "onnxruntime"
+          - "tokenizers"
+          - "numpy"
+          - "pyarrow"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:15"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5

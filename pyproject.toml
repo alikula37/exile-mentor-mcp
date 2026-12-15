@@ -1,18 +1,23 @@
 [project]
 name = "exile-mentor-mcp"
-version = "0.1.0"
-description = "Evidence-first, bilingual (TR/EN) Path of Exile 2 item and mechanics mentor exposed as an MCP server"
+version = "0.2.0"
+description = "Evidence-first, bilingual (TR/EN) Path of Exile 2 item, boss and mechanics mentor — MCP server + CLI"
 readme = "README.md"
-requires-python = ">=3.10"
-license = { text = "MIT" }
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "alikula37" }]
-keywords = ["path-of-exile-2", "poe2", "mcp", "llm", "rag", "turkish", "game-data"]
+keywords = ["path-of-exile-2", "poe2", "mcp", "llm", "rag", "turkish", "game-data", "boss-guide"]
 classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "License :: OSI Approved :: MIT License",
+  "Topic :: Games/Entertainment",
 ]
 
 dependencies = [
@@ -24,6 +29,13 @@ dependencies = [
   "rich>=13.7",
   "typer>=0.12",
 ]
+
+[project.urls]
+Homepage = "https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"
+Repository = "https://github.com/alikula37/exile-mentor-mcp"
+Issues = "https://github.com/alikula37/exile-mentor-mcp/issues"
+Changelog = "https://github.com/alikula37/exile-mentor-mcp/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/alikula37/exile-mentor-mcp/tree/main/docs"
 
 [project.optional-dependencies]
 rag = [

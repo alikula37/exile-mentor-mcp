@@ -151,6 +151,7 @@ def get_knowledge_status(paths: Paths) -> dict[str, Any]:
         }
         boss_count = 0
         boss_by_type: dict[str, int] = {}
+        boss_coverage: dict[str, int] = {}
         if "bosses" in boss_tables:
             boss_count = int(conn.execute("SELECT COUNT(*) FROM bosses").fetchone()[0])
             boss_by_type = {
@@ -159,6 +160,21 @@ def get_knowledge_status(paths: Paths) -> dict[str, Any]:
                     "SELECT entity_type, COUNT(*) FROM bosses GROUP BY entity_type ORDER BY entity_type"
                 ).fetchall()
             }
+            for field in (
+                "locations",
+                "damage_types",
+                "resistances",
+                "abilities",
+                "phases",
+                "recommended_preparation",
+                "drops",
+            ):
+                boss_coverage[field] = int(
+                    conn.execute(
+                        f"SELECT COUNT(*) FROM bosses WHERE {field} <> '[]' AND {field} <> ''"
+                    ).fetchone()[0]
+                )
+            boss_coverage["total"] = boss_count
     finally:
         conn.close()
     store = VectorStore(paths.vectors_dir)
@@ -176,7 +192,11 @@ def get_knowledge_status(paths: Paths) -> dict[str, Any]:
         "glossary_documents": int(meta.get("glossary_document_count", "0")),
         "vectors": int(meta.get("vector_count", "0")),
         "vector_index_present": vectors_ready,
-        "bosses": {"count": boss_count, "by_type": boss_by_type},
+        "bosses": {
+            "count": boss_count,
+            "by_type": boss_by_type,
+            "coverage": boss_coverage,
+        },
         "wiki_source": meta.get("wiki_source") or None,
         "by_source": by_source,
         "licenses": licenses,

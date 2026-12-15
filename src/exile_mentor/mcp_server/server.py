@@ -290,11 +290,13 @@ def create_server(paths: Paths | None = None) -> MCPServer:
 
         Returns:
             found, query, locale, boss (structured record with source page/revision/license,
-            fields_raw, extraction notes), missing_structured_fields[], evidence (available,
-            mode, dense_error, query, source_language, results[] with chunk_id/title/section/
-            text/url/license/attribution, notes) and a ready-to-read localized summary_text.
-            When the boss is not found: found=false with candidates and wiki evidence for the
-            query when available, plus an explicit hint not to invent mechanics.
+            fields_raw, extraction notes), missing_structured_fields[], coverage (fields
+            present/missing), derived_advice[] (clearly labelled heuristics from structured
+            fields, not wiki quotes), evidence (available, mode, dense_error, query,
+            source_language, results[] with chunk_id/title/section/text/url/license/
+            attribution, notes) and a ready-to-read localized summary_text. When the boss is
+            not found: found=false with candidates and wiki evidence for the query when
+            available, plus an explicit hint not to invent mechanics.
         """
         lang = locale.strip().lower()
         if lang in ("tr-tr", "tr"):

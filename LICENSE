@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party data and services accessed by this project (Path of Exile 2 game
-data, community wiki text, poe2db-derived Turkish name/mod data, trade APIs)
-remain subject to their own licenses and terms; see NOTICE.md and
-docs/architecture.md ("Data sources and licensing"). Bundled data files under
-src/exile_mentor/knowledge/data/ are NOT covered by the MIT license above.

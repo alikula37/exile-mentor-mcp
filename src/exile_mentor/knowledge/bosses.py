@@ -1250,6 +1250,86 @@ def _localized_label(mapping: dict[str, str], value: Any, lang: str) -> str:
     return text
 
 
+def _coverage(record: dict[str, Any]) -> dict[str, Any]:
+    fields = {
+        "locations": bool(record.get("locations")),
+        "damage_types": bool(record.get("damage_types")),
+        "resistances": bool(record.get("resistances")),
+        "abilities": bool(record.get("abilities")),
+        "phases": bool(record.get("phases")),
+        "recommended_preparation": bool(record.get("recommended_preparation")),
+        "drops": bool(record.get("drops")),
+    }
+    present = sum(1 for value in fields.values() if value)
+    return {
+        "fields": fields,
+        "present": present,
+        "total": len(fields),
+        "percent": round(100 * present / len(fields), 1),
+        "missing": [name for name, value in fields.items() if not value],
+    }
+
+
+def _derived_advice(record: dict[str, Any], lang: str) -> list[dict[str, Any]]:
+    """Small deterministic, clearly-labelled heuristics derived from structured fields.
+
+    These are not quoted wiki advice; they only restate the implications of damage
+    types/resistances/ability names and never invent numeric thresholds or drops.
+    """
+    advice: list[dict[str, Any]] = []
+
+    def add(text: str, basis: list[str]) -> None:
+        advice.append({"kind": "derived_heuristic", "text": text, "basis": basis})
+
+    damage = [
+        _DAMAGE_TYPE_TR.get(item, item) if lang == "tr" else item
+        for item in (record.get("damage_types") or [])
+    ]
+    weak = [
+        _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"]) if lang == "tr" else item["damage_type"]
+        for item in (record.get("resistances") or [])
+        if item.get("kind") == "weakness"
+    ]
+    resisted = [
+        _DAMAGE_TYPE_TR.get(item["damage_type"], item["damage_type"]) if lang == "tr" else item["damage_type"]
+        for item in (record.get("resistances") or [])
+        if item.get("kind") == "resistance"
+    ]
+    if damage:
+        joined = ", ".join(damage)
+        if lang == "tr":
+            add(
+                f"Boss'un hasar türleri: {joined}. Savunmada bu türleri (direnç/azaltma/kaçınma) kontrol et.",
+                ["damage_types"],
+            )
+        else:
+            add(f"The boss deals {joined} damage; check your mitigation and avoidance plan for those types.", ["damage_types"])
+    if resisted:
+        joined = ", ".join(resisted)
+        if lang == "tr":
+            add(f"Boss {joined} hasarına dirençli; bu türlerdeki hasar azalır.", ["resistances"])
+        else:
+            add(f"The boss resists {joined}; part of that damage type will be reduced.", ["resistances"])
+    if weak:
+        joined = ", ".join(weak)
+        if lang == "tr":
+            add(f"Boss'un {joined} zayıflığı var; bu türde hasar vermek avantajlı olabilir.", ["resistances"])
+        else:
+            add(f"The boss is weak to {joined}; damage of that type may be advantageous.", ["resistances"])
+    abilities = record.get("abilities") or []
+    if abilities:
+        if lang == "tr":
+            add(f"{len(abilities)} kayıtlı yetenek var; uzun menzilli/alan yeteneklerini telegraph üzerinden kaçın.", ["abilities"])
+        else:
+            add(f"There are {len(abilities)} recorded abilities; avoid long-range/AoE skills by reading their telegraphs.", ["abilities"])
+    if not record.get("recommended_preparation"):
+        if lang == "tr":
+            add("Wiki bu boss için yapılandırılmış hazırlık önerisi vermiyor; aşağıdaki atıflı pasajları kullan.", ["recommended_preparation"])
+        else:
+            add("The wiki exposes no structured preparation advice for this boss; use the cited passages below.", ["recommended_preparation"])
+    return advice
+
+
 def boss_guide(
     conn: sqlite3.Connection,
     paths: Any,
@@ -1322,13 +1402,17 @@ def boss_guide(
             [
                 "Yapılandırılmış alanlar wiki MonsterBox/bölümlerinden çıkarıldı; boş alanlar tahmin edilmedi.",
                 "Kanıt pasajları PoE2 Wiki'den kaynak dilinde (İngilizce) alıntıdır; cevabı kullanıcının diline çevirerek özetleyin, chunk id/URL ve lisansları koruyun.",
+                "Türetilmiş öneriler yalnızca yapılandırılmış alanlardan çıkarılan heuristic'lerdir; wiki alıntısı değildir.",
             ]
             if lang == "tr"
             else [
                 "Structured fields come from the wiki MonsterBox/sections; empty fields are not guessed.",
                 "Evidence passages are quoted in their source language (English PoE2 Wiki); translate/summarise them in the user's language and keep chunk ids/URLs/licenses.",
+                "Derived advice is a heuristic restatement of structured fields, not a wiki quote.",
             ]
         )
+        result["coverage"] = None
+        result["derived_advice"] = []
         return result
 
     record = lookup["entry"]
@@ -1419,12 +1503,16 @@ def boss_guide(
         summary_text += (
             f" | evidence: {len(passages)} passages" if passages else " | no evidence passages found"
         )
+    coverage = _coverage(record)
+    derived_advice = _derived_advice(record, lang)
     return {
         "found": True,
         "query": boss,
         "locale": lang,
         "boss": record,
         "missing_structured_fields": missing_fields,
+        "coverage": coverage,
+        "derived_advice": derived_advice,
         "evidence": {
             "available": evidence_available,
             "mode": (hybrid.get("retrieval") or {}).get("mode"),
@@ -1437,12 +1525,14 @@ def boss_guide(
                     "Yapılandırılmış alanlar wiki MonsterBox/bölümlerinden çıkarıldı; boş alanlar tahmin edilmedi.",
                     "Faz mekanikleri ve hazırlık için atıflı pasajları kullanın; chunk id/URL ve lisansları koruyun.",
                     "Kanıt pasajları PoE2 Wiki'den kaynak dilinde (İngilizce) alıntıdır; cevabı kullanıcının diline çevirerek özetleyin.",
+                    "Türetilmiş öneriler wiki alıntısı değil, yapılandırılmış alanlardan çıkarılan heuristic'lerdir.",
                 ]
                 if lang == "tr"
                 else [
                     "Structured fields come from the wiki MonsterBox/sections; empty fields are not guessed.",
                     "Use the cited passages for phase mechanics and preparation advice; cite chunk ids/URLs and keep licenses.",
                     "Evidence passages are quoted in their source language (English PoE2 Wiki); translate/summarise them in the user's language.",
+                    "Derived advice is a heuristic restatement of structured fields, not a wiki quote.",
                 ]
             ),
         },
