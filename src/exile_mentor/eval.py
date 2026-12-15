@@ -1342,6 +1342,18 @@ def _num_ci(metric: dict[str, Any] | None) -> str:
     return f"{metric['value']:.3f} [{low:.3f}–{high:.3f}]"
 
 
+def _pct_range(metric: dict[str, Any] | None) -> str:
+    if not metric or metric.get("low") is None or metric.get("high") is None:
+        return "—"
+    return f"{100 * metric['low']:.1f}–{100 * metric['high']:.1f}"
+
+
+def _num_range(metric: dict[str, Any] | None) -> str:
+    if not metric or metric.get("low") is None or metric.get("high") is None:
+        return "—"
+    return f"{metric['low']:.3f}–{metric['high']:.3f}"
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     head = report.get("headline") or {}
     suites = report.get("suites") or {}
@@ -1375,21 +1387,21 @@ def render_markdown(report: dict[str, Any]) -> str:
     if "item_fact_accuracy" in head:
         m = head["item_fact_accuracy"]
         lines.append(
-            f"| Item fact accuracy (micro) | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} assertions | "
+            f"| Item fact accuracy (micro) | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} assertions | "
             "scalars + per-line mod/unmatched outcomes |"
         )
     if "item_case_exact_accuracy" in head:
         m = head["item_case_exact_accuracy"]
         lines.append(
-            f"| Item case exact match | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} cases | all assertions for a clipboard item |"
+            f"| Item case exact match | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} cases | all assertions for a clipboard item |"
         )
     if "boss_field_accuracy" in head:
         m = head["boss_field_accuracy"]
         lines.append(
-            f"| Boss field exact match | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} record×field | "
+            f"| Boss field exact match | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} record×field | "
             "damage types, locations, resistances/weaknesses, phases |"
         )
     if "boss_value_detection" in head:
@@ -1402,34 +1414,36 @@ def render_markdown(report: dict[str, Any]) -> str:
     if "retrieval_hit_rate_at_5" in head:
         m = head["retrieval_hit_rate_at_5"]
         lines.append(
-            f"| Retrieval HitRate@5 | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} queries | at least one expected page in top 5 |"
+            f"| Retrieval HitRate@5 | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} queries | at least one expected page in top 5 |"
         )
         m = head["retrieval_mrr_at_5"]
         lines.append(
-            f"| Retrieval MRR@5 | {_num_ci(m)} | {_num_ci(m)} | {m['n']} queries | bootstrap CI |"
+            f"| Retrieval MRR@5 | {m['value']:.3f} | {_num_range(m)} | "
+            f"{m['n']} queries | bootstrap CI |"
         )
         m = head["retrieval_ndcg_at_5"]
         lines.append(
-            f"| Retrieval nDCG@5 | {_num_ci(m)} | {_num_ci(m)} | {m['n']} queries | binary relevance |"
+            f"| Retrieval nDCG@5 | {m['value']:.3f} | {_num_range(m)} | "
+            f"{m['n']} queries | binary relevance |"
         )
     if "abstention_case_accuracy" in head:
         m = head["abstention_case_accuracy"]
         lines.append(
-            f"| Abstention / missing-data behavior | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} cases | explicit unknown, no fabricated fields |"
+            f"| Abstention / missing-data behavior | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} cases | explicit unknown, no fabricated fields |"
         )
     if "grounding_citation_pass_rate" in head:
         m = head["grounding_citation_pass_rate"]
         lines.append(
-            f"| Grounding + citation integrity | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} checks | citations exist, license/URL present, advice labelled, coverage consistent |"
+            f"| Grounding + citation integrity | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} checks | citations exist, license/URL present, advice labelled, coverage consistent |"
         )
     if "localization_pass_rate" in head:
         m = head["localization_pass_rate"]
         lines.append(
-            f"| Turkish localization consistency | {_pct(m['value'])}{_ci(m)} | "
-            f"{_ci(m).strip(' []') or 'n/a'} | {m['n']} checks | labels, missing fields, evidence notes, derived advice |"
+            f"| Turkish localization consistency | {_pct(m['value'])} | "
+            f"{_pct_range(m)} | {m['n']} checks | labels, missing fields, evidence notes, derived advice |"
         )
     if head.get("composite"):
         c = head["composite"]
