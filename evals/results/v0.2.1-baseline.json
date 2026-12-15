@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T11:46:11Z",
+  "generated_at": "2026-12-15T12:44:20Z",
   "exile_mentor_version": "0.2.1",
-  "git_commit": "3d57e33",
+  "git_commit": "6192297",
   "gold_dir": "C:\\Users\\berivan\\OneDrive\\Desktop\\poedb\\evals\\gold",
   "suite_selection": [
     "items",
@@ -10,53 +10,54 @@
     "retrieval",
     "abstention"
   ],
+  "requested_retrieval_mode": "lexical",
   "data": {
     "data_version": "1.0.0.4",
     "knowledge_ready": true,
     "documents": 254,
     "chunks": 1856,
     "bosses": 135,
-    "knowledge_mode": "lexical_only"
+    "knowledge_mode": "hybrid"
   },
   "suites": {
     "items": {
-      "cases": 11,
-      "assertions_total": 185,
-      "assertions_correct": 185,
+      "cases": 26,
+      "assertions_total": 478,
+      "assertions_correct": 478,
       "fact_accuracy": {
         "value": 1.0,
-        "low": 0.9797,
+        "low": 0.992,
         "high": 1.0,
-        "successes": 185,
-        "n": 185
+        "successes": 478,
+        "n": 478
       },
       "case_exact_accuracy": {
         "value": 1.0,
-        "low": 0.7412,
+        "low": 0.8713,
         "high": 1.0,
-        "successes": 11,
-        "n": 11
+        "successes": 26,
+        "n": 26
       },
       "scalar_accuracy": {
         "value": 1.0,
-        "low": 0.945,
+        "low": 0.976,
         "high": 1.0,
-        "successes": 66,
-        "n": 66
+        "successes": 156,
+        "n": 156
       },
       "base_resolution_accuracy": {
         "value": 1.0,
-        "low": 0.8513,
+        "low": 0.9312,
         "high": 1.0,
-        "successes": 22,
-        "n": 22
+        "successes": 52,
+        "n": 52
       },
       "line_accuracy": {
         "value": 1.0,
-        "low": 0.9657,
+        "low": 0.9872,
         "high": 1.0,
-        "successes": 108,
-        "n": 108
+        "successes": 296,
+        "n": 296
       },
       "case_results": [
         {
@@ -135,30 +136,135 @@
           "correct": 9,
           "total": 9,
           "failed_checks": []
+        },
+        {
+          "id": "ring_en_v1",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_en_v2",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_en_v3",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_tr_v1",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_tr_v2",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "belt_annotated_v1",
+          "passed": true,
+          "correct": 23,
+          "total": 23,
+          "failed_checks": []
+        },
+        {
+          "id": "belt_annotated_v2",
+          "passed": true,
+          "correct": 23,
+          "total": 23,
+          "failed_checks": []
+        },
+        {
+          "id": "body_armour_annotated_v1",
+          "passed": true,
+          "correct": 29,
+          "total": 29,
+          "failed_checks": []
+        },
+        {
+          "id": "body_armour_annotated_v2",
+          "passed": true,
+          "correct": 29,
+          "total": 29,
+          "failed_checks": []
+        },
+        {
+          "id": "unique_belt_annotated_v1",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "unique_belt_annotated_v2",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "magic_staff_plain_v1",
+          "passed": true,
+          "correct": 11,
+          "total": 11,
+          "failed_checks": []
+        },
+        {
+          "id": "magic_staff_plain_v2",
+          "passed": true,
+          "correct": 11,
+          "total": 11,
+          "failed_checks": []
+        },
+        {
+          "id": "jewel_plain_v1",
+          "passed": true,
+          "correct": 15,
+          "total": 15,
+          "failed_checks": []
+        },
+        {
+          "id": "jewel_plain_v2",
+          "passed": true,
+          "correct": 15,
+          "total": 15,
+          "failed_checks": []
         }
       ]
     },
     "bosses": {
-      "records": 19,
+      "records": 55,
       "fields_per_record": 4,
-      "fields_total": 76,
-      "fields_exact": 76,
+      "fields_total": 220,
+      "fields_exact": 220,
       "field_accuracy": {
         "value": 1.0,
-        "low": 0.9519,
+        "low": 0.9828,
         "high": 1.0,
-        "successes": 76,
-        "n": 76
+        "successes": 220,
+        "n": 220
       },
       "record_exact_accuracy": {
         "value": 1.0,
-        "low": 0.8318,
+        "low": 0.9347,
         "high": 1.0,
-        "successes": 19,
-        "n": 19
+        "successes": 55,
+        "n": 55
       },
       "value_detection": {
-        "tp": 105,
+        "tp": 198,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -167,30 +273,30 @@
       },
       "empty_field_accuracy": {
         "value": 1.0,
-        "low": 0.8569,
+        "low": 0.9644,
         "high": 1.0,
-        "successes": 23,
-        "n": 23
+        "successes": 104,
+        "n": 104
       },
       "per_field": {
         "damage_types": {
-          "tp": 29,
+          "tp": 49,
           "fp": 0,
           "fn": 0,
-          "exact": 19,
-          "total": 19,
-          "empty_total": 5,
-          "empty_ok": 5,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 31,
+          "empty_ok": 31,
           "field_accuracy": 1.0,
           "precision": 1.0,
           "recall": 1.0
         },
         "locations": {
-          "tp": 24,
+          "tp": 60,
           "fp": 0,
           "fn": 0,
-          "exact": 19,
-          "total": 19,
+          "exact": 55,
+          "total": 55,
           "empty_total": 0,
           "empty_ok": 0,
           "field_accuracy": 1.0,
@@ -198,25 +304,25 @@
           "recall": 1.0
         },
         "resistances": {
-          "tp": 38,
+          "tp": 65,
           "fp": 0,
           "fn": 0,
-          "exact": 19,
-          "total": 19,
-          "empty_total": 4,
-          "empty_ok": 4,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 28,
+          "empty_ok": 28,
           "field_accuracy": 1.0,
           "precision": 1.0,
           "recall": 1.0
         },
         "phases": {
-          "tp": 14,
+          "tp": 24,
           "fp": 0,
           "fn": 0,
-          "exact": 19,
-          "total": 19,
-          "empty_total": 14,
-          "empty_ok": 14,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 45,
+          "empty_ok": 45,
           "field_accuracy": 1.0,
           "precision": 1.0,
           "recall": 1.0
@@ -317,84 +423,325 @@
           "name": "The Beast",
           "exact": true,
           "failed_fields": []
+        },
+        {
+          "name": "Asinia, the Praetor's Consort",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Guardian Construct",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Sevira, Sovereign of Silas",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Bahlak, the Sky Seer",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Azarian, the Forsaken Son",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Imitation Triumph",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Aberration",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Chetza, the Feathered Plague",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Beira of the Rotten Pack",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Master Flesh Surgeon",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Arbiter of Divinity",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Hadi of the Flaming River",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Benedictus, First Herald of Utopia",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Master Thaumaturge",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Bodach",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Rafiq of the Frozen Spring",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Blackjaw, the Remnant",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Masterwork Smith",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Raven Trickster",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Uxmal, the Beastlord",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Candlemass, the Living Rite",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Blood Priest",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Vessel of Kulemak",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Captain Hartlin",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Commander",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Diamora, Song of Death",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Spy Master",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Draven, the Eternal Praetor",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Tasgul, Swallower of Light",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Ekbab, Ancient Steed",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Remade",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Great White One",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Vandroth, Blackblooded Enslaver",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Heart of the Blight",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Xipocado, Royal Architect",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Iktab, the Deathlord",
+          "exact": true,
+          "failed_fields": []
         }
       ]
     },
     "retrieval": {
-      "queries": 57,
-      "evaluated": 57,
+      "queries": 129,
+      "evaluated": 129,
       "k": 5,
+      "requested_retrieval_mode": "lexical",
       "retrieval_mode": "lexical_only",
       "hit_at_1": {
-        "value": 0.9474,
-        "low": 0.8563,
-        "high": 0.9819,
-        "successes": 54,
-        "n": 57
+        "value": 0.907,
+        "low": 0.8444,
+        "high": 0.946,
+        "successes": 117,
+        "n": 129
       },
       "hit_at_5": {
-        "value": 1.0,
-        "low": 0.9369,
-        "high": 1.0,
-        "successes": 57,
-        "n": 57
+        "value": 0.9457,
+        "low": 0.8922,
+        "high": 0.9735,
+        "successes": 122,
+        "n": 129
       },
       "mrr_at_5": {
-        "value": 0.9708,
-        "low": 0.9327,
-        "high": 1.0,
-        "n": 57
+        "value": 0.9238,
+        "low": 0.8786,
+        "high": 0.9638,
+        "n": 129
       },
       "ndcg_at_5": {
-        "value": 0.9242,
-        "low": 0.8759,
-        "high": 0.9674,
-        "n": 57
+        "value": 0.8938,
+        "low": 0.8472,
+        "high": 0.936,
+        "n": 129
       },
       "citation_integrity": {
         "value": 1.0,
-        "low": 0.9867,
+        "low": 0.994,
         "high": 1.0,
-        "successes": 285,
-        "n": 285
+        "successes": 640,
+        "n": 640
       },
       "by_lang": {
         "en": {
-          "queries": 40,
-          "hit_at_1": 0.925,
-          "hit_at_5": 1.0,
-          "mrr_at_5": 0.9583,
-          "ndcg_at_5": 0.9037
+          "queries": 81,
+          "hit_at_1": 0.9259,
+          "hit_at_5": 0.963,
+          "mrr_at_5": 0.9424,
+          "ndcg_at_5": 0.8968
         },
         "tr": {
-          "queries": 17,
-          "hit_at_1": 1.0,
-          "hit_at_5": 1.0,
-          "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.9725
+          "queries": 48,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.9167,
+          "mrr_at_5": 0.8924,
+          "ndcg_at_5": 0.8888
         }
       },
       "by_category": {
         "boss": {
-          "queries": 17,
-          "hit_at_1": 0.9412,
+          "queries": 49,
+          "hit_at_1": 0.9592,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.9608,
-          "ndcg_at_5": 0.9611
+          "mrr_at_5": 0.9762,
+          "ndcg_at_5": 0.979
         },
         "mechanics": {
-          "queries": 36,
-          "hit_at_1": 0.9722,
-          "hit_at_5": 1.0,
-          "mrr_at_5": 0.9861,
-          "ndcg_at_5": 0.9533
+          "queries": 75,
+          "hit_at_1": 0.88,
+          "hit_at_5": 0.9067,
+          "mrr_at_5": 0.8911,
+          "ndcg_at_5": 0.8627
         },
         "multi": {
-          "queries": 4,
-          "hit_at_1": 0.75,
+          "queries": 5,
+          "hit_at_1": 0.8,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.875,
-          "ndcg_at_5": 0.5051
+          "mrr_at_5": 0.9,
+          "ndcg_at_5": 0.5267
+        }
+      },
+      "by_source": {
+        "curated": {
+          "queries": 99,
+          "hit_at_1": {
+            "value": 0.9394,
+            "low": 0.874,
+            "high": 0.9719,
+            "successes": 93,
+            "n": 99
+          },
+          "hit_at_5": {
+            "value": 0.9899,
+            "low": 0.945,
+            "high": 0.9982,
+            "successes": 98,
+            "n": 99
+          },
+          "mrr_at_5": {
+            "value": 0.9613,
+            "low": 0.9259,
+            "high": 0.9899,
+            "n": 99
+          },
+          "ndcg_at_5": {
+            "value": 0.9223,
+            "low": 0.882,
+            "high": 0.9562,
+            "n": 99
+          }
+        },
+        "template": {
+          "queries": 30,
+          "hit_at_1": {
+            "value": 0.8,
+            "low": 0.6269,
+            "high": 0.905,
+            "successes": 24,
+            "n": 30
+          },
+          "hit_at_5": {
+            "value": 0.8,
+            "low": 0.6269,
+            "high": 0.905,
+            "successes": 24,
+            "n": 30
+          },
+          "mrr_at_5": {
+            "value": 0.8,
+            "low": 0.6667,
+            "high": 0.9333,
+            "n": 30
+          },
+          "ndcg_at_5": {
+            "value": 0.8,
+            "low": 0.6667,
+            "high": 0.9333,
+            "n": 30
+          }
         }
       },
       "query_results": [
@@ -403,6 +750,7 @@
           "query": "How does Energy Shield recharge after taking damage?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Energy Shield"
           ],
@@ -424,6 +772,7 @@
           "query": "How does chaos damage interact with Energy Shield?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Energy Shield"
           ],
@@ -445,6 +794,7 @@
           "query": "How does ignite damage work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Ignite"
           ],
@@ -466,6 +816,7 @@
           "query": "What are the ailments and how are they applied?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Ailment"
           ],
@@ -487,6 +838,7 @@
           "query": "How does freeze buildup work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Freeze"
           ],
@@ -508,6 +860,7 @@
           "query": "What does shock do?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Shock"
           ],
@@ -529,6 +882,7 @@
           "query": "What is the difference between evasion and deflection?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Evasion",
             "Deflection"
@@ -551,6 +905,7 @@
           "query": "How does damage conversion work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Damage conversion"
           ],
@@ -572,6 +927,7 @@
           "query": "What is Runic Ward?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Runic Ward"
           ],
@@ -593,6 +949,7 @@
           "query": "How do charms work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Charm"
           ],
@@ -614,6 +971,7 @@
           "query": "How does stun buildup work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Stun"
           ],
@@ -635,6 +993,7 @@
           "query": "How does leech work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Leech"
           ],
@@ -656,6 +1015,7 @@
           "query": "What does accuracy affect?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Accuracy"
           ],
@@ -677,6 +1037,7 @@
           "query": "How do waystones and map tiers work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Waystone",
             "Endgame"
@@ -699,6 +1060,7 @@
           "query": "How does spirit reservation work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Spirit",
             "Reservation"
@@ -721,6 +1083,7 @@
           "query": "How does critical hit chance work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Critical hit"
           ],
@@ -742,6 +1105,7 @@
           "query": "How does block work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Block"
           ],
@@ -763,6 +1127,7 @@
           "query": "How does item rarity work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Rarity"
           ],
@@ -784,6 +1149,7 @@
           "query": "How does crafting work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Crafting"
           ],
@@ -805,6 +1171,7 @@
           "query": "What do runes do?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Rune"
           ],
@@ -826,6 +1193,7 @@
           "query": "What are soul cores?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Soul core"
           ],
@@ -847,6 +1215,7 @@
           "query": "What is the Breach mechanic?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Breach"
           ],
@@ -868,6 +1237,7 @@
           "query": "What is Delirium?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Delirium"
           ],
@@ -889,6 +1259,7 @@
           "query": "What is Expedition?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Expedition"
           ],
@@ -910,6 +1281,7 @@
           "query": "What is Ritual?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Ritual"
           ],
@@ -931,6 +1303,7 @@
           "query": "How do strongboxes work?",
           "lang": "en",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Strongbox"
           ],
@@ -952,6 +1325,7 @@
           "query": "What are Jamanra, the Abomination's resistances?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Jamanra, the Abomination"
           ],
@@ -973,6 +1347,7 @@
           "query": "How do I beat Count Geonor?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Count Geonor"
           ],
@@ -994,6 +1369,7 @@
           "query": "What damage does The Arbiter of Ash deal?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Arbiter of Ash"
           ],
@@ -1015,6 +1391,7 @@
           "query": "What are Xesht, We That Are One's mechanics?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Xesht, We That Are One"
           ],
@@ -1036,6 +1413,7 @@
           "query": "How does the Zarokh, the Temporal trial work?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Zarokh, the Temporal",
             "Trial of the Sekhemas"
@@ -1058,6 +1436,7 @@
           "query": "Who is The Trialmaster?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Trialmaster"
           ],
@@ -1079,6 +1458,7 @@
           "query": "What is Atziri, the Red Queen weak to?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Atziri, the Red Queen"
           ],
@@ -1100,6 +1480,7 @@
           "query": "How do I find The King in the Mists?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The King in the Mists"
           ],
@@ -1121,6 +1502,7 @@
           "query": "What is The Beast encounter?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Beast"
           ],
@@ -1142,6 +1524,7 @@
           "query": "How does The Trial of Chaos work?",
           "lang": "en",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Trial of Chaos"
           ],
@@ -1163,6 +1546,7 @@
           "query": "Enerji Kalkanı hasar aldıktan sonra nasıl yenilenir?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Energy Shield"
           ],
@@ -1184,6 +1568,7 @@
           "query": "Kaos hasarı Enerji Kalkanı'nı nasıl etkiler?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Energy Shield"
           ],
@@ -1205,6 +1590,7 @@
           "query": "Zehir hasarı nasıl işler?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Poison"
           ],
@@ -1226,6 +1612,7 @@
           "query": "Donma nasıl birikir?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Freeze"
           ],
@@ -1247,6 +1634,7 @@
           "query": "Şok etkisi ne yapar?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Shock"
           ],
@@ -1268,6 +1656,7 @@
           "query": "Kritik vuruş şansı nasıl hesaplanır?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Critical hit"
           ],
@@ -1289,6 +1678,7 @@
           "query": "Rünler ne işe yarar?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Rune"
           ],
@@ -1310,6 +1700,7 @@
           "query": "Ruh (Spirit) rezervasyonu nasıl çalışır?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Spirit",
             "Reservation"
@@ -1332,6 +1723,7 @@
           "query": "Zırh nasıl hasar azaltır?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Armour"
           ],
@@ -1353,6 +1745,7 @@
           "query": "Engelleme (block) nasıl çalışır?",
           "lang": "tr",
           "category": "mechanics",
+          "source": "curated",
           "expected_titles": [
             "Block"
           ],
@@ -1374,6 +1767,7 @@
           "query": "Jamanra, the Abomination dirençleri ve zayıflığı nedir?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Jamanra, the Abomination"
           ],
@@ -1395,6 +1789,7 @@
           "query": "Count Geonor nasıl yenilir?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Count Geonor"
           ],
@@ -1416,6 +1811,7 @@
           "query": "The Arbiter of Ash hangi hasar türlerini verir?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Arbiter of Ash"
           ],
@@ -1437,6 +1833,7 @@
           "query": "Xesht, We That Are One mekanikleri nelerdir?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Xesht, We That Are One"
           ],
@@ -1458,6 +1855,7 @@
           "query": "Zarokh, the Temporal sınavı nasıl çalışır?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Zarokh, the Temporal",
             "Trial of the Sekhemas"
@@ -1480,6 +1878,7 @@
           "query": "The Trialmaster ile nasıl savaşılır?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "The Trialmaster"
           ],
@@ -1501,6 +1900,7 @@
           "query": "Atziri, the Red Queen zayıflığı nedir?",
           "lang": "tr",
           "category": "boss",
+          "source": "curated",
           "expected_titles": [
             "Atziri, the Red Queen"
           ],
@@ -1522,6 +1922,7 @@
           "query": "How do armour, evasion and energy shield reduce damage?",
           "lang": "en",
           "category": "multi",
+          "source": "curated",
           "expected_titles": [
             "Defences",
             "Armour",
@@ -1546,6 +1947,7 @@
           "query": "How do ailments like ignite, freeze and shock work?",
           "lang": "en",
           "category": "multi",
+          "source": "curated",
           "expected_titles": [
             "Ailment",
             "Ignite",
@@ -1570,6 +1972,7 @@
           "query": "What mechanics are available in the endgame atlas?",
           "lang": "en",
           "category": "multi",
+          "source": "curated",
           "expected_titles": [
             "Atlas",
             "Endgame"
@@ -1592,6 +1995,7 @@
           "query": "How do ascendancy trials work?",
           "lang": "en",
           "category": "multi",
+          "source": "curated",
           "expected_titles": [
             "Ascension trials",
             "Trial of the Sekhemas",
@@ -1609,27 +2013,1611 @@
           "hit_at_5": true,
           "mrr_at_5": 1.0,
           "ndcg_at_5": 0.8529
+        },
+        {
+          "id": "life_vs_es",
+          "query": "What is the difference between Life and Energy Shield?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "expected_titles": [
+            "Life",
+            "Energy Shield"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131
+        },
+        {
+          "id": "mana_reservation",
+          "query": "How does mana reservation work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Reservation",
+            "Mana"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131
+        },
+        {
+          "id": "quality_en",
+          "query": "How does item quality work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Quality"
+          ],
+          "top_titles": [
+            "Quality",
+            "Crafting",
+            "Quality",
+            "Crafting",
+            "Quality"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "currency_items",
+          "query": "What are currency items used for?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Currency item"
+          ],
+          "top_titles": [
+            "Currency item",
+            "Quality",
+            "Currency item",
+            "Currency item",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "vendor_en",
+          "query": "How does the vendor system work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Vendor"
+          ],
+          "top_titles": [
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "trading_en",
+          "query": "How does trading work in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Trading"
+          ],
+          "top_titles": [
+            "Trading",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Trading",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "flask_en",
+          "query": "How do flasks work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Flask"
+          ],
+          "top_titles": [
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "attributes_en",
+          "query": "How do attributes affect my character?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Attribute",
+            "Strength",
+            "Dexterity",
+            "Intelligence"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Attribute",
+            "Equipment",
+            "Defences",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.3904
+        },
+        {
+          "id": "leech_recoup",
+          "query": "How do leech and recoup work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Leech",
+            "Recoup"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Leech",
+            "Leech"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8772
+        },
+        {
+          "id": "armour_en",
+          "query": "How does armour reduce damage?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Armour"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Deflection",
+            "Recoup",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "block_en",
+          "query": "How does block chance work with shields?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Block"
+          ],
+          "top_titles": [
+            "Block",
+            "Block",
+            "Focus",
+            "Deflection",
+            "Block"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "crafting_en",
+          "query": "What are the basics of crafting items?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Crafting"
+          ],
+          "top_titles": [
+            "Crafting",
+            "Crafting",
+            "Crafting",
+            "Item",
+            "Crafting"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "bloated_miller_en",
+          "query": "What damage does The Bloated Miller deal?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Bloated Miller"
+          ],
+          "top_titles": [
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "rotten_druid_en",
+          "query": "How do I beat The Rotten Druid?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "top_titles": [
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "rust_king_en",
+          "query": "Who is The Rust King?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "executioner_en",
+          "query": "What are The Executioner's attacks?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Attack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "crowbell_en",
+          "query": "Where is The Crowbell found?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "lachlann_en",
+          "query": "What is Lachlann of Endless Lament's weakness?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Lachlann of Endless Lament"
+          ],
+          "top_titles": [
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "viper_en",
+          "query": "What damage does Viper Napuatzi deal?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Viper Napuatzi"
+          ],
+          "top_titles": [
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "doryani_en",
+          "query": "How do I beat Doryani, Royal Thaumaturge?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Doryani, Royal Thaumaturge"
+          ],
+          "top_titles": [
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "ignagduk_en",
+          "query": "Where is Ignagduk, the Bog Witch?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Ignagduk, the Bog Witch"
+          ],
+          "top_titles": [
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Spirit",
+            "Ignagduk, the Bog Witch"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "mektul_en",
+          "query": "What is Mektul, the Forgemaster weak to?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Mektul, the Forgemaster"
+          ],
+          "top_titles": [
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "balbala_en",
+          "query": "What are Balbala, the Traitor's resistances?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Balbala, the Traitor"
+          ],
+          "top_titles": [
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "ketzuli_en",
+          "query": "Who is Ketzuli, High Priest of the Sun?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Ketzuli, High Priest of the Sun"
+          ],
+          "top_titles": [
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "ashar_en",
+          "query": "How does Ashar, the Sand Mother work?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Ashar, the Sand Mother"
+          ],
+          "top_titles": [
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "rootdredge_en",
+          "query": "What is Rootdredge's location?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Rootdredge"
+          ],
+          "top_titles": [
+            "Rootdredge",
+            "Rootdredge",
+            "Rootdredge",
+            "Iktab, the Deathlord",
+            "The Rotten Druid"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "quality_tr",
+          "query": "Eşya kalitesi ne işe yarar?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Quality"
+          ],
+          "top_titles": [
+            "Quality",
+            "Quality",
+            "Crafting",
+            "Quality",
+            "Quality"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "trading_tr",
+          "query": "Ticaret nasıl yapılır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Trading"
+          ],
+          "top_titles": [],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "vendor_tr",
+          "query": "Satıcı (vendor) sistemi nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Vendor"
+          ],
+          "top_titles": [
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "flask_tr",
+          "query": "Şişeler (flask) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Flask"
+          ],
+          "top_titles": [
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "spell_tr",
+          "query": "Büyü hasarı nasıl hesaplanır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Spell"
+          ],
+          "top_titles": [
+            "Spell",
+            "Spell",
+            "Spell",
+            "Version 1.0.0",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "projectile_tr",
+          "query": "Mermi (projectile) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Projectile"
+          ],
+          "top_titles": [
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "The Trialmaster"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "atlas_tr",
+          "query": "Atlas nedir?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Atlas"
+          ],
+          "top_titles": [
+            "Breach",
+            "Expedition",
+            "Atlas",
+            "Shrine",
+            "Strongbox"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5
+        },
+        {
+          "id": "recoup_tr",
+          "query": "Recoup (geri kazanım) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Version 1.0.0",
+            "Recoup",
+            "Recoup",
+            "Recoup"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "geonor_phases_tr",
+          "query": "Count Geonor'un fazları nelerdir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Count Geonor"
+          ],
+          "top_titles": [
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "doryani_tr",
+          "query": "Doryani, Royal Thaumaturge nasıl yenilir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Doryani, Royal Thaumaturge"
+          ],
+          "top_titles": [
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "king_mists_phases_tr",
+          "query": "The King in the Mists fazları neler?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The King in the Mists"
+          ],
+          "top_titles": [
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)",
+            "The King in the Mists (Freythorn)",
+            "The King in the Mists",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "beast_tr",
+          "query": "The Beast nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Beast"
+          ],
+          "top_titles": [
+            "The Blind Beast",
+            "The Beast",
+            "The Beast",
+            "The Blind Beast",
+            "The Beast"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "balbala_tr",
+          "query": "Balbala, the Traitor zayıflığı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Balbala, the Traitor"
+          ],
+          "top_titles": [
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "ignagduk_tr",
+          "query": "Ignagduk, the Bog Witch nerede bulunur?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Ignagduk, the Bog Witch"
+          ],
+          "top_titles": [
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Spirit",
+            "Ignagduk, the Bog Witch"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "bloated_miller_tr",
+          "query": "The Bloated Miller hasarı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "The Bloated Miller"
+          ],
+          "top_titles": [
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "atziri_location_tr",
+          "query": "Atziri, the Red Queen nerede?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "expected_titles": [
+            "Atziri, the Red Queen"
+          ],
+          "top_titles": [
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_abyss_en",
+          "query": "What should I know about Abyss in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "top_titles": [
+            "Abyss",
+            "Abyss",
+            "Path of Exile 2",
+            "Rogue exile",
+            "Abyss"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_abyss_tr",
+          "query": "Path of Exile 2'de Abyss hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "top_titles": [
+            "Abyss",
+            "Abyss",
+            "Path of Exile 2",
+            "Rogue exile",
+            "Abyss"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_augment_en",
+          "query": "What should I know about Augment in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Augment",
+            "Augment",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_augment_tr",
+          "query": "Path of Exile 2'de Augment hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Augment",
+            "Augment",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_companion_en",
+          "query": "What should I know about Companion in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Companion"
+          ],
+          "top_titles": [
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_companion_tr",
+          "query": "Path of Exile 2'de Companion hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Companion"
+          ],
+          "top_titles": [
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_defences_en",
+          "query": "What should I know about Defences in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "The King in the Mists",
+            "Version 1.0.0",
+            "Torvian, Hand of the Saviour"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_defences_tr",
+          "query": "Path of Exile 2'de Defences hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "The King in the Mists",
+            "Version 1.0.0",
+            "Torvian, Hand of the Saviour"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_distance_en",
+          "query": "What should I know about Distance in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Distance"
+          ],
+          "top_titles": [
+            "Distance",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Distance",
+            "Distance"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_distance_tr",
+          "query": "Path of Exile 2'de Distance hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Distance"
+          ],
+          "top_titles": [
+            "Distance",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Distance",
+            "Distance"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_equipment_en",
+          "query": "What should I know about Equipment in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Equipment"
+          ],
+          "top_titles": [
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Rogue exile",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_equipment_tr",
+          "query": "Path of Exile 2'de Equipment hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Equipment"
+          ],
+          "top_titles": [
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Rogue exile",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_gem_en",
+          "query": "What should I know about Gem in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Gem"
+          ],
+          "top_titles": [
+            "Version 1.0.0",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_gem_tr",
+          "query": "Path of Exile 2'de Gem hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Gem"
+          ],
+          "top_titles": [
+            "Version 1.0.0",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Path of Exile 2",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        {
+          "id": "tpl_mechanics_passive_skill_tree_en",
+          "query": "What should I know about Passive Skill Tree in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Passive Skill Tree"
+          ],
+          "top_titles": [
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Version 1.0.0",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_passive_skill_tree_tr",
+          "query": "Path of Exile 2'de Passive Skill Tree hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Passive Skill Tree"
+          ],
+          "top_titles": [
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Version 1.0.0",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_recoup_en",
+          "query": "What should I know about Recoup in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_recoup_tr",
+          "query": "Path of Exile 2'de Recoup hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_shapeshift_en",
+          "query": "What should I know about Shapeshift in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Shapeshift"
+          ],
+          "top_titles": [
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_shapeshift_tr",
+          "query": "Path of Exile 2'de Shapeshift hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "expected_titles": [
+            "Shapeshift"
+          ],
+          "top_titles": [
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rotten_druid_en",
+          "query": "What should I know about The Rotten Druid in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "top_titles": [
+            "The Rotten Druid",
+            "Path of Exile 2",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rotten_druid_tr",
+          "query": "Path of Exile 2'de The Rotten Druid hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "top_titles": [
+            "The Rotten Druid",
+            "Path of Exile 2",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rust_king_en",
+          "query": "What should I know about The Rust King in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rust_king_tr",
+          "query": "Path of Exile 2'de The Rust King hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_executioner_en",
+          "query": "What should I know about The Executioner in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_executioner_tr",
+          "query": "Path of Exile 2'de The Executioner hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Path of Exile 2",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_crowbell_en",
+          "query": "What should I know about The Crowbell in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_crowbell_tr",
+          "query": "Path of Exile 2'de The Crowbell hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_rattlecage_the_earthbreaker_en",
+          "query": "What should I know about Rattlecage, the Earthbreaker in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "Rattlecage, the Earthbreaker"
+          ],
+          "top_titles": [
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_rattlecage_the_earthbreaker_tr",
+          "query": "Path of Exile 2'de Rattlecage, the Earthbreaker hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "expected_titles": [
+            "Rattlecage, the Earthbreaker"
+          ],
+          "top_titles": [
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         }
       ]
     },
     "abstention": {
-      "cases": 9,
+      "cases": 15,
       "case_pass_accuracy": {
         "value": 1.0,
-        "low": 0.7008,
+        "low": 0.7961,
         "high": 1.0,
-        "successes": 9,
-        "n": 9
+        "successes": 15,
+        "n": 15
       },
       "check_pass_rate": {
         "value": 1.0,
-        "low": 0.9124,
+        "low": 0.9465,
         "high": 1.0,
-        "successes": 40,
-        "n": 40
+        "successes": 68,
+        "n": 68
       },
-      "checks_passed": 40,
-      "checks_total": 40,
+      "checks_passed": 68,
+      "checks_total": 68,
       "case_results": [
         {
           "id": "unknown_boss_wizard",
@@ -1693,159 +3681,322 @@
           "passed": true,
           "checks": 5,
           "failed": []
+        },
+        {
+          "id": "unknown_boss_maven",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_boss_diablo",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_item_fuzzy_rare_base",
+          "kind": "item_unknown",
+          "passed": true,
+          "checks": 3,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_the_beast",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_rootdredge",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_bloated_miller",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
         }
       ]
     },
     "contracts": {
       "grounding": {
-        "bosses": 19,
-        "checks_passed": 114,
-        "checks_total": 114,
+        "bosses": 55,
+        "checks_passed": 330,
+        "checks_total": 330,
         "pass_rate": {
           "value": 1.0,
-          "low": 0.9674,
+          "low": 0.9885,
           "high": 1.0,
-          "successes": 114,
-          "n": 114
+          "successes": 330,
+          "n": 330
         }
       },
       "localization": {
-        "bosses": 19,
-        "checks_passed": 171,
-        "checks_total": 171,
+        "bosses": 55,
+        "checks_passed": 495,
+        "checks_total": 495,
         "pass_rate": {
           "value": 1.0,
-          "low": 0.978,
+          "low": 0.9923,
           "high": 1.0,
-          "successes": 171,
-          "n": 171
+          "successes": 495,
+          "n": 495
         }
       }
     }
   },
-  "failures": [],
+  "failures": [
+    {
+      "suite": "retrieval",
+      "id": "trading_tr",
+      "check": "hit_at_5",
+      "expected": [
+        "Trading"
+      ],
+      "actual": []
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_defences_en",
+      "check": "hit_at_5",
+      "expected": [
+        "Defences"
+      ],
+      "actual": [
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "The King in the Mists",
+        "Version 1.0.0",
+        "Torvian, Hand of the Saviour"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_defences_tr",
+      "check": "hit_at_5",
+      "expected": [
+        "Defences"
+      ],
+      "actual": [
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "The King in the Mists",
+        "Version 1.0.0",
+        "Torvian, Hand of the Saviour"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_equipment_en",
+      "check": "hit_at_5",
+      "expected": [
+        "Equipment"
+      ],
+      "actual": [
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Rogue exile",
+        "Path of Exile 2",
+        "Path of Exile 2"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_equipment_tr",
+      "check": "hit_at_5",
+      "expected": [
+        "Equipment"
+      ],
+      "actual": [
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Rogue exile",
+        "Path of Exile 2",
+        "Path of Exile 2"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_gem_en",
+      "check": "hit_at_5",
+      "expected": [
+        "Gem"
+      ],
+      "actual": [
+        "Version 1.0.0",
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Version 1.0.0"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "tpl_mechanics_gem_tr",
+      "check": "hit_at_5",
+      "expected": [
+        "Gem"
+      ],
+      "actual": [
+        "Version 1.0.0",
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Path of Exile 2",
+        "Version 1.0.0"
+      ]
+    }
+  ],
   "headline": {
     "item_fact_accuracy": {
       "value": 1.0,
-      "low": 0.9797,
+      "low": 0.992,
       "high": 1.0,
-      "successes": 185,
-      "n": 185
+      "successes": 478,
+      "n": 478
     },
     "item_case_exact_accuracy": {
       "value": 1.0,
-      "low": 0.7412,
+      "low": 0.8713,
       "high": 1.0,
-      "successes": 11,
-      "n": 11
+      "successes": 26,
+      "n": 26
     },
     "item_base_resolution_accuracy": {
       "value": 1.0,
-      "low": 0.8513,
+      "low": 0.9312,
       "high": 1.0,
-      "successes": 22,
-      "n": 22
+      "successes": 52,
+      "n": 52
     },
     "item_line_accuracy": {
       "value": 1.0,
-      "low": 0.9657,
+      "low": 0.9872,
       "high": 1.0,
-      "successes": 108,
-      "n": 108
+      "successes": 296,
+      "n": 296
     },
     "boss_field_accuracy": {
       "value": 1.0,
-      "low": 0.9519,
+      "low": 0.9828,
       "high": 1.0,
-      "successes": 76,
-      "n": 76
+      "successes": 220,
+      "n": 220
     },
     "boss_record_exact_accuracy": {
       "value": 1.0,
-      "low": 0.8318,
+      "low": 0.9347,
       "high": 1.0,
-      "successes": 19,
-      "n": 19
+      "successes": 55,
+      "n": 55
     },
     "boss_value_detection": {
-      "tp": 105,
+      "tp": 198,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
     },
+    "retrieval_scope": "curated",
     "retrieval_hit_rate_at_1": {
-      "value": 0.9474,
-      "low": 0.8563,
-      "high": 0.9819,
-      "successes": 54,
-      "n": 57
+      "value": 0.9394,
+      "low": 0.874,
+      "high": 0.9719,
+      "successes": 93,
+      "n": 99
     },
     "retrieval_hit_rate_at_5": {
-      "value": 1.0,
-      "low": 0.9369,
-      "high": 1.0,
-      "successes": 57,
-      "n": 57
+      "value": 0.9899,
+      "low": 0.945,
+      "high": 0.9982,
+      "successes": 98,
+      "n": 99
     },
     "retrieval_mrr_at_5": {
-      "value": 0.9708,
-      "low": 0.9327,
-      "high": 1.0,
-      "n": 57
+      "value": 0.9613,
+      "low": 0.9259,
+      "high": 0.9899,
+      "n": 99
     },
     "retrieval_ndcg_at_5": {
-      "value": 0.9242,
-      "low": 0.8759,
-      "high": 0.9674,
-      "n": 57
+      "value": 0.9223,
+      "low": 0.882,
+      "high": 0.9562,
+      "n": 99
+    },
+    "retrieval_all_hit_rate_at_5": {
+      "value": 0.9457,
+      "low": 0.8922,
+      "high": 0.9735,
+      "successes": 122,
+      "n": 129
+    },
+    "retrieval_all_mrr_at_5": {
+      "value": 0.9238,
+      "low": 0.8786,
+      "high": 0.9638,
+      "n": 129
+    },
+    "retrieval_all_ndcg_at_5": {
+      "value": 0.8938,
+      "low": 0.8472,
+      "high": 0.936,
+      "n": 129
     },
     "retrieval_citation_integrity": {
       "value": 1.0,
-      "low": 0.9867,
+      "low": 0.994,
       "high": 1.0,
-      "successes": 285,
-      "n": 285
+      "successes": 640,
+      "n": 640
     },
     "retrieval_mode": "lexical_only",
+    "retrieval_requested_mode": "lexical",
     "abstention_case_accuracy": {
       "value": 1.0,
-      "low": 0.7008,
+      "low": 0.7961,
       "high": 1.0,
-      "successes": 9,
-      "n": 9
+      "successes": 15,
+      "n": 15
     },
     "abstention_check_pass_rate": {
       "value": 1.0,
-      "low": 0.9124,
+      "low": 0.9465,
       "high": 1.0,
-      "successes": 40,
-      "n": 40
+      "successes": 68,
+      "n": 68
     },
     "grounding_pass_rate": {
       "value": 1.0,
-      "low": 0.9674,
+      "low": 0.9885,
       "high": 1.0,
-      "successes": 114,
-      "n": 114
+      "successes": 330,
+      "n": 330
     },
     "localization_pass_rate": {
       "value": 1.0,
-      "low": 0.978,
+      "low": 0.9923,
       "high": 1.0,
-      "successes": 171,
-      "n": 171
+      "successes": 495,
+      "n": 495
     },
     "grounding_citation_pass_rate": {
       "value": 1.0,
-      "low": 0.9905,
+      "low": 0.9961,
       "high": 1.0,
-      "successes": 399,
-      "n": 399
+      "successes": 970,
+      "n": 970
     },
     "composite": {
-      "value": 0.9735,
+      "value": 0.9628,
       "weights": {
         "factual_accuracy": 0.45,
         "retrieval_quality": 0.35,
@@ -1853,7 +4004,7 @@
       },
       "components": {
         "factual_accuracy": 1.0,
-        "retrieval_quality_ndcg_at_5": 0.9242,
+        "retrieval_quality_ndcg_at_5": 0.8938,
         "evidence_and_trust": 1.0
       }
     }
