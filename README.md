@@ -68,7 +68,7 @@ Requirements: **Python 3.11+** (3.10 is EOL) and network access only for the fir
 
 ```powershell
 pipx install exile-mentor-mcp    # or: pip install --user exile-mentor-mcp
-exile-mentor setup --yes         # verified data pack, or local RePoE/wiki build fallback
+exile-mentor setup               # verified data pack, or local RePoE/wiki build fallback
 exile-mentor ui                  # opens http://127.0.0.1:8766/
 exile-mentor doctor              # one-screen health check with fix hints
 ```

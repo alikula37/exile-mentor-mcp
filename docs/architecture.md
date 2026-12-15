@@ -190,8 +190,9 @@ The wheel is intentionally small: it contains code + bundled attribution/provena
 1. creates the data directory;
 2. looks for a GitHub Release data pack (`exile-mentor-data-*.zip`) and verifies its
    `.sha256` asset;
-3. extracts `exile_mentor.sqlite`, `knowledge.sqlite` and optional `vectors/` atomically
-   into the data dir and validates the kernel;
+3. verifies the `.sha256` asset (refusing packs without one), then extracts
+   `exile_mentor.sqlite`, `knowledge.sqlite`, `raw/manifest.json` (RePoE provenance)
+   and optional `vectors/` into the data dir and validates the kernel;
 4. falls back to `fetch-data → build-db → build-knowledge --offline` if no pack/checksum
    is available;
 5. prints next steps (`doctor`, `ui`, `mcp-config`).

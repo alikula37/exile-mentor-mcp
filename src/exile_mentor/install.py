@@ -163,6 +163,10 @@ def download_data_pack(
                 if not source.exists():
                     raise ValueError(f"Veri paketinde {name} yok.")
                 os.replace(source, paths.root / name)
+            repoe_manifest = tmpdir / "repoe_manifest.json"
+            if repoe_manifest.exists():
+                paths.manifest.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(repoe_manifest, paths.manifest)
             vectors = tmpdir / "vectors"
             if vectors.exists():
                 target = paths.vectors_dir
@@ -285,6 +289,8 @@ def export_data_pack(paths: Paths, out_dir: Path, *, version: str) -> dict[str, 
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         archive.write(paths.db, arcname="exile_mentor.sqlite")
         archive.write(paths.kb_db, arcname="knowledge.sqlite")
+        if paths.manifest.exists():
+            archive.write(paths.manifest, arcname="repoe_manifest.json")
         if paths.vectors_dir.exists():
             for file in paths.vectors_dir.rglob("*"):
                 if file.is_file():

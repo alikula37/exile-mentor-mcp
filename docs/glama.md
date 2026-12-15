@@ -2,8 +2,9 @@
 
 Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 
-## Current state (2026-12-14)
+## Current state (2026-12-15)
 
+- Repo is at **v0.2.0 public beta** (local UI `exile-mentor ui`, one-command `setup` + checksum-verified data packs, `doctor`, `mcp-config`, refreshed RePoE `1.0.0.4` + wiki snapshot 203 pages → 254 docs / 1,855 chunks / 135 structured boss records, `preparation` split + `coverage`/`derived_advice`). **Latest Glama release is still v0.1.3**; rebuild/release v0.2.0 manually after the GitHub tag/release and PyPI publish (see checklist below).
 - Claimed as `alikula37`; categories Games & Gamification, RAG Systems, Search; thumbnail uploaded (`assets/icon.png`).
 - Release **v0.1.3** published from build test `01a2766f-557e-78e0-9f34-d525d41b92f7` at commit `512fe8a` (1m 11.4s, status success) — Turkish localization for `get_boss_guide` (`summary_text`, missing-field labels, hints/notes follow `locale="tr"`; structured keys/source-language wiki passages stay for citation), plus updated instructions/prompts for client-side translation. Verified in Try in Browser sandbox: Tools (10), Resources (3), Prompts (4); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returned `summary_text: "Jamanra, the Abomination (akt bossu) | akt: 2. Perde | konum: The Dreadnought | hasar türleri: yıldırım, fiziksel | direnç/zayıflık: ateş 30%; yıldırım 30%; fiziksel 30%; soğuk -30% (zayıflık) | yetenek kaydı: 14 | yapılandırılmış veri yok: fazlar, hazırlık önerileri (kanıt pasajlarına bakın) | kanıt: 5 pasaj"`.
 - Previous releases: **v0.1.2** (`bf4ef7a`, 52.9s, test `01a2763f-cdb9-7ed1-9b3a-fd574400e3b1`) — boss/encounter expansion, `get_boss_guide` (10th tool), refresh/staleness system, section-aware retrieval; **v0.1.1** (`36d35ae`, first verified container); **v0.1.0** (auto-generated from Glama's inferred `uv sync` spec, superseded).
@@ -11,6 +12,7 @@ Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 - Discovery score **92%**; TDQS **4.6/5** average across **10/10 tools graded A** (get_boss_guide 4.9, get_entry 4.9, get_mod_pool 4.7, search_game_data 4.7, parse_item 4.6, get_data_status 4.6, manage_build_profile 4.5, compare_items 4.3, search_knowledge 4.3, explain_item 4.2); Server Coherence A; License A.
 - Hosted **Deploy** (public page button) goes to Glama's workspace subscription page, so hosting was not purchased; the release, listing and sandbox inspector work without it.
 - After each release the repository is re-synced so Glama's README/headCommit reflect `main`; pinned commit SHAs are used in the build form to test a fresh push before the sync worker catches up.
+- Glama hosting remains an ephemeral Try in Browser demo (no paid workspace plan); the local UI (`exile-mentor ui`) is the non-technical local entry point and PyPI is the distribution channel.
 
 ## How the container works
 
@@ -18,7 +20,7 @@ Glama's release builder **generates its own container image** from the admin for
 
 Both routes run the same commands at build time:
 
-- `fetch-data` → RePoE `1.0.0.3.3` (cached under the data dir)
+- `fetch-data` → RePoE `1.0.0.4` (cached under the data dir)
 - `build-db` → SQLite data kernel + bundled Turkish names / mod templates
 - `build-knowledge --no-embeddings --offline` → PoE2 Wiki (from the bundled `wiki_snapshot.json`) + glossary corpus in lexical FTS5 mode. `--offline` avoids calling the PoE2 Wiki API during image builds; Glama's builder network receives HTTP 403 from `poe2wiki.net`.
 
@@ -55,11 +57,20 @@ The server speaks MCP over stdio; `mcp-proxy` exposes it to Glama's test harness
 2. Admin → Repository: **Sync Server**; the sync worker picks up requests within a few minutes and fills `headCommit`. Pushing commits also triggers rescans.
 3. Admin → Dockerfile: fill the build spec above and click **Build** (or **Build & Release**). The build test builds the container image, starts the server and introspects it.
 4. When the test succeeds, **Make Release** → version (bump it if a previous auto-generated release exists) → **Create & Publish Release**.
-5. Verify the Schema tab lists the 9 tools, resources and prompts; TDQS evaluation is queued after release.
+5. Verify the Schema tab lists the **10 tools**, 3 resources and 4 prompts; TDQS evaluation is queued after release.
 6. Optionally click **Deploy Server** to host the server on Glama's gateway.
+
+### v0.2.0 release checklist (manual, after GitHub tag + PyPI)
+
+1. Confirm GitHub release `v0.2.0` has the wheel/sdist on PyPI plus `exile-mentor-data-0.2.0.zip` and `.sha256` assets; confirm Actions CI is green.
+2. Glama Admin → Repository: **Sync Server** (or wait for the push rescan) so `headCommit` points at the `v0.2.0` tag commit.
+3. Admin → Dockerfile: keep the same build spec (Python 3.12, `pip install .`, `fetch-data`, `build-db`, `build-knowledge --no-embeddings --offline`), run **Build** on the pinned commit SHA, then **Make Release** → version `v0.2.0` → publish.
+4. Verify in **Try in Browser**: Tools (10), Resources (3), Prompts (4); `get_data_status` reports data `1.0.0.4`, knowledge `lexical_only` (254 docs / 1,855 chunks / 135 bosses); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returns the Turkish summary plus `coverage`, `preparation` (`wiki_stated`/`derived_only`/`missing`) and labelled `derived_advice` alongside cited evidence. Note the sandbox is ephemeral and only exposes raw tool JSON.
+5. Update this file and the README status line with the new release id/date; optionally re-run TDQS.
 
 ## Local tooling notes
 
 - `glama.json` at the repository root names `alikula37` as maintainer (`https://glama.ai/mcp/schemas/server.json`).
 - The listing thumbnail is `assets/icon.png` (rendered from `assets/icon.svg`).
-- The server has 9 tools (within the 3–15 TDQS sweet spot), consistent `verb_noun` naming, read-only annotations on data tools and a destructive annotation on the local-profile tool.
+- The server has 10 tools (within the 3–15 TDQS sweet spot), consistent `verb_noun` naming, read-only annotations on data tools and a destructive annotation on the local-profile tool.
+- `exile-mentor setup` uses the GitHub release data pack (`exile-mentor-data-*.zip` + matching `.sha256`); the Glama container keeps building from source with the bundled snapshot so it does not depend on a data-pack asset.

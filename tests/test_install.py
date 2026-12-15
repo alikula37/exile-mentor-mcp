@@ -20,6 +20,8 @@ def _pack_bytes(paths) -> bytes:
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.write(paths.db, arcname="exile_mentor.sqlite")
         archive.write(paths.kb_db, arcname="knowledge.sqlite")
+        if paths.manifest.exists():
+            archive.write(paths.manifest, arcname="repoe_manifest.json")
     return buffer.getvalue()
 
 
@@ -102,6 +104,7 @@ def test_download_data_pack_verifies_and_installs(synthetic_db_paths, tmp_path) 
     assert result is not None
     assert result["sha256"] == digest
     assert target.db.exists() and target.kb_db.exists()
+    assert target.manifest.exists()
     from exile_mentor.data.queries import connect
 
     conn = connect(target)
@@ -163,7 +166,12 @@ def test_export_data_pack_contains_databases_and_checksum(synthetic_db_paths, tm
     pack = Path(result["path"])
     assert pack.exists()
     with zipfile.ZipFile(pack) as archive:
-        assert {"exile_mentor.sqlite", "knowledge.sqlite", "DATA_PACK.json"} <= set(archive.namelist())
+        assert {
+            "exile_mentor.sqlite",
+            "knowledge.sqlite",
+            "repoe_manifest.json",
+            "DATA_PACK.json",
+        } <= set(archive.namelist())
         manifest = json.loads(archive.read("DATA_PACK.json"))
         assert manifest["data_version"] == "9.9.9"
     checksum = Path(result["checksum_path"]).read_text(encoding="utf-8")

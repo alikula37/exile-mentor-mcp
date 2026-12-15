@@ -38,9 +38,9 @@ def run_doctor(paths: Paths | None = None, *, data_dir: str | None = None) -> di
     checks.append(
         _check(
             "python",
-            "ok" if py >= (3, 10) else "error",
+            "ok" if py >= (3, 11) else "error",
             f"{py.major}.{py.minor}.{py.micro} ({sys.executable})",
-            "Python 3.10+ kurun." if py < (3, 10) else None,
+            "Python 3.11+ kurun." if py < (3, 11) else None,
         )
     )
     checks.append(
@@ -116,20 +116,28 @@ def run_doctor(paths: Paths | None = None, *, data_dir: str | None = None) -> di
             rag_detail,
             None
             if rag_ok
-            else "Dense RAG için: pip install 'exile-mentor-mcp[rag]' (Windows Application Control native DLL'i engelleyebilir).",
+            else (
+                "Dense RAG için: pip install 'exile-mentor-mcp\\[rag]' "
+                "(Windows Application Control native DLL'i engelleyebilir)."
+            ),
         )
     )
     if resolved.db.exists() or resolved.kb_db.exists():
         try:
             local = local_staleness(resolved)
+            stale_layers = local.get("stale_layers") or []
+            if stale_layers:
+                detail = f"yerel=stale · stale={stale_layers}"
+            elif local.get("overall") == "unknown":
+                detail = "yerel tutarlı (stale yok) · upstream kontrolü: exile-mentor refresh --check"
+            else:
+                detail = f"yerel={local.get('overall')} · stale=[]"
             checks.append(
                 _check(
                     "freshness",
                     "ok" if local.get("overall") in ("fresh", "unknown") else "warn",
-                    f"yerel={local.get('overall')} · stale={local.get('stale_layers') or []}",
-                    "exile-mentor refresh --check"
-                    if local.get("stale_layers")
-                    else "exile-mentor refresh --check (online)",
+                    detail,
+                    "exile-mentor refresh --check",
                 )
             )
         except Exception as exc:  # noqa: BLE001
