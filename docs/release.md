@@ -1,4 +1,4 @@
-# Release checklist (v0.2.0+)
+# Release checklist (v0.2.x+)
 
 This runbook covers the one-time PyPI/GitHub setup and the tag-driven release
 pipeline. The pipeline is `.github/workflows/release.yml`.
@@ -73,8 +73,8 @@ recreated or transferred:
 ## Create the release
 
 ```bash
-git tag -a v0.2.0 -m "v0.2.0 public beta"
-git push origin v0.2.0
+git tag -a v0.2.1 -m "v0.2.1 public beta"
+git push origin v0.2.1
 ```
 
 The tag triggers three independent jobs (after `verify`):
@@ -83,7 +83,7 @@ The tag triggers three independent jobs (after `verify`):
 | --- | --- |
 | `verify` | Checks tag == package version, runs `ruff` + `pytest`, builds wheel + sdist, verifies bundled data/license metadata, uploads `dist`. |
 | `publish-pypi` | Publishes `dist/` to PyPI via `pypa/gh-action-pypi-publish` using the `pypi` environment (OIDC). |
-| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.2.0.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
+| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.2.1.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
 
 `data-pack` does not depend on `publish-pypi`: if PyPI publishing fails (for
 example the pending publisher is missing), the GitHub release and data pack can
@@ -92,9 +92,9 @@ still be created. After fixing the PyPI publisher, re-run the failed
 
 ## Post-release verification
 
-- PyPI JSON shows `0.2.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
-- GitHub release lists `exile-mentor-data-0.2.0.zip` and
-  `exile-mentor-data-0.2.0.zip.sha256`:
+- PyPI JSON shows `0.2.1`: <https://pypi.org/pypi/exile-mentor-mcp/json>
+- GitHub release lists `exile-mentor-data-0.2.1.zip` and
+  `exile-mentor-data-0.2.1.zip.sha256`:
   <https://github.com/alikula37/exile-mentor-mcp/releases>
 - Clean install test:
 
@@ -106,9 +106,10 @@ still be created. After fixing the PyPI publisher, re-run the failed
   exile-mentor mcp-config
   ```
 
-- Then rebuild/release the Glama container following
-  [`docs/glama.md`](glama.md#v020-release-checklist-manual-after-github-tag--pypi).
-- Only after PyPI, the GitHub release/data pack, and Glama v0.2.0 are verified,
+- Then sync/build/release the Glama container following
+  [`docs/glama.md`](glama.md) (Glama Auto-Release builds on GitHub releases; make sure
+  the Glama Dockerfile's Pinned commit SHA is current or cleared first).
+- Only after PyPI, the GitHub release/data pack, and the Glama release are verified,
   publish the LinkedIn beta post.
 
 ## Automated data refresh

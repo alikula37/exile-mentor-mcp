@@ -65,7 +65,8 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [x] **Boss data honesty**: `coverage` + missing-field reporting, version-history caveats, clearly-labelled `derived_advice`, field-level metrics; not marketed as a complete strategy guide
 - [ ] Optional auth token for hosted Streamable HTTP transport; Glama hosted "Deploy Server" needs a Glama workspace subscription (not purchased)
 - [ ] Web "Item Lab" rich version (line-by-line breakdown, retrieval debug BM25 vs dense vs RRF, eval dashboard)
-- [ ] v0.2.0 PyPI publish + final GitHub release/tag (pending PyPI Trusted Publisher configuration) and LinkedIn beta launch
+- [x] v0.2.0 PyPI publish + GitHub release/tag + checksum-verified data pack; v0.2.1 Glama build-fix patch
+- [ ] LinkedIn beta launch after final Glama verification
 - [ ] Evaluation harness + gold set (`docs/experiments/`)
 
 ## Known data gaps

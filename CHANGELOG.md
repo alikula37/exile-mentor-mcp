@@ -3,6 +3,17 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.2.1 — 2026-12-15 (public beta patch)
+
+- Fixes the Glama container release line: the v0.2.0 Glama auto-release had been
+  built from the stale pinned commit `512fe8a` (v0.1.3) left in the Glama Dockerfile
+  configuration. Glama does not expose release deletion/replacement in its admin UI,
+  so `0.2.1` supersedes that build with a release built from this commit; MCP/CLI/API
+  behavior is identical to 0.2.0.
+- Verified end-to-end after PyPI Trusted Publishing and 2FA setup: PyPI `0.2.0`
+  wheel/sdist published, GitHub release + checksum-verified data pack attached, clean
+  venv `pip install` → `exile-mentor setup` → `doctor` all green.
+
 ## 0.2.0 — 2026-12-15 (public beta)
 
 - **One-command setup**: `exile-mentor setup` downloads a checksum-verified data pack

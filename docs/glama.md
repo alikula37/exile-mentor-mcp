@@ -4,7 +4,7 @@ Listing: <https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp>
 
 ## Current state (2026-12-15)
 
-- Repo is at **v0.2.0 public beta** (local UI `exile-mentor ui`, one-command `setup` + checksum-verified data packs, `doctor`, `mcp-config`, refreshed RePoE `1.0.0.4` + wiki snapshot 203 pages → 254 docs / 1,855 chunks / 135 structured boss records, `preparation` split + `coverage`/`derived_advice`). **Latest Glama release is still v0.1.3**; rebuild/release v0.2.0 manually after the GitHub tag/release and PyPI publish (see checklist below).
+- Repo is at **v0.2.1 public beta** (local UI `exile-mentor ui`, one-command `setup` + checksum-verified data packs, `doctor`, `mcp-config`, refreshed RePoE `1.0.0.4` + wiki snapshot 203 pages → 254 docs / 1,855 chunks / 135 structured boss records, `preparation` split + `coverage`/`derived_advice`). PyPI `0.2.0` and GitHub release `v0.2.0` were published first; the Glama **Auto-Release** for `0.2.0` accidentally built from the stale pinned commit `512fe8a` (v0.1.3), and Glama's admin has no delete/replace release action — so **v0.2.1** supersedes it as the Glama container build fix (identical MCP/CLI behavior, built from the release commit).
 - Claimed as `alikula37`; categories Games & Gamification, RAG Systems, Search; thumbnail uploaded (`assets/icon.png`).
 - Release **v0.1.3** published from build test `01a2766f-557e-78e0-9f34-d525d41b92f7` at commit `512fe8a` (1m 11.4s, status success) — Turkish localization for `get_boss_guide` (`summary_text`, missing-field labels, hints/notes follow `locale="tr"`; structured keys/source-language wiki passages stay for citation), plus updated instructions/prompts for client-side translation. Verified in Try in Browser sandbox: Tools (10), Resources (3), Prompts (4); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returned `summary_text: "Jamanra, the Abomination (akt bossu) | akt: 2. Perde | konum: The Dreadnought | hasar türleri: yıldırım, fiziksel | direnç/zayıflık: ateş 30%; yıldırım 30%; fiziksel 30%; soğuk -30% (zayıflık) | yetenek kaydı: 14 | yapılandırılmış veri yok: fazlar, hazırlık önerileri (kanıt pasajlarına bakın) | kanıt: 5 pasaj"`.
 - Previous releases: **v0.1.2** (`bf4ef7a`, 52.9s, test `01a2763f-cdb9-7ed1-9b3a-fd574400e3b1`) — boss/encounter expansion, `get_boss_guide` (10th tool), refresh/staleness system, section-aware retrieval; **v0.1.1** (`36d35ae`, first verified container); **v0.1.0** (auto-generated from Glama's inferred `uv sync` spec, superseded).
@@ -60,11 +60,11 @@ The server speaks MCP over stdio; `mcp-proxy` exposes it to Glama's test harness
 5. Verify the Schema tab lists the **10 tools**, 3 resources and 4 prompts; TDQS evaluation is queued after release.
 6. Optionally click **Deploy Server** to host the server on Glama's gateway.
 
-### v0.2.0 release checklist (manual, after GitHub tag + PyPI)
+### v0.2.1 release checklist (manual, after GitHub tag + PyPI)
 
-1. Confirm GitHub release `v0.2.0` has the wheel/sdist on PyPI plus `exile-mentor-data-0.2.0.zip` and `.sha256` assets; confirm Actions CI is green.
-2. Glama Admin → Repository: **Sync Server** (or wait for the push rescan) so `headCommit` points at the `v0.2.0` tag commit.
-3. Admin → Dockerfile: keep the same build spec (Python 3.12, `pip install .`, `fetch-data`, `build-db`, `build-knowledge --no-embeddings --offline`), run **Build** on the pinned commit SHA, then **Make Release** → version `v0.2.0` → publish.
+1. Confirm GitHub release `v0.2.1` has the wheel/sdist on PyPI plus `exile-mentor-data-0.2.1.zip` and `.sha256` assets; confirm Actions CI is green.
+2. Glama Admin → Repository: **Sync Server** (or wait for the push rescan) so `headCommit` points at the `v0.2.1` tag commit.
+3. Admin → Dockerfile: keep the same build spec (Python 3.12, `pip install .`, `fetch-data`, `build-db`, `build-knowledge --no-embeddings --offline`). **Update or clear Pinned commit SHA** so Auto-Release does not reuse an old commit (the 0.2.0 auto-release incident was caused by a stale pin), run **Build** on the new commit to verify it, then **Make Release** → version `0.2.1` (or let Auto-Release publish it) and confirm the release's "View build test" points at the new commit.
 4. Verify in **Try in Browser**: Tools (10), Resources (3), Prompts (4); `get_data_status` reports data `1.0.0.4`, knowledge `lexical_only` (254 docs / 1,855 chunks / 135 bosses); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returns the Turkish summary plus `coverage`, `preparation` (`wiki_stated`/`derived_only`/`missing`) and labelled `derived_advice` alongside cited evidence. Note the sandbox is ephemeral and only exposes raw tool JSON.
 5. Update this file and the README status line with the new release id/date; optionally re-run TDQS.
 
