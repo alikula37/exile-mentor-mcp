@@ -1,0 +1,7027 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-15T17:39:24Z",
+  "exile_mentor_version": "0.4.0",
+  "git_commit": "cbbb570",
+  "gold_dir": "C:\\Users\\berivan\\OneDrive\\Desktop\\poedb\\evals\\gold",
+  "suite_selection": [
+    "items",
+    "bosses",
+    "retrieval",
+    "abstention"
+  ],
+  "requested_retrieval_mode": "lexical",
+  "data": {
+    "data_version": "1.0.0.4",
+    "knowledge_ready": true,
+    "documents": 254,
+    "chunks": 1856,
+    "bosses": 135,
+    "knowledge_mode": "hybrid"
+  },
+  "suites": {
+    "items": {
+      "cases": 26,
+      "assertions_total": 478,
+      "assertions_correct": 478,
+      "fact_accuracy": {
+        "value": 1.0,
+        "low": 0.992,
+        "high": 1.0,
+        "successes": 478,
+        "n": 478
+      },
+      "case_exact_accuracy": {
+        "value": 1.0,
+        "low": 0.8713,
+        "high": 1.0,
+        "successes": 26,
+        "n": 26
+      },
+      "scalar_accuracy": {
+        "value": 1.0,
+        "low": 0.976,
+        "high": 1.0,
+        "successes": 156,
+        "n": 156
+      },
+      "base_resolution_accuracy": {
+        "value": 1.0,
+        "low": 0.9312,
+        "high": 1.0,
+        "successes": 52,
+        "n": 52
+      },
+      "line_accuracy": {
+        "value": 1.0,
+        "low": 0.9872,
+        "high": 1.0,
+        "successes": 296,
+        "n": 296
+      },
+      "case_results": [
+        {
+          "id": "ring_en",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_tr",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "belt_annotated",
+          "passed": true,
+          "correct": 23,
+          "total": 23,
+          "failed_checks": []
+        },
+        {
+          "id": "body_armour_annotated",
+          "passed": true,
+          "correct": 29,
+          "total": 29,
+          "failed_checks": []
+        },
+        {
+          "id": "unique_belt_annotated",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "bow_plain",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "magic_staff_plain",
+          "passed": true,
+          "correct": 11,
+          "total": 11,
+          "failed_checks": []
+        },
+        {
+          "id": "jewel_plain",
+          "passed": true,
+          "correct": 15,
+          "total": 15,
+          "failed_checks": []
+        },
+        {
+          "id": "unknown_base_impossible_ring",
+          "passed": true,
+          "correct": 9,
+          "total": 9,
+          "failed_checks": []
+        },
+        {
+          "id": "unknown_base_crystal",
+          "passed": true,
+          "correct": 9,
+          "total": 9,
+          "failed_checks": []
+        },
+        {
+          "id": "unknown_mod_known_base",
+          "passed": true,
+          "correct": 9,
+          "total": 9,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_en_v1",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_en_v2",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_en_v3",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_tr_v1",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "ring_tr_v2",
+          "passed": true,
+          "correct": 19,
+          "total": 19,
+          "failed_checks": []
+        },
+        {
+          "id": "belt_annotated_v1",
+          "passed": true,
+          "correct": 23,
+          "total": 23,
+          "failed_checks": []
+        },
+        {
+          "id": "belt_annotated_v2",
+          "passed": true,
+          "correct": 23,
+          "total": 23,
+          "failed_checks": []
+        },
+        {
+          "id": "body_armour_annotated_v1",
+          "passed": true,
+          "correct": 29,
+          "total": 29,
+          "failed_checks": []
+        },
+        {
+          "id": "body_armour_annotated_v2",
+          "passed": true,
+          "correct": 29,
+          "total": 29,
+          "failed_checks": []
+        },
+        {
+          "id": "unique_belt_annotated_v1",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "unique_belt_annotated_v2",
+          "passed": true,
+          "correct": 21,
+          "total": 21,
+          "failed_checks": []
+        },
+        {
+          "id": "magic_staff_plain_v1",
+          "passed": true,
+          "correct": 11,
+          "total": 11,
+          "failed_checks": []
+        },
+        {
+          "id": "magic_staff_plain_v2",
+          "passed": true,
+          "correct": 11,
+          "total": 11,
+          "failed_checks": []
+        },
+        {
+          "id": "jewel_plain_v1",
+          "passed": true,
+          "correct": 15,
+          "total": 15,
+          "failed_checks": []
+        },
+        {
+          "id": "jewel_plain_v2",
+          "passed": true,
+          "correct": 15,
+          "total": 15,
+          "failed_checks": []
+        }
+      ]
+    },
+    "bosses": {
+      "records": 55,
+      "fields_per_record": 4,
+      "fields_total": 220,
+      "fields_exact": 220,
+      "field_accuracy": {
+        "value": 1.0,
+        "low": 0.9828,
+        "high": 1.0,
+        "successes": 220,
+        "n": 220
+      },
+      "record_exact_accuracy": {
+        "value": 1.0,
+        "low": 0.9347,
+        "high": 1.0,
+        "successes": 55,
+        "n": 55
+      },
+      "value_detection": {
+        "tp": 198,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "empty_field_accuracy": {
+        "value": 1.0,
+        "low": 0.9644,
+        "high": 1.0,
+        "successes": 104,
+        "n": 104
+      },
+      "per_field": {
+        "damage_types": {
+          "tp": 49,
+          "fp": 0,
+          "fn": 0,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 31,
+          "empty_ok": 31,
+          "field_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "locations": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 0,
+          "empty_ok": 0,
+          "field_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "resistances": {
+          "tp": 65,
+          "fp": 0,
+          "fn": 0,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 28,
+          "empty_ok": 28,
+          "field_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "phases": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "exact": 55,
+          "total": 55,
+          "empty_total": 45,
+          "empty_ok": 45,
+          "field_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "record_results": [
+        {
+          "name": "Jamanra, the Abomination",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Count Geonor",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Arbiter of Ash",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Xesht, We That Are One",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Zarokh, the Temporal",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Trialmaster",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Atziri, the Red Queen",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The King in the Mists",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Balbala, the Traitor",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Rootdredge",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Bloated Miller",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Ashar, the Sand Mother",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Ketzuli, High Priest of the Sun",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Doryani, Royal Thaumaturge",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Ignagduk, the Bog Witch",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Mektul, the Forgemaster",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Lachlann of Endless Lament",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Viper Napuatzi",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Beast",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Asinia, the Praetor's Consort",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Guardian Construct",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Sevira, Sovereign of Silas",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Bahlak, the Sky Seer",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Azarian, the Forsaken Son",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Imitation Triumph",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Aberration",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Chetza, the Feathered Plague",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Beira of the Rotten Pack",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Master Flesh Surgeon",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Arbiter of Divinity",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Hadi of the Flaming River",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Benedictus, First Herald of Utopia",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Master Thaumaturge",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Bodach",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Rafiq of the Frozen Spring",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Blackjaw, the Remnant",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Masterwork Smith",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Raven Trickster",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Uxmal, the Beastlord",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Candlemass, the Living Rite",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Blood Priest",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Vessel of Kulemak",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Captain Hartlin",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Commander",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Diamora, Song of Death",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Royal Spy Master",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Draven, the Eternal Praetor",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Tasgul, Swallower of Light",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Ekbab, Ancient Steed",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "The Remade",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Great White One",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Vandroth, Blackblooded Enslaver",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Heart of the Blight",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Xipocado, Royal Architect",
+          "exact": true,
+          "failed_fields": []
+        },
+        {
+          "name": "Iktab, the Deathlord",
+          "exact": true,
+          "failed_fields": []
+        }
+      ]
+    },
+    "retrieval": {
+      "queries": 201,
+      "evaluated": 201,
+      "k": 5,
+      "requested_retrieval_mode": "lexical",
+      "retrieval_mode": "lexical_only",
+      "hit_at_1": {
+        "value": 0.7463,
+        "low": 0.6819,
+        "high": 0.8014,
+        "successes": 150,
+        "n": 201
+      },
+      "hit_at_5": {
+        "value": 0.801,
+        "low": 0.7404,
+        "high": 0.8503,
+        "successes": 161,
+        "n": 201
+      },
+      "mrr_at_5": {
+        "value": 0.7663,
+        "low": 0.708,
+        "high": 0.8259,
+        "n": 201
+      },
+      "ndcg_at_5": {
+        "value": 0.7401,
+        "low": 0.685,
+        "high": 0.7968,
+        "n": 201
+      },
+      "graded_ndcg_at_5": {
+        "value": 0.7317,
+        "low": 0.6769,
+        "high": 0.786,
+        "n": 201
+      },
+      "citation_integrity": {
+        "value": 1.0,
+        "low": 0.9962,
+        "high": 1.0,
+        "successes": 1000,
+        "n": 1000
+      },
+      "by_lang": {
+        "en": {
+          "queries": 117,
+          "hit_at_1": 0.7607,
+          "hit_at_5": 0.8376,
+          "mrr_at_5": 0.788,
+          "ndcg_at_5": 0.7548,
+          "graded_ndcg_at_5": 0.7451
+        },
+        "tr": {
+          "queries": 84,
+          "hit_at_1": 0.7262,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.7361,
+          "ndcg_at_5": 0.7198,
+          "graded_ndcg_at_5": 0.713
+        }
+      },
+      "by_category": {
+        "boss": {
+          "queries": 49,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9842,
+          "graded_ndcg_at_5": 0.9842
+        },
+        "damage": {
+          "queries": 19,
+          "hit_at_1": 0.4211,
+          "hit_at_5": 0.6316,
+          "mrr_at_5": 0.4886,
+          "ndcg_at_5": 0.5236,
+          "graded_ndcg_at_5": 0.478
+        },
+        "defence": {
+          "queries": 18,
+          "hit_at_1": 0.2778,
+          "hit_at_5": 0.2778,
+          "mrr_at_5": 0.2778,
+          "ndcg_at_5": 0.2778,
+          "graded_ndcg_at_5": 0.2751
+        },
+        "endgame": {
+          "queries": 13,
+          "hit_at_1": 0.0769,
+          "hit_at_5": 0.2308,
+          "mrr_at_5": 0.1538,
+          "ndcg_at_5": 0.174,
+          "graded_ndcg_at_5": 0.1929
+        },
+        "items": {
+          "queries": 8,
+          "hit_at_1": 0.25,
+          "hit_at_5": 0.5,
+          "mrr_at_5": 0.3438,
+          "ndcg_at_5": 0.3827,
+          "graded_ndcg_at_5": 0.3109
+        },
+        "mechanics": {
+          "queries": 75,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9676,
+          "graded_ndcg_at_5": 0.9676
+        },
+        "multi": {
+          "queries": 19,
+          "hit_at_1": 0.5263,
+          "hit_at_5": 0.6842,
+          "mrr_at_5": 0.5789,
+          "ndcg_at_5": 0.4053,
+          "graded_ndcg_at_5": 0.3809
+        }
+      },
+      "by_query_type": {
+        "colloquial_tr": {
+          "queries": 14,
+          "hit_at_1": 0.4286,
+          "hit_at_5": 0.5714,
+          "mrr_at_5": 0.4881,
+          "ndcg_at_5": 0.5094,
+          "graded_ndcg_at_5": 0.4825
+        },
+        "general": {
+          "queries": 129,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9597,
+          "graded_ndcg_at_5": 0.9597
+        },
+        "multi_concept": {
+          "queries": 14,
+          "hit_at_1": 0.3571,
+          "hit_at_5": 0.5714,
+          "mrr_at_5": 0.4286,
+          "ndcg_at_5": 0.335,
+          "graded_ndcg_at_5": 0.3019
+        },
+        "no_diacritics_tr": {
+          "queries": 8,
+          "hit_at_1": 0.375,
+          "hit_at_5": 0.375,
+          "mrr_at_5": 0.375,
+          "ndcg_at_5": 0.375,
+          "graded_ndcg_at_5": 0.3576
+        },
+        "paraphrase": {
+          "queries": 16,
+          "hit_at_1": 0.125,
+          "hit_at_5": 0.375,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.2424,
+          "graded_ndcg_at_5": 0.2221
+        },
+        "scenario": {
+          "queries": 12,
+          "hit_at_1": 0.4167,
+          "hit_at_5": 0.5833,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.5218,
+          "graded_ndcg_at_5": 0.4649
+        },
+        "scenario_tr": {
+          "queries": 8,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.0,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.035
+        }
+      },
+      "by_source": {
+        "curated": {
+          "queries": 99,
+          "hit_at_1": {
+            "value": 1.0,
+            "low": 0.9626,
+            "high": 1.0,
+            "successes": 99,
+            "n": 99
+          },
+          "hit_at_5": {
+            "value": 1.0,
+            "low": 0.9626,
+            "high": 1.0,
+            "successes": 99,
+            "n": 99
+          },
+          "mrr_at_5": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 99
+          },
+          "ndcg_at_5": {
+            "value": 0.9475,
+            "low": 0.9179,
+            "high": 0.9735,
+            "n": 99
+          },
+          "graded_ndcg_at_5": {
+            "value": 0.9475,
+            "low": 0.9179,
+            "high": 0.9735,
+            "n": 99
+          }
+        },
+        "open_ended": {
+          "queries": 72,
+          "hit_at_1": {
+            "value": 0.2917,
+            "low": 0.1994,
+            "high": 0.4051,
+            "successes": 21,
+            "n": 72
+          },
+          "hit_at_5": {
+            "value": 0.4444,
+            "low": 0.3354,
+            "high": 0.5591,
+            "successes": 32,
+            "n": 72
+          },
+          "mrr_at_5": {
+            "value": 0.3477,
+            "low": 0.2465,
+            "high": 0.4461,
+            "n": 72
+          },
+          "ndcg_at_5": {
+            "value": 0.3467,
+            "low": 0.2492,
+            "high": 0.4439,
+            "n": 72
+          },
+          "graded_ndcg_at_5": {
+            "value": 0.323,
+            "low": 0.2402,
+            "high": 0.4021,
+            "n": 72
+          }
+        },
+        "template": {
+          "queries": 30,
+          "hit_at_1": {
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
+            "n": 30
+          },
+          "hit_at_5": {
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
+            "n": 30
+          },
+          "mrr_at_5": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 30
+          },
+          "ndcg_at_5": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 30
+          },
+          "graded_ndcg_at_5": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 30
+          }
+        }
+      },
+      "query_results": [
+        {
+          "id": "es_recharge",
+          "query": "How does Energy Shield recharge after taking damage?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "es_chaos",
+          "query": "How does chaos damage interact with Energy Shield?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ignite",
+          "query": "How does ignite damage work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ignite"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ignite",
+            "Ignite",
+            "Ignite",
+            "Ignite",
+            "Ignite"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ailment",
+          "query": "What are the ailments and how are they applied?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ailment"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ailment",
+            "Ailment",
+            "Ailment",
+            "Ailment",
+            "Ailment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "freeze",
+          "query": "How does freeze buildup work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "shock",
+          "query": "What does shock do?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Shock",
+            "Shock",
+            "Shock",
+            "Shock",
+            "Shock"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "evasion_deflection",
+          "query": "What is the difference between evasion and deflection?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Evasion",
+            "Deflection"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Deflection",
+            "Deflection",
+            "Deflection",
+            "Deflection",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8503,
+          "graded_ndcg_at_5": 0.8503
+        },
+        {
+          "id": "damage_conversion",
+          "query": "How does damage conversion work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Damage conversion",
+            "Damage conversion",
+            "Damage conversion",
+            "Damage conversion",
+            "Damage conversion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "runic_ward",
+          "query": "What is Runic Ward?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Runic Ward"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Runic Ward",
+            "Runic Ward",
+            "Gem",
+            "Version 1.0.0",
+            "Gem"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "charms",
+          "query": "How do charms work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Charm"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Charm",
+            "Charm",
+            "Charm",
+            "Charm",
+            "Charm"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "stun",
+          "query": "How does stun buildup work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Stun"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Stun",
+            "Stun",
+            "Stun",
+            "Stun",
+            "Stun"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "leech",
+          "query": "How does leech work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Leech"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Leech",
+            "Leech",
+            "Leech",
+            "Leech",
+            "Leech"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "accuracy",
+          "query": "What does accuracy affect?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Accuracy"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "waystone",
+          "query": "How do waystones and map tiers work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Waystone",
+            "Endgame"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Waystone",
+            "Waystone",
+            "Waystone",
+            "Waystone",
+            "Waystone"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "spirit_reservation",
+          "query": "How does spirit reservation work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Spirit",
+            "Reservation"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "crit",
+          "query": "How does critical hit chance work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Critical hit"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Critical hit",
+            "Critical hit",
+            "Critical hit",
+            "Critical hit",
+            "Critical hit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "block",
+          "query": "How does block work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Block",
+            "Block",
+            "Block",
+            "Block",
+            "Block"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "rarity",
+          "query": "How does item rarity work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Rarity"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rarity",
+            "Rarity",
+            "Rarity",
+            "Item",
+            "Rarity"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "crafting",
+          "query": "How does crafting work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Crafting"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Crafting",
+            "Crafting",
+            "Crafting",
+            "Crafting",
+            "Crafting"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "rune",
+          "query": "What do runes do?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rune",
+            "Rune",
+            "Rune",
+            "Rune",
+            "Verisium Remnant"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "soul_core",
+          "query": "What are soul cores?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Soul core"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Soul core",
+            "The Trial of Chaos",
+            "Augment",
+            "Augment",
+            "Crafting"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "breach",
+          "query": "What is the Breach mechanic?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Breach"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Breach",
+            "Breach",
+            "Breach",
+            "Breach",
+            "Breach"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "delirium",
+          "query": "What is Delirium?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Delirium"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Delirium",
+            "Delirium",
+            "Delirium",
+            "Delirium",
+            "Delirium"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "expedition",
+          "query": "What is Expedition?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Expedition"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Expedition",
+            "Expedition",
+            "Expedition",
+            "Expedition",
+            "Expedition"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ritual",
+          "query": "What is Ritual?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ritual"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ritual",
+            "Ritual",
+            "Ritual",
+            "Ritual",
+            "Ritual"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "strongbox",
+          "query": "How do strongboxes work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Strongbox"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Strongbox",
+            "Strongbox",
+            "Strongbox",
+            "Strongbox",
+            "Deflection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "jamanra_res",
+          "query": "What are Jamanra, the Abomination's resistances?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Jamanra, the Abomination"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "geonor_how",
+          "query": "How do I beat Count Geonor?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Count Geonor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "arbiter_damage",
+          "query": "What damage does The Arbiter of Ash deal?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Arbiter of Ash"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Arbiter of Ash",
+            "The Arbiter of Ash",
+            "The Arbiter of Ash",
+            "The Arbiter of Ash",
+            "The Arbiter of Ash"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "xesht_mechanics",
+          "query": "What are Xesht, We That Are One's mechanics?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Xesht, We That Are One"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "zarokh_trial",
+          "query": "How does the Zarokh, the Temporal trial work?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Zarokh, the Temporal",
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "trialmaster",
+          "query": "Who is The Trialmaster?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Trialmaster"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "atziri_weakness",
+          "query": "What is Atziri, the Red Queen weak to?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Atziri, the Red Queen"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "king_mists",
+          "query": "How do I find The King in the Mists?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The King in the Mists"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "the_beast",
+          "query": "What is The Beast encounter?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Beast"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Beast",
+            "The Blind Beast",
+            "The Beast",
+            "The Beast",
+            "The Beast"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "trial_of_chaos",
+          "query": "How does The Trial of Chaos work?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Trial of Chaos"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_es_recharge",
+          "query": "Enerji Kalkanı hasar aldıktan sonra nasıl yenilenir?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_es_chaos",
+          "query": "Kaos hasarı Enerji Kalkanı'nı nasıl etkiler?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_poison",
+          "query": "Zehir hasarı nasıl işler?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Poison"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Poison",
+            "Poison",
+            "Poison",
+            "Poison",
+            "Poison"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_freeze",
+          "query": "Donma nasıl birikir?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_shock",
+          "query": "Şok etkisi ne yapar?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Shock",
+            "Shock",
+            "Shock",
+            "Shock",
+            "Shock"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_crit",
+          "query": "Kritik vuruş şansı nasıl hesaplanır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Critical hit"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Critical hit",
+            "Critical hit",
+            "Critical hit",
+            "Critical hit",
+            "Critical hit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_rune",
+          "query": "Rünler ne işe yarar?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rune",
+            "Rune",
+            "Rune",
+            "Rune",
+            "Verisium Remnant"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_spirit",
+          "query": "Ruh (Spirit) rezervasyonu nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Spirit",
+            "Reservation"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "tr_armour",
+          "query": "Zırh nasıl hasar azaltır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_block",
+          "query": "Engelleme (block) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Block",
+            "Block",
+            "Block",
+            "Block",
+            "Block"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_jamanra",
+          "query": "Jamanra, the Abomination dirençleri ve zayıflığı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Jamanra, the Abomination"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination",
+            "Jamanra, the Risen King",
+            "Jamanra, the Abomination",
+            "Jamanra, the Abomination"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_geonor",
+          "query": "Count Geonor nasıl yenilir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Count Geonor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_arbiter",
+          "query": "The Arbiter of Ash hangi hasar türlerini verir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Arbiter of Ash"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Arbiter of Ash",
+            "The Arbiter of Ash",
+            "The Arbiter of Divinity",
+            "The Arbiter of Ash",
+            "The Arbiter of Ash"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_xesht",
+          "query": "Xesht, We That Are One mekanikleri nelerdir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Xesht, We That Are One"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One",
+            "Xesht, We That Are One"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_zarokh",
+          "query": "Zarokh, the Temporal sınavı nasıl çalışır?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Zarokh, the Temporal",
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal",
+            "Zarokh, the Temporal"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "tr_trialmaster",
+          "query": "The Trialmaster ile nasıl savaşılır?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Trialmaster"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster",
+            "The Trialmaster"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tr_atziri",
+          "query": "Atziri, the Red Queen zayıflığı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Atziri, the Red Queen"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "multi_defences",
+          "query": "How do armour, evasion and energy shield reduce damage?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Defences",
+            "Armour",
+            "Evasion",
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.3904,
+          "graded_ndcg_at_5": 0.3904
+        },
+        {
+          "id": "multi_ailments",
+          "query": "How do ailments like ignite, freeze and shock work?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ailment",
+            "Ignite",
+            "Freeze",
+            "Shock"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ailment",
+            "Ailment",
+            "Ailment",
+            "Thorns",
+            "Shock"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.5414,
+          "graded_ndcg_at_5": 0.5414
+        },
+        {
+          "id": "multi_atlas",
+          "query": "What mechanics are available in the endgame atlas?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Atlas",
+            "Endgame"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atlas",
+            "Atlas",
+            "Version 1.0.0",
+            "Atlas",
+            "Atlas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "multi_ascension",
+          "query": "How do ascendancy trials work?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ascension trials",
+            "Trial of the Sekhemas",
+            "The Trial of Chaos"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ascension trials",
+            "Ascendancy class",
+            "Ascension trials",
+            "The Trial of Chaos",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8529,
+          "graded_ndcg_at_5": 0.8529
+        },
+        {
+          "id": "life_vs_es",
+          "query": "What is the difference between Life and Energy Shield?",
+          "lang": "en",
+          "category": "multi",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Life",
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "mana_reservation",
+          "query": "How does mana reservation work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Reservation",
+            "Mana"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation",
+            "Reservation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.6131
+        },
+        {
+          "id": "quality_en",
+          "query": "How does item quality work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Quality"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "currency_items",
+          "query": "What are currency items used for?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Currency item"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Currency item",
+            "Quality",
+            "Currency item",
+            "Currency item",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "vendor_en",
+          "query": "How does the vendor system work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Vendor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "trading_en",
+          "query": "How does trading work in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Trading"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "flask_en",
+          "query": "How do flasks work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Flask"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "attributes_en",
+          "query": "How do attributes affect my character?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Attribute",
+            "Strength",
+            "Dexterity",
+            "Intelligence"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Attribute",
+            "Attribute",
+            "Attribute",
+            "Equipment",
+            "Defences"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.3904,
+          "graded_ndcg_at_5": 0.3904
+        },
+        {
+          "id": "leech_recoup",
+          "query": "How do leech and recoup work?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Leech",
+            "Recoup"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Leech",
+            "Leech"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8772,
+          "graded_ndcg_at_5": 0.8772
+        },
+        {
+          "id": "armour_en",
+          "query": "How does armour reduce damage?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "block_en",
+          "query": "How does block chance work with shields?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Block",
+            "Block",
+            "Focus",
+            "Block",
+            "Block"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "crafting_en",
+          "query": "What are the basics of crafting items?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Crafting"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Crafting",
+            "Crafting",
+            "Crafting",
+            "Crafting",
+            "Crafting"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "bloated_miller_en",
+          "query": "What damage does The Bloated Miller deal?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Bloated Miller"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "rotten_druid_en",
+          "query": "How do I beat The Rotten Druid?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "rust_king_en",
+          "query": "Who is The Rust King?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "executioner_en",
+          "query": "What are The Executioner's attacks?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Attack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "crowbell_en",
+          "query": "Where is The Crowbell found?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "lachlann_en",
+          "query": "What is Lachlann of Endless Lament's weakness?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Lachlann of Endless Lament"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "viper_en",
+          "query": "What damage does Viper Napuatzi deal?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Viper Napuatzi"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi",
+            "Viper Napuatzi"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "doryani_en",
+          "query": "How do I beat Doryani, Royal Thaumaturge?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Doryani, Royal Thaumaturge"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ignagduk_en",
+          "query": "Where is Ignagduk, the Bog Witch?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ignagduk, the Bog Witch"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Spirit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "mektul_en",
+          "query": "What is Mektul, the Forgemaster weak to?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Mektul, the Forgemaster"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "balbala_en",
+          "query": "What are Balbala, the Traitor's resistances?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Balbala, the Traitor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ketzuli_en",
+          "query": "Who is Ketzuli, High Priest of the Sun?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ketzuli, High Priest of the Sun"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun",
+            "Ketzuli, High Priest of the Sun"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ashar_en",
+          "query": "How does Ashar, the Sand Mother work?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ashar, the Sand Mother"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother",
+            "Ashar, the Sand Mother"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "rootdredge_en",
+          "query": "What is Rootdredge's location?",
+          "lang": "en",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Rootdredge"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rootdredge",
+            "Rootdredge",
+            "Rootdredge",
+            "Rootdredge",
+            "Iktab, the Deathlord"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "quality_tr",
+          "query": "Eşya kalitesi ne işe yarar?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Quality"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "trading_tr",
+          "query": "Ticaret nasıl yapılır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Trading"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "vendor_tr",
+          "query": "Satıcı (vendor) sistemi nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Vendor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor",
+            "Vendor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "flask_tr",
+          "query": "Şişeler (flask) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Flask"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask",
+            "Flask"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "spell_tr",
+          "query": "Büyü hasarı nasıl hesaplanır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Spell"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Spell",
+            "Spell",
+            "Spell",
+            "Spell",
+            "Spell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "projectile_tr",
+          "query": "Mermi (projectile) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Projectile"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "Projectile"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "atlas_tr",
+          "query": "Atlas nedir?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Atlas"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atlas",
+            "Atlas",
+            "Atlas",
+            "Atlas",
+            "Atlas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "recoup_tr",
+          "query": "Recoup (geri kazanım) nasıl çalışır?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "geonor_phases_tr",
+          "query": "Count Geonor'un fazları nelerdir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Count Geonor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "doryani_tr",
+          "query": "Doryani, Royal Thaumaturge nasıl yenilir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Doryani, Royal Thaumaturge"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge",
+            "Doryani, Royal Thaumaturge"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "king_mists_phases_tr",
+          "query": "The King in the Mists fazları neler?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The King in the Mists"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "beast_tr",
+          "query": "The Beast nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Beast"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Beast",
+            "The Beast",
+            "The Beast",
+            "The Beast",
+            "The Beast"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "balbala_tr",
+          "query": "Balbala, the Traitor zayıflığı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Balbala, the Traitor"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor",
+            "Balbala, the Traitor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ignagduk_tr",
+          "query": "Ignagduk, the Bog Witch nerede bulunur?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Ignagduk, the Bog Witch"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Ignagduk, the Bog Witch",
+            "Spirit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "bloated_miller_tr",
+          "query": "The Bloated Miller hasarı nedir?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "The Bloated Miller"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "The Bloated Miller",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "atziri_location_tr",
+          "query": "Atziri, the Red Queen nerede?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "curated",
+          "query_type": "general",
+          "expected_titles": [
+            "Atziri, the Red Queen"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_abyss_en",
+          "query": "What should I know about Abyss in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Abyss",
+            "Abyss",
+            "Abyss",
+            "Abyss",
+            "Abyss"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_abyss_tr",
+          "query": "Path of Exile 2'de Abyss hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Abyss",
+            "Abyss",
+            "Abyss",
+            "Abyss",
+            "Abyss"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_augment_en",
+          "query": "What should I know about Augment in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Augment"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Augment",
+            "Augment",
+            "Augment",
+            "Augment",
+            "Augment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_augment_tr",
+          "query": "Path of Exile 2'de Augment hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Augment"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Augment",
+            "Augment",
+            "Augment",
+            "Augment",
+            "Augment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_companion_en",
+          "query": "What should I know about Companion in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Companion"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_companion_tr",
+          "query": "Path of Exile 2'de Companion hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Companion"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion",
+            "Companion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_defences_en",
+          "query": "What should I know about Defences in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Defences"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Defences",
+            "Torvian, Hand of the Saviour",
+            "Torvian, Hand of the Saviour",
+            "Minion",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_defences_tr",
+          "query": "Path of Exile 2'de Defences hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Defences"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Defences",
+            "Torvian, Hand of the Saviour",
+            "Torvian, Hand of the Saviour",
+            "Minion",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_distance_en",
+          "query": "What should I know about Distance in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Distance"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_distance_tr",
+          "query": "Path of Exile 2'de Distance hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Distance"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_equipment_en",
+          "query": "What should I know about Equipment in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Equipment"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_equipment_tr",
+          "query": "Path of Exile 2'de Equipment hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Equipment"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_gem_en",
+          "query": "What should I know about Gem in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_gem_tr",
+          "query": "Path of Exile 2'de Gem hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_passive_skill_tree_en",
+          "query": "What should I know about Passive Skill Tree in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Passive Skill Tree"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_passive_skill_tree_tr",
+          "query": "Path of Exile 2'de Passive Skill Tree hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Passive Skill Tree"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_recoup_en",
+          "query": "What should I know about Recoup in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_recoup_tr",
+          "query": "Path of Exile 2'de Recoup hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup",
+            "Recoup"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_shapeshift_en",
+          "query": "What should I know about Shapeshift in Path of Exile 2?",
+          "lang": "en",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Shapeshift"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_mechanics_shapeshift_tr",
+          "query": "Path of Exile 2'de Shapeshift hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "mechanics",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Shapeshift"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift",
+            "Shapeshift"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rotten_druid_en",
+          "query": "What should I know about The Rotten Druid in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rotten_druid_tr",
+          "query": "Path of Exile 2'de The Rotten Druid hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rotten Druid"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rust_king_en",
+          "query": "What should I know about The Rust King in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_rust_king_tr",
+          "query": "Path of Exile 2'de The Rust King hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Rust King"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The Rust King",
+            "The King in the Mists (Freythorn)"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_executioner_en",
+          "query": "What should I know about The Executioner in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_executioner_tr",
+          "query": "Path of Exile 2'de The Executioner hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Executioner"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "The Executioner",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_crowbell_en",
+          "query": "What should I know about The Crowbell in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_the_crowbell_tr",
+          "query": "Path of Exile 2'de The Crowbell hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "The Crowbell"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_rattlecage_the_earthbreaker_en",
+          "query": "What should I know about Rattlecage, the Earthbreaker in Path of Exile 2?",
+          "lang": "en",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Rattlecage, the Earthbreaker"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "tpl_boss_rattlecage_the_earthbreaker_tr",
+          "query": "Path of Exile 2'de Rattlecage, the Earthbreaker hakkında ne bilmeliyim?",
+          "lang": "tr",
+          "category": "boss",
+          "source": "template",
+          "query_type": "general",
+          "expected_titles": [
+            "Rattlecage, the Earthbreaker"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Rattlecage, the Earthbreaker",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "oe_en_01",
+          "query": "Why does my blue barrier vanish so fast when purple magic touches me?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Kabala, Constrictor Queen",
+            "Breach",
+            "Jamanra, the Abomination",
+            "Mighty Silverfist",
+            "Kabala, Constrictor Queen"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_02",
+          "query": "Why do huge slow blows punch through my metal protection much harder than tiny fast hits?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "The Crowbell",
+            "The Crowbell",
+            "Azarian, the Forsaken Son",
+            "Azarian, the Forsaken Son",
+            "Stun"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_03",
+          "query": "How can I avoid attacks entirely through positioning and agility rather than soaking them?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Evasion"
+          ],
+          "secondary_titles": [
+            "Accuracy",
+            "Deflection"
+          ],
+          "top_titles": [
+            "Attack",
+            "Ailment",
+            "Trial of the Sekhemas",
+            "Attack",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_04",
+          "query": "What happens when a raised shield fully negates a blow — does it also stop status effects?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [
+            "Stun",
+            "Freeze"
+          ],
+          "top_titles": [
+            "Charm",
+            "Evasion",
+            "Minion",
+            "The Executioner",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_05",
+          "query": "Why do some hits still hurt less even after I dodge them?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Evasion",
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Block",
+            "Recoup",
+            "Armour",
+            "Thorns",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_06",
+          "query": "How can I recover part of the damage I just took over the next few seconds?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Lumerius, the Saviour",
+            "Version 1.0.0",
+            "Leech",
+            "Jamanra, the Risen King",
+            "Jamanra, the Risen King"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_07",
+          "query": "What determines whether my attack actually connects with an enemy?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Thorns",
+            "Jewel",
+            "Attack",
+            "Attack",
+            "Weapon"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_08",
+          "query": "How is the damage multiplier on a lucky strike determined?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Critical hit"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Critical hit",
+            "Mighty Silverfist",
+            "Draven, the Eternal Praetor",
+            "Mighty Silverfist",
+            "Asinia, the Praetor's Consort"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "oe_en_09",
+          "query": "Why does swapping one element for another change which bonuses apply to my skill?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Quality",
+            "The Trial of Chaos",
+            "Version 1.0.0",
+            "Projectile",
+            "Weapon"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_10",
+          "query": "What are the different debuffs associated with each damage type?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Ailment"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Quality",
+            "Passive Skill Tree",
+            "The Genesis Tree",
+            "Ailment",
+            "Resistance"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.3558
+        },
+        {
+          "id": "oe_en_11",
+          "query": "How can I regain health or mana from enemies I hit?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Leech"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Life",
+            "Viper Napuatzi",
+            "The Aberration",
+            "Mana",
+            "Mana"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2754
+        },
+        {
+          "id": "oe_en_12",
+          "query": "Why do enemies take extra damage after my lightning hits them?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Armour",
+            "Version 1.0.0",
+            "Version 1.0.0",
+            "Verisium Remnant",
+            "Shock"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.3869,
+          "graded_ndcg_at_5": 0.3196
+        },
+        {
+          "id": "oe_en_13",
+          "query": "Why do enemies become unable to move after repeated cold hits?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Doryani, Royal Thaumaturge",
+            "Freeze",
+            "Freeze",
+            "Evasion",
+            "Rogue exile"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "oe_en_14",
+          "query": "Why do some launched effects keep travelling and hit enemies behind the first target?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Projectile"
+          ],
+          "secondary_titles": [
+            "Attack",
+            "Spell"
+          ],
+          "top_titles": [
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Mektul, the Forgemaster",
+            "Version 1.0.0",
+            "Iktab, the Deathlord"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_15",
+          "query": "How do I add extra stats to gear by placing a socketable in a special slot?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Augment"
+          ],
+          "secondary_titles": [
+            "Rune",
+            "Soul core"
+          ],
+          "top_titles": [
+            "Augment",
+            "Totem",
+            "Thorns",
+            "Jewel",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.7262
+        },
+        {
+          "id": "oe_en_16",
+          "query": "How can I combine three lesser socketable stones into a stronger version?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Benedictus, First Herald of Utopia",
+            "Coalesced Corruption",
+            "Benedictus, First Herald of Utopia",
+            "Rune",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.3558
+        },
+        {
+          "id": "oe_en_17",
+          "query": "I keep dying to large physical slams; what mitigation works best against big hits?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Block",
+            "Tasgul, Swallower of Light",
+            "Tasgul, Swallower of Light",
+            "Benedictus, First Herald of Utopia"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_en_18",
+          "query": "What is the resource that recharges after I avoid damage for a moment and protects my health first?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia",
+            "Trial of the Sekhemas",
+            "The Trial of Chaos",
+            "Breach"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_19",
+          "query": "What item class triggers automatically to protect me from a status effect once it has enough charges?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Charm"
+          ],
+          "secondary_titles": [
+            "Flask"
+          ],
+          "top_titles": [
+            "Charm",
+            "Jamanra, the Risen King",
+            "Currency item",
+            "The Genesis Tree",
+            "Charm"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_en_20",
+          "query": "Which three core layers are gained mainly from worn equipment?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Defences"
+          ],
+          "secondary_titles": [
+            "Armour",
+            "Evasion",
+            "Energy Shield"
+          ],
+          "top_titles": [
+            "Defences",
+            "Equipment",
+            "Trading",
+            "Evasion",
+            "Soul core"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.7521
+        },
+        {
+          "id": "oe_en_21",
+          "query": "What stat reduces the fire, cold and lightning damage I take by a percentage?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Resistance"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Resistance",
+            "Damage",
+            "Uxmal, the Beastlord",
+            "Doryani, Royal Thaumaturge",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_en_22",
+          "query": "I have too many skill stones and only a few active slots; how many can I normally bind at once?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Count Geonor",
+            "Life",
+            "Version 1.0.0",
+            "Benedictus, First Herald of Utopia",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_23",
+          "query": "I found a rare item with three prefixes and three suffixes — can I keep adding more?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Modifier"
+          ],
+          "secondary_titles": [
+            "Item",
+            "Crafting"
+          ],
+          "top_titles": [
+            "Rarity",
+            "Waystone",
+            "Crafting",
+            "Version 1.0.0",
+            "Strongbox"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.121
+        },
+        {
+          "id": "oe_en_24",
+          "query": "I want to run maps with extra encounters and stronger rewards; what should I set up first?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Map juicing"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Waystone"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Map juicing",
+            "Verisium Remnant",
+            "Verisium Remnant",
+            "Verisium Remnant"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.7003
+        },
+        {
+          "id": "oe_en_25",
+          "query": "What opens up after I finish the main story and reach the refuge?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Endgame"
+          ],
+          "secondary_titles": [
+            "Atlas"
+          ],
+          "top_titles": [
+            "Vessel of Kulemak",
+            "Vessel of Kulemak",
+            "Viper Napuatzi",
+            "Ascension trials",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_26",
+          "query": "What happens when I activate a map item in the device and how many revives do I lose?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Waystone"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Endgame"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Waystone",
+            "Waystone",
+            "Map boss",
+            "Cleansed map"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.7003
+        },
+        {
+          "id": "oe_en_27",
+          "query": "Which roguelike challenge drains a run resource when I make a mistake, and where do I start it?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [
+            "Ascension trials",
+            "Relic"
+          ],
+          "top_titles": [
+            "Rune",
+            "Rune",
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "Rune"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_28",
+          "query": "Which encounter spreads grey fog across the zone and summons monsters as I walk through a mirror?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Delirium"
+          ],
+          "secondary_titles": [
+            "Simulacrum"
+          ],
+          "top_titles": [
+            "Delirium",
+            "Encounter",
+            "Delirium",
+            "Delirium",
+            "Delirium"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_en_29",
+          "query": "How does hitting a target interact with dodging when an attack misses, and what third mitigation can still reduce a hit?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Accuracy",
+            "Evasion"
+          ],
+          "secondary_titles": [
+            "Deflection"
+          ],
+          "top_titles": [
+            "Projectile",
+            "Block",
+            "Asinia, the Praetor's Consort",
+            "Accuracy",
+            "Mektul, the Forgemaster"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.2641,
+          "graded_ndcg_at_5": 0.2396
+        },
+        {
+          "id": "oe_en_30",
+          "query": "How does elemental mitigation compare with physical damage reduction from gear?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Resistance",
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Version 1.0.0",
+            "Armour",
+            "Armour",
+            "Weapon",
+            "Armour"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.3869,
+          "graded_ndcg_at_5": 0.351
+        },
+        {
+          "id": "oe_en_31",
+          "query": "What is the difference between recovering health from damage you deal and recovering from a hit you took?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Leech",
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Damage conversion",
+            "Benedictus, First Herald of Utopia",
+            "The Aberration",
+            "Thorns",
+            "Benedictus, First Herald of Utopia"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_32",
+          "query": "How do the stacking damage-over-time effects from fire and chaos differ in duration and scaling?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Ignite",
+            "Poison"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Vessel of Kulemak",
+            "Tor Gul, the Defiler",
+            "Poison",
+            "Tor Gul, the Defiler"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.2641,
+          "graded_ndcg_at_5": 0.2396
+        },
+        {
+          "id": "oe_en_33",
+          "query": "How do the three core character stats influence survivability, hit chance and resource pools?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attribute"
+          ],
+          "secondary_titles": [
+            "Strength",
+            "Dexterity",
+            "Intelligence",
+            "Life",
+            "Mana"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Poison",
+            "Accuracy",
+            "Passive Skill Tree",
+            "Block"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_34",
+          "query": "How do socketable stones and trial rewards differ in where they come from and what they grant?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Augment",
+            "Soul core"
+          ],
+          "secondary_titles": [
+            "Rune"
+          ],
+          "top_titles": [
+            "Trial of the Sekhemas",
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "Trial of the Sekhemas",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_en_35",
+          "query": "What are the differences between the two major ascension challenges and how do you access them?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "The Trial of Chaos",
+            "Trial of the Sekhemas",
+            "Ascension trials"
+          ],
+          "secondary_titles": [
+            "Relic"
+          ],
+          "top_titles": [
+            "Ascension trials",
+            "Ascension trials",
+            "Passive Skill Tree",
+            "The Trial of Chaos",
+            "Ascension trials"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6714,
+          "graded_ndcg_at_5": 0.629
+        },
+        {
+          "id": "oe_en_36",
+          "query": "How do map items, the world map network and encounter planning fit together?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Waystone",
+            "Atlas",
+            "Map juicing"
+          ],
+          "secondary_titles": [
+            "Endgame"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Encounter",
+            "Encounter",
+            "Encounter",
+            "Encounter"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_01",
+          "query": "Kalkanım doluyken neden zehir ve kanama canımı doğrudan götürüyor?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Poison",
+            "Bleeding"
+          ],
+          "top_titles": [
+            "Bleeding",
+            "Bleeding",
+            "Poison",
+            "Bleeding",
+            "Bleeding"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.3631
+        },
+        {
+          "id": "oe_tr_02",
+          "query": "Büyük fiziksel darbeler zırhımı delip geçiyor; gelen hasarı nasıl azaltabilirim?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_tr_03",
+          "query": "Gelen vuruşu tamamen engelleyen kalkan davranışı nasıl çalışıyor?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "The Arbiter of Ash",
+            "Energy Shield",
+            "Energy Shield",
+            "Bleeding",
+            "Torvian, Hand of the Saviour"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_04",
+          "query": "Vuruşlardan kaçamadığımda hasarın bir kısmını azaltan şans nasıl hesaplanır?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Evasion",
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Critical hit",
+            "Evasion",
+            "Critical hit",
+            "Accuracy",
+            "Stun"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.257
+        },
+        {
+          "id": "oe_tr_05",
+          "query": "Aldığım hasarın bir kısmını sonraki saniyelerde geri kazanma nasıl çalışır?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Damage conversion",
+            "Ekbab, Ancient Steed",
+            "Minion",
+            "The Trial of Chaos",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_06",
+          "query": "Vuruşlarım neden hedefe isabet etmiyor; bunu ne belirliyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9328
+        },
+        {
+          "id": "oe_tr_07",
+          "query": "Şanslı vuruşların hasar çarpanı neye göre hesaplanıyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Critical hit"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Critical hit",
+            "Evasion",
+            "Critical hit",
+            "Accuracy",
+            "Stun"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "oe_tr_08",
+          "query": "Bir hasar türünü başka türe çevirince hangi bonuslar geçerli oluyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Damage conversion",
+            "Damage conversion",
+            "Leech",
+            "Damage conversion",
+            "Damage conversion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_tr_09",
+          "query": "Vuruşlarımla düşmandan can ve mana emmek nasıl işliyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Leech"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Leech",
+            "Leech",
+            "Leech",
+            "Leech",
+            "Leech"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_tr_10",
+          "query": "Yıldırım hasarı vuran düşman neden benden daha fazla hasar alıyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia",
+            "Version 1.0.0",
+            "Damage"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_11",
+          "query": "Soğuk hasarla tekrar tekrar vurunca düşman neden hareket edemiyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Xesht, We That Are One",
+            "Version 1.0.0",
+            "Freeze",
+            "Vessel of Kulemak",
+            "Damage"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.4131
+        },
+        {
+          "id": "oe_tr_12",
+          "query": "Zehir, yanma ve kanama gibi etkiler hangi hasar türlerine bağlı?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Ailment"
+          ],
+          "secondary_titles": [
+            "Poison",
+            "Bleeding",
+            "Ignite"
+          ],
+          "top_titles": [
+            "Ailment",
+            "Tor Gul, the Defiler",
+            "Ignite",
+            "Ailment",
+            "Bleeding"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8521
+        },
+        {
+          "id": "oe_tr_13",
+          "query": "Eşyama ekstra özellik eklemek için özel yuvaya ne takabilirim?",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Augment"
+          ],
+          "secondary_titles": [
+            "Rune",
+            "Soul core"
+          ],
+          "top_titles": [
+            "Item",
+            "Augment",
+            "Crafting",
+            "Augment",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.4582
+        },
+        {
+          "id": "oe_tr_14",
+          "query": "Daha zayıf taşları birleştirip daha güçlü hale getirebilir miyim?",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [
+            "Augment"
+          ],
+          "top_titles": [],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_15",
+          "query": "buyuk fiziksel darbeler karsisinda zirhim neden yetersiz kaliyor",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_tr_16",
+          "query": "kalkanim doluyken neden zehirden oluyorum",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Poison"
+          ],
+          "top_titles": [
+            "Poison",
+            "Poison",
+            "Poison",
+            "Poison",
+            "Poison"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2754
+        },
+        {
+          "id": "oe_tr_17",
+          "query": "gelen vurusu tamamen engelleyen sey nasil calisir",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Mektul, the Forgemaster",
+            "Mektul, the Forgemaster",
+            "Thorns",
+            "Mektul, the Forgemaster",
+            "Accuracy"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_18",
+          "query": "vuruslarim neden hedefe isabet etmiyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Accuracy",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9328
+        },
+        {
+          "id": "oe_tr_19",
+          "query": "yildirim hasari neden ekstra hasar aldiriyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia",
+            "Damage",
+            "Benedictus, First Herald of Utopia"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_20",
+          "query": "soguk hasar dusmani neden donduruyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Xesht, We That Are One",
+            "Damage",
+            "Count Geonor",
+            "Beira of the Rotten Pack",
+            "Uxmal, the Beastlord"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_21",
+          "query": "hasar turunu degistirince bonuslar ne oluyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Damage conversion",
+            "Damage conversion",
+            "Leech",
+            "Damage conversion",
+            "Damage conversion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "oe_tr_22",
+          "query": "esyama guc veren taslari nasil yukseltirim",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Strength",
+            "Strength",
+            "Strength",
+            "Attribute",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_23",
+          "query": "Haritada daha fazla karşılaşma ve ödül istiyorum; önce neyi ayarlamalıyım?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Map juicing"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Waystone"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Encounter",
+            "Encounter",
+            "Encounter",
+            "Encounter"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_24",
+          "query": "Ana hikayeyi bitirdim; harita ağı ne zaman açılıyor?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Endgame"
+          ],
+          "secondary_titles": [
+            "Atlas"
+          ],
+          "top_titles": [
+            "Map boss",
+            "Cleansed map",
+            "Cleansed map",
+            "Map boss",
+            "Atlas"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1065
+        },
+        {
+          "id": "oe_tr_25",
+          "query": "Harita cihazına bir taş koyunca kaç kez dirilebiliyorum?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Waystone"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Endgame"
+          ],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_26",
+          "query": "Tek bir hatada koşuyu bitiren sınavda hangi kaynağı korumalıyım?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [
+            "Ascension trials",
+            "Relic"
+          ],
+          "top_titles": [
+            "Runic Ward",
+            "Runic Ward",
+            "Gem",
+            "Version 1.0.0",
+            "Gem"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_28",
+          "query": "Gri sisin içinde ilerledikçe neden düşmanlar güçleniyor?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Delirium"
+          ],
+          "secondary_titles": [
+            "Simulacrum"
+          ],
+          "top_titles": [
+            "The Brambleghast",
+            "Freeze",
+            "The Brambleghast",
+            "The Trialmaster",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_29",
+          "query": "Kazma ve patlayıcılarla gömülü kalıntıları açtığım karşılaşma hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Expedition"
+          ],
+          "secondary_titles": [
+            "Verisium Remnant"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Verisium Remnant",
+            "Verisium Remnant",
+            "Blackjaw, the Remnant",
+            "Verisium Remnant"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1738
+        },
+        {
+          "id": "oe_tr_30",
+          "query": "Kampanyada donmuş canavarları üç kez tıklayınca ne oluyor?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Essence (encounter)"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze",
+            "Freeze"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_31",
+          "query": "Zırh mı yoksa kaçınma mı daha iyi; ikisi de gelen hasarı nasıl azaltıyor?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Armour",
+            "Evasion"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Evasion",
+            "Evasion",
+            "Armour",
+            "Armour"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8772,
+          "graded_ndcg_at_5": 0.7959
+        },
+        {
+          "id": "oe_tr_32",
+          "query": "Şanslı vuruş ve isabet şansı arasındaki fark ne?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Critical hit",
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Evasion",
+            "Accuracy",
+            "Accuracy"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.649
+        },
+        {
+          "id": "oe_tr_33",
+          "query": "Üç temel nitelik can, mana ve diğer kaynakları nasıl besliyor?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attribute"
+          ],
+          "secondary_titles": [
+            "Life",
+            "Mana",
+            "Strength",
+            "Dexterity",
+            "Intelligence"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Attribute",
+            "Attribute",
+            "Mana",
+            "Mana"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.6933
+        },
+        {
+          "id": "oe_tr_34",
+          "query": "Üç temel savunma katmanı ile element direnci arasındaki fark nedir?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Defences",
+            "Resistance"
+          ],
+          "secondary_titles": [
+            "Armour",
+            "Evasion",
+            "Energy Shield"
+          ],
+          "top_titles": [
+            "Resistance",
+            "Resistance",
+            "Resistance",
+            "Resistance",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.4831
+        },
+        {
+          "id": "oe_tr_35",
+          "query": "İki farklı yükselme sınavına nasıl girilir ve hangi kaynakları korumak gerekir?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Ascension trials",
+            "The Trial of Chaos",
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [
+            "Relic"
+          ],
+          "top_titles": [
+            "Runic Ward",
+            "Runic Ward",
+            "Gem",
+            "Version 1.0.0",
+            "Gem"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "oe_tr_36",
+          "query": "Eşya üretimi, para birimleri ve rastgele özellikler birlikte nasıl işliyor?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Crafting",
+            "Currency item",
+            "Modifier"
+          ],
+          "secondary_titles": [
+            "Item"
+          ],
+          "top_titles": [
+            "Item",
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1466
+        },
+        {
+          "id": "oe_tr_27",
+          "query": "Kurban sunaklarında etrafı karanlık kaplayınca ne oluyor?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Ritual"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Atziri's Temple",
+            "The Trial of Chaos",
+            "Version 1.0.0",
+            "Life",
+            "Version 1.0.0"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        }
+      ]
+    },
+    "abstention": {
+      "cases": 15,
+      "case_pass_accuracy": {
+        "value": 1.0,
+        "low": 0.7961,
+        "high": 1.0,
+        "successes": 15,
+        "n": 15
+      },
+      "check_pass_rate": {
+        "value": 1.0,
+        "low": 0.9465,
+        "high": 1.0,
+        "successes": 68,
+        "n": 68
+      },
+      "checks_passed": 68,
+      "checks_total": 68,
+      "case_results": [
+        {
+          "id": "unknown_boss_wizard",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_boss_poe1_shaper",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_item_base_impossible_ring",
+          "kind": "item_unknown",
+          "passed": true,
+          "checks": 3,
+          "failed": []
+        },
+        {
+          "id": "unknown_item_base_crystal",
+          "kind": "item_unknown",
+          "passed": true,
+          "checks": 3,
+          "failed": []
+        },
+        {
+          "id": "unknown_item_mod_known_base",
+          "kind": "item_unknown",
+          "passed": true,
+          "checks": 4,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_jamanra",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_xesht",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_trialmaster",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_ashar",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_boss_maven",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_boss_diablo",
+          "kind": "boss_not_found",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "unknown_item_fuzzy_rare_base",
+          "kind": "item_unknown",
+          "passed": true,
+          "checks": 3,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_the_beast",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_rootdredge",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        },
+        {
+          "id": "partial_boss_bloated_miller",
+          "kind": "boss_missing_explicit",
+          "passed": true,
+          "checks": 5,
+          "failed": []
+        }
+      ]
+    },
+    "contracts": {
+      "grounding": {
+        "bosses": 55,
+        "checks_passed": 330,
+        "checks_total": 330,
+        "pass_rate": {
+          "value": 1.0,
+          "low": 0.9885,
+          "high": 1.0,
+          "successes": 330,
+          "n": 330
+        }
+      },
+      "localization": {
+        "bosses": 55,
+        "checks_passed": 495,
+        "checks_total": 495,
+        "pass_rate": {
+          "value": 1.0,
+          "low": 0.9923,
+          "high": 1.0,
+          "successes": 495,
+          "n": 495
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "suite": "retrieval",
+      "id": "oe_en_01",
+      "check": "hit_at_5",
+      "expected": [
+        "Energy Shield"
+      ],
+      "actual": [
+        "Kabala, Constrictor Queen",
+        "Breach",
+        "Jamanra, the Abomination",
+        "Mighty Silverfist",
+        "Kabala, Constrictor Queen"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_02",
+      "check": "hit_at_5",
+      "expected": [
+        "Armour"
+      ],
+      "actual": [
+        "The Crowbell",
+        "The Crowbell",
+        "Azarian, the Forsaken Son",
+        "Azarian, the Forsaken Son",
+        "Stun"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_03",
+      "check": "hit_at_5",
+      "expected": [
+        "Evasion"
+      ],
+      "actual": [
+        "Attack",
+        "Ailment",
+        "Trial of the Sekhemas",
+        "Attack",
+        "The Trial of Chaos"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_04",
+      "check": "hit_at_5",
+      "expected": [
+        "Block"
+      ],
+      "actual": [
+        "Charm",
+        "Evasion",
+        "Minion",
+        "The Executioner",
+        "Trial of the Sekhemas"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_05",
+      "check": "hit_at_5",
+      "expected": [
+        "Deflection"
+      ],
+      "actual": [
+        "Block",
+        "Recoup",
+        "Armour",
+        "Thorns",
+        "Trial of the Sekhemas"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_06",
+      "check": "hit_at_5",
+      "expected": [
+        "Recoup"
+      ],
+      "actual": [
+        "Lumerius, the Saviour",
+        "Version 1.0.0",
+        "Leech",
+        "Jamanra, the Risen King",
+        "Jamanra, the Risen King"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_07",
+      "check": "hit_at_5",
+      "expected": [
+        "Accuracy"
+      ],
+      "actual": [
+        "Thorns",
+        "Jewel",
+        "Attack",
+        "Attack",
+        "Weapon"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_09",
+      "check": "hit_at_5",
+      "expected": [
+        "Damage conversion"
+      ],
+      "actual": [
+        "Quality",
+        "The Trial of Chaos",
+        "Version 1.0.0",
+        "Projectile",
+        "Weapon"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_11",
+      "check": "hit_at_5",
+      "expected": [
+        "Leech"
+      ],
+      "actual": [
+        "Life",
+        "Viper Napuatzi",
+        "The Aberration",
+        "Mana",
+        "Mana"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_14",
+      "check": "hit_at_5",
+      "expected": [
+        "Projectile"
+      ],
+      "actual": [
+        "Lachlann of Endless Lament",
+        "Lachlann of Endless Lament",
+        "Mektul, the Forgemaster",
+        "Version 1.0.0",
+        "Iktab, the Deathlord"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_18",
+      "check": "hit_at_5",
+      "expected": [
+        "Energy Shield"
+      ],
+      "actual": [
+        "Benedictus, First Herald of Utopia",
+        "Benedictus, First Herald of Utopia",
+        "Trial of the Sekhemas",
+        "The Trial of Chaos",
+        "Breach"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_22",
+      "check": "hit_at_5",
+      "expected": [
+        "Gem"
+      ],
+      "actual": [
+        "Count Geonor",
+        "Life",
+        "Version 1.0.0",
+        "Benedictus, First Herald of Utopia",
+        "Passive Skill Tree"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_23",
+      "check": "hit_at_5",
+      "expected": [
+        "Modifier"
+      ],
+      "actual": [
+        "Rarity",
+        "Waystone",
+        "Crafting",
+        "Version 1.0.0",
+        "Strongbox"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_25",
+      "check": "hit_at_5",
+      "expected": [
+        "Endgame"
+      ],
+      "actual": [
+        "Vessel of Kulemak",
+        "Vessel of Kulemak",
+        "Viper Napuatzi",
+        "Ascension trials",
+        "Vessel of Kulemak"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_27",
+      "check": "hit_at_5",
+      "expected": [
+        "Trial of the Sekhemas"
+      ],
+      "actual": [
+        "Rune",
+        "Rune",
+        "The Trial of Chaos",
+        "The Trial of Chaos",
+        "Rune"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_31",
+      "check": "hit_at_5",
+      "expected": [
+        "Leech",
+        "Recoup"
+      ],
+      "actual": [
+        "Damage conversion",
+        "Benedictus, First Herald of Utopia",
+        "The Aberration",
+        "Thorns",
+        "Benedictus, First Herald of Utopia"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_33",
+      "check": "hit_at_5",
+      "expected": [
+        "Attribute"
+      ],
+      "actual": [
+        "Evasion",
+        "Poison",
+        "Accuracy",
+        "Passive Skill Tree",
+        "Block"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_34",
+      "check": "hit_at_5",
+      "expected": [
+        "Augment",
+        "Soul core"
+      ],
+      "actual": [
+        "Trial of the Sekhemas",
+        "The Trial of Chaos",
+        "The Trial of Chaos",
+        "Trial of the Sekhemas",
+        "The Trial of Chaos"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_en_36",
+      "check": "hit_at_5",
+      "expected": [
+        "Waystone",
+        "Atlas",
+        "Map juicing"
+      ],
+      "actual": [
+        "Encounter",
+        "Encounter",
+        "Encounter",
+        "Encounter",
+        "Encounter"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_01",
+      "check": "hit_at_5",
+      "expected": [
+        "Energy Shield"
+      ],
+      "actual": [
+        "Bleeding",
+        "Bleeding",
+        "Poison",
+        "Bleeding",
+        "Bleeding"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_03",
+      "check": "hit_at_5",
+      "expected": [
+        "Block"
+      ],
+      "actual": [
+        "The Arbiter of Ash",
+        "Energy Shield",
+        "Energy Shield",
+        "Bleeding",
+        "Torvian, Hand of the Saviour"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_04",
+      "check": "hit_at_5",
+      "expected": [
+        "Deflection"
+      ],
+      "actual": [
+        "Critical hit",
+        "Evasion",
+        "Critical hit",
+        "Accuracy",
+        "Stun"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_05",
+      "check": "hit_at_5",
+      "expected": [
+        "Recoup"
+      ],
+      "actual": [
+        "Damage conversion",
+        "Ekbab, Ancient Steed",
+        "Minion",
+        "The Trial of Chaos",
+        "The Trial of Chaos"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_10",
+      "check": "hit_at_5",
+      "expected": [
+        "Shock"
+      ],
+      "actual": [
+        "Benedictus, First Herald of Utopia",
+        "Benedictus, First Herald of Utopia",
+        "Benedictus, First Herald of Utopia",
+        "Version 1.0.0",
+        "Damage"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_14",
+      "check": "hit_at_5",
+      "expected": [
+        "Rune"
+      ],
+      "actual": []
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_16",
+      "check": "hit_at_5",
+      "expected": [
+        "Energy Shield"
+      ],
+      "actual": [
+        "Poison",
+        "Poison",
+        "Poison",
+        "Poison",
+        "Poison"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_17",
+      "check": "hit_at_5",
+      "expected": [
+        "Block"
+      ],
+      "actual": [
+        "Mektul, the Forgemaster",
+        "Mektul, the Forgemaster",
+        "Thorns",
+        "Mektul, the Forgemaster",
+        "Accuracy"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_19",
+      "check": "hit_at_5",
+      "expected": [
+        "Shock"
+      ],
+      "actual": [
+        "Benedictus, First Herald of Utopia",
+        "Benedictus, First Herald of Utopia",
+        "Benedictus, First Herald of Utopia",
+        "Damage",
+        "Benedictus, First Herald of Utopia"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_20",
+      "check": "hit_at_5",
+      "expected": [
+        "Freeze"
+      ],
+      "actual": [
+        "Xesht, We That Are One",
+        "Damage",
+        "Count Geonor",
+        "Beira of the Rotten Pack",
+        "Uxmal, the Beastlord"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_22",
+      "check": "hit_at_5",
+      "expected": [
+        "Rune"
+      ],
+      "actual": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Attribute",
+        "Version 1.0.0"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_23",
+      "check": "hit_at_5",
+      "expected": [
+        "Map juicing"
+      ],
+      "actual": [
+        "Encounter",
+        "Encounter",
+        "Encounter",
+        "Encounter",
+        "Encounter"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_24",
+      "check": "hit_at_5",
+      "expected": [
+        "Endgame"
+      ],
+      "actual": [
+        "Map boss",
+        "Cleansed map",
+        "Cleansed map",
+        "Map boss",
+        "Atlas"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_25",
+      "check": "hit_at_5",
+      "expected": [
+        "Waystone"
+      ],
+      "actual": [
+        "Gem",
+        "Gem",
+        "Gem",
+        "Gem",
+        "Gem"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_26",
+      "check": "hit_at_5",
+      "expected": [
+        "Trial of the Sekhemas"
+      ],
+      "actual": [
+        "Runic Ward",
+        "Runic Ward",
+        "Gem",
+        "Version 1.0.0",
+        "Gem"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_28",
+      "check": "hit_at_5",
+      "expected": [
+        "Delirium"
+      ],
+      "actual": [
+        "The Brambleghast",
+        "Freeze",
+        "The Brambleghast",
+        "The Trialmaster",
+        "Version 1.0.0"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_29",
+      "check": "hit_at_5",
+      "expected": [
+        "Expedition"
+      ],
+      "actual": [
+        "Encounter",
+        "Verisium Remnant",
+        "Verisium Remnant",
+        "Blackjaw, the Remnant",
+        "Verisium Remnant"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_30",
+      "check": "hit_at_5",
+      "expected": [
+        "Essence (encounter)"
+      ],
+      "actual": [
+        "Freeze",
+        "Freeze",
+        "Freeze",
+        "Freeze",
+        "Freeze"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_35",
+      "check": "hit_at_5",
+      "expected": [
+        "Ascension trials",
+        "The Trial of Chaos",
+        "Trial of the Sekhemas"
+      ],
+      "actual": [
+        "Runic Ward",
+        "Runic Ward",
+        "Gem",
+        "Version 1.0.0",
+        "Gem"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_36",
+      "check": "hit_at_5",
+      "expected": [
+        "Crafting",
+        "Currency item",
+        "Modifier"
+      ],
+      "actual": [
+        "Item",
+        "Item",
+        "Item",
+        "Item",
+        "Item"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "oe_tr_27",
+      "check": "hit_at_5",
+      "expected": [
+        "Ritual"
+      ],
+      "actual": [
+        "Atziri's Temple",
+        "The Trial of Chaos",
+        "Version 1.0.0",
+        "Life",
+        "Version 1.0.0"
+      ]
+    }
+  ],
+  "headline": {
+    "item_fact_accuracy": {
+      "value": 1.0,
+      "low": 0.992,
+      "high": 1.0,
+      "successes": 478,
+      "n": 478
+    },
+    "item_case_exact_accuracy": {
+      "value": 1.0,
+      "low": 0.8713,
+      "high": 1.0,
+      "successes": 26,
+      "n": 26
+    },
+    "item_base_resolution_accuracy": {
+      "value": 1.0,
+      "low": 0.9312,
+      "high": 1.0,
+      "successes": 52,
+      "n": 52
+    },
+    "item_line_accuracy": {
+      "value": 1.0,
+      "low": 0.9872,
+      "high": 1.0,
+      "successes": 296,
+      "n": 296
+    },
+    "boss_field_accuracy": {
+      "value": 1.0,
+      "low": 0.9828,
+      "high": 1.0,
+      "successes": 220,
+      "n": 220
+    },
+    "boss_record_exact_accuracy": {
+      "value": 1.0,
+      "low": 0.9347,
+      "high": 1.0,
+      "successes": 55,
+      "n": 55
+    },
+    "boss_value_detection": {
+      "tp": 198,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "retrieval_scope": "curated",
+    "retrieval_hit_rate_at_1": {
+      "value": 1.0,
+      "low": 0.9626,
+      "high": 1.0,
+      "successes": 99,
+      "n": 99
+    },
+    "retrieval_hit_rate_at_5": {
+      "value": 1.0,
+      "low": 0.9626,
+      "high": 1.0,
+      "successes": 99,
+      "n": 99
+    },
+    "retrieval_mrr_at_5": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 99
+    },
+    "retrieval_ndcg_at_5": {
+      "value": 0.9475,
+      "low": 0.9179,
+      "high": 0.9735,
+      "n": 99
+    },
+    "retrieval_all_hit_rate_at_5": {
+      "value": 0.801,
+      "low": 0.7404,
+      "high": 0.8503,
+      "successes": 161,
+      "n": 201
+    },
+    "retrieval_all_mrr_at_5": {
+      "value": 0.7663,
+      "low": 0.708,
+      "high": 0.8259,
+      "n": 201
+    },
+    "retrieval_all_ndcg_at_5": {
+      "value": 0.7401,
+      "low": 0.685,
+      "high": 0.7968,
+      "n": 201
+    },
+    "retrieval_citation_integrity": {
+      "value": 1.0,
+      "low": 0.9962,
+      "high": 1.0,
+      "successes": 1000,
+      "n": 1000
+    },
+    "retrieval_mode": "lexical_only",
+    "retrieval_requested_mode": "lexical",
+    "abstention_case_accuracy": {
+      "value": 1.0,
+      "low": 0.7961,
+      "high": 1.0,
+      "successes": 15,
+      "n": 15
+    },
+    "abstention_check_pass_rate": {
+      "value": 1.0,
+      "low": 0.9465,
+      "high": 1.0,
+      "successes": 68,
+      "n": 68
+    },
+    "grounding_pass_rate": {
+      "value": 1.0,
+      "low": 0.9885,
+      "high": 1.0,
+      "successes": 330,
+      "n": 330
+    },
+    "localization_pass_rate": {
+      "value": 1.0,
+      "low": 0.9923,
+      "high": 1.0,
+      "successes": 495,
+      "n": 495
+    },
+    "grounding_citation_pass_rate": {
+      "value": 1.0,
+      "low": 0.9971,
+      "high": 1.0,
+      "successes": 1330,
+      "n": 1330
+    },
+    "composite": {
+      "value": 0.909,
+      "weights": {
+        "factual_accuracy": 0.45,
+        "retrieval_quality": 0.35,
+        "evidence_and_trust": 0.2
+      },
+      "components": {
+        "factual_accuracy": 1.0,
+        "retrieval_quality_ndcg_at_5": 0.7401,
+        "evidence_and_trust": 1.0
+      }
+    }
+  }
+}

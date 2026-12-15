@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**v0.3.0 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (412 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,856 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, reproducible server eval + LLM-as-judge answer eval (`eval`, `eval-answers`), CI matrix and release workflows. 148 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
+**v0.4.0 public beta** — **10 MCP tools**, bilingual EN↔TR glossary (412 terms) + 55 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 254 total documents / 1,856 chunks), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, reproducible server eval + LLM-as-judge answer eval (`eval`, `eval-answers`; 150 answer cases / 40 calibration rows / paired stats / resumable cache / deterministic token checks / dual sensitivity judges / real MCP stdio transport), open-ended retrieval gold (72 queries) and transport tests, CI matrix and release workflows. 155 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 | 2 | Bilingual glossary/concepts, TR clipboard labels, PoE2 Wiki corpus, hybrid retrieval, `search_game_data`, `search_knowledge`, `explain_item`, `compare_items`, `manage_build_profile`, MCP resources + prompts | done |
 | 2.5 | Turkish entity names (`fetch-tr-names`): base items, currencies, gems (incl. 129 individual gem pages), uniques harvested from poe2db `/tr/` pages, bundled and wired into search, lookup, base resolution and profiles | done |
 | 2.6 | Turkish mod/stat templates (`fetch-tr-mods`): poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mods, bundled `tr_mod_templates.tsv`, integrated into enrichment for TR clipboard lines | done |
-| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, local UI, PyPI release, CI/CD + auto-refresh automation | in progress (container + Glama + refresh + boss data + local UI + CI + PyPI release + eval harness/answer judge + retrieval tuning done; v0.3.0 release pending) |
+| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, local UI, PyPI release, CI/CD + auto-refresh automation | in progress (container + Glama + refresh + boss data + local UI + CI + PyPI releases + eval harness/answer judge + retrieval tuning + open-ended eval/transport hardening done; v0.4.0 release pending) |
 
 See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architecture.md).
 
@@ -60,7 +60,7 @@ Base: Gold Ring (Rings) · drop level 40
 Eşleşen mod satırı: 6/6. Bilgi korpusu kanıtları eklendi.
 ```
 
-## Quick start (v0.3.0 beta)
+## Quick start (v0.4.0 beta)
 
 Requirements: **Python 3.11+** (3.10 is EOL) and network access only for the first data setup.
 
@@ -123,27 +123,34 @@ comparison + LLM-judge answer suite):
 
 - **Server facts/abstention:** item fact accuracy **100%** (26 cases), boss field
   exact match **100%** (55 records × 4 fields, value F1 1.000), abstention **15/15**,
-  grounding/citation checks **100%**, Turkish localization checks **100%** on 55
-  bosses.
-- **Retrieval (129 queries = 99 curated + 30 template):** lexical primary curated
-  **Hit@5 100% / MRR@5 1.000 / nDCG@5 0.948**; all queries Hit@5 100% / nDCG@5
-  0.960 (after query-normalization + title-match boost + `Ticaret→Trading`
-  glossary fix); dense/hybrid all queries **Hit@5 100% / MRR@5 0.991 / nDCG@5
-  0.957** (curated MRR 0.988 / nDCG 0.944); citation integrity 100% in both modes.
-- **Answer-level LLM-as-judge (50 cases × 2 cheap student models, 2 primary
-  independent judges + MiniMax sensitivity judge, 12 calibration rows):** primary
-  consensus pass **96%** (48/50) for `deepseek-v4.1-flash` and **86%** (43/50) for
-  `qwen3.8-flash`; judge calibration exact 11/12, 12/12 and 11/12; primary grounded
-  agreement 96% (κ 0.65); sensitivity agreement 97% (κ 0.78). One DeepSeek student
-  call timed out and was counted as a failure.
-- **Composite server eval score:** ~**98.6%** (project-defined weights, using
-  all-query lexical nDCG including the template slice).
+  grounding/citation checks **100%** (1,330/1,330 lexical), Turkish localization
+  checks **100%** (55 bosses × 9).
+- **Retrieval (201 queries = 99 curated + 30 template + 72 open-ended):** lexical
+  primary curated **Hit@5 100% / MRR@5 1.000 / nDCG@5 0.948**; open-ended lexical
+  **Hit@5 44.4% / nDCG@5 0.347 / graded 0.323** vs dense/hybrid **Hit@5 61.1% /
+  nDCG@5 0.423 / graded 0.396** (clear hybrid advantage on paraphrase/scenario
+  queries; lexically curated/template remain near 1.0). Citation integrity 100%
+  in both modes.
+- **Answer-level LLM-as-judge (150 cases × 2 cheap student models, 2 primary
+  independent judges + MiniMax/Hy4 sensitivity judges, 40 calibration rows,
+  0 errors, reported cost $0):** primary consensus pass **94.7%** (142/150) for
+  `deepseek-v4.1-flash` and **82.7%** (124/150) for `qwen3.8-flash`; paired
+  difference **+12.0 pp** (95% CI +5.3 to +19.3 pp; exact McNemar **p=0.0014**);
+  judge calibration exact 39/40, 38/40, 38/40 and 37/40; primary grounded
+  agreement 93.3% (κ 0.532), overall pass agreement 93.0% (κ 0.518); strict
+  all-4-judges pass 94.7% / 77.3%. Deterministic heuristic token checks flagged
+  unmatched numbers/IDs in 15/150 DeepSeek and 25/150 Qwen answers (including one
+  fabricated chunk id).
+- **Composite server eval score:** ~**90.9%** (project-defined weights; all-query
+  lexical nDCG **0.740** now includes the open-ended slice, retrieval component
+  74.0%; curated/template slices remain near ceiling).
 
 These are reproducible baseline numbers, not an external benchmark: there is still
-no human adjudicator, 50 answer cases × 2 still gives wide confidence intervals,
-judges are LLM models (calibrated but fallible and model-sensitive), and the
-retrieval gold set is entity/page-title oriented without open-ended paraphrase
-coverage. See [`docs/evaluation.md`](docs/evaluation.md),
+no human adjudicator, open-ended retrieval is weak in absolute terms (44% lexical /
+61% hybrid Hit@5) and its labels are provisional, even 150 answer cases leave
+roughly ±7–9-point individual CIs, judges are LLM models (calibrated but fallible
+and model-sensitive), and deterministic token checks are heuristics rather than
+semantic truth. See [`docs/evaluation.md`](docs/evaluation.md),
 [`docs/experiments/2026-12-15-baseline.md`](docs/experiments/2026-12-15-baseline.md),
 [`docs/experiments/2026-12-15-hybrid-retrieval.md`](docs/experiments/2026-12-15-hybrid-retrieval.md)
 and [`docs/experiments/2026-12-15-answer-eval.md`](docs/experiments/2026-12-15-answer-eval.md)
@@ -155,7 +162,7 @@ before citing them.
 exile-mentor fetch-data        # RePoE JSON files + manifest (version, SHA-256, timestamps)
 exile-mentor build-db          # SQLite game-data kernel (~16 s, ~182 MB; indexes bundled TR names too)
 exile-mentor build-knowledge   # PoE2 Wiki pages + glossary -> chunks, FTS5, embeddings, LanceDB
-exile-mentor data-pack --out dist --version 0.3.0   # release-ready zip + sha256
+exile-mentor data-pack --out dist --version 0.4.0   # release-ready zip + sha256
 ```
 
 The Turkish datasets ship bundled: `knowledge/data/tr_names.tsv` (4,451 entity names) and `knowledge/data/tr_mod_templates.tsv` (1,691 mod/stat templates for 1,616 RePoE mods). To refresh them from poe2db's Turkish pages (cached under `raw/poedb/`):
@@ -259,7 +266,7 @@ src/exile_mentor/
     data/                tr_en_glossary.tsv, concepts.yaml, tr_names.tsv, tr_mod_templates.tsv, wiki_snapshot.json, sources_manifest.json (bundled, attributed; see NOTICE.md)
   mcp_server/
     server.py            MCPServer (MCP SDK v2): 10 tools, 3 resources, 4 prompts
-tests/                   148 tests + real clipboard fixtures (EN annotated/plain, TR)
+tests/                   155 tests + real clipboard fixtures (EN annotated/plain, TR)
 evals/gold/              evaluation gold sets (items, bosses, retrieval, abstention)
 evals/results/           generated evaluation JSON baselines
 docs/                    architecture, roadmap, glama runbook

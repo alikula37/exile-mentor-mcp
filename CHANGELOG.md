@@ -3,6 +3,45 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.4.0 — 2026-12-15 (public beta)
+
+- **Answer-level evaluation reliability/hardening**: expanded gold from 50 to **150
+  answer cases** (300 answers across 2 students) and calibration from 12 to **40
+  project-authored rows**; added paired per-case bootstrap difference CIs and exact
+  two-sided McNemar tests; separated error-inclusive vs completed-only pass rates
+  and added classified error summaries; added append-only JSONL response
+  cache/resume (`eval-answers --cache`); added deterministic heuristic exact-token
+  numeric/citation-ID checks alongside LLM judges; added a second sensitivity judge
+  (`hy4-flash`, alongside `minimax-m3.1-flash`) without changing primary consensus.
+  v0.4.0 run: DeepSeek primary all-pass **94.7%** (142/150), Qwen **82.7%**
+  (124/150), paired diff **+12.0 pp** (paired bootstrap 95% CI +5.3 to +19.3 pp,
+  exact McNemar p=0.001431); calibration exact 39/40 (GLM), 38/40 (MiMo), 38/40
+  (MiniMax), 37/40 (Hy4); primary grounded agreement 93.3% (κ 0.532), overall pass
+  agreement 93.0% (κ 0.518); sensitivity agreement 92.7% (κ 0.555) / 95.0%
+  (κ 0.734); strict all-4-judges pass 94.7% / 77.3%; 1,500 live calls + 160 cache
+  hits, 0 errors, reported cost $0. Human spot-check remains pending; see
+  regenerated `docs/experiments/2026-12-15-answer-review-packet.md`.
+- **Open-ended retrieval gold + graded metrics**: added 72 open-ended EN/TR queries
+  (paraphrase, scenario, colloquial Turkish, no-diacritics Turkish, multi-concept;
+  no primary-title leakage; primary gain 2 / secondary gain 1; frozen without
+  retrieval retuning). Added graded nDCG@5 and query-type/slice breakdowns.
+  Measured on 201 total queries: lexical curated Hit@5 100% / nDCG 0.948,
+  open-ended Hit@5 **44.4%** / nDCG 0.347 / graded 0.323; hybrid curated nDCG 0.944,
+  open-ended Hit@5 **61.1%** / nDCG **0.423** / graded **0.396**; each primary
+  solves a different slice, hybrid clearly wins paraphrase/scenario/multi-concept,
+  but absolute open-ended performance remains weak and Turkish scenario queries are
+  near-zero. Composite server eval drops to **~90.9%** because its all-query
+  retrieval component now honestly includes open-ended nDCG 0.740.
+- **MCP transport verification**: added full-corpus offline stdio integration test
+  covering all 10 tools, resources/prompts, concurrent calls, protocol errors and
+  context parity with direct evaluation calls; added Streamable HTTP transport
+  smoke test; added `eval-answers --transport stdio` (real MCP client/server context
+  building) with tests. Total test suite now **155 tests** (optional transport/RAG
+  tests may be environment-dependent).
+- **Reports/docs**: regenerated `docs/experiments/2026-12-15-baseline.md`,
+  `...-hybrid-retrieval.md`, `...-answer-eval.md`, human review packet and
+  `docs/evaluation.md`; raw results in `evals/results/v0.4.0-*.json`.
+
 ## 0.3.0 — 2026-12-15 (public beta)
 
 - Added `exile-mentor eval` and expanded reproducible gold sets under
