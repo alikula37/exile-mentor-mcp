@@ -199,6 +199,34 @@ def test_answer_judgement_parsing_and_kappa() -> None:
     assert "SERVER INSTRUCTIONS" in judge and "limitation_handling" in judge
 
 
+def test_call_opencode_sends_prompt_on_stdin(monkeypatch, tmp_path) -> None:
+    from exile_mentor import eval_answers
+
+    captured: dict = {}
+
+    class FakeProc:
+        returncode = 0
+        stderr = ""
+        stdout = (
+            '{"type":"step_start","sessionID":"ses_test"}\n'
+            '{"type":"text","part":{"text":"OK"}}\n'
+            '{"type":"step_finish","part":{"cost":0,"tokens":{"input":1,"output":1}}}\n'
+        )
+
+    def fake_run(cmd, **kwargs):  # noqa: ANN001
+        captured["cmd"] = cmd
+        captured["kwargs"] = kwargs
+        return FakeProc()
+
+    monkeypatch.setattr(eval_answers.subprocess, "run", fake_run)
+    prompt = "LONG PROMPT " * 5000
+    response = eval_answers.call_opencode("opencode-cli", "model-x", prompt, cwd=tmp_path)
+    assert response["text"] == "OK"
+    assert response["error"] is None
+    assert captured["kwargs"]["input"] == prompt
+    assert prompt not in " ".join(captured["cmd"])
+
+
 def test_answer_sensitivity_summary_keeps_primary_consensus() -> None:
     from exile_mentor.eval_answers import _sensitivity_summary
 

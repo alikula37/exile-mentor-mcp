@@ -137,8 +137,11 @@ def call_opencode(
     for attempt in range(1, attempts + 1):
         started = time.time()
         try:
+            # Pass the prompt through stdin, not argv: large judge/student prompts
+            # (20-30k+ characters) exceed Windows' ~32k command-line limit (WinError 206).
             proc = subprocess.run(
-                [cli_path, "run", "--model", model, "--format", "json", "--archived", prompt],
+                [cli_path, "run", "--model", model, "--format", "json", "--archived"],
+                input=prompt,
                 cwd=str(cwd),
                 capture_output=True,
                 text=True,
