@@ -37,11 +37,12 @@ recreated or transferred:
   contents; enable **Allow GitHub Actions to create and approve pull requests**
   (needed by `data-refresh.yml` via `GITHUB_TOKEN`).
 - **Settings → General**: enable **Allow auto-merge**.
-- Branch protection on `main` requires the five CI status checks (`Tests (Python
+- Branch protection on `main` requires the six CI status checks (`Tests (Python
   3.11)`, `Tests (Python 3.12)`, `Tests (Python 3.13)`, `Optional RAG tests`,
-  `Package + bundled data`) before a PR can merge; admins can still push directly
-  (`enforce_admins=false`). Auto-refresh PRs therefore wait for green CI before
-  auto-merge, and branch deletion happens after checks complete.
+  `Evaluation baseline`, `Package + bundled data`) before a PR can merge; admins
+  can still push directly (`enforce_admins=false`). Auto-refresh PRs therefore
+  wait for green CI before auto-merge, and branch deletion happens after checks
+  complete.
 - Labels `automated` and `data` exist for auto-refresh PRs.
 - Optional but recommended: add an `AUTOMATION_PAT` repository secret with a
   fine-grained token (contents + pull-requests write) so PRs created on

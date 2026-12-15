@@ -118,6 +118,15 @@ measures server outputs (facts, citations, retrieval), not an arbitrary MCP
 client's final prose; the limitations and expansion plan are documented in
 `docs/evaluation.md`.
 
+**Current baseline** (`lexical_only`, single-annotator curated gold set, 2026-12-15):
+item fact accuracy **100%** (185 assertions / 11 items), boss field exact match
+**100%** (76 record×field labels / 19 bosses), retrieval **HitRate@5 100% /
+MRR@5 0.971 / nDCG@5 0.924** (57 EN/TR queries), abstention **9/9**, grounding +
+citation checks **399/399**, Turkish localization **171/171** checks; composite
+eval score **97.4%** (project-defined weights). These are baseline numbers on a
+small curated set — not an external benchmark; see the report and limitations
+before citing them.
+
 ### Manual data builds (advanced)
 
 ```powershell

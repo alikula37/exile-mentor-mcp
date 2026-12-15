@@ -53,8 +53,9 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 
 ## Week 3 — Evidence, packaging, distribution (in progress)
 
-- [ ] Evaluation harness (`exile-mentor eval`): TR/EN item fixtures, mechanics questions, PoE1-trap refusal set
-- [ ] Retrieval & groundedness report in `docs/experiments/` (HitRate@k, MRR/nDCG on a small human-labelled gold set, tier agreement rate, unmatched-reason audit)
+- [x] Evaluation harness (`exile-mentor eval`): 11 item cases, 19 boss records × 4 structured fields, 57 EN/TR retrieval queries, abstention cases, grounding/citation and localization contracts; CI `Evaluation baseline` job with `--fail-under 0.90` and report artifact
+- [x] Baseline report in `docs/experiments/2026-12-15-baseline.md` + `docs/evaluation.md` methodology (HitRate@5 100%, MRR@5 0.971, nDCG@5 0.924, item/boss exact 100% on the current small single-annotator gold set; composite 97.4%)
+- [ ] Evaluation v2: second independent annotator + agreement, ≥25 items / ≥50 bosses / ≥100 queries, end-to-end client-LLM answer hallucination/abstention rubric, dense/hybrid comparison
 - [x] Container packaging: repository `Dockerfile` (stdio) + Streamable HTTP transport; bundled offline PoE2 Wiki snapshot (`build-knowledge --offline`) so container builds need no wiki network
 - [x] Glama listing claimed, build spec configured, release published; verified in Glama's Try in Browser sandbox (data kernel + lexical corpus ready)
 - [x] **Refresh/staleness system for league changes**: `sources_manifest.json` provenance; `exile-mentor refresh --check` / `refresh` detects & updates RePoE kernel, poe2db TR names/mod templates (release/league + RePoE alignment + missing mod ids), upstream glossary hash, curated concept cards (review flag), wiki catalog/snapshot (page revisions, category-discovered boss/encounter pages, Cargo latest game version), knowledge corpus and boss data; `get_data_status.freshness`; MediaWiki retry/backoff for Cloudflare 429s
@@ -66,8 +67,7 @@ ExileMentor is built in three weekly milestones. Each milestone ends with a work
 - [ ] Optional auth token for hosted Streamable HTTP transport; Glama hosted "Deploy Server" needs a Glama workspace subscription (not purchased)
 - [ ] Web "Item Lab" rich version (line-by-line breakdown, retrieval debug BM25 vs dense vs RRF, eval dashboard)
 - [x] v0.2.0 PyPI publish + GitHub release/tag + checksum-verified data pack; v0.2.1 Glama build-fix patch
-- [ ] LinkedIn beta launch after final Glama verification
-- [ ] Evaluation harness + gold set (`docs/experiments/`)
+- [ ] LinkedIn beta launch after final Glama verification and eval-v2/answer-level review
 
 ## Known data gaps
 
