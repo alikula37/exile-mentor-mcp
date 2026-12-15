@@ -15,12 +15,17 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 - **Automated data freshness**: scheduled GitHub Actions job checks all static layers
   (`repoe`, poe2db TR datasets, glossary, concept cards, wiki catalog/snapshot,
   knowledge corpus, boss data); stale layers are refreshed, tested, and landed via an
-  auto-merge PR. Wiki API retry/backoff handles Cloudflare 429s.
+  auto-merge PR. Live dry run on 2026-12-15 detected RePoE `1.0.0.4`, 17 changed wiki
+  pages and 2 new boss/encounter pages, refreshed TR datasets and rebuilt the corpus
+  (203 raw pages → 198 wiki docs, 254 total docs / 1,855 chunks, 135 structured boss
+  records) with no manual data edits. No-op refresh runs preserve snapshot/manifest
+  timestamps to avoid empty daily PRs. Wiki API retry/backoff handles Cloudflare 429s.
 - **Data packs**: release assets contain the built game kernel + lexical knowledge
   corpus with `SHA256SUMS`, enabling fast first-run setup.
-- **Boss quality**: clearer field-level missing-data reporting, version-history
-  caveats, derived advice labeling, and coverage metrics; boss guides remain
-  evidence-first and never invent missing resistances/phases.
+- **Boss quality**: `coverage` metrics + clearer field-level missing-data reporting,
+  `preparation` split into `wiki_stated` / `derived_only` / `missing`, version-history
+  caveats, labelled `derived_advice` heuristics; 135 structured records. Boss guides
+  remain evidence-first and never invent missing resistances/phases.
 - **Repository trust**: pure MIT LICENSE with third-party data notices in NOTICE.md,
   CI matrix (3.11–3.13), RAG-extra job, issue/PR templates, security policy, and
   dependency lockfile with patched `filelock`.
