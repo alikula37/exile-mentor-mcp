@@ -2748,7 +2748,7 @@ gem	blood_pool	Kan Birikintisi		Blood_Pool
 gem	blood_rage	Kan Hiddeti		Blood_Rage
 gem	blood_reave	Kan Biçme		Blood_Reave
 gem	blood_reservoir	Kan Haznesi		Blood_Reservoir
-gem	blood_sacrifice	Blood Sacrifice		Blood_Sacrifice
+gem	blood_sacrifice	Kan Kurbanı		Blood_Sacrifice
 gem	bloodhounds_mark	Tazının İşareti		Bloodhounds_Mark
 gem	bloodied_blade	Kanlı Kılıç		Bloodied_Blade
 gem	bloodlust	Kan Arzusu		Bloodlust
@@ -2979,6 +2979,7 @@ gem	dnt_greybeards_fuse	[DNT] Greybeard's Fuse		DNT_Greybeards_Fuse
 gem	dnt_imbued_attacks	[DNT] Imbued Attacks		DNT_Imbued_Attacks
 gem	dnt_manaforged_invocation	[DNT] Manaforged Invocation		DNT_Manaforged_Invocation
 gem	dnt_mhachas_guidance	[DNT] Mhacha's Guidance		DNT_Mhachas_Guidance
+gem	dnt_poison_coating	[DNT] Poison Coating		DNT_Poison_Coating
 gem	dnt_spiritrealm_infusions	[DNT] Spiritrealm Infusions		DNT_Spiritrealm_Infusions
 gem	dnt_tangmazu_lineage	[DNT] Tangmazu Lineage		DNT_Tangmazu_Lineage
 gem	dnt_tekarus_snare	[DNT] Tekaru's Snare		DNT_Tekarus_Snare
@@ -4150,7 +4151,6 @@ unique	hinekoras_sight	Hinekora'nın Gözü	Yıldız Kolyesi	Hinekoras_Sight
 unique	hinekoras_will	Hinekora'nın İradesi	Yıldız Kolyesi	Hinekoras_Will
 unique	hoghunt	Domuz Avı	Devrilmiş Büyük Tokmağı	Hoghunt
 unique	horns_of_brynden	Brynden'in Boynuzları	Paslı Büyük Miğferi	Horns_of_Brynden
-unique	horns_of_bynden	Horns of Bynden	Paslı Büyük Miğferi	Horns_of_Bynden
 unique	horrors_flight	Dehşet Uçuşu	İşlemeli Kolçağı	Horrors_Flight
 unique	hrimnors_hymn	Hrimnor'un İlahisi	Meşe Büyük Çekici	Hrimnors_Hymn
 unique	hyrris_ire	Hyrri'nin Gazabı	Süslemeli Paltosu	Hyrris_Ire
@@ -4433,7 +4433,6 @@ unique	voices	Fikir	Safiri	Voices
 unique	volls_protector	Voll'un Muhafızı	Zırhlı Resmi Elbisesi	Volls_Protector
 unique	voltaxic_rift	Voltik Yırtık	Bağnaz Yayı	Voltaxic_Rift
 unique	vow_of_naoma	Naoma'nın Yemini	Yolgezer Ceketi	Vow_of_Naoma
-unique	vow_of_noama	Vow of Noama	Yolgezer Ceketi	Vow_of_Noama
 unique	waistgate	Bel Koruması	Ağır Kemeri	Waistgate
 unique	wake_of_destruction	Harabe Yolu	Sağlam Bacaklığı	Wake_of_Destruction
 unique	wandering_reliquary	Seyyar Emanet Sandığı	Çelik Zırhı	Wandering_Reliquary
@@ -4443,6 +4442,7 @@ unique	whisper_of_the_brotherhood	Kardeşlik Fısıltısı	Safir Yüzüğü	Whis
 unique	widowhail	Dulağıdı	İlkel Yayı	Widowhail
 unique	widows_reign	Dulun Saltanatı	Şövalye Zırhlı Ceketi	Widows_Reign
 unique	window_to_paradise	Cennete Açılan Pencere	Barikat Kule Kalkanı	Window_to_Paradise
+unique	windripper	Rüzgârbiçen	Büyük Yayı	Windripper
 unique	windscream	Rüzgârferyadı	Tüylü Sandaleti	Windscream
 unique	wings_of_caelyn	Caelyn'in Kanatları	Paslı Büyük Miğferi	Wings_of_Caelyn
 unique	winters_bite	Kış Isırığı	Cam Kıymığı	Winters_Bite

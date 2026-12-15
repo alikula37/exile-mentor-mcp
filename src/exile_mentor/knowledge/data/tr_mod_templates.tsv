@@ -12,16 +12,16 @@ AbyssMod1HMaceAmanamuSuffixChanceSlamSkillsCauseAftershocks	0	1	suffix	65	desecr
 AbyssMod1HMaceKurgalPrefixEmpoweredAttackDamage	0	1	prefix	65	desecrated	Kurgal'ın	empowered attacks deal #% increased damage	Empowered Attacks deal #% increased Damage	One_Hand_Maces
 AbyssMod1HMaceKurgalSuffixWarcryCooldownRecoveryRate	0	1	suffix	65	desecrated	Kurgal	savaş narası bekleme süresi yenilenme hızında %# artış	Savaş Narası bekleme süresi yenilenme hızında %# artış	One_Hand_Maces
 AbyssMod1HMaceUlamanSuffixTotemPlacementSpeed	0	1	suffix	65	desecrated	Ulaman	totem yerleştirme hızında %# artış	Totem yerleştirme hızında %# artış	One_Hand_Maces
-AbyssMod1HSwordAmanamuPrefixAttackDamageWhileSurrounded	0	1	prefix	65	desecrated	Amanamu's	#% increased attack damage while surrounded	#% increased Attack Damage while Surrounded	One_Hand_Swords
-AbyssMod1HSwordAmanamuPrefixSkillFromReadyStanceAreaOfEffect	0	1	prefix	65	desecrated	Amanamu's	skills used while readied have #% increased area of effect	Skills used while Readied have #% increased Area of Effect	One_Hand_Swords
-AbyssMod1HSwordAmanamuSuffixSkillFromReadyStanceEchoChance	0	1	suffix	65	desecrated	of Amanamu	sword skills used from ready stance have #% chance to be echoed	Sword Skills used from Ready Stance have #% chance to be Echoed	One_Hand_Swords
-AbyssMod1HSwordAmanamuSuffixSurroundedAreaOfEffect	0	1	suffix	65	desecrated	of Amanamu	#% increased surrounded area of effect	#% increased Surrounded Area of Effect	One_Hand_Swords
-AbyssMod1HSwordKurgalPrefixChannelingSkillDamage	0	1	prefix	65	desecrated	Kurgal's	odaklanma yetenekleri %# artırılmış hasar verir	Odaklanma yetenekleri %# artırılmış hasar verir	One_Hand_Swords
-AbyssMod1HSwordKurgalSuffixBuriedBladeLimit	0	1	suffix	65	desecrated	of Kurgal	# to buried blade limit	# to Buried Blade Limit	One_Hand_Swords
-AbyssMod1HSwordKurgalSuffixChannelingSkillManaCostEfficiency	0	1	suffix	65	desecrated	of Kurgal	#% increased mana cost efficiency of channelling skills	#% increased Mana Cost Efficiency of Channelling Skills	One_Hand_Swords
-AbyssMod1HSwordUlamanPrefixDamagingAilmentMagnitude	0	1	prefix	65	desecrated	Ulaman's	#% increased magnitude of damaging ailments you inflict	#% increased Magnitude of Damaging Ailments you inflict	One_Hand_Swords
-AbyssMod1HSwordUlamanSuffixDamagingAilmentDuration	0	1	suffix	65	desecrated	of Ulaman	düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	One_Hand_Swords
-AbyssMod1HSwordUlamanSuffixReadyStanceMovementPenaltyReduction	0	1	suffix	65	desecrated	of Ulaman	#% increased movement speed penalty while readied	#% increased Movement Speed Penalty while Readied	One_Hand_Swords
+AbyssMod1HSwordAmanamuPrefixAttackDamageWhileSurrounded	0	1	prefix	65	desecrated	Amanamu'nun	#% increased attack damage while surrounded	#% increased Attack Damage while Surrounded	One_Hand_Swords
+AbyssMod1HSwordAmanamuPrefixSkillFromReadyStanceAreaOfEffect	0	1	prefix	65	desecrated	Amanamu'nun	skills used while readied have #% increased area of effect	Skills used while Readied have #% increased Area of Effect	One_Hand_Swords
+AbyssMod1HSwordAmanamuSuffixSkillFromReadyStanceEchoChance	0	1	suffix	65	desecrated	Amanamu	sword skills used from ready stance have #% chance to be echoed	Sword Skills used from Ready Stance have #% chance to be Echoed	One_Hand_Swords
+AbyssMod1HSwordAmanamuSuffixSurroundedAreaOfEffect	0	1	suffix	65	desecrated	Amanamu	#% increased surrounded area of effect	#% increased Surrounded Area of Effect	One_Hand_Swords
+AbyssMod1HSwordKurgalPrefixChannelingSkillDamage	0	1	prefix	65	desecrated	Kurgal'ın	odaklanma yetenekleri %# artırılmış hasar verir	Odaklanma yetenekleri %# artırılmış hasar verir	One_Hand_Swords
+AbyssMod1HSwordKurgalSuffixBuriedBladeLimit	0	1	suffix	65	desecrated	Kurgal	# to buried blade limit	# to Buried Blade Limit	One_Hand_Swords
+AbyssMod1HSwordKurgalSuffixChannelingSkillManaCostEfficiency	0	1	suffix	65	desecrated	Kurgal	#% increased mana cost efficiency of channelling skills	#% increased Mana Cost Efficiency of Channelling Skills	One_Hand_Swords
+AbyssMod1HSwordUlamanPrefixDamagingAilmentMagnitude	0	1	prefix	65	desecrated	Ulaman'ın	#% increased magnitude of damaging ailments you inflict	#% increased Magnitude of Damaging Ailments you inflict	One_Hand_Swords
+AbyssMod1HSwordUlamanSuffixDamagingAilmentDuration	0	1	suffix	65	desecrated	Ulaman	düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	One_Hand_Swords
+AbyssMod1HSwordUlamanSuffixReadyStanceMovementPenaltyReduction	0	1	suffix	65	desecrated	Ulaman	#% increased movement speed penalty while readied	#% increased Movement Speed Penalty while Readied	One_Hand_Swords
 AbyssMod2HMaceAmanamuPrefixDamageAgainstFullyArmourBrokenEnemies	0	1	prefix	65	desecrated	Amanamu'nun	zırhı tamamen kırılmış düşmanlara karşı %# hasar artışı	Zırhı tamamen kırılmış düşmanlara karşı %# hasar artışı	Two_Hand_Maces
 AbyssMod2HMaceAmanamuSuffixAdditionalFissureChance	0	1	suffix	65	desecrated	Amanamu	çatlak oluşturan yeteneklerin fazladan bir çatlak oluşturma şansı %#	Çatlak oluşturan yeteneklerin fazladan bir çatlak oluşturma şansı %#	Two_Hand_Maces
 AbyssMod2HMaceAmanamuSuffixBreakPercentArmourPhysicalDamage	0	1	suffix	65	desecrated	Amanamu	verilen fiziksel hasarın %# kadarına eşit zırh kırarsın	Verilen Fiziksel Hasarın %# kadarına eşit zırh kırarsın	Two_Hand_Maces
@@ -29,14 +29,14 @@ AbyssMod2HMaceAmanamuSuffixChanceSlamSkillsCauseAftershocks	0	1	suffix	65	desecr
 AbyssMod2HMaceKurgalPrefixEmpoweredAttackDamage	0	1	prefix	65	desecrated	Kurgal'ın	empowered attacks deal #% increased damage	Empowered Attacks deal #% increased Damage	Two_Hand_Maces
 AbyssMod2HMaceKurgalSuffixWarcryCooldownRecoveryRate	0	1	suffix	65	desecrated	Kurgal	savaş narası bekleme süresi yenilenme hızında %# artış	Savaş Narası bekleme süresi yenilenme hızında %# artış	Two_Hand_Maces
 AbyssMod2HMaceUlamanSuffixTotemPlacementSpeed	0	1	suffix	65	desecrated	Ulaman	totem yerleştirme hızında %# artış	Totem yerleştirme hızında %# artış	Two_Hand_Maces
-AbyssMod2HSwordAmanamuPrefixAttackDamageWhileSurrounded	0	1	prefix	65	desecrated	Amanamu's	#% increased attack damage while surrounded	#% increased Attack Damage while Surrounded	Two_Hand_Swords
-AbyssMod2HSwordAmanamuSuffixSkillFromReadyStanceEchoChance	0	1	suffix	65	desecrated	of Amanamu	sword skills used from ready stance have #% chance to be echoed	Sword Skills used from Ready Stance have #% chance to be Echoed	Two_Hand_Swords
-AbyssMod2HSwordAmanamuSuffixSurroundedAreaOfEffect	0	1	suffix	65	desecrated	of Amanamu	#% increased surrounded area of effect	#% increased Surrounded Area of Effect	Two_Hand_Swords
-AbyssMod2HSwordKurgalPrefixChannelingSkillDamage	0	1	prefix	65	desecrated	Kurgal's	odaklanma yetenekleri %# artırılmış hasar verir	Odaklanma yetenekleri %# artırılmış hasar verir	Two_Hand_Swords
-AbyssMod2HSwordKurgalSuffixBuriedBladeLimit	0	1	suffix	65	desecrated	of Kurgal	# to buried blade limit	# to Buried Blade Limit	Two_Hand_Swords
-AbyssMod2HSwordKurgalSuffixChannelingSkillManaCostEfficiency	0	1	suffix	65	desecrated	of Kurgal	#% increased mana cost efficiency of channelling skills	#% increased Mana Cost Efficiency of Channelling Skills	Two_Hand_Swords
-AbyssMod2HSwordUlamanSuffixDamagingAilmentDuration	0	1	suffix	65	desecrated	of Ulaman	düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Two_Hand_Swords
-AbyssMod2HSwordUlamanSuffixReadyStanceMovementPenaltyReduction	0	1	suffix	65	desecrated	of Ulaman	#% increased movement speed penalty while readied	#% increased Movement Speed Penalty while Readied	Two_Hand_Swords
+AbyssMod2HSwordAmanamuPrefixAttackDamageWhileSurrounded	0	1	prefix	65	desecrated	Amanamu'nun	#% increased attack damage while surrounded	#% increased Attack Damage while Surrounded	Two_Hand_Swords
+AbyssMod2HSwordAmanamuSuffixSkillFromReadyStanceEchoChance	0	1	suffix	65	desecrated	Amanamu	sword skills used from ready stance have #% chance to be echoed	Sword Skills used from Ready Stance have #% chance to be Echoed	Two_Hand_Swords
+AbyssMod2HSwordAmanamuSuffixSurroundedAreaOfEffect	0	1	suffix	65	desecrated	Amanamu	#% increased surrounded area of effect	#% increased Surrounded Area of Effect	Two_Hand_Swords
+AbyssMod2HSwordKurgalPrefixChannelingSkillDamage	0	1	prefix	65	desecrated	Kurgal'ın	odaklanma yetenekleri %# artırılmış hasar verir	Odaklanma yetenekleri %# artırılmış hasar verir	Two_Hand_Swords
+AbyssMod2HSwordKurgalSuffixBuriedBladeLimit	0	1	suffix	65	desecrated	Kurgal	# to buried blade limit	# to Buried Blade Limit	Two_Hand_Swords
+AbyssMod2HSwordKurgalSuffixChannelingSkillManaCostEfficiency	0	1	suffix	65	desecrated	Kurgal	#% increased mana cost efficiency of channelling skills	#% increased Mana Cost Efficiency of Channelling Skills	Two_Hand_Swords
+AbyssMod2HSwordUlamanSuffixDamagingAilmentDuration	0	1	suffix	65	desecrated	Ulaman	düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Düşmanlar üzerindeki hasar veren durum etkileri için %# süre artışı	Two_Hand_Swords
+AbyssMod2HSwordUlamanSuffixReadyStanceMovementPenaltyReduction	0	1	suffix	65	desecrated	Ulaman	#% increased movement speed penalty while readied	#% increased Movement Speed Penalty while Readied	Two_Hand_Swords
 AbyssModAmuletAmanamuPrefixArmourFromEquippedBody	0	1	prefix	65	desecrated	Amanamu'nun	kuşanılan gövde zırhından %# artırılmış zırh	Kuşanılan gövde zırhından %# artırılmış zırh	Amulets
 AbyssModAmuletAmanamuPrefixGlobalDefences	0	1	prefix	65	desecrated	Amanamu'nun	%# küresel zırh, kaçınma ve enerji kalkanı artışı	%# küresel zırh, kaçınma ve Enerji Kalkanı artışı	Amulets
 AbyssModAmuletKurgalPrefixChanceInvocatedSpellsConsumeHalfEnergy	0	1	prefix	65	desecrated	Kurgal'ın	invocated spells have #% chance to consume half as much energy	Invocated Spells have #% chance to consume half as much Energy	Amulets
@@ -82,22 +82,22 @@ AbyssModCrossbowAmanamuPrefixGrenadeDamageAndDuration	1	2	prefix	65	desecrated	A
 AbyssModCrossbowKurgalPrefixProjectileDamageCloseRange	0	1	prefix	65	desecrated	Kurgal'ın	atışlar # metre içindeki düşmanlara karşı vuruşlarla %# artırılmış hasar verir	Atışlar 2 metre içindeki düşmanlara karşı vuruşlarla %# artırılmış hasar verir	Crossbows
 AbyssModCrossbowUlamanPrefixMaximumRangedAttackTotems	0	1	prefix	65	desecrated	Ulaman'ın	# to ballista totem limit	# to Ballista Totem Limit	Crossbows
 AbyssModCrossbowUlamanSuffixProjectileCriticalHitDamageCloseRange	0	1	suffix	65	desecrated	Ulaman	atışlar # metre içindeki düşmanlara karşı %# artırılmış kritik hasar bonusuna sahiptir	Atışlar 2 metre içindeki düşmanlara karşı %# artırılmış Kritik Hasar Bonusuna sahiptir	Crossbows
-AbyssModDaggerAmanamuPrefixImpaleEffect	0	1	prefix	65	desecrated	Amanamu's	saplama etki gücünde %# artış	Saplama etki gücünde %# artış	Daggers
-AbyssModDaggerAmanamuPrefixRemnantEffect	0	1	prefix	65	desecrated	Amanamu's	remnants you create have #% increased effect	Remnants you create have #% increased effect	Daggers
-AbyssModDaggerAmanamuSuffixAdditionalRemnantChance	0	1	suffix	65	desecrated	of Amanamu	#% chance to create an additional remnant	#% chance to create an additional Remnant	Daggers
-AbyssModDaggerKurgalPrefixDamageWithShades	0	1	prefix	65	desecrated	Kurgal's	karaltılarla %# artırılmış hasar	Karaltılarla %# artırılmış hasar	Daggers
-AbyssModDaggerKurgalPrefixShadeLife	0	1	prefix	65	desecrated	Kurgal's	shades have #% increased maximum life	Shades have #% increased maximum Life	Daggers
-AbyssModDaggerKurgalSuffixShadeDuration	0	1	suffix	65	desecrated	of Kurgal	#% increased shade duration	#% increased Shade duration	Daggers
-AbyssModDaggerKurgalSuffixShadeLimit	0	1	suffix	65	desecrated	of Kurgal	# to shade limit	# to Shade Limit	Daggers
-AbyssModDaggerUlamanPrefixAmbushingSkillDamage	0	1	prefix	65	desecrated	Ulaman's	#% increased damage with ambushing skills	#% increased Damage with Ambushing Skills	Daggers
-AbyssModDaggerUlamanPrefixDaggerChanceToDoubleProjectiles	0	1	prefix	65	desecrated	Ulaman's	dagger skills have #% chance to double number of projectiles fired	Dagger Skills have #% chance to double number of Projectiles fired	Daggers
-AbyssModDaggerUlamanSuffixMaximumDarkness	0	1	suffix	65	desecrated	of Ulaman	# to maximum darkness	# to Maximum Darkness	Daggers
+AbyssModDaggerAmanamuPrefixImpaleEffect	0	1	prefix	65	desecrated	Amanamu'nun	saplama etki gücünde %# artış	Saplama etki gücünde %# artış	Daggers
+AbyssModDaggerAmanamuPrefixRemnantEffect	0	1	prefix	65	desecrated	Amanamu'nun	remnants you create have #% increased effect	Remnants you create have #% increased effect	Daggers
+AbyssModDaggerAmanamuSuffixAdditionalRemnantChance	0	1	suffix	65	desecrated	Amanamu	#% chance to create an additional remnant	#% chance to create an additional Remnant	Daggers
+AbyssModDaggerKurgalPrefixDamageWithShades	0	1	prefix	65	desecrated	Kurgal'ın	karaltılarla %# artırılmış hasar	Karaltılarla %# artırılmış hasar	Daggers
+AbyssModDaggerKurgalPrefixShadeLife	0	1	prefix	65	desecrated	Kurgal'ın	shades have #% increased maximum life	Shades have #% increased maximum Life	Daggers
+AbyssModDaggerKurgalSuffixShadeDuration	0	1	suffix	65	desecrated	Kurgal	#% increased shade duration	#% increased Shade duration	Daggers
+AbyssModDaggerKurgalSuffixShadeLimit	0	1	suffix	65	desecrated	Kurgal	# to shade limit	# to Shade Limit	Daggers
+AbyssModDaggerUlamanPrefixAmbushingSkillDamage	0	1	prefix	65	desecrated	Ulaman'ın	#% increased damage with ambushing skills	#% increased Damage with Ambushing Skills	Daggers
+AbyssModDaggerUlamanPrefixDaggerChanceToDoubleProjectiles	0	1	prefix	65	desecrated	Ulaman'ın	dagger skills have #% chance to double number of projectiles fired	Dagger Skills have #% chance to double number of Projectiles fired	Daggers
+AbyssModDaggerUlamanSuffixMaximumDarkness	0	1	suffix	65	desecrated	Ulaman	# to maximum darkness	# to Maximum Darkness	Daggers
 AbyssModFocusAmanamuPrefixCurseMagnitude	0	1	prefix	65	desecrated	Amanamu'nun	%# lanet etki gücü artışı	%# lanet etki gücü artışı	Foci
 AbyssModFocusAmanamuPrefixOfferingBuffEffect	0	1	prefix	65	desecrated	Amanamu'nun	sunu yetenekleri %# artırılmış güçlendirme etkisine sahiptir	Sunu yetenekleri %# artırılmış güçlendirme etkisine sahiptir	Foci
-AbyssModFocusKurgalPrefixInvocationMoreSpellDamage	0	1	prefix	65	desecrated	Kurgal's	invocated spells deal #% more damage	Invocated Spells deal #% more Damage	Foci
+AbyssModFocusKurgalPrefixInvocationMoreSpellDamage	0	1	prefix	65	desecrated	Kurgal'ın	invocated spells deal #% more damage	Invocated Spells deal #% more Damage	Foci
 AbyssModFocusKurgalPrefixSpellAreaOfEffect	0	1	prefix	65	desecrated	Kurgal'ın	spell skills have #% increased area of effect	Spell Skills have #% increased Area of Effect	Foci
 AbyssModFocusUlamanPrefixMaximumSpellTotems	0	1	prefix	65	desecrated	Ulaman'ın	büyü kullanan çağrılmış totemlerin maksimum sayısına #	Büyü kullanan çağrılmış totemlerin maksimum sayısına #	Foci
-AbyssModFocusUlamanPrefixMoreSpellDamageWhileWieldingMeleeWeapon	0	1	prefix	65	desecrated	Ulaman's	#% more spell damage while wielding a melee weapon	#% more Spell Damage while wielding a Melee Weapon	Foci
+AbyssModFocusUlamanPrefixMoreSpellDamageWhileWieldingMeleeWeapon	0	1	prefix	65	desecrated	Ulaman'ın	#% more spell damage while wielding a melee weapon	#% more Spell Damage while wielding a Melee Weapon	Foci
 AbyssModFocusUlamanSuffixChanceForTwoAdditionalSpellProjectiles	0	1	suffix	65	desecrated	Ulaman	büyü yeteneklerinin ek # atış fırlatma şansı %#	Büyü yeteneklerinin ek 2 atış fırlatma şansı %#	Foci
 AbyssModFourCatKurgalSuffixManaCostEfficiency	0	1	suffix	65	desecrated	Kurgal	%# artırılmış mana bedeli verimliliği	%# artırılmış mana bedeli verimliliği	Gloves_str
 AbyssModGenWeaponAmanamuSuffixSpiritReservationEfficiency	0	1	suffix	65	desecrated	Amanamu	#% increased spirit reservation efficiency of skills	#% increased Spirit Reservation Efficiency of Skills	Claws
@@ -145,7 +145,7 @@ AbyssModShieldUlamanSuffixMaximumBlockChance	0	1	suffix	65	desecrated	Ulaman	mak
 AbyssModSpearKurgalPrefixMeleeDamageIfProjectileAttackHitEightSeconds	0	1	prefix	65	desecrated	Kurgal'ın	son sekiz saniye içinde bir atış saldırısıyla vuruş yaptığında yakın dövüş hasarında %# artış	Son sekiz saniye içinde bir atış saldırısıyla vuruş yaptığında Yakın Dövüş Hasarında %# artış	Spears
 AbyssModStaffAmanamuPrefixDamageAsChaos	0	1	prefix	65	desecrated	Amanamu'nun	gain #% of damage as extra chaos damage	Gain #% of Damage as Extra Chaos Damage	Staves
 AbyssModStaffAmanamuPrefixFlatSpirit	0	1	prefix	65	desecrated	Amanamu'nun	ruha #	Ruha #	Staves
-AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife	0	1	prefix	65	desecrated	Amanamu's	#% more spell damage with spells that cost life	#% more Spell Damage with Spells that cost Life	Staves
+AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife	0	1	prefix	65	desecrated	Amanamu'nun	#% more spell damage with spells that cost life	#% more Spell Damage with Spells that cost Life	Staves
 AbyssModStaffAmanamuSuffixArchonDuration	0	1	suffix	65	desecrated	Amanamu	arkon güçlendirme süresinde %# artış	Arkon güçlendirme süresinde %# artış	Staves
 AbyssModStaffAmanamuSuffixBlockChance	0	1	suffix	65	desecrated	Amanamu	engelleme şansına %#	Engelleme şansına %#	Staves
 AbyssModStaffKurgalPrefixMaximumInfusions	0	1	prefix	65	desecrated	Kurgal'ın	# to maximum number of elemental infusions	# to maximum number of Elemental Infusions	Staves
@@ -157,19 +157,19 @@ AbyssModTalismanAmanamuPrefixMinionsDealIncreasedDamageIfYouHitRecently	0	1	pref
 AbyssModTalismanKurgalPrefixWarcriesEmpowerXAdditionalAttacks	0	1	prefix	65	desecrated	Kurgal'ın	warcries empower # additional attacks	Warcries Empower # additional Attacks	Talismans
 AbyssModTalismanKurgalSuffixCriticalHitChanceAgainstMarkedTargets	0	1	suffix	65	desecrated	Kurgal	i̇şaretlenmiş düşmanlara karşı %# artırılmış kritik vuruş şansı	İşaretlenmiş düşmanlara karşı %# artırılmış kritik vuruş şansı	Talismans
 AbyssModTalismanUlamanSuffixGainXRageOnMeleeHit	0	1	suffix	65	desecrated	Ulaman	gain # rage on melee hit	Gain # Rage on Melee Hit	Talismans
-AbyssModTrapAmanamuPrefixAdditionalImpaleExtractionSurpassingChance	0	1	prefix	65	desecrated	Amanamu's	#% surpassing chance to extract an additional impale	#% Surpassing chance to extract an additional Impale	Traps
-AbyssModTrapAmanamuPrefixImpaleEffect	0	1	prefix	65	desecrated	Amanamu's	saplama etki gücünde %# artış	Saplama etki gücünde %# artış	Traps
-AbyssModTrapAmanamuSuffixAmbushingSkillImmobilisationBuildup	0	1	suffix	65	desecrated	of Amanamu	#% increased immobilisation buildup with ambushing skills	#% increased Immobilisation Buildup with Ambushing Skills	Traps
-AbyssModTrapAmanamuSuffixMaximumImpales	0	1	suffix	65	desecrated	of Amanamu	you can apply # maximum impales on targets	You can apply # Maximum Impales on targets	Traps
-AbyssModTrapKurgalPrefixAdditionalTrapCooldown	0	1	prefix	65	desecrated	Kurgal's	tuzak atan yetenekler +# bekleme süresi kullanımına sahiptir	Tuzak atan yetenekler +# bekleme süresi kullanımına sahiptir	Traps
-AbyssModTrapKurgalPrefixHazardAreaOfEffect	0	1	prefix	65	desecrated	Kurgal's	#% increased hazard area of effect	#% increased Hazard Area of Effect	Traps
-AbyssModTrapKurgalSuffixHazardImmobilisationBuildup	0	1	suffix	65	desecrated	of Kurgal	#% increased hazard immobilisation buildup	#% increased Hazard Immobilisation buildup	Traps
-AbyssModTrapUlamanPrefixTrapSurpassingRearmChance	0	1	prefix	65	desecrated	Ulaman's	tuzaklar yeniden kurulmak için %# aşan şansa sahiptir	Tuzaklar yeniden kurulmak için %# aşan şansa sahiptir	Traps
-AbyssModTrapUlamanSuffixAmbushingSkillCriticalHitChance	0	1	suffix	65	desecrated	of Ulaman	#% increased critical hit chance with ambushing skills	#% increased Critical Hit chance with Ambushing Skills	Traps
-AbyssModTrapUlamanSuffixTrapLimit	0	1	suffix	65	desecrated	of Ulaman	tuzak sınırına #	Tuzak Sınırına #	Traps
-AbyssModWandAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife	0	1	prefix	65	desecrated	Amanamu's	#% more spell damage with spells that cost life	#% more Spell Damage with Spells that cost Life	Wands
+AbyssModTrapAmanamuPrefixAdditionalImpaleExtractionSurpassingChance	0	1	prefix	65	desecrated	Amanamu'nun	#% surpassing chance to extract an additional impale	#% Surpassing chance to extract an additional Impale	Traps
+AbyssModTrapAmanamuPrefixImpaleEffect	0	1	prefix	65	desecrated	Amanamu'nun	saplama etki gücünde %# artış	Saplama etki gücünde %# artış	Traps
+AbyssModTrapAmanamuSuffixAmbushingSkillImmobilisationBuildup	0	1	suffix	65	desecrated	Amanamu	#% increased immobilisation buildup with ambushing skills	#% increased Immobilisation Buildup with Ambushing Skills	Traps
+AbyssModTrapAmanamuSuffixMaximumImpales	0	1	suffix	65	desecrated	Amanamu	you can apply # maximum impales on targets	You can apply # Maximum Impales on targets	Traps
+AbyssModTrapKurgalPrefixAdditionalTrapCooldown	0	1	prefix	65	desecrated	Kurgal'ın	tuzak atan yetenekler +# bekleme süresi kullanımına sahiptir	Tuzak atan yetenekler +# bekleme süresi kullanımına sahiptir	Traps
+AbyssModTrapKurgalPrefixHazardAreaOfEffect	0	1	prefix	65	desecrated	Kurgal'ın	#% increased hazard area of effect	#% increased Hazard Area of Effect	Traps
+AbyssModTrapKurgalSuffixHazardImmobilisationBuildup	0	1	suffix	65	desecrated	Kurgal	#% increased hazard immobilisation buildup	#% increased Hazard Immobilisation buildup	Traps
+AbyssModTrapUlamanPrefixTrapSurpassingRearmChance	0	1	prefix	65	desecrated	Ulaman'ın	tuzaklar yeniden kurulmak için %# aşan şansa sahiptir	Tuzaklar yeniden kurulmak için %# aşan şansa sahiptir	Traps
+AbyssModTrapUlamanSuffixAmbushingSkillCriticalHitChance	0	1	suffix	65	desecrated	Ulaman	#% increased critical hit chance with ambushing skills	#% increased Critical Hit chance with Ambushing Skills	Traps
+AbyssModTrapUlamanSuffixTrapLimit	0	1	suffix	65	desecrated	Ulaman	tuzak sınırına #	Tuzak Sınırına #	Traps
+AbyssModWandAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife	0	1	prefix	65	desecrated	Amanamu'nun	#% more spell damage with spells that cost life	#% more Spell Damage with Spells that cost Life	Wands
 AbyssModWandAmanamuSuffixSpellAreaOfEffect	0	1	suffix	65	desecrated	Amanamu	spell skills have #% increased area of effect	Spell Skills have #% increased Area of Effect	Wands
-AbyssModWandKurgalPrefixInvocatedMoreSpellDamage	0	1	prefix	65	desecrated	Kurgal's	invocated spells deal #% more damage	Invocated Spells deal #% more Damage	Wands
+AbyssModWandKurgalPrefixInvocatedMoreSpellDamage	0	1	prefix	65	desecrated	Kurgal'ın	invocated spells deal #% more damage	Invocated Spells deal #% more Damage	Wands
 AbyssModWandUlamanPrefixBleedMagnitude	0	1	prefix	65	desecrated	Ulaman'ın	zamanla verilen hasarda %# artış	Zamanla verilen hasarda %# artış	Wands
 AbyssModWandUlamanPrefixDamageAsExtraPhysical	0	1	prefix	65	desecrated	Ulaman'ın	gain #% of damage as extra physical damage	Gain #% of Damage as Extra Physical Damage	Wands
 AbyssModWandUlamanSuffixArmourBreakAmount	0	1	suffix	65	desecrated	Ulaman	%# zırh kırma artışı	%# Zırh kırma artışı	Wands
@@ -306,9 +306,9 @@ BeltFlaskChargeGeneration2	0	1	prefix	16	item	Ongun	flasks gain # charges per se
 BeltFlaskChargeGeneration3	0	1	prefix	32	item	Mahsuldar	flasks gain # charges per second	Flasks gain # charges per Second	Belts
 BeltFlaskChargeGeneration4	0	1	prefix	55	item	Yemyeşil	flasks gain # charges per second	Flasks gain # charges per Second	Belts
 BeltFlaskChargeGeneration5	0	1	prefix	75	item	Selva	flasks gain # charges per second	Flasks gain # charges per Second	Belts
-BeltFlaskLifeRecoveryRate2	0	1	prefix	16	item	Kazandıran	#% increased flask life recovery rate	#% increased Flask Life Recovery rate	Belts
-BeltFlaskLifeRecoveryRate3_	0	1	prefix	33	item	Yeniden Başlatan	#% increased flask life recovery rate	#% increased Flask Life Recovery rate	Belts
-BeltFlaskLifeRecoveryRate5	0	1	prefix	60	item	Gençleştiren	#% increased flask life recovery rate	#% increased Flask Life Recovery rate	Belts
+BeltFlaskLifeRecoveryRate2	0	1	prefix	16	item	Kazandıran	şişe can geri kazanım hızında %# artış	Şişe can geri kazanım hızında %# artış	Belts
+BeltFlaskLifeRecoveryRate3_	0	1	prefix	33	item	Yeniden Başlatan	şişe can geri kazanım hızında %# artış	Şişe can geri kazanım hızında %# artış	Belts
+BeltFlaskLifeRecoveryRate5	0	1	prefix	60	item	Gençleştiren	şişe can geri kazanım hızında %# artış	Şişe can geri kazanım hızında %# artış	Belts
 BeltFlaskManaRecoveryRate1_	0	1	prefix	5	item	Etkileyen	şişe mana geri kazanım hızında %# artış	Şişe mana geri kazanım hızında %# artış	Belts
 BeltFlaskManaRecoveryRate2	0	1	prefix	11	item	Harekete Geçiren	şişe mana geri kazanım hızında %# artış	Şişe mana geri kazanım hızında %# artış	Belts
 BeltFlaskManaRecoveryRate3_	0	1	prefix	26	item	Yüreklendiren	şişe mana geri kazanım hızında %# artış	Şişe mana geri kazanım hızında %# artış	Belts
@@ -549,7 +549,7 @@ CrossbowImplicitMergingDoubleProjectiles1	0	1	unique	1	item		#% chance to double
 CrossbowImplicitMovementSpeedPenalty1	0	1	unique	1	item		#% reduced movement speed penalty from using skills while moving	#% reduced Movement Speed Penalty from using Skills while moving	Crossbows
 CrossbowImplicitRainSkillAdditionalProjectile1	0	1	unique	1	item		rain skills fire # additional projectiles	Rain Skills fire # additional Projectiles	Crossbows
 CurseMagnitude1	0	1	suffix	45	item	of Affliction	%# lanet etki gücü artışı	%# lanet etki gücü artışı	Wands
-CurseMagnitude2	0	1	suffix	75	item	of Torment	%# lanet etki gücü artışı	%# lanet etki gücü artışı	Wands
+CurseMagnitude2	0	1	suffix	75	item	Azap	%# lanet etki gücü artışı	%# lanet etki gücü artışı	Wands
 DaggerImplicitBleedFromStealth1	0	1	unique	1	item		ambushing hits with this weapon inflict bleeding	Ambushing Hits with this weapon inflict Bleeding	Daggers
 DaggerImplicitColdDamage1	0	1	unique	1	item		local weapon implicit hidden % base damage is cold [#]	local weapon implicit hidden % base damage is cold [25]	Daggers
 DaggerImplicitExtraChain1	0	1	unique	1	item		projectile attacks chain an additional time	Projectile Attacks Chain an additional time	Daggers
@@ -559,11 +559,11 @@ DaggerImplicitLifeOnKill1	0	1	unique	1	item		öldürülen düşman başına # ca
 DaggerImplicitLuckyDamageFromStealth1	0	1	unique	1	item		damage of ambushing hits with this weapon is lucky	Damage of Ambushing Hits with this weapon is Lucky	Daggers
 DaggerImplicitLunarisBoosted1	0	1	unique	1	item		ambushing strikes are lunaris boosted	Ambushing Strikes are Lunaris Boosted	Daggers
 DaggerImplicitMaximumDarkness1	0	1	unique	1	item		# to maximum darkness	# to Maximum Darkness	Daggers
-DamageTakenGainedAsLife1___	0	1	suffix	30	item	İyileştirme	#% of damage taken recouped as life	#% of Damage taken Recouped as Life	Amulets
-DamageTakenGainedAsLife2	0	1	suffix	44	item	Sargı	#% of damage taken recouped as life	#% of Damage taken Recouped as Life	Amulets
-DamageTakenGainedAsLife3	0	1	suffix	56	item	Dikiş	#% of damage taken recouped as life	#% of Damage taken Recouped as Life	Amulets
+DamageTakenGainedAsLife1___	0	1	suffix	30	item	İyileştirme	alınan hasarın %# kadarı can olarak telafi edilir	Alınan hasarın %# kadarı can olarak telafi edilir	Amulets
+DamageTakenGainedAsLife2	0	1	suffix	44	item	Sargı	alınan hasarın %# kadarı can olarak telafi edilir	Alınan hasarın %# kadarı can olarak telafi edilir	Amulets
+DamageTakenGainedAsLife3	0	1	suffix	56	item	Dikiş	alınan hasarın %# kadarı can olarak telafi edilir	Alınan hasarın %# kadarı can olarak telafi edilir	Amulets
 DamageTakenGainedAsLife4_	0	1	suffix	68	item	Dikiş Atma	alınan hasarın %# kadarı can olarak telafi edilir	Alınan hasarın %# kadarı can olarak telafi edilir	Amulets
-DamageTakenGainedAsLife5	0	1	suffix	79	item	Kaynaşma	#% of damage taken recouped as life	#% of Damage taken Recouped as Life	Amulets
+DamageTakenGainedAsLife5	0	1	suffix	79	item	Kaynaşma	alınan hasarın %# kadarı can olarak telafi edilir	Alınan hasarın %# kadarı can olarak telafi edilir	Amulets
 DamageTakenGainedAsMana1	0	1	suffix	31	item	Soluklanma	alınan hasarın %# kadarı mana olarak telafi edilir	Alınan hasarın %# kadarı mana olarak telafi edilir	Amulets
 DamageTakenGainedAsMana2	0	1	suffix	45	item	Teselli	alınan hasarın %# kadarı mana olarak telafi edilir	Alınan hasarın %# kadarı mana olarak telafi edilir	Amulets
 DamageTakenGainedAsMana3	0	1	suffix	57	item	Huzur	alınan hasarın %# kadarı mana olarak telafi edilir	Alınan hasarın %# kadarı mana olarak telafi edilir	Amulets
@@ -577,8 +577,8 @@ DamageWithBows5	0	1	prefix	60	item	Deşen	#% increased damage with bow skills	#%
 DamageWithBows6	0	1	prefix	81	item	Saplayan	#% increased damage with bow skills	#% increased Damage with Bow Skills	Quivers
 DamagingAilmentMagnitude1	0	1	suffix	55	item	Yavaş Son	#% increased magnitude of damaging ailments you inflict	#% increased Magnitude of Damaging Ailments you inflict	Daggers
 DamagingAilmentMagnitude2	0	1	suffix	70	item	Yozlaşma	#% increased magnitude of damaging ailments you inflict	#% increased Magnitude of Damaging Ailments you inflict	Daggers
-DecayGain1	0	1	suffix	45	item	of Rot	#% increased decay inflicted	#% increased Decay inflicted	Wands
-DecayGain2	0	1	suffix	75	item	of Putrefaction	#% increased decay inflicted	#% increased Decay inflicted	Wands
+DecayGain1	0	1	suffix	45	item	Çürük	#% increased decay inflicted	#% increased Decay inflicted	Wands
+DecayGain2	0	1	suffix	75	item	Çürüme	#% increased decay inflicted	#% increased Decay inflicted	Wands
 Dexterity1	0	1	suffix	1	item	Firavun Faresi	çevikliğe #	Çevikliğe #	Claws
 Dexterity2	0	1	suffix	11	item	Vaşak	çevikliğe #	Çevikliğe #	Claws
 Dexterity3	0	1	suffix	22	item	Tilki	çevikliğe #	Çevikliğe #	Claws
@@ -659,16 +659,16 @@ FlaskIncreasedRecoverySpeed6	0	1	prefix	81	flask	Katalizlenmiş	geri kazanım h�
 FlaskPartialInstantRecovery1	0	1	prefix	3	flask	Pişen	geri kazanımın %# kadarı anında uygulanır	Geri kazanımın %# kadarı anında uygulanır	Life_Flasks
 FlaskPartialInstantRecovery2	0	1	prefix	27	flask	Köpüren	geri kazanımın %# kadarı anında uygulanır	Geri kazanımın %# kadarı anında uygulanır	Life_Flasks
 FlaskPartialInstantRecovery3	0	1	prefix	46	flask	Kabaran	geri kazanımın %# kadarı anında uygulanır	Geri kazanımın %# kadarı anında uygulanır	Life_Flasks
-FreezeDamageIncrease1	0	1	suffix	15	item	Donma	%# donma birikimi artışı	%# donma birikimi artışı	Claws
-FreezeDamageIncrease2	0	1	suffix	30	item	Kasvet	%# donma birikimi artışı	%# donma birikimi artışı	Claws
-FreezeDamageIncrease3	0	1	suffix	45	item	Buzul	%# donma birikimi artışı	%# donma birikimi artışı	Claws
+FreezeDamageIncrease1	0	1	suffix	15	item	Donma	%# donma birikimi artışı	%# donma birikimi artışı	Wands
+FreezeDamageIncrease2	0	1	suffix	30	item	Kasvet	%# donma birikimi artışı	%# donma birikimi artışı	Wands
+FreezeDamageIncrease3	0	1	suffix	45	item	Buzul	%# donma birikimi artışı	%# donma birikimi artışı	Wands
 FreezeDamageIncrease4	0	1	suffix	60	item	Kutupsal	%# donma birikimi artışı	%# donma birikimi artışı	Wands
 FreezeDamageIncrease5	0	1	suffix	75	item	Arktik	%# donma birikimi artışı	%# donma birikimi artışı	Wands
 FrostBreathVerisiumImplicitLocalColdConvert1	0	1	unique	1	item		local weapon implicit hidden % base damage is cold [#]	local weapon implicit hidden % base damage is cold [50]	One_Hand_Maces
 GatecrasherVerisiumImplicitLocalLightningConvert1	0	1	unique	1	item		local weapon implicit hidden % base damage is lightning [#]	local weapon implicit hidden % base damage is lightning [85]	Crossbows
 GlobalMinionSpellSkillGemLevelWeaponPrefix2	0	1	prefix	25	item	Despot's	tüm minyon yeteneklerinin seviyesine #	Tüm minyon yeteneklerinin seviyesine #	Sceptres
 GlobalSpellGemsLevel1	0	1	suffix	10	item	Büyücü	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Amulets
-GlobalSpellGemsLevelFociPrefix1	0	1	prefix	33	item	Mage's	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Foci
+GlobalSpellGemsLevelFociPrefix1	0	1	prefix	33	item	Büyücünün	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Foci
 GlobalSpellGemsLevelTwoHandWeaponPrefix2	0	1	prefix	33	item	Enchanter's	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Staves
 GlobalSpellGemsLevelWeaponPrefix2	0	1	prefix	35	item	Enchanter's	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Wands
 GlobalSpellGemsLevelWeaponPrefix3	0	1	prefix	60	item	Sorceror's	tüm büyü yeteneklerinin seviyesine #	Tüm büyü yeteneklerinin seviyesine #	Wands
@@ -677,9 +677,9 @@ GrenadeSkillAdditionalCooldownUse2	0	1	suffix	72	item	Teçhizat	grenade skills h
 HandWrapsDecayInfluenceBleedMagnitude2	0	1	prefix	1	item	Araştırmacının	%# süre artışı	%# süre artışı	Charms
 HandWrapsUniqueMutatedVaalArcaneSurgeEffect	0	1	prefix	1	item	Çiseleyen	kullanıldığında # mana geri kazan	Kullanıldığında # mana geri kazan	Charms
 HyssegsClawVerisiumImplicitMinionDamageUpgraded1	0	1	unique	1	item		minyonlar %# artırılmış hasar verir	Minyonlar %# artırılmış hasar verir	Talismans
-IgniteChanceIncrease1	0	1	suffix	15	item	Tutuşturma	#% increased flammability magnitude	#% increased Flammability Magnitude	Claws
-IgniteChanceIncrease2	0	1	suffix	30	item	Yakma	#% increased flammability magnitude	#% increased Flammability Magnitude	Claws
-IgniteChanceIncrease3	0	1	suffix	45	item	Küle Çevirme	#% increased flammability magnitude	#% increased Flammability Magnitude	Claws
+IgniteChanceIncrease1	0	1	suffix	15	item	Tutuşturma	#% increased flammability magnitude	#% increased Flammability Magnitude	Wands
+IgniteChanceIncrease2	0	1	suffix	30	item	Yakma	#% increased flammability magnitude	#% increased Flammability Magnitude	Wands
+IgniteChanceIncrease3	0	1	suffix	45	item	Küle Çevirme	#% increased flammability magnitude	#% increased Flammability Magnitude	Wands
 IgniteChanceIncrease4	0	1	suffix	60	item	Alevlendirme	#% increased flammability magnitude	#% increased Flammability Magnitude	Wands
 IgniteChanceIncrease5	0	1	suffix	75	item	Büyük Yangın	#% increased flammability magnitude	#% increased Flammability Magnitude	Wands
 IncreasedAccuracy1	0	1	prefix	1	item	Hassas	i̇sabet oranına #	İsabet oranına #	Amulets
@@ -1036,17 +1036,17 @@ LifeLeechLocal2	0	1	suffix	21	item	Çekirge	fiziksel hasarın %# kadarını can 
 LifeLeechLocal3	0	1	suffix	38	item	Vantuz Balığı	fiziksel hasarın %# kadarını can olarak sömürürsün	Fiziksel Hasarın %# kadarını can olarak sömürürsün	Claws
 LifeLeechLocal4	0	1	suffix	54	item	Taşemen	fiziksel hasarın %# kadarını can olarak sömürürsün	Fiziksel Hasarın %# kadarını can olarak sömürürsün	Claws
 LifeLeechLocal5	0	1	suffix	65	item	Vampir	fiziksel hasarın %# kadarını can olarak sömürürsün	Fiziksel Hasarın %# kadarını can olarak sömürürsün	Claws
-LifeRegeneration1	0	1	suffix	1	item	Su Keleri	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration10__	0	1	suffix	75	item	Ölümsüzlük	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Body_Armours_str
+LifeRegeneration1	0	1	suffix	1	item	Su Keleri	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration10__	0	1	suffix	75	item	Ölümsüzlük	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
 LifeRegeneration11____	0	1	suffix	81	item	Anka	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Body_Armours_str
-LifeRegeneration2	0	1	suffix	5	item	Kertenkele	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration3	0	1	suffix	11	item	Yassı Solucan	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration4	0	1	suffix	17	item	Denizyıldızı	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration5	0	1	suffix	26	item	Hidra	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration6	0	1	suffix	35	item	Trol	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration7	0	1	suffix	47	item	Nekahet	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration8_	0	1	suffix	58	item	Toparlanma	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Boots_str
-LifeRegeneration9	0	1	suffix	68	item	Yeniden Canlanma	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Body_Armours_str
+LifeRegeneration2	0	1	suffix	5	item	Kertenkele	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration3	0	1	suffix	11	item	Yassı Solucan	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration4	0	1	suffix	17	item	Denizyıldızı	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration5	0	1	suffix	26	item	Hidra	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration6	0	1	suffix	35	item	Trol	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration7	0	1	suffix	47	item	Nekahet	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration8_	0	1	suffix	58	item	Toparlanma	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
+LifeRegeneration9	0	1	suffix	68	item	Yeniden Canlanma	saniye başına # can yenilenmesi	Saniye başına # can yenilenmesi	Amulets
 LightningDamagePercent1	0	1	prefix	8	item	Yüklü	%# yıldırım hasarı artışı	%# Yıldırım Hasarı artışı	Rings
 LightningDamagePercent2	0	1	prefix	16	item	Tıslayan	%# yıldırım hasarı artışı	%# Yıldırım Hasarı artışı	Rings
 LightningDamagePercent3	0	1	prefix	33	item	Yıldırımlı	%# yıldırım hasarı artışı	%# Yıldırım Hasarı artışı	Rings
@@ -1350,9 +1350,9 @@ MaximumFireResist2_	0	1	suffix	75	item	Erimiş Çekirdek	maksimum ateş direncin
 MaximumFireResist3	0	1	suffix	81	item	Güneş Fırtınası	maksimum ateş direncine %#	Maksimum Ateş Direncine %#	Tower_Shields
 MaximumInfusions1	0	1	suffix	65	item	of Collection	# to maximum number of elemental infusions	# to maximum number of Elemental Infusions	Wands
 MaximumInfusions2	0	1	suffix	79	item	of Hording	# to maximum number of elemental infusions	# to maximum number of Elemental Infusions	Wands
-MaximumLifeIncrease1	0	1	prefix	33	item	Umutlu	#% increased maximum life	#% increased maximum Life	Amulets
-MaximumLifeIncrease2	0	1	prefix	60	item	Optimistik	#% increased maximum life	#% increased maximum Life	Amulets
-MaximumLifeIncrease3	0	1	prefix	75	item	Emin	#% increased maximum life	#% increased maximum Life	Amulets
+MaximumLifeIncrease1	0	1	prefix	33	item	Umutlu	%# maksimum can artışı	%# maksimum can artışı	Amulets
+MaximumLifeIncrease2	0	1	prefix	60	item	Optimistik	%# maksimum can artışı	%# maksimum can artışı	Amulets
+MaximumLifeIncrease3	0	1	prefix	75	item	Emin	%# maksimum can artışı	%# maksimum can artışı	Amulets
 MaximumLightningResist1	0	1	suffix	68	item	Empedans	maksimum yıldırım direncine %#	Maksimum Yıldırım Direncine %#	Tower_Shields
 MaximumLightningResist2___	0	1	suffix	75	item	Şok Geçirmezlik	maksimum yıldırım direncine %#	Maksimum Yıldırım Direncine %#	Tower_Shields
 MaximumLightningResist3	0	1	suffix	81	item	Paratoner	maksimum yıldırım direncine %#	Maksimum Yıldırım Direncine %#	Tower_Shields
@@ -1370,55 +1370,55 @@ MinionLife3	0	1	suffix	32	item	Yetkili Merci	minyonlar %# artırılmış maksimu
 MinionLife4	0	1	suffix	48	item	Başüstat	minyonlar %# artırılmış maksimum cana sahiptir	Minyonlar %# artırılmış maksimum cana sahiptir	Sceptres
 MinionLife5	0	1	suffix	64	item	Karar Merci	minyonlar %# artırılmış maksimum cana sahiptir	Minyonlar %# artırılmış maksimum cana sahiptir	Sceptres
 MinionLife6	0	1	suffix	80	item	Papaz	minyonlar %# artırılmış maksimum cana sahiptir	Minyonlar %# artırılmış maksimum cana sahiptir	Sceptres
-MoreSpellDamageAndManaOnTwoHandWeapon1	0	2	prefix	2	item	Caster's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon1	1	2	prefix	2	item	Caster's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon2	0	2	prefix	11	item	Conjuror's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon2	1	2	prefix	11	item	Conjuror's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon3	0	2	prefix	23	item	Wizard's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon3	1	2	prefix	23	item	Wizard's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon4	0	2	prefix	38	item	Warlock's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon4	1	2	prefix	38	item	Warlock's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon5	0	2	prefix	48	item	Mage's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon5	1	2	prefix	48	item	Mage's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon6	0	2	prefix	63	item	Archmage's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon6	1	2	prefix	63	item	Archmage's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon7	0	2	prefix	79	item	Lich's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageAndManaOnTwoHandWeapon7	1	2	prefix	79	item	Lich's	maksimum manaya #	Maksimum manaya #	Staves
-MoreSpellDamageAndManaOnWeapon1	0	2	prefix	2	item	Caster's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon1	1	2	prefix	2	item	Caster's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon2	0	2	prefix	11	item	Conjuror's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon2	1	2	prefix	11	item	Conjuror's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon3	0	2	prefix	23	item	Wizard's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon3	1	2	prefix	23	item	Wizard's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon4	0	2	prefix	38	item	Warlock's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon4	1	2	prefix	38	item	Warlock's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon5	0	2	prefix	46	item	Mage's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon5	1	2	prefix	46	item	Mage's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon6	0	2	prefix	60	item	Archmage's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon6	1	2	prefix	60	item	Archmage's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageAndManaOnWeapon7	0	2	prefix	80	item	Lich's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageAndManaOnWeapon7	1	2	prefix	80	item	Lich's	maksimum manaya #	Maksimum manaya #	Wands
-MoreSpellDamageOnFocus1	0	1	prefix	1	item	Apprentice's	#% more spell damage	#% more Spell Damage	Foci
-MoreSpellDamageOnFocus2	0	1	prefix	12	item	Adept's	#% more spell damage	#% more Spell Damage	Foci
-MoreSpellDamageOnFocus3	0	1	prefix	25	item	Scholar's	#% more spell damage	#% more Spell Damage	Foci
-MoreSpellDamageOnFocus4	0	1	prefix	40	item	Professor's	#% more spell damage	#% more Spell Damage	Foci
-MoreSpellDamageOnFocus5	0	1	prefix	55	item	Occultist's	#% more spell damage	#% more Spell Damage	Foci
-MoreSpellDamageOnTwoHandWeapon1	0	1	prefix	1	item	Apprentice's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon2	0	1	prefix	8	item	Adept's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon3	0	1	prefix	16	item	Scholar's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon4	0	1	prefix	33	item	Professor's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon5	0	1	prefix	46	item	Occultist's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon6	0	1	prefix	60	item	Incanter's	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon7	0	1	prefix	70	item	Glyphic	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnTwoHandWeapon8	0	1	prefix	80	item	Runic	#% more spell damage	#% more Spell Damage	Staves
-MoreSpellDamageOnWeapon1	0	1	prefix	1	item	Apprentice's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon2	0	1	prefix	8	item	Adept's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon3	0	1	prefix	16	item	Scholar's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon4	0	1	prefix	33	item	Professor's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon5	0	1	prefix	46	item	Occultist's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon6	0	1	prefix	60	item	Incanter's	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon7	0	1	prefix	70	item	Glyphic	#% more spell damage	#% more Spell Damage	Wands
-MoreSpellDamageOnWeapon8	0	1	prefix	80	item	Runic	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnTwoHandWeapon1	0	2	prefix	2	item	Büyü Kullananın	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon1	1	2	prefix	2	item	Büyü Kullananın	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon2	0	2	prefix	11	item	Çağırıcının	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon2	1	2	prefix	11	item	Çağırıcının	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon3	0	2	prefix	23	item	Sihirbazın	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon3	1	2	prefix	23	item	Sihirbazın	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon4	0	2	prefix	38	item	Kara Büyücünün	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon4	1	2	prefix	38	item	Kara Büyücünün	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon5	0	2	prefix	48	item	Büyücünün	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon5	1	2	prefix	48	item	Büyücünün	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon6	0	2	prefix	63	item	Başbüyücünün	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon6	1	2	prefix	63	item	Başbüyücünün	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon7	0	2	prefix	79	item	Lichin	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageAndManaOnTwoHandWeapon7	1	2	prefix	79	item	Lichin	maksimum manaya #	Maksimum manaya #	Staves
+MoreSpellDamageAndManaOnWeapon1	0	2	prefix	2	item	Büyü Kullananın	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon1	1	2	prefix	2	item	Büyü Kullananın	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon2	0	2	prefix	11	item	Çağırıcının	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon2	1	2	prefix	11	item	Çağırıcının	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon3	0	2	prefix	23	item	Sihirbazın	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon3	1	2	prefix	23	item	Sihirbazın	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon4	0	2	prefix	38	item	Kara Büyücünün	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon4	1	2	prefix	38	item	Kara Büyücünün	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon5	0	2	prefix	46	item	Büyücünün	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon5	1	2	prefix	46	item	Büyücünün	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon6	0	2	prefix	60	item	Başbüyücünün	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon6	1	2	prefix	60	item	Başbüyücünün	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageAndManaOnWeapon7	0	2	prefix	80	item	Lichin	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageAndManaOnWeapon7	1	2	prefix	80	item	Lichin	maksimum manaya #	Maksimum manaya #	Wands
+MoreSpellDamageOnFocus1	0	1	prefix	1	item	Çırağın	#% more spell damage	#% more Spell Damage	Foci
+MoreSpellDamageOnFocus2	0	1	prefix	12	item	Uzmanın	#% more spell damage	#% more Spell Damage	Foci
+MoreSpellDamageOnFocus3	0	1	prefix	25	item	Âlimin	#% more spell damage	#% more Spell Damage	Foci
+MoreSpellDamageOnFocus4	0	1	prefix	40	item	Profesörün	#% more spell damage	#% more Spell Damage	Foci
+MoreSpellDamageOnFocus5	0	1	prefix	55	item	Okültistin	#% more spell damage	#% more Spell Damage	Foci
+MoreSpellDamageOnTwoHandWeapon1	0	1	prefix	1	item	Çırağın	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon2	0	1	prefix	8	item	Uzmanın	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon3	0	1	prefix	16	item	Âlimin	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon4	0	1	prefix	33	item	Profesörün	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon5	0	1	prefix	46	item	Okültistin	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon6	0	1	prefix	60	item	Efsuncunun	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon7	0	1	prefix	70	item	Sembollü	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnTwoHandWeapon8	0	1	prefix	80	item	Rünik	#% more spell damage	#% more Spell Damage	Staves
+MoreSpellDamageOnWeapon1	0	1	prefix	1	item	Çırağın	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon2	0	1	prefix	8	item	Uzmanın	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon3	0	1	prefix	16	item	Âlimin	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon4	0	1	prefix	33	item	Profesörün	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon5	0	1	prefix	46	item	Okültistin	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon6	0	1	prefix	60	item	Efsuncunun	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon7	0	1	prefix	70	item	Sembollü	#% more spell damage	#% more Spell Damage	Wands
+MoreSpellDamageOnWeapon8	0	1	prefix	80	item	Rünik	#% more spell damage	#% more Spell Damage	Wands
 MovementVelocity1	0	1	prefix	1	item	Koşucunun	%# hareket hızı artışı	%# hareket hızı artışı	Boots_str
 MovementVelocity2	0	1	prefix	16	item	Deparcının	%# hareket hızı artışı	%# hareket hızı artışı	Boots_str
 MovementVelocity3	0	1	prefix	33	item	Aygırın	%# hareket hızı artışı	%# hareket hızı artışı	Boots_str
@@ -1576,15 +1576,15 @@ RingImplicitPrefixSuffixAllowed4	1	2	unique	1	item		# suffix modifiers allowed	#
 RuneseekersCallVerisiumImplicitChanceForTwoProjectiles1	0	1	unique	1	item		büyü yeteneklerinin ek # atış fırlatma şansı %#	Büyü yeteneklerinin ek 2 atış fırlatma şansı %#	Wands
 SculptedSufferingVerisiumImplicitArmourBreakEffect1	0	1	unique	1	item		#% increased effect of fully broken armour	#% increased effect of Fully Broken Armour	One_Hand_Maces
 SentryFasterVerisiumImplicitFasterIgnite1	0	1	unique	1	item		uyguladığın tutuşmalar %# daha hızlı hasar verir	Uyguladığın tutuşmalar %# daha hızlı hasar verir	Quarterstaves
-ShockChanceIncrease1	0	1	suffix	15	item	Şok	#% increased chance to shock	#% increased chance to Shock	Claws
-ShockChanceIncrease2	0	1	suffix	30	item	Elektrik Çarpması	#% increased chance to shock	#% increased chance to Shock	Claws
-ShockChanceIncrease3	0	1	suffix	45	item	Elektrik Akımı	#% increased chance to shock	#% increased chance to Shock	Claws
+ShockChanceIncrease1	0	1	suffix	15	item	Şok	#% increased chance to shock	#% increased chance to Shock	Wands
+ShockChanceIncrease2	0	1	suffix	30	item	Elektrik Çarpması	#% increased chance to shock	#% increased chance to Shock	Wands
+ShockChanceIncrease3	0	1	suffix	45	item	Elektrik Akımı	#% increased chance to shock	#% increased chance to Shock	Wands
 ShockChanceIncrease4	0	1	suffix	60	item	Gerilim	#% increased chance to shock	#% increased chance to Shock	Wands
 ShockChanceIncrease5	0	1	suffix	75	item	Yıldırım Çarpması	#% increased chance to shock	#% increased chance to Shock	Wands
 SpearImplicitFasterBleed1	0	1	unique	1	item		bleeding you inflict deals damage #% faster	Bleeding you inflict deals damage #% faster	Spears
 SpearImplicitLocalProjectileSpeed1	0	1	unique	1	item		#% increased projectile speed with this weapon	#% increased Projectile Speed with this Weapon	Spears
 SpearImplicitWeaponRange1	0	1	unique	1	item		bu silahla %# yakın dövüş darbesi menzili artışı	Bu silahla %# yakın dövüş darbesi menzili artışı	Spears
-SpellChanceForTwoAdditionalProjectiles2	0	1	suffix	78	item	of Abundance	büyü yeteneklerinin ek # atış fırlatma şansı %#	Büyü yeteneklerinin ek 2 atış fırlatma şansı %#	Wands
+SpellChanceForTwoAdditionalProjectiles2	0	1	suffix	78	item	Zenginlik	büyü yeteneklerinin ek # atış fırlatma şansı %#	Büyü yeteneklerinin ek 2 atış fırlatma şansı %#	Wands
 SpellCriticalStrikeChance1	0	1	suffix	11	item	Gözdağı	büyüler için %# artırılmış kritik vuruş şansı	Büyüler için %# artırılmış kritik vuruş şansı	Wands
 SpellCriticalStrikeChance2	0	1	suffix	21	item	Talan	büyüler için %# artırılmış kritik vuruş şansı	Büyüler için %# artırılmış kritik vuruş şansı	Wands
 SpellCriticalStrikeChance3	0	1	suffix	28	item	Afet	büyüler için %# artırılmış kritik vuruş şansı	Büyüler için %# artırılmış kritik vuruş şansı	Wands
@@ -1694,5 +1694,5 @@ WeaponElementalDamageOnTwohandWeapon3	0	1	prefix	33	item	Kuvvetlendiren	saldır�
 WeaponElementalDamageOnTwohandWeapon4	0	1	prefix	46	item	Serbest Bırakılmış	saldırılarla %# elemental hasarı artışı	Saldırılarla %# Elemental Hasarı artışı	Two_Hand_Swords
 WeaponElementalDamageOnTwohandWeapon5	0	1	prefix	60	item	Üstün Gelen	saldırılarla %# elemental hasarı artışı	Saldırılarla %# Elemental Hasarı artışı	Two_Hand_Swords
 WeaponElementalDamageOnTwohandWeapon6	0	1	prefix	81	item	Tahrip Eden	saldırılarla %# elemental hasarı artışı	Saldırılarla %# Elemental Hasarı artışı	Two_Hand_Swords
-WitherEffect1	0	1	suffix	50	item	of Turmoil	%# soldurma etki gücü artışı	%# soldurma etki gücü artışı	Wands
-WitherEffect2	0	1	suffix	78	item	of Entropy	%# soldurma etki gücü artışı	%# soldurma etki gücü artışı	Wands
+WitherEffect1	0	1	suffix	50	item	Kargaşa	%# soldurma etki gücü artışı	%# soldurma etki gücü artışı	Wands
+WitherEffect2	0	1	suffix	78	item	Entropi	%# soldurma etki gücü artışı	%# soldurma etki gücü artışı	Wands

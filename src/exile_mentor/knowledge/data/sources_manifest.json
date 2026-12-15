@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T20:27:09Z",
-  "repoe_data_version_alignment": "1.0.0.3.3",
+  "generated_at": "2026-12-15T09:34:55Z",
+  "repoe_data_version_alignment": "1.0.0.4",
   "poedb": {
-    "version": "1.0.0",
+    "version": "1.0.0B",
     "league": "Conquerors of Wraeclast",
     "league_slug": "Conquerors_of_Wraeclast",
     "homepage_url": "https://poe2db.tw/tr/",
-    "checked_at": "2026-12-14T20:12:33Z"
+    "checked_at": "2026-12-15T09:34:30Z"
   },
   "files": {
     "tr_names.tsv": {
-      "sha256": "880685b9b85eacabdcfb0e97bcb1fca35744b74ac9500aee4080727ac0fe513b",
+      "sha256": "e2681929407faf30dd7afcfd509ab688664c8245b2ed75643a3c4c1b7b7c9f53",
       "rows": 4451,
       "counts": {
         "base_item": 2339,
         "currency": 271,
-        "gem": 1331,
-        "unique": 510
+        "gem": 1332,
+        "unique": 509
       },
-      "repoe_data_version_alignment": "1.0.0.3.3",
+      "repoe_data_version_alignment": "1.0.0.4",
       "source_url": "https://poe2db.tw/tr/"
     },
     "tr_mod_templates.tsv": {
-      "sha256": "5492b912393f4fc7e600302f4b004015b2a96c9274af4d733e7001466cdd63b4",
+      "sha256": "267a9f391ef95031b8e07e0ca07971942b03d3c72251f3ffae0a843e83b76011",
       "rows": 1691,
       "mod_ids": 1616,
       "mapped_by_domain_gen": {
@@ -41,7 +41,7 @@
         "misc:suffix": 111,
         "misc:unique": 1
       },
-      "repoe_data_version_alignment": "1.0.0.3.3",
+      "repoe_data_version_alignment": "1.0.0.4",
       "source_url": "https://poe2db.tw/tr/"
     },
     "tr_en_glossary.tsv": {
@@ -57,9 +57,9 @@
       "concepts": 55
     },
     "wiki_snapshot.json": {
-      "sha256": "fc1acaf5581b39f8f619ae0d11f1a69d20a8ca5737b901e8a6736f66fb6030fe",
-      "pages": 201,
-      "captured_at": "2026-12-14T20:13:01Z",
+      "sha256": "b1dcfed66cc5e484156308227c1a8223ce47d8156376acdf23e65b35d48e071b",
+      "pages": 203,
+      "captured_at": "2026-12-15T09:34:55Z",
       "revisions": {
         "Abyss": {
           "pageid": 9509,
@@ -143,8 +143,8 @@
         },
         "Atlas": {
           "pageid": 1651,
-          "revid": 138318,
-          "timestamp": "2026-12-11T12:55:33Z"
+          "revid": 140105,
+          "timestamp": "2026-12-15T01:05:35Z"
         },
         "Attack": {
           "pageid": 3409,
@@ -263,8 +263,8 @@
         },
         "Conquerors of Wraeclast": {
           "pageid": 42172,
-          "revid": 139673,
-          "timestamp": "2026-12-13T11:19:32Z"
+          "revid": 140185,
+          "timestamp": "2026-12-15T03:45:42Z"
         },
         "Corrupted Abomination": {
           "pageid": 36038,
@@ -431,6 +431,11 @@
           "revid": 133622,
           "timestamp": "2026-09-09T22:42:47Z"
         },
+        "Heart of the Blight": {
+          "pageid": 42844,
+          "revid": 140093,
+          "timestamp": "2026-12-14T21:36:36Z"
+        },
         "High Priest": {
           "pageid": 36168,
           "revid": 110951,
@@ -531,6 +536,11 @@
           "revid": 134750,
           "timestamp": "2026-09-25T20:42:17Z"
         },
+        "Lumerius, the Saviour": {
+          "pageid": 42867,
+          "revid": 140226,
+          "timestamp": "2026-12-15T04:34:02Z"
+        },
         "Mana": {
           "pageid": 1088,
           "revid": 140055,
@@ -588,8 +598,8 @@
         },
         "Passive Skill Tree": {
           "pageid": 4262,
-          "revid": 140061,
-          "timestamp": "2026-12-14T17:50:25Z"
+          "revid": 140102,
+          "timestamp": "2026-12-15T00:59:56Z"
         },
         "Path of Exile 2": {
           "pageid": 626,
@@ -623,8 +633,8 @@
         },
         "Queen in the Mists": {
           "pageid": 41608,
-          "revid": 133865,
-          "timestamp": "2026-09-16T00:35:09Z"
+          "revid": 140166,
+          "timestamp": "2026-12-15T03:08:42Z"
         },
         "Rafiq of the Frozen Spring": {
           "pageid": 5812,
@@ -733,8 +743,8 @@
         },
         "Sevira, Sovereign of Silas": {
           "pageid": 42770,
-          "revid": 139660,
-          "timestamp": "2026-12-13T11:02:00Z"
+          "revid": 140187,
+          "timestamp": "2026-12-15T03:47:19Z"
         },
         "Shapeshift": {
           "pageid": 1882,
@@ -798,8 +808,8 @@
         },
         "Tavakai, the Chieftain": {
           "pageid": 10678,
-          "revid": 135157,
-          "timestamp": "2026-10-15T23:28:30Z"
+          "revid": 140217,
+          "timestamp": "2026-12-15T04:20:53Z"
         },
         "The Aberration": {
           "pageid": 40887,
@@ -813,13 +823,13 @@
         },
         "The Arbiter of Divinity": {
           "pageid": 37178,
-          "revid": 135287,
-          "timestamp": "2026-10-28T16:25:25Z"
+          "revid": 140110,
+          "timestamp": "2026-12-15T01:54:46Z"
         },
         "The Beast": {
           "pageid": 1565,
-          "revid": 139807,
-          "timestamp": "2026-12-13T22:40:22Z"
+          "revid": 140229,
+          "timestamp": "2026-12-15T04:42:56Z"
         },
         "The Blind Beast": {
           "pageid": 10672,
@@ -1008,13 +1018,13 @@
         },
         "Version 1.0.0": {
           "pageid": 42047,
-          "revid": 139995,
-          "timestamp": "2026-12-14T04:42:50Z"
+          "revid": 140273,
+          "timestamp": "2026-12-15T06:10:24Z"
         },
         "Vessel of Kulemak": {
           "pageid": 10531,
-          "revid": 134920,
-          "timestamp": "2026-10-04T12:23:54Z"
+          "revid": 140255,
+          "timestamp": "2026-12-15T05:13:00Z"
         },
         "Viper Napuatzi": {
           "pageid": 1336,
@@ -1028,8 +1038,8 @@
         },
         "Weapon": {
           "pageid": 405,
-          "revid": 136434,
-          "timestamp": "2026-12-08T15:00:37Z"
+          "revid": 140115,
+          "timestamp": "2026-12-15T02:17:40Z"
         },
         "Xesht, We That Are One": {
           "pageid": 1701,
@@ -1154,6 +1164,8 @@
           "The Prisoner",
           "Torvian, Hand of the Saviour",
           "Yama The White (boss)",
+          "Heart of the Blight",
+          "Lumerius, the Saviour",
           "Thrax, Cyclops of Trarthus",
           "The Beast",
           "Corrupted Abomination",
@@ -1203,7 +1215,7 @@
           "Summoning Circle",
           "Verisium Remnant"
         ],
-        "boss_page_count": 133,
+        "boss_page_count": 135,
         "categories": {
           "Category:Pinnacle bosses": "pinnacle_boss",
           "Category:Trial unique monsters": "trial_boss",
