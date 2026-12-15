@@ -257,9 +257,10 @@ with or endorsed by Grinding Gear Games.
 ## Automation & releases
 
 - CI: `.github/workflows/ci.yml` (Python 3.11–3.13, RAG-extra job, wheel/data verification)
-- PyPI: `.github/workflows/release.yml` on `v*` tags via Trusted Publishing (maintainer
-  must configure a pending publisher on PyPI: project `exile-mentor-mcp`, GitHub repo
-  `alikula37/exile-mentor-mcp`, workflow `release.yml`, environment `pypi`)
+- PyPI: `.github/workflows/release.yml` on `v*` tags via Trusted Publishing. The
+  one-time pending-publisher steps, tag procedure and post-release checks are in
+  [docs/release.md](docs/release.md) (project `exile-mentor-mcp`, repo
+  `alikula37/exile-mentor-mcp`, workflow `release.yml`, environment `pypi`).
 - Data freshness: `.github/workflows/data-refresh.yml` checks all layers daily, refreshes
   stale data, validates it, opens an auto-refresh PR and requests auto-merge. For full
   autonomy enable repo auto-merge/branch protection appropriately or add an

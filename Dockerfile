@@ -15,7 +15,7 @@ COPY pyproject.toml README.md LICENSE NOTICE.md ./
 COPY src ./src
 
 # Core install only (no [rag] extra): no ONNX model download, lexical knowledge mode.
-# Data kernel (RePoE 1.0.0.3.3) and the lexical wiki + glossary corpus are prebuilt so
+# Data kernel (RePoE 1.0.0.4) and the lexical wiki + glossary corpus are prebuilt so
 # every tool works offline inside the container.
 RUN pip install . \
     && useradd --create-home --uid 10001 mentor \

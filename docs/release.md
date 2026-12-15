@@ -1,0 +1,141 @@
+# Release checklist (v0.2.0+)
+
+This runbook covers the one-time PyPI/GitHub setup and the tag-driven release
+pipeline. The pipeline is `.github/workflows/release.yml`.
+
+## One-time setup
+
+### PyPI Trusted Publishing (required before the first tag)
+
+The release workflow uses OIDC Trusted Publishing (no long-lived PyPI token).
+Sign in to <https://pypi.org/> as `alikula` and open
+**Your projects → Publishing → Add a new pending publisher** (or
+<https://pypi.org/manage/account/publishing/>) with:
+
+| Field | Value |
+| --- | --- |
+| PyPI Project Name | `exile-mentor-mcp` |
+| Owner | `alikula37` |
+| Repository name | `exile-mentor-mcp` |
+| Workflow name | `release.yml` |
+| Environment name | `pypi` |
+
+The GitHub repository already has an environment named `pypi` whose deployment
+policy only allows `v*` tags. If you rename either the workflow or the
+environment, update both sides.
+
+> `pypi.org/project/exile-mentor-mcp` does not need to exist beforehand; a
+> pending publisher lets the first release create it. After the first release,
+> the publisher appears under the project's Publishing settings.
+
+### GitHub repository settings
+
+These were configured for the beta repo; verify them if the repository is
+recreated or transferred:
+
+- **Settings → Actions → General**: Workflow permissions = Read repository
+  contents; enable **Allow GitHub Actions to create and approve pull requests**
+  (needed by `data-refresh.yml` via `GITHUB_TOKEN`).
+- **Settings → General**: enable **Allow auto-merge**.
+- Labels `automated` and `data` exist for auto-refresh PRs.
+- Optional but recommended: add an `AUTOMATION_PAT` repository secret with a
+  fine-grained token (contents + pull-requests write) so PRs created on
+  `automation/data-refresh` trigger CI and the workflow can queue auto-merge
+  safely. Without it the workflow still refreshes, runs lint/tests locally,
+  opens the PR with `GITHUB_TOKEN` and falls back to a direct squash merge.
+
+## Pre-release verification
+
+1. Bump the version consistently in `pyproject.toml`, `src/exile_mentor/__init__.py`
+   and `CHANGELOG.md`.
+2. Run locally:
+
+   ```bash
+   ruff check src tests
+   pytest -q
+   python -m build
+   ```
+
+3. Verify the wheel contains bundled data and MIT metadata, and the sdist contains
+   `LICENSE`, `NOTICE.md`, `CHANGELOG.md` and docs.
+4. Optional clean-environment smoke test: install the wheel into a fresh venv,
+   run `exile-mentor setup` against a local data pack (`EXILE_MENTOR_DATA_PACK_URL`)
+   and `--build-only`, then `doctor`, `mcp-config` and the `ui` endpoints.
+5. Confirm `git status` is clean and CI on `main` is green.
+
+## Create the release
+
+```bash
+git tag -a v0.2.0 -m "v0.2.0 public beta"
+git push origin v0.2.0
+```
+
+The tag triggers three independent jobs (after `verify`):
+
+| Job | What it does |
+| --- | --- |
+| `verify` | Checks tag == package version, runs `ruff` + `pytest`, builds wheel + sdist, verifies bundled data/license metadata, uploads `dist`. |
+| `publish-pypi` | Publishes `dist/` to PyPI via `pypa/gh-action-pypi-publish` using the `pypi` environment (OIDC). |
+| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.2.0.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
+
+`data-pack` does not depend on `publish-pypi`: if PyPI publishing fails (for
+example the pending publisher is missing), the GitHub release and data pack can
+still be created. After fixing the PyPI publisher, re-run the failed
+`publish-pypi` job from the same tag run.
+
+## Post-release verification
+
+- PyPI JSON shows `0.2.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
+- GitHub release lists `exile-mentor-data-0.2.0.zip` and
+  `exile-mentor-data-0.2.0.zip.sha256`:
+  <https://github.com/alikula37/exile-mentor-mcp/releases>
+- Clean install test:
+
+  ```powershell
+  pipx install exile-mentor-mcp
+  exile-mentor setup
+  exile-mentor doctor
+  exile-mentor ui
+  exile-mentor mcp-config
+  ```
+
+- Then rebuild/release the Glama container following
+  [`docs/glama.md`](glama.md#v020-release-checklist-manual-after-github-tag--pypi).
+- Only after PyPI, the GitHub release/data pack, and Glama v0.2.0 are verified,
+  publish the LinkedIn beta post.
+
+## Automated data refresh
+
+`.github/workflows/data-refresh.yml` runs daily at 04:17 UTC (and on manual
+`workflow_dispatch`). It runs `exile-mentor refresh --check --json`; when any
+layer is stale it runs `exile-mentor refresh --no-embeddings` (RePoE, poe2db TR
+datasets, glossary, wiki catalog/snapshot, knowledge corpus, boss records),
+runs `ruff` + `pytest`, opens/updates the `automation/data-refresh` PR and
+requests auto-merge (squash, delete branch).
+
+No-op refreshes preserve the snapshot `captured_at` and manifest `generated_at`
+so unchanged upstream data does not create a daily timestamp-only PR. On
+2026-12-15 the workflow ran live and picked up RePoE `1.0.0.4`, 17 changed wiki
+pages and 2 new boss/encounter pages automatically.
+
+If the workflow fails, run the equivalent locally against a fresh data dir:
+
+```powershell
+$env:EXILE_MENTOR_DATA_DIR = "$env:TEMP\exile-data"
+exile-mentor refresh --check --json
+exile-mentor refresh --no-embeddings
+ruff check src tests
+pytest -q
+```
+
+Then commit the refreshed `src/exile_mentor/knowledge/data/` files.
+
+## Version/tag notes
+
+- The `verify` job rejects tags that do not match `pyproject.toml` version.
+- PyPI does not allow re-uploading an existing filename/version; if a release
+  is broken before being used, prefer a new patch version (`0.2.1`) over
+  force-moving tags.
+- Data-pack assets are attached to the GitHub release created from the tag;
+  `exile-mentor setup` selects the newest non-draft, non-prerelease release
+  that has both `exile-mentor-data-*.zip` and its `.sha256`.
