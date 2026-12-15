@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T12:44:20Z",
+  "generated_at": "2026-12-15T13:42:05Z",
   "exile_mentor_version": "0.2.1",
-  "git_commit": "6192297",
+  "git_commit": "56451eb",
   "gold_dir": "C:\\Users\\berivan\\OneDrive\\Desktop\\poedb\\evals\\gold",
   "suite_selection": [
     "items",
@@ -613,133 +613,133 @@
       "requested_retrieval_mode": "lexical",
       "retrieval_mode": "lexical_only",
       "hit_at_1": {
-        "value": 0.907,
-        "low": 0.8444,
-        "high": 0.946,
-        "successes": 117,
+        "value": 1.0,
+        "low": 0.9711,
+        "high": 1.0,
+        "successes": 129,
         "n": 129
       },
       "hit_at_5": {
-        "value": 0.9457,
-        "low": 0.8922,
-        "high": 0.9735,
-        "successes": 122,
+        "value": 1.0,
+        "low": 0.9711,
+        "high": 1.0,
+        "successes": 129,
         "n": 129
       },
       "mrr_at_5": {
-        "value": 0.9238,
-        "low": 0.8786,
-        "high": 0.9638,
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0,
         "n": 129
       },
       "ndcg_at_5": {
-        "value": 0.8938,
-        "low": 0.8472,
-        "high": 0.936,
+        "value": 0.9597,
+        "low": 0.9382,
+        "high": 0.9795,
         "n": 129
       },
       "citation_integrity": {
         "value": 1.0,
-        "low": 0.994,
+        "low": 0.9941,
         "high": 1.0,
-        "successes": 640,
-        "n": 640
+        "successes": 645,
+        "n": 645
       },
       "by_lang": {
         "en": {
           "queries": 81,
-          "hit_at_1": 0.9259,
-          "hit_at_5": 0.963,
-          "mrr_at_5": 0.9424,
-          "ndcg_at_5": 0.8968
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9454
         },
         "tr": {
           "queries": 48,
-          "hit_at_1": 0.875,
-          "hit_at_5": 0.9167,
-          "mrr_at_5": 0.8924,
-          "ndcg_at_5": 0.8888
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9839
         }
       },
       "by_category": {
         "boss": {
           "queries": 49,
-          "hit_at_1": 0.9592,
+          "hit_at_1": 1.0,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.9762,
-          "ndcg_at_5": 0.979
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9842
         },
         "mechanics": {
           "queries": 75,
-          "hit_at_1": 0.88,
-          "hit_at_5": 0.9067,
-          "mrr_at_5": 0.8911,
-          "ndcg_at_5": 0.8627
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9676
         },
         "multi": {
           "queries": 5,
-          "hit_at_1": 0.8,
+          "hit_at_1": 1.0,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.9,
-          "ndcg_at_5": 0.5267
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6022
         }
       },
       "by_source": {
         "curated": {
           "queries": 99,
           "hit_at_1": {
-            "value": 0.9394,
-            "low": 0.874,
-            "high": 0.9719,
-            "successes": 93,
+            "value": 1.0,
+            "low": 0.9626,
+            "high": 1.0,
+            "successes": 99,
             "n": 99
           },
           "hit_at_5": {
-            "value": 0.9899,
-            "low": 0.945,
-            "high": 0.9982,
-            "successes": 98,
+            "value": 1.0,
+            "low": 0.9626,
+            "high": 1.0,
+            "successes": 99,
             "n": 99
           },
           "mrr_at_5": {
-            "value": 0.9613,
-            "low": 0.9259,
-            "high": 0.9899,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 99
           },
           "ndcg_at_5": {
-            "value": 0.9223,
-            "low": 0.882,
-            "high": 0.9562,
+            "value": 0.9475,
+            "low": 0.9179,
+            "high": 0.9735,
             "n": 99
           }
         },
         "template": {
           "queries": 30,
           "hit_at_1": {
-            "value": 0.8,
-            "low": 0.6269,
-            "high": 0.905,
-            "successes": 24,
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
             "n": 30
           },
           "hit_at_5": {
-            "value": 0.8,
-            "low": 0.6269,
-            "high": 0.905,
-            "successes": 24,
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
             "n": 30
           },
           "mrr_at_5": {
-            "value": 0.8,
-            "low": 0.6667,
-            "high": 0.9333,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 30
           },
           "ndcg_at_5": {
-            "value": 0.8,
-            "low": 0.6667,
-            "high": 0.9333,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 30
           }
         }
@@ -845,7 +845,7 @@
           "top_titles": [
             "Freeze",
             "Freeze",
-            "Stun",
+            "Freeze",
             "Freeze",
             "Freeze"
           ],
@@ -911,8 +911,8 @@
           ],
           "top_titles": [
             "Damage conversion",
-            "Rafiq of the Frozen Spring",
-            "Hadi of the Flaming River",
+            "Damage conversion",
+            "Damage conversion",
             "Damage conversion",
             "Damage conversion"
           ],
@@ -1023,8 +1023,8 @@
             "Accuracy",
             "Accuracy",
             "Accuracy",
-            "Evasion",
-            "Deflection"
+            "Accuracy",
+            "Accuracy"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1068,7 +1068,7 @@
           "top_titles": [
             "Reservation",
             "Reservation",
-            "Gem",
+            "Reservation",
             "Reservation",
             "Reservation"
           ],
@@ -1156,9 +1156,9 @@
           "top_titles": [
             "Crafting",
             "Crafting",
-            "Deflection",
-            "Atziri's Temple",
-            "Thorns"
+            "Crafting",
+            "Crafting",
+            "Crafting"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1220,17 +1220,17 @@
             "Breach"
           ],
           "top_titles": [
-            "Xesht, We That Are One",
             "Breach",
             "Breach",
-            "The Genesis Tree",
+            "Breach",
+            "Breach",
             "Breach"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "delirium",
@@ -1267,8 +1267,8 @@
             "Expedition",
             "Expedition",
             "Expedition",
-            "Abyss",
-            "Atlas"
+            "Expedition",
+            "Expedition"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1289,7 +1289,7 @@
             "Ritual",
             "Ritual",
             "Ritual",
-            "The King in the Mists (Freythorn)",
+            "Ritual",
             "Ritual"
           ],
           "first_relevant_rank": 1,
@@ -1421,7 +1421,7 @@
           "top_titles": [
             "Zarokh, the Temporal",
             "Zarokh, the Temporal",
-            "Trial of the Sekhemas",
+            "Zarokh, the Temporal",
             "Zarokh, the Temporal",
             "Zarokh, the Temporal"
           ],
@@ -1429,7 +1429,7 @@
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.9197
+          "ndcg_at_5": 0.6131
         },
         {
           "id": "trialmaster",
@@ -1486,10 +1486,10 @@
           ],
           "top_titles": [
             "The King in the Mists",
-            "The King in the Mists (Freythorn)",
-            "The King in the Mists (Freythorn)",
-            "Atlas",
-            "The King in the Mists"
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1507,17 +1507,17 @@
             "The Beast"
           ],
           "top_titles": [
+            "The Beast",
             "The Blind Beast",
-            "Unchained Beast",
             "The Beast",
             "The Beast",
-            "The Blind Beast"
+            "The Beast"
           ],
-          "first_relevant_rank": 3,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.3333,
-          "ndcg_at_5": 0.5
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "trial_of_chaos",
@@ -1596,10 +1596,10 @@
           ],
           "top_titles": [
             "Poison",
-            "Balbala, the Traitor",
             "Poison",
             "Poison",
-            "Balbala, the Traitor"
+            "Poison",
+            "Poison"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1621,7 +1621,7 @@
             "Freeze",
             "Freeze",
             "Freeze",
-            "Stun"
+            "Freeze"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1685,9 +1685,9 @@
           "top_titles": [
             "Rune",
             "Rune",
-            "Verisium Remnant",
-            "Verisium Remnant",
-            "Version 1.0.0"
+            "Rune",
+            "Rune",
+            "Verisium Remnant"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1708,7 +1708,7 @@
           "top_titles": [
             "Reservation",
             "Reservation",
-            "Gem",
+            "Reservation",
             "Reservation",
             "Reservation"
           ],
@@ -1773,8 +1773,8 @@
           ],
           "top_titles": [
             "Jamanra, the Abomination",
-            "Jamanra, the Risen King",
             "Jamanra, the Abomination",
+            "Jamanra, the Risen King",
             "Jamanra, the Abomination",
             "Jamanra, the Abomination"
           ],
@@ -1817,8 +1817,8 @@
           ],
           "top_titles": [
             "The Arbiter of Ash",
-            "The Arbiter of Divinity",
             "The Arbiter of Ash",
+            "The Arbiter of Divinity",
             "The Arbiter of Ash",
             "The Arbiter of Ash"
           ],
@@ -1863,7 +1863,7 @@
           "top_titles": [
             "Zarokh, the Temporal",
             "Zarokh, the Temporal",
-            "Trial of the Sekhemas",
+            "Zarokh, the Temporal",
             "Zarokh, the Temporal",
             "Zarokh, the Temporal"
           ],
@@ -1871,7 +1871,7 @@
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.9197
+          "ndcg_at_5": 0.6131
         },
         {
           "id": "tr_trialmaster",
@@ -1959,13 +1959,13 @@
             "Ailment",
             "Ailment",
             "Thorns",
-            "Torvian, Hand of the Saviour"
+            "Shock"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.3904
+          "ndcg_at_5": 0.5414
         },
         {
           "id": "multi_atlas",
@@ -1978,17 +1978,17 @@
             "Endgame"
           ],
           "top_titles": [
-            "Version 1.0.0",
             "Atlas",
             "Atlas",
             "Version 1.0.0",
-            "Conquerors of Wraeclast"
+            "Atlas",
+            "Atlas"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.3869
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131
         },
         {
           "id": "multi_ascension",
@@ -2071,9 +2071,9 @@
           ],
           "top_titles": [
             "Quality",
-            "Crafting",
             "Quality",
-            "Crafting",
+            "Quality",
+            "Quality",
             "Quality"
           ],
           "first_relevant_rank": 1,
@@ -2137,10 +2137,10 @@
           ],
           "top_titles": [
             "Trading",
-            "Path of Exile 2",
-            "Path of Exile 2",
             "Trading",
-            "The King in the Mists"
+            "Trading",
+            "Trading",
+            "Trading"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2185,9 +2185,9 @@
           "top_titles": [
             "Attribute",
             "Attribute",
+            "Attribute",
             "Equipment",
-            "Defences",
-            "Passive Skill Tree"
+            "Defences"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2230,8 +2230,8 @@
           "top_titles": [
             "Armour",
             "Armour",
-            "Deflection",
-            "Recoup",
+            "Armour",
+            "Armour",
             "Armour"
           ],
           "first_relevant_rank": 1,
@@ -2253,7 +2253,7 @@
             "Block",
             "Block",
             "Focus",
-            "Deflection",
+            "Block",
             "Block"
           ],
           "first_relevant_rank": 1,
@@ -2275,7 +2275,7 @@
             "Crafting",
             "Crafting",
             "Crafting",
-            "Item",
+            "Crafting",
             "Crafting"
           ],
           "first_relevant_rank": 1,
@@ -2473,8 +2473,8 @@
             "Ignagduk, the Bog Witch",
             "Ignagduk, the Bog Witch",
             "Ignagduk, the Bog Witch",
-            "Spirit",
-            "Ignagduk, the Bog Witch"
+            "Ignagduk, the Bog Witch",
+            "Spirit"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2562,7 +2562,7 @@
             "Ashar, the Sand Mother",
             "Ashar, the Sand Mother",
             "Ashar, the Sand Mother",
-            "Trial of the Sekhemas"
+            "Ashar, the Sand Mother"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2583,8 +2583,8 @@
             "Rootdredge",
             "Rootdredge",
             "Rootdredge",
-            "Iktab, the Deathlord",
-            "The Rotten Druid"
+            "Rootdredge",
+            "Iktab, the Deathlord"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2604,7 +2604,7 @@
           "top_titles": [
             "Quality",
             "Quality",
-            "Crafting",
+            "Quality",
             "Quality",
             "Quality"
           ],
@@ -2623,12 +2623,18 @@
           "expected_titles": [
             "Trading"
           ],
-          "top_titles": [],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "top_titles": [
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading",
+            "Trading"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "vendor_tr",
@@ -2687,8 +2693,8 @@
             "Spell",
             "Spell",
             "Spell",
-            "Version 1.0.0",
-            "Version 1.0.0"
+            "Spell",
+            "Spell"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2710,7 +2716,7 @@
             "Projectile",
             "Projectile",
             "Projectile",
-            "The Trialmaster"
+            "Projectile"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2728,17 +2734,17 @@
             "Atlas"
           ],
           "top_titles": [
-            "Breach",
-            "Expedition",
             "Atlas",
-            "Shrine",
-            "Strongbox"
+            "Atlas",
+            "Atlas",
+            "Atlas",
+            "Atlas"
           ],
-          "first_relevant_rank": 3,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.3333,
-          "ndcg_at_5": 0.5
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "recoup_tr",
@@ -2751,7 +2757,7 @@
           ],
           "top_titles": [
             "Recoup",
-            "Version 1.0.0",
+            "Recoup",
             "Recoup",
             "Recoup",
             "Recoup"
@@ -2817,10 +2823,10 @@
           ],
           "top_titles": [
             "The King in the Mists",
-            "The King in the Mists (Freythorn)",
-            "The King in the Mists (Freythorn)",
             "The King in the Mists",
-            "The King in the Mists"
+            "The King in the Mists",
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2838,17 +2844,17 @@
             "The Beast"
           ],
           "top_titles": [
-            "The Blind Beast",
             "The Beast",
             "The Beast",
-            "The Blind Beast",
+            "The Beast",
+            "The Beast",
             "The Beast"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "balbala_tr",
@@ -2885,8 +2891,8 @@
             "Ignagduk, the Bog Witch",
             "Ignagduk, the Bog Witch",
             "Ignagduk, the Bog Witch",
-            "Spirit",
-            "Ignagduk, the Bog Witch"
+            "Ignagduk, the Bog Witch",
+            "Spirit"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2950,8 +2956,8 @@
           "top_titles": [
             "Abyss",
             "Abyss",
-            "Path of Exile 2",
-            "Rogue exile",
+            "Abyss",
+            "Abyss",
             "Abyss"
           ],
           "first_relevant_rank": 1,
@@ -2972,8 +2978,8 @@
           "top_titles": [
             "Abyss",
             "Abyss",
-            "Path of Exile 2",
-            "Rogue exile",
+            "Abyss",
+            "Abyss",
             "Abyss"
           ],
           "first_relevant_rank": 1,
@@ -2994,9 +3000,9 @@
           "top_titles": [
             "Augment",
             "Augment",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "The King in the Mists"
+            "Augment",
+            "Augment",
+            "Augment"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3016,9 +3022,9 @@
           "top_titles": [
             "Augment",
             "Augment",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "The King in the Mists"
+            "Augment",
+            "Augment",
+            "Augment"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3040,7 +3046,7 @@
             "Companion",
             "Companion",
             "Companion",
-            "Path of Exile 2"
+            "Companion"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3062,7 +3068,7 @@
             "Companion",
             "Companion",
             "Companion",
-            "Path of Exile 2"
+            "Companion"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3080,17 +3086,17 @@
             "Defences"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "The King in the Mists",
-            "Version 1.0.0",
-            "Torvian, Hand of the Saviour"
+            "Defences",
+            "Torvian, Hand of the Saviour",
+            "Torvian, Hand of the Saviour",
+            "Minion",
+            "Evasion"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_defences_tr",
@@ -3102,17 +3108,17 @@
             "Defences"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "The King in the Mists",
-            "Version 1.0.0",
-            "Torvian, Hand of the Saviour"
+            "Defences",
+            "Torvian, Hand of the Saviour",
+            "Torvian, Hand of the Saviour",
+            "Minion",
+            "Evasion"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_distance_en",
@@ -3125,8 +3131,8 @@
           ],
           "top_titles": [
             "Distance",
-            "Path of Exile 2",
-            "Path of Exile 2",
+            "Distance",
+            "Distance",
             "Distance",
             "Distance"
           ],
@@ -3147,8 +3153,8 @@
           ],
           "top_titles": [
             "Distance",
-            "Path of Exile 2",
-            "Path of Exile 2",
+            "Distance",
+            "Distance",
             "Distance",
             "Distance"
           ],
@@ -3168,17 +3174,17 @@
             "Equipment"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Rogue exile",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_equipment_tr",
@@ -3190,17 +3196,17 @@
             "Equipment"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Rogue exile",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_gem_en",
@@ -3212,17 +3218,17 @@
             "Gem"
           ],
           "top_titles": [
-            "Version 1.0.0",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_gem_tr",
@@ -3234,17 +3240,17 @@
             "Gem"
           ],
           "top_titles": [
-            "Version 1.0.0",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_passive_skill_tree_en",
@@ -3259,7 +3265,7 @@
             "Passive Skill Tree",
             "Passive Skill Tree",
             "Passive Skill Tree",
-            "Version 1.0.0",
+            "Passive Skill Tree",
             "Passive Skill Tree"
           ],
           "first_relevant_rank": 1,
@@ -3281,7 +3287,7 @@
             "Passive Skill Tree",
             "Passive Skill Tree",
             "Passive Skill Tree",
-            "Version 1.0.0",
+            "Passive Skill Tree",
             "Passive Skill Tree"
           ],
           "first_relevant_rank": 1,
@@ -3304,7 +3310,7 @@
             "Recoup",
             "Recoup",
             "Recoup",
-            "Path of Exile 2"
+            "Recoup"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3326,7 +3332,7 @@
             "Recoup",
             "Recoup",
             "Recoup",
-            "Path of Exile 2"
+            "Recoup"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3347,8 +3353,8 @@
             "Shapeshift",
             "Shapeshift",
             "Shapeshift",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Shapeshift",
+            "Shapeshift"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3369,8 +3375,8 @@
             "Shapeshift",
             "Shapeshift",
             "Shapeshift",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Shapeshift",
+            "Shapeshift"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3389,10 +3395,10 @@
           ],
           "top_titles": [
             "The Rotten Druid",
-            "Path of Exile 2",
             "The Rotten Druid",
             "The Rotten Druid",
-            "The Rotten Druid"
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3411,10 +3417,10 @@
           ],
           "top_titles": [
             "The Rotten Druid",
-            "Path of Exile 2",
             "The Rotten Druid",
             "The Rotten Druid",
-            "The Rotten Druid"
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3436,7 +3442,7 @@
             "The Rust King",
             "The Rust King",
             "The Rust King",
-            "The King in the Mists"
+            "The King in the Mists (Freythorn)"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3458,7 +3464,7 @@
             "The Rust King",
             "The Rust King",
             "The Rust King",
-            "The King in the Mists"
+            "The King in the Mists (Freythorn)"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3479,8 +3485,8 @@
             "The Executioner",
             "The Executioner",
             "The Executioner",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "The Executioner",
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3501,8 +3507,8 @@
             "The Executioner",
             "The Executioner",
             "The Executioner",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "The Executioner",
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3753,107 +3759,7 @@
       }
     }
   },
-  "failures": [
-    {
-      "suite": "retrieval",
-      "id": "trading_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Trading"
-      ],
-      "actual": []
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_defences_en",
-      "check": "hit_at_5",
-      "expected": [
-        "Defences"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "The King in the Mists",
-        "Version 1.0.0",
-        "Torvian, Hand of the Saviour"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_defences_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Defences"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "The King in the Mists",
-        "Version 1.0.0",
-        "Torvian, Hand of the Saviour"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_equipment_en",
-      "check": "hit_at_5",
-      "expected": [
-        "Equipment"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Rogue exile",
-        "Path of Exile 2",
-        "Path of Exile 2"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_equipment_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Equipment"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Rogue exile",
-        "Path of Exile 2",
-        "Path of Exile 2"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_gem_en",
-      "check": "hit_at_5",
-      "expected": [
-        "Gem"
-      ],
-      "actual": [
-        "Version 1.0.0",
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Version 1.0.0"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_gem_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Gem"
-      ],
-      "actual": [
-        "Version 1.0.0",
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Version 1.0.0"
-      ]
-    }
-  ],
+  "failures": [],
   "headline": {
     "item_fact_accuracy": {
       "value": 1.0,
@@ -3907,56 +3813,56 @@
     },
     "retrieval_scope": "curated",
     "retrieval_hit_rate_at_1": {
-      "value": 0.9394,
-      "low": 0.874,
-      "high": 0.9719,
-      "successes": 93,
+      "value": 1.0,
+      "low": 0.9626,
+      "high": 1.0,
+      "successes": 99,
       "n": 99
     },
     "retrieval_hit_rate_at_5": {
-      "value": 0.9899,
-      "low": 0.945,
-      "high": 0.9982,
-      "successes": 98,
+      "value": 1.0,
+      "low": 0.9626,
+      "high": 1.0,
+      "successes": 99,
       "n": 99
     },
     "retrieval_mrr_at_5": {
-      "value": 0.9613,
-      "low": 0.9259,
-      "high": 0.9899,
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
       "n": 99
     },
     "retrieval_ndcg_at_5": {
-      "value": 0.9223,
-      "low": 0.882,
-      "high": 0.9562,
+      "value": 0.9475,
+      "low": 0.9179,
+      "high": 0.9735,
       "n": 99
     },
     "retrieval_all_hit_rate_at_5": {
-      "value": 0.9457,
-      "low": 0.8922,
-      "high": 0.9735,
-      "successes": 122,
+      "value": 1.0,
+      "low": 0.9711,
+      "high": 1.0,
+      "successes": 129,
       "n": 129
     },
     "retrieval_all_mrr_at_5": {
-      "value": 0.9238,
-      "low": 0.8786,
-      "high": 0.9638,
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
       "n": 129
     },
     "retrieval_all_ndcg_at_5": {
-      "value": 0.8938,
-      "low": 0.8472,
-      "high": 0.936,
+      "value": 0.9597,
+      "low": 0.9382,
+      "high": 0.9795,
       "n": 129
     },
     "retrieval_citation_integrity": {
       "value": 1.0,
-      "low": 0.994,
+      "low": 0.9941,
       "high": 1.0,
-      "successes": 640,
-      "n": 640
+      "successes": 645,
+      "n": 645
     },
     "retrieval_mode": "lexical_only",
     "retrieval_requested_mode": "lexical",
@@ -3992,11 +3898,11 @@
       "value": 1.0,
       "low": 0.9961,
       "high": 1.0,
-      "successes": 970,
-      "n": 970
+      "successes": 975,
+      "n": 975
     },
     "composite": {
-      "value": 0.9628,
+      "value": 0.9859,
       "weights": {
         "factual_accuracy": 0.45,
         "retrieval_quality": 0.35,
@@ -4004,7 +3910,7 @@
       },
       "components": {
         "factual_accuracy": 1.0,
-        "retrieval_quality_ndcg_at_5": 0.8938,
+        "retrieval_quality_ndcg_at_5": 0.9597,
         "evidence_and_trust": 1.0
       }
     }

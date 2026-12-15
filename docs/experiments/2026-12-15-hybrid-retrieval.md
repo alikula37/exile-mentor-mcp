@@ -1,7 +1,7 @@
 # ExileMentor Evaluation Report
 
-- Generated: `2026-12-15T12:44:45Z`
-- Package: `0.2.1` (git `6192297`)
+- Generated: `2026-12-15T13:42:26Z`
+- Package: `0.2.1` (git `56451eb`)
 - Data: game `1.0.0.4`, knowledge 254 docs / 1856 chunks / 135 structured records, mode `hybrid`
 - Retrieval mode measured: `hybrid`
 
@@ -9,31 +9,25 @@
 
 | Metric | Score | 95% interval | N | Notes |
 | --- | --- | --- | --- | --- |
-| Retrieval HitRate@5 (curated) | 99.0% | 94.5–99.8 | 99 queries | at least one expected page in top 5; all/template slice in breakdown |
-| Retrieval MRR@5 (curated) | 0.958 | 0.924–0.985 | 99 queries | bootstrap CI |
-| Retrieval nDCG@5 (curated) | 0.929 | 0.890–0.961 | 99 queries | binary relevance; all/template slice in breakdown |
+| Retrieval HitRate@5 (curated) | 100.0% | 96.3–100.0 | 99 queries | at least one expected page in top 5; all/template slice in breakdown |
+| Retrieval MRR@5 (curated) | 0.988 | 0.970–1.000 | 99 queries | bootstrap CI |
+| Retrieval nDCG@5 (curated) | 0.944 | 0.915–0.972 | 99 queries | binary relevance; all/template slice in breakdown |
 
 ## Retrieval breakdown
 
 | Slice | Queries | Hit@1 | Hit@5 | MRR@5 | nDCG@5 |
 | --- | --- | --- | --- | --- | --- |
-| lang=en | 81 | 93.8% | 97.5% | 0.955 | 0.918 |
-| lang=tr | 48 | 85.4% | 93.8% | 0.896 | 0.902 |
-| category=boss | 49 | 98.0% | 100.0% | 0.986 | 0.988 |
-| category=mechanics | 75 | 85.3% | 93.3% | 0.893 | 0.883 |
-| category=multi | 5 | 100.0% | 100.0% | 1.000 | 0.598 |
-| source=curated | 99 | 92.9% | 99.0% | 0.958 | 0.929 |
-| source=template | 30 | 83.3% | 86.7% | 0.850 | 0.854 |
+| lang=en | 81 | 98.8% | 100.0% | 0.992 | 0.939 |
+| lang=tr | 48 | 97.9% | 100.0% | 0.990 | 0.988 |
+| category=boss | 49 | 98.0% | 100.0% | 0.986 | 0.979 |
+| category=mechanics | 75 | 98.7% | 100.0% | 0.993 | 0.971 |
+| category=multi | 5 | 100.0% | 100.0% | 1.000 | 0.534 |
+| source=curated | 99 | 98.0% | 100.0% | 0.988 | 0.944 |
+| source=template | 30 | 100.0% | 100.0% | 1.000 | 1.000 |
 
 ## Failures / error analysis
 
-5 check(s) failed:
-
-- `retrieval/projectile_tr` `hit_at_5`: expected `['Projectile']`, actual `['The Trialmaster', 'Xipocado, Royal Architect', 'Ketzuli, High Priest of the Sun', 'The Brambleghast', 'The Brambleghast']`
-- `retrieval/tpl_mechanics_equipment_en` `hit_at_5`: expected `['Equipment']`, actual `['Path of Exile 2', 'Path of Exile 2', 'Rogue exile', 'Path of Exile 2', 'Attribute']`
-- `retrieval/tpl_mechanics_equipment_tr` `hit_at_5`: expected `['Equipment']`, actual `['Path of Exile 2', 'Path of Exile 2', 'Distance', 'Path of Exile 2', 'Version 1.0.0']`
-- `retrieval/tpl_mechanics_gem_en` `hit_at_5`: expected `['Gem']`, actual `['Path of Exile 2', 'Version 1.0.0', 'Version 1.0.0', 'Path of Exile 2', 'Version 1.0.0']`
-- `retrieval/tpl_mechanics_gem_tr` `hit_at_5`: expected `['Gem']`, actual `['Path of Exile 2', 'Path of Exile 2', 'Path of Exile 2', 'Version 1.0.0', 'Path of Exile 2']`
+No failures on the evaluated gold set.
 
 ## Method and limitations
 

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T12:44:45Z",
+  "generated_at": "2026-12-15T13:42:26Z",
   "exile_mentor_version": "0.2.1",
-  "git_commit": "6192297",
+  "git_commit": "56451eb",
   "gold_dir": "C:\\Users\\berivan\\OneDrive\\Desktop\\poedb\\evals\\gold",
   "suite_selection": [
     "retrieval"
@@ -24,29 +24,29 @@
       "requested_retrieval_mode": "hybrid",
       "retrieval_mode": "hybrid",
       "hit_at_1": {
-        "value": 0.907,
-        "low": 0.8444,
-        "high": 0.946,
-        "successes": 117,
+        "value": 0.9845,
+        "low": 0.9452,
+        "high": 0.9957,
+        "successes": 127,
         "n": 129
       },
       "hit_at_5": {
-        "value": 0.9612,
-        "low": 0.9125,
-        "high": 0.9833,
-        "successes": 124,
+        "value": 1.0,
+        "low": 0.9711,
+        "high": 1.0,
+        "successes": 129,
         "n": 129
       },
       "mrr_at_5": {
-        "value": 0.9328,
-        "low": 0.8928,
-        "high": 0.969,
+        "value": 0.991,
+        "low": 0.9767,
+        "high": 1.0,
         "n": 129
       },
       "ndcg_at_5": {
-        "value": 0.9121,
-        "low": 0.8732,
-        "high": 0.9483,
+        "value": 0.9573,
+        "low": 0.9353,
+        "high": 0.9771,
         "n": 129
       },
       "citation_integrity": {
@@ -59,17 +59,17 @@
       "by_lang": {
         "en": {
           "queries": 81,
-          "hit_at_1": 0.9383,
-          "hit_at_5": 0.9753,
-          "mrr_at_5": 0.9547,
-          "ndcg_at_5": 0.9177
+          "hit_at_1": 0.9877,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9918,
+          "ndcg_at_5": 0.9393
         },
         "tr": {
           "queries": 48,
-          "hit_at_1": 0.8542,
-          "hit_at_5": 0.9375,
-          "mrr_at_5": 0.8958,
-          "ndcg_at_5": 0.9025
+          "hit_at_1": 0.9792,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9896,
+          "ndcg_at_5": 0.9875
         }
       },
       "by_category": {
@@ -78,79 +78,79 @@
           "hit_at_1": 0.9796,
           "hit_at_5": 1.0,
           "mrr_at_5": 0.9864,
-          "ndcg_at_5": 0.9882
+          "ndcg_at_5": 0.9788
         },
         "mechanics": {
           "queries": 75,
-          "hit_at_1": 0.8533,
-          "hit_at_5": 0.9333,
-          "mrr_at_5": 0.8933,
-          "ndcg_at_5": 0.8833
+          "hit_at_1": 0.9867,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9933,
+          "ndcg_at_5": 0.9713
         },
         "multi": {
           "queries": 5,
           "hit_at_1": 1.0,
           "hit_at_5": 1.0,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.5981
+          "ndcg_at_5": 0.5343
         }
       },
       "by_source": {
         "curated": {
           "queries": 99,
           "hit_at_1": {
-            "value": 0.9293,
-            "low": 0.8612,
-            "high": 0.9653,
-            "successes": 92,
+            "value": 0.9798,
+            "low": 0.9293,
+            "high": 0.9944,
+            "successes": 97,
             "n": 99
           },
           "hit_at_5": {
-            "value": 0.9899,
-            "low": 0.945,
-            "high": 0.9982,
-            "successes": 98,
+            "value": 1.0,
+            "low": 0.9626,
+            "high": 1.0,
+            "successes": 99,
             "n": 99
           },
           "mrr_at_5": {
-            "value": 0.9579,
-            "low": 0.9242,
-            "high": 0.9848,
+            "value": 0.9882,
+            "low": 0.9697,
+            "high": 1.0,
             "n": 99
           },
           "ndcg_at_5": {
-            "value": 0.9295,
-            "low": 0.89,
-            "high": 0.9614,
+            "value": 0.9443,
+            "low": 0.915,
+            "high": 0.9715,
             "n": 99
           }
         },
         "template": {
           "queries": 30,
           "hit_at_1": {
-            "value": 0.8333,
-            "low": 0.6644,
-            "high": 0.9266,
-            "successes": 25,
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
             "n": 30
           },
           "hit_at_5": {
-            "value": 0.8667,
-            "low": 0.7032,
-            "high": 0.9469,
-            "successes": 26,
+            "value": 1.0,
+            "low": 0.8865,
+            "high": 1.0,
+            "successes": 30,
             "n": 30
           },
           "mrr_at_5": {
-            "value": 0.85,
-            "low": 0.7,
-            "high": 0.9667,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 30
           },
           "ndcg_at_5": {
-            "value": 0.8544,
-            "low": 0.7087,
-            "high": 0.9667,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 30
           }
         }
@@ -258,7 +258,7 @@
             "Freeze",
             "Freeze",
             "Freeze",
-            "Stun"
+            "Freeze"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -303,7 +303,7 @@
             "Deflection",
             "Evasion",
             "Evasion",
-            "Accuracy"
+            "Evasion"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -347,7 +347,7 @@
             "Runic Ward",
             "Gem",
             "Currency item",
-            "Gem"
+            "Verisium Remnant"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -369,7 +369,7 @@
             "Charm",
             "Charm",
             "Charm",
-            "Quality"
+            "Charm"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -457,7 +457,7 @@
             "Waystone",
             "Waystone",
             "Waystone",
-            "Atlas",
+            "Waystone",
             "Map boss"
           ],
           "first_relevant_rank": 1,
@@ -479,9 +479,9 @@
           "top_titles": [
             "Reservation",
             "Reservation",
-            "Gem",
             "Reservation",
-            "Reservation"
+            "Reservation",
+            "Gem"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -543,17 +543,17 @@
             "Rarity"
           ],
           "top_titles": [
-            "Item",
             "Rarity",
+            "Item",
             "Rarity",
             "Rarity",
             "Rarity"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "crafting",
@@ -590,8 +590,8 @@
             "Rune",
             "Rune",
             "Rune",
-            "Iktab, the Deathlord",
-            "Rune"
+            "Rune",
+            "Iktab, the Deathlord"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -612,8 +612,8 @@
             "Soul core",
             "The Trial of Chaos",
             "Augment",
-            "Atziri's Temple",
-            "Augment"
+            "Augment",
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -631,17 +631,17 @@
             "Breach"
           ],
           "top_titles": [
-            "Xesht, We That Are One",
             "Breach",
             "Breach",
             "Breach",
-            "Breach"
+            "Breach",
+            "Xesht, We That Are One"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "delirium",
@@ -656,7 +656,7 @@
             "Delirium",
             "Delirium",
             "Delirium",
-            "Encounter",
+            "Delirium",
             "Delirium"
           ],
           "first_relevant_rank": 1,
@@ -676,7 +676,7 @@
           ],
           "top_titles": [
             "Expedition",
-            "Atlas",
+            "Expedition",
             "Expedition",
             "Expedition",
             "Expedition"
@@ -831,7 +831,7 @@
           ],
           "top_titles": [
             "Zarokh, the Temporal",
-            "Trial of the Sekhemas",
+            "Zarokh, the Temporal",
             "Zarokh, the Temporal",
             "Zarokh, the Temporal",
             "Zarokh, the Temporal"
@@ -840,7 +840,7 @@
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 1.0
+          "ndcg_at_5": 0.6131
         },
         {
           "id": "trialmaster",
@@ -898,7 +898,7 @@
           "top_titles": [
             "The King in the Mists",
             "The King in the Mists",
-            "Atlas",
+            "The King in the Mists",
             "The King in the Mists (Freythorn)",
             "The King in the Mists (Freythorn)"
           ],
@@ -918,11 +918,11 @@
             "The Beast"
           ],
           "top_titles": [
-            "Unchained Beast",
             "The Blind Beast",
+            "Unchained Beast",
             "The Beast",
             "The Beast",
-            "The Blind Beast"
+            "The Beast"
           ],
           "first_relevant_rank": 3,
           "hit_at_1": false,
@@ -943,7 +943,7 @@
             "The Trial of Chaos",
             "The Trial of Chaos",
             "The Trial of Chaos",
-            "Ascension trials",
+            "The Trial of Chaos",
             "The Trial of Chaos"
           ],
           "first_relevant_rank": 1,
@@ -966,7 +966,7 @@
             "Energy Shield",
             "Energy Shield",
             "Energy Shield",
-            "Version 1.0.0"
+            "Energy Shield"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -986,9 +986,9 @@
           "top_titles": [
             "Energy Shield",
             "Energy Shield",
-            "Version 1.0.0",
             "Energy Shield",
-            "Version 1.0.0"
+            "Version 1.0.0",
+            "Energy Shield"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1006,17 +1006,17 @@
             "Poison"
           ],
           "top_titles": [
+            "Poison",
             "Trial of the Sekhemas",
             "Poison",
             "Trial of the Sekhemas",
-            "Trial of the Sekhemas",
-            "Balbala, the Traitor"
+            "Poison"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tr_freeze",
@@ -1031,7 +1031,7 @@
             "Freeze",
             "Twisted Domain",
             "Freeze",
-            "Twisted Domain",
+            "Path of Exile 2",
             "Freeze"
           ],
           "first_relevant_rank": 1,
@@ -1052,9 +1052,9 @@
           "top_titles": [
             "Shock",
             "Shock",
-            "Xesht, We That Are One",
             "Shock",
-            "Version 1.0.0"
+            "Shock",
+            "Shock"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1118,16 +1118,16 @@
           ],
           "top_titles": [
             "Reservation",
-            "Gem",
             "Reservation",
             "Spirit",
-            "Version 1.0.0"
+            "Spirit",
+            "Gem"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.8772
+          "ndcg_at_5": 0.9197
         },
         {
           "id": "tr_armour",
@@ -1186,7 +1186,7 @@
             "Jamanra, the Abomination",
             "Jamanra, the Abomination",
             "Jamanra, the Abomination",
-            "Jamanra, the Risen King",
+            "Jamanra, the Abomination",
             "Jamanra, the Abomination"
           ],
           "first_relevant_rank": 1,
@@ -1274,15 +1274,15 @@
           "top_titles": [
             "Zarokh, the Temporal",
             "Zarokh, the Temporal",
-            "Trial of the Sekhemas",
             "Zarokh, the Temporal",
-            "Zarokh, the Temporal"
+            "Zarokh, the Temporal",
+            "Trial of the Sekhemas"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.9197
+          "ndcg_at_5": 0.8503
         },
         {
           "id": "tr_trialmaster",
@@ -1343,9 +1343,9 @@
           "top_titles": [
             "Energy Shield",
             "Energy Shield",
-            "Defences",
+            "Armour",
             "Attribute",
-            "Energy Shield"
+            "Cleansed map"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1369,14 +1369,14 @@
             "Ailment",
             "Ailment",
             "Ailment",
-            "Shock",
-            "Freeze"
+            "Ailment",
+            "Thorns"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.7095
+          "ndcg_at_5": 0.3904
         },
         {
           "id": "multi_atlas",
@@ -1390,10 +1390,10 @@
           ],
           "top_titles": [
             "Atlas",
+            "Atlas",
             "Version 1.0.0",
             "Atlas",
-            "Atlas",
-            "Version 1.0.0"
+            "Atlas"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1417,7 +1417,7 @@
             "Ascension trials",
             "Ascendancy class",
             "Ascension trials",
-            "Ascension trials"
+            "Ascendancy class"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1462,14 +1462,14 @@
             "Reservation",
             "Reservation",
             "Reservation",
-            "Mana",
-            "Mana"
+            "Reservation",
+            "Reservation"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.8772
+          "ndcg_at_5": 0.6131
         },
         {
           "id": "quality_en",
@@ -1550,7 +1550,7 @@
             "Trading",
             "Trading",
             "Trading",
-            "Path of Exile 2",
+            "Trading",
             "Trading"
           ],
           "first_relevant_rank": 1,
@@ -1596,15 +1596,15 @@
           "top_titles": [
             "Attribute",
             "Attribute",
+            "Attribute",
             "Equipment",
-            "Intelligence",
-            "Attribute"
+            "Intelligence"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
           "hit_at_5": true,
           "mrr_at_5": 1.0,
-          "ndcg_at_5": 0.5585
+          "ndcg_at_5": 0.5414
         },
         {
           "id": "leech_recoup",
@@ -1619,9 +1619,9 @@
           "top_titles": [
             "Recoup",
             "Leech",
+            "Recoup",
             "Leech",
-            "Leech",
-            "Recoup"
+            "Leech"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1686,7 +1686,7 @@
             "Crafting",
             "Crafting",
             "Crafting",
-            "Item",
+            "Crafting",
             "Item"
           ],
           "first_relevant_rank": 1,
@@ -1709,7 +1709,7 @@
             "The Bloated Miller",
             "The Bloated Miller",
             "The Bloated Miller",
-            "Version 1.0.0"
+            "Bleeding"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1730,8 +1730,8 @@
             "The Rotten Druid",
             "The Rotten Druid",
             "The Rotten Druid",
-            "Beira of the Rotten Pack",
-            "The Rotten Druid"
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1753,7 +1753,7 @@
             "The Rust King",
             "The Rust King",
             "The Rust King",
-            "The King in the Mists (Freythorn)"
+            "Jamanra, the Risen King"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -1819,7 +1819,7 @@
             "Lachlann of Endless Lament",
             "Lachlann of Endless Lament",
             "Lachlann of Endless Lament",
-            "Vessel of Kulemak"
+            "Ignagduk, the Bog Witch"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2015,8 +2015,8 @@
           "top_titles": [
             "Quality",
             "Quality",
-            "Item",
             "Quality",
+            "Item",
             "Quality"
           ],
           "first_relevant_rank": 1,
@@ -2061,7 +2061,7 @@
             "Vendor",
             "Vendor",
             "Vendor",
-            "Vendor"
+            "Path of Exile 2"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2104,8 +2104,8 @@
             "The Trial of Chaos",
             "Spell",
             "Spell",
-            "Version 1.0.0",
-            "Spell"
+            "Passive Skill Tree",
+            "Attribute"
           ],
           "first_relevant_rank": 2,
           "hit_at_1": false,
@@ -2123,17 +2123,17 @@
             "Projectile"
           ],
           "top_titles": [
-            "The Trialmaster",
-            "Xipocado, Royal Architect",
-            "Ketzuli, High Priest of the Sun",
-            "The Brambleghast",
-            "The Brambleghast"
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "Projectile",
+            "The Trialmaster"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "atlas_tr",
@@ -2145,17 +2145,17 @@
             "Atlas"
           ],
           "top_titles": [
-            "Breach",
             "Atlas",
-            "Expedition",
-            "Coalesced Corruption",
-            "Atziri's Temple"
+            "Atlas",
+            "Atlas",
+            "Atlas",
+            "Atlas"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "recoup_tr",
@@ -2171,7 +2171,7 @@
             "Recoup",
             "Recoup",
             "Version 1.0.0",
-            "Vessel of Kulemak"
+            "Life"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2234,10 +2234,10 @@
           ],
           "top_titles": [
             "The King in the Mists",
-            "The King in the Mists (Freythorn)",
-            "The King in the Mists (Freythorn)",
-            "The King in the Mists (Freythorn)",
-            "The King in the Mists"
+            "The King in the Mists",
+            "Crux of Nothingness",
+            "The King in the Mists",
+            "The King in the Mists (Freythorn)"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2258,8 +2258,8 @@
             "The Beast",
             "The Beast",
             "The Beast",
-            "The Blind Beast",
-            "Unchained Beast"
+            "The Beast",
+            "The Beast"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2369,7 +2369,7 @@
             "Abyss",
             "Abyss",
             "Abyss",
-            "Path of Exile 2"
+            "Abyss"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2391,7 +2391,7 @@
             "Abyss",
             "Abyss",
             "Abyss",
-            "Rogue exile"
+            "Abyss"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2410,10 +2410,10 @@
           ],
           "top_titles": [
             "Augment",
-            "Path of Exile 2",
             "Augment",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Augment",
+            "Augment",
+            "Augment"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2432,10 +2432,10 @@
           ],
           "top_titles": [
             "Augment",
-            "Path of Exile 2",
-            "Distance",
             "Augment",
-            "Version 1.0.0"
+            "Augment",
+            "Augment",
+            "Augment"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2455,9 +2455,9 @@
           "top_titles": [
             "Companion",
             "Companion",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Companion",
+            "Companion",
+            "Companion"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2477,9 +2477,9 @@
           "top_titles": [
             "Companion",
             "Companion",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Companion",
+            "Companion",
+            "Companion"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2498,10 +2498,10 @@
           ],
           "top_titles": [
             "Defences",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Version 1.0.0",
-            "Path of Exile 2"
+            "Energy Shield",
+            "Evasion",
+            "Damage",
+            "Torvian, Hand of the Saviour"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2519,17 +2519,17 @@
             "Defences"
           ],
           "top_titles": [
-            "Path of Exile 2",
             "Defences",
-            "Distance",
-            "Version 1.0.0",
-            "Path of Exile 2"
+            "Energy Shield",
+            "Evasion",
+            "Damage",
+            "Torvian, Hand of the Saviour"
           ],
-          "first_relevant_rank": 2,
-          "hit_at_1": false,
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_5": 0.5,
-          "ndcg_at_5": 0.6309
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_distance_en",
@@ -2542,10 +2542,10 @@
           ],
           "top_titles": [
             "Distance",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Projectile"
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2564,10 +2564,10 @@
           ],
           "top_titles": [
             "Distance",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Distance",
+            "Distance",
+            "Distance",
+            "Distance"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2585,17 +2585,17 @@
             "Equipment"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Rogue exile",
-            "Path of Exile 2",
-            "Attribute"
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_equipment_tr",
@@ -2607,17 +2607,17 @@
             "Equipment"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Distance",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment",
+            "Equipment"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_gem_en",
@@ -2629,17 +2629,17 @@
             "Gem"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Version 1.0.0",
-            "Version 1.0.0",
-            "Path of Exile 2",
-            "Version 1.0.0"
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_gem_tr",
@@ -2651,17 +2651,17 @@
             "Gem"
           ],
           "top_titles": [
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Version 1.0.0",
-            "Path of Exile 2"
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem",
+            "Gem"
           ],
-          "first_relevant_rank": null,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_5": 0.0,
-          "ndcg_at_5": 0.0
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
         },
         {
           "id": "tpl_mechanics_passive_skill_tree_en",
@@ -2677,7 +2677,7 @@
             "Passive Skill Tree",
             "Passive Skill Tree",
             "Passive Skill Tree",
-            "Version 1.0.0"
+            "Passive Skill Tree"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2697,7 +2697,7 @@
           "top_titles": [
             "Passive Skill Tree",
             "Passive Skill Tree",
-            "Version 1.0.0",
+            "Passive Skill Tree",
             "Passive Skill Tree",
             "Passive Skill Tree"
           ],
@@ -2719,9 +2719,9 @@
           "top_titles": [
             "Recoup",
             "Recoup",
-            "Path of Exile 2",
-            "Path of Exile 2",
-            "Path of Exile 2"
+            "Recoup",
+            "Recoup",
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2741,8 +2741,8 @@
           "top_titles": [
             "Recoup",
             "Recoup",
-            "Path of Exile 2",
-            "Distance",
+            "Recoup",
+            "Recoup",
             "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
@@ -2787,7 +2787,7 @@
             "Shapeshift",
             "Shapeshift",
             "Shapeshift",
-            "Path of Exile 2"
+            "Shapeshift"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2807,9 +2807,9 @@
           "top_titles": [
             "The Rotten Druid",
             "The Rotten Druid",
-            "Path of Exile 2",
             "The Rotten Druid",
-            "The Rotten Druid"
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2829,9 +2829,9 @@
           "top_titles": [
             "The Rotten Druid",
             "The Rotten Druid",
-            "Path of Exile 2",
             "The Rotten Druid",
-            "The Rotten Druid"
+            "The Rotten Druid",
+            "Beira of the Rotten Pack"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2853,7 +2853,7 @@
             "The Rust King",
             "The Rust King",
             "The Rust King",
-            "Version 1.0.0"
+            "Jamanra, the Risen King"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2875,7 +2875,7 @@
             "The Rust King",
             "The Rust King",
             "The Rust King",
-            "Path of Exile 2"
+            "Jamanra, the Risen King"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2897,7 +2897,7 @@
             "The Executioner",
             "The Executioner",
             "The Executioner",
-            "Path of Exile 2"
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -2917,9 +2917,9 @@
           "top_titles": [
             "The Executioner",
             "The Executioner",
-            "Path of Exile 2",
             "The Executioner",
-            "Path of Exile 2"
+            "The Executioner",
+            "Version 1.0.0"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3006,8 +3006,8 @@
             "Rattlecage, the Earthbreaker",
             "Rattlecage, the Earthbreaker",
             "Rattlecage, the Earthbreaker",
-            "Trial of the Sekhemas",
-            "Rattlecage, the Earthbreaker"
+            "Rattlecage, the Earthbreaker",
+            "Trial of the Sekhemas"
           ],
           "first_relevant_rank": 1,
           "hit_at_1": true,
@@ -3018,128 +3018,52 @@
       ]
     }
   },
-  "failures": [
-    {
-      "suite": "retrieval",
-      "id": "projectile_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Projectile"
-      ],
-      "actual": [
-        "The Trialmaster",
-        "Xipocado, Royal Architect",
-        "Ketzuli, High Priest of the Sun",
-        "The Brambleghast",
-        "The Brambleghast"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_equipment_en",
-      "check": "hit_at_5",
-      "expected": [
-        "Equipment"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Rogue exile",
-        "Path of Exile 2",
-        "Attribute"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_equipment_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Equipment"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Distance",
-        "Path of Exile 2",
-        "Version 1.0.0"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_gem_en",
-      "check": "hit_at_5",
-      "expected": [
-        "Gem"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Version 1.0.0",
-        "Version 1.0.0",
-        "Path of Exile 2",
-        "Version 1.0.0"
-      ]
-    },
-    {
-      "suite": "retrieval",
-      "id": "tpl_mechanics_gem_tr",
-      "check": "hit_at_5",
-      "expected": [
-        "Gem"
-      ],
-      "actual": [
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Path of Exile 2",
-        "Version 1.0.0",
-        "Path of Exile 2"
-      ]
-    }
-  ],
+  "failures": [],
   "headline": {
     "retrieval_scope": "curated",
     "retrieval_hit_rate_at_1": {
-      "value": 0.9293,
-      "low": 0.8612,
-      "high": 0.9653,
-      "successes": 92,
+      "value": 0.9798,
+      "low": 0.9293,
+      "high": 0.9944,
+      "successes": 97,
       "n": 99
     },
     "retrieval_hit_rate_at_5": {
-      "value": 0.9899,
-      "low": 0.945,
-      "high": 0.9982,
-      "successes": 98,
+      "value": 1.0,
+      "low": 0.9626,
+      "high": 1.0,
+      "successes": 99,
       "n": 99
     },
     "retrieval_mrr_at_5": {
-      "value": 0.9579,
-      "low": 0.9242,
-      "high": 0.9848,
+      "value": 0.9882,
+      "low": 0.9697,
+      "high": 1.0,
       "n": 99
     },
     "retrieval_ndcg_at_5": {
-      "value": 0.9295,
-      "low": 0.89,
-      "high": 0.9614,
+      "value": 0.9443,
+      "low": 0.915,
+      "high": 0.9715,
       "n": 99
     },
     "retrieval_all_hit_rate_at_5": {
-      "value": 0.9612,
-      "low": 0.9125,
-      "high": 0.9833,
-      "successes": 124,
+      "value": 1.0,
+      "low": 0.9711,
+      "high": 1.0,
+      "successes": 129,
       "n": 129
     },
     "retrieval_all_mrr_at_5": {
-      "value": 0.9328,
-      "low": 0.8928,
-      "high": 0.969,
+      "value": 0.991,
+      "low": 0.9767,
+      "high": 1.0,
       "n": 129
     },
     "retrieval_all_ndcg_at_5": {
-      "value": 0.9121,
-      "low": 0.8732,
-      "high": 0.9483,
+      "value": 0.9573,
+      "low": 0.9353,
+      "high": 0.9771,
       "n": 129
     },
     "retrieval_citation_integrity": {
