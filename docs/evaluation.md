@@ -44,6 +44,14 @@ exile-mentor eval --suite retrieval `
   --retrieval-file evals/dev/retrieval_open_ended_dev.jsonl `
   --out-json evals/results/v0.4.1-open-ended-dev-lexical.json
 
+# v0.4.2 phase-2 splits (dev2 = tuning; fresh holdout2 = frozen check)
+exile-mentor eval --suite retrieval `
+  --retrieval-file evals/dev/retrieval_open_ended_dev_v2.jsonl `
+  --out-json evals/results/v0.4.2-open-ended-dev2-lexical.json
+exile-mentor eval --suite retrieval `
+  --retrieval-file evals/holdout/retrieval_open_ended_holdout_v2.jsonl `
+  --out-json evals/results/v0.4.2-open-ended-holdout2-lexical.json
+
 # answer-level LLM-as-judge (makes OpenCode model calls; cheap flash models)
 # --cache reuses successful model responses for resume; --transport stdio calls tools
 # through a real MCP client/server session instead of in-process Python calls.
@@ -66,7 +74,7 @@ as `exile_mentor/eval_data` for the server-side harness.
 | --- | --- | --- | --- |
 | **Items** | **26** clipboard items: 8 real EN/TR fixtures, 15 value-variant fixtures within the same mod-tier ranges, 3 unknown-base/mod cases | item class, rarity, name, resolved base, item level, line count, per-line mod id / unmatched reason | item fact accuracy (micro), case exact, base resolution, line accuracy |
 | **Bosses** | **55** wiki boss/encounter records × 4 fields (220 record×field labels) | `damage_types`, `locations`, `resistances/weaknesses` (type, kind, value, context), `phases` from hand-labelled `MonsterBox`/section source | boss field exact match, value precision/recall/F1 |
-| **Retrieval** | **201** queries: 99 curated (54 EN, 22 TR mechanics; 19 EN, 14 TR bosses; 5 multi-concept) + 30 template queries (10 mechanics pages × EN/TR, 5 boss pages × EN/TR) + **72 open-ended** paraphrase/scenario/colloquial/no-diacritics/multi-concept queries (36 EN, 36 TR; primary gain 2 / secondary gain 1 where labelled) | top-5 results with `source="poe2wiki"`, page-level binary relevance for primary labels + graded nDCG | HitRate@1/5, MRR@5, binary nDCG@5, graded nDCG@5, citation integrity; **primary headline uses curated queries**, template and open_ended slices reported separately |
+| **Retrieval** | **201** queries: 99 curated (54 EN, 22 TR mechanics; 19 EN, 14 TR bosses; 5 multi-concept) + 30 template queries (10 mechanics pages × EN/TR, 5 boss pages × EN/TR) + **72 open-ended legacy** paraphrase/scenario/colloquial/no-diacritics/multi-concept queries (36 EN, 36 TR; primary gain 2 / secondary gain 1 where labelled). v0.4.2 adds **60 dev2** tuning queries and a **48-query fresh holdout2** (8 per query type; frozen before phase-2 changes), plus the earlier 36 dev1 split | top-5 results with `source="poe2wiki"`, page-level binary relevance for primary labels + graded nDCG | HitRate@1/5, MRR@5, binary nDCG@5, graded nDCG@5, citation integrity; **primary headline uses curated queries**, template and open_ended slices reported separately |
 | **Abstention** | **15** cases: 4 unknown bosses, 4 unknown item/base/mod cases, 7 partial boss records | explicit not-found hint, missing-field reporting, no fabricated structured data, derived advice separated | case pass accuracy, check pass rate |
 | **Grounding contracts** | 55 bosses × 6 checks | citations complete/resolve to KB chunks, license CC BY-NC-SA 3.0, PoE2 Wiki URL/attribution, derived advice labelled + basis, `preparation` separation, `coverage` matches record, missing fields subset | grounding check pass rate |
 | **Localization** | 55 bosses × 9 checks | TR/EN record and evidence chunk ids identical, Turkish entity/missing-field labels, no English summary labels in TR, localized notes/derived advice, English missing-field summary | localization check pass rate |
@@ -183,7 +191,40 @@ at 2 in the top-k, and Turkish colloquial glossary/concept aliases were expanded
   report so results can be audited and re-run. Response caching/resume reuses
   successful calls by model+prompt hash.
 
-## Baseline results (2026-12-15)
+## Baseline results (v0.4.2, 2026-12-17) — retrieval phase 2
+
+v0.4.2 is a model-free open-ended retrieval patch on top of v0.4.1: strict
+version-topic detection, removal of reverse glossary pollution on English queries,
+dense query expansion capped at 8 canonical terms, 13 new concept cards (55→68) and
+430 glossary terms (79 additions). Full details, tables and failure analysis:
+[`docs/experiments/2026-12-17-open-ended-phase2.md`](experiments/2026-12-17-open-ended-phase2.md).
+
+- Server lexical baseline: [`docs/experiments/2026-12-17-baseline.md`](experiments/2026-12-17-baseline.md) + [`evals/results/v0.4.2-baseline.json`](../evals/results/v0.4.2-baseline.json)
+- Hybrid retrieval: [`docs/experiments/2026-12-17-hybrid-retrieval.md`](experiments/2026-12-17-hybrid-retrieval.md) + [`evals/results/v0.4.2-hybrid-retrieval.json`](../evals/results/v0.4.2-hybrid-retrieval.json)
+- Dev1/dev2/holdout2 reports: `docs/experiments/2026-12-17-open-ended-{dev,dev2,holdout2}-{lexical,hybrid}.md` + `evals/results/v0.4.2-open-ended-*.json`; pre-change baselines in `evals/results/v0.4.1-open-ended-{dev2,holdout2}-*.json`.
+
+| Measurement | v0.4.1 | v0.4.2 |
+| --- | --- | --- |
+| Curated 99 (lexical / hybrid) Hit@5 / nDCG | 100% / 0.972; 100% / 0.960 | **100% / 0.972; 100% / 0.970** |
+| Template 30 (both modes) Hit@5 / nDCG | 100% / 1.000 | **100% / 1.000** |
+| Legacy holdout 72 lexical Hit@5 / nDCG / graded | 59.7% / 0.474 / 0.440 | **77.8% / 0.637 / 0.583** (56/72) |
+| Legacy holdout 72 hybrid Hit@5 / nDCG / graded | 68.1% / 0.520 / 0.482 | **79.2% / 0.657 / 0.614** (57/72) |
+| Fresh holdout2 48 lexical (baseline `c0d88d1` → v0.4.2) | 66.7% / 0.448 / 0.468 | **77.1% [63.5–86.7] / 0.552 / 0.551** (37/48) |
+| Fresh holdout2 48 hybrid (baseline `c0d88d1` → v0.4.2) | 58.3% / 0.393 / 0.413 | **72.9% [59.0–83.4] / 0.547 / 0.572** (35/48) |
+| Dev2 60 (tuned) lexical / hybrid Hit@5 | 45.0% / 56.7% | **100% / 100%** (overfit reference, not generalization) |
+| Citation integrity (lexical / hybrid) | 100% / 100% | **100%** (998/998) / **100%** (1005/1005) |
+| Composite server eval (lexical / hybrid) | ~0.929 | **0.9496 / 0.9518** |
+
+Item/boss/abstention/grounding/localization checks remain 100% (unchanged). The
+answer-level LLM-judge evaluation was **not re-run** for v0.4.2; its latest numbers
+remain the v0.4.1 301-case stdio run below. The 13 new concept cards make a fresh
+knowledge build 267 documents / 1,871 chunks (reports record this snapshot).
+Labels are still project-authored/provisional and there is no human adjudicator;
+fresh holdout2 was frozen before changes and evaluated once, while dev splits were
+tuned. Dev→fresh gap (100% vs 73–77% Hit@5) is documented honestly; holdout2 should
+not be reused for further tuning.
+
+## Historical baseline results (v0.4.1, 2026-12-15)
 
 These measurements were generated for **v0.4.1** on `main` at the commit recorded in
 each report header (the expansion from earlier 20/50/150-case baselines is
@@ -341,6 +382,73 @@ paraphrased shock/defence queries, and better dense candidate handling; future
 tuning should keep using new dev iterations and reserve the 72-query slice as a
 held-out check. Do not claim open-ended retrieval is solved.
 
+### Open-ended retrieval phase 2 (v0.4.2)
+
+Because the 72-query holdout was inspected during v0.4.1 failure analysis, it is
+now reported as a **legacy holdout**, not a clean final test. For phase 2:
+
+1. Authored a new **60-query dev2 split** (`evals/dev/retrieval_open_ended_dev_v2.jsonl`,
+   source `open_ended_dev_v2`, 28 EN / 32 TR, six query types) for tuning.
+2. Authored a **48-query fresh holdout2** (`evals/holdout/retrieval_open_ended_holdout_v2.jsonl`,
+   source `open_ended_holdout_v2`, 8 per query type) **before changes**; baselined
+   it only as aggregate with v0.4.1 code (`c0d88d1`) and evaluated once after freezing
+   phase-2 changes. No tuning used holdout2 failures.
+3. Implemented model-free changes only:
+   - strict version-topic detection (generic "version"/"update" no longer disables
+     the `Version ...` page filter; patch/version/notes phrases still do);
+   - removed reverse glossary expansion on English queries (English→Turkish terms
+     such as "daha fazla" are no longer injected into `english_terms`);
+   - dense query expansion: append up to 8 deduplicated English canonical terms
+     from glossary/concept matches to the dense embedding text (previous dense leg
+     embedded the raw query only); `retrieval.dense_query_expanded` exposes this;
+   - equal RRF weights kept (exploratory weight changes reduced dev Hit@5);
+   - concept cards **55 → 68** (Accuracy, Deflection, Recoup, Modifier, Jewel,
+     Soul core, Summoning Circle, Shrine, Strongbox, Abyss, Currency item, Augment,
+     Damage conversion) and glossary **427 → 430 terms / 79 additions**, with
+     general English/Turkish aliases for paraphrases, encounters, items and Turkish
+     morphology.
+4. Tests: version false-positive/false-negative cases, no reverse expansion, dense
+   query expansion helper/integration, new split schema + title existence/leakage
+   checks, and new colloquial expansions. **162 tests passed**, ruff clean.
+
+Results (Hit@5 / nDCG@5 / graded nDCG@5):
+
+| Split | Mode | Before | After |
+| --- | --- | --- | --- |
+| Dev1 36 (tuned/regression) | Lexical | 83.3% / 0.732 / 0.671 | **100% / 0.895 / 0.807** |
+| Dev1 36 | Hybrid | 91.7% / 0.659 / 0.604 | **100% / 0.867 / 0.784** |
+| Dev2 60 (new, tuned) | Lexical | 45.0% / 0.356 / 0.374 | **100% / 0.900 / 0.795** |
+| Dev2 60 | Hybrid | 56.7% / 0.427 / 0.429 | **100% / 0.896 / 0.804** |
+| Fresh holdout2 48 | Lexical | 66.7% / 0.448 / 0.468 | **77.1% / 0.552 / 0.551** |
+| Fresh holdout2 48 | Hybrid | 58.3% / 0.393 / 0.413 | **72.9% / 0.547 / 0.572** |
+| Legacy holdout 72 | Lexical | 59.7% / 0.474 / 0.440 | **77.8% / 0.637 / 0.583** |
+| Legacy holdout 72 | Hybrid | 68.1% / 0.520 / 0.482 | **79.2% / 0.657 / 0.614** |
+
+Fresh holdout2 query-type Hit@5 (baseline → v0.4.2): paraphrase lexical
+75.0→87.5%, hybrid 75.0→**100.0%**; scenario 75.0→87.5% / 75.0→75.0%;
+colloquial TR 37.5→62.5% / 50.0→50.0%; no-diacritics TR 75.0→75.0% /
+50.0→75.0%; scenario TR 37.5→50.0% / 12.5→50.0%; multi-concept 100→100% /
+87.5→87.5%. Curated/template did not regress: lexical curated Hit@5 100% /
+nDCG 0.972, hybrid curated 100% / 0.970, template 100% / 1.000 in both;
+citation integrity 998/998 and 1005/1005 = 100%. Composite server eval rose
+from ~0.929 to **0.9496 (lexical) / 0.9518 (hybrid)**.
+
+**Honest reading:** fresh holdout2 gains are meaningful (+10.4 pp lexical,
++14.6 pp hybrid Hit@5) over the pre-change baseline, and curated/template/citations
+held. But absolute fresh performance is still only **73–77% Hit@5**; dev scores of
+100% overfit the tuned wording and must not be read as production accuracy. Hybrid
+is not consistently better on fresh holdout2 (72.9% vs lexical 77.1%): dense query
+expansion helps English paraphrase and no-diacritics but dense candidates still hurt
+some Turkish colloquial/scenario queries. Remaining misses are unseen paraphrase
+wording (glowing monument → Shrine, special bench merge → Rune, sunak/dalga →
+Ritual), Turkish morphology/paraphrase (kalkanımı kaldırınca → Block,
+ıskaladığında → Accuracy, kıvılcım çakması → Shock, hasarın bir kısmını kesen →
+Deflection) and niche endgame pages (Simulacrum, Burning Monolith, Trialmaster).
+Do not tune on holdout2; the next retrieval iteration needs new dev data and/or a
+separately evaluated optional reranker. Labels remain provisional with no human
+annotator. Full experiment write-up:
+[`docs/experiments/2026-12-17-open-ended-phase2.md`](experiments/2026-12-17-open-ended-phase2.md).
+
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 
 v0.4.1 ran **301 cases × 2 students = 602 answers** over the **real MCP stdio
@@ -469,10 +577,11 @@ Full answers, context hashes, deterministic checks and per-judge verdicts are in
    four-judge attempt hit the provider usage limit), but they are still models
    with bias and stochasticity; answer-level, calibration and open-ended retrieval
    labels have not been human-verified.
-2. **Small-to-medium N.** 26 items, 55 bosses, 201 retrieval queries (72
-   open-ended), 301 answer cases × 2 student models, 36 dev retrieval queries.
-   Confidence intervals are reported; even with 301 paired cases, answer-level
-   intervals remain material for differences.
+2. **Small-to-medium N.** 26 items, 55 bosses, 201 default retrieval queries
+   (including 72 legacy open-ended), plus 36 dev1, 60 dev2 and 48 fresh holdout2
+   open-ended queries, 301 answer cases × 2 student models. Confidence intervals
+   are reported; even with 301 paired cases, answer-level intervals remain material
+   for differences.
 3. **Only two cheap student models** (`deepseek-v4.1-flash`, `qwen3.8-flash`) and
    up to four cheap flash judge/sensitivity models (v0.4.1 run used two primary +
    MiniMax sensitivity); other MCP clients/models may behave differently.
@@ -481,14 +590,18 @@ Full answers, context hashes, deterministic checks and per-judge verdicts are in
    direct` remains available. Transport tests also cover full-corpus stdio calls,
    concurrent calls, all 10 tools and a Streamable HTTP smoke test, but long
    multi-turn client sessions and other MCP clients are not yet evaluated.
-5. **Retrieval gold now has two different regimes.** On the 129 entity-centric
-   curated/template queries lexical and hybrid both score very high; on the frozen
-   72 open-ended holdout, dev-tuned v0.4.1 reaches hybrid Hit@5 68.1% / nDCG 0.520
-   and lexical Hit@5 59.7% / nDCG 0.474 (from 61.1% / 44.4% before tuning), while
-   the 36-query dev split reaches 91.7% / 83.3%. Absolute open-ended performance is
-   still weak (Turkish scenario hybrid 37.5%), and open-ended gold labels are
-   project-authored/provisional. The holdout was used only for post-tuning checks;
-   further tuning should use new dev iterations.
+5. **Retrieval gold has multiple regimes and label caveats.** On the 129
+   entity-centric curated/template queries lexical and hybrid both score very high.
+   On the **fresh 48-query holdout2** frozen before v0.4.2 changes, phase-2 reaches
+   lexical Hit@5 **77.1%** / nDCG 0.552 and hybrid Hit@5 **72.9%** / nDCG 0.547
+   (baseline 66.7% / 58.3%); on the previously inspected legacy 72-query holdout
+   it reaches lexical 77.8% / hybrid 79.2%. Dev splits reach 100% after tuning,
+   showing a large dev→fresh generalisation gap. Absolute open-ended performance
+   remains weak (fresh Turkish scenario hybrid 50.0%, colloquial TR hybrid 50.0%),
+   hybrid is not consistently better than lexical on fresh queries, and all
+   open-ended gold labels are project-authored/provisional. Holdout2 was evaluated
+   once and must not be reused for tuning; further tuning needs fresh dev data
+   and/or a separately evaluated optional reranker.
 6. **No price/DPS tools exist by design**, so deterministic server scoring cannot
    measure price/DPS answers; answer-level LLM judge cases cover refusal/abstention
    for those questions instead.
@@ -542,24 +655,36 @@ history / `CHANGELOG.md`):
     `build-knowledge` dense builds failed in the hybrid workflow. Pinned
     `tokenizers>=0.19,<1.0` (and lock specifier); CI hybrid run `50108072702`
     succeeded and reported 0.4.1 open-ended hybrid Hit@5 70.8% / nDCG 0.5366.
+12. Phase-2 open-ended work exposed: generic "version" wording (e.g. "stronger
+    version") disabling the version-page filter; reverse glossary matching injecting
+    Turkish terms into English queries; 13 missing core concept cards (Accuracy,
+    Deflection, Recoup, Modifier, Jewel, Soul core, Summoning Circle, Shrine,
+    Strongbox, Abyss, Currency item, Augment, Damage conversion) and Turkish
+    morphology/colloquial gaps; and dense embedding of the unexpanded query. Fixed
+    strict version-context detection, removed reverse English→Turkish glossary
+    injection, appended capped canonical expansion terms to the dense query, added
+    13 concept cards (68 total) and 3 glossary additions (430 terms / 79 additions),
+    and authored fresh dev2 + holdout2 splits. Fresh holdout2 rose from 66.7% to
+    77.1% (lexical) and 58.3% to 72.9% (hybrid) Hit@5; legacy 72 rose to 77.8% /
+    79.2%; curated/template/citations stayed 100%.
 
 ## Next measurement improvements before external launch claims
 
 - Have a human review the packet in `docs/experiments/2026-12-15-answer-review-packet.md`
   (50 calibration rows + consensus failures + passing sample; target 40–50 answers)
   and record human-vs-judge agreement/Cohen's kappa.
-- Keep the frozen open-ended slice as a held-out check and iterate further only
-  on fresh dev splits (e.g. Turkish synonym coverage for shock/defence paraphrase,
-  title/term-overlap reranker, dense candidate handling); report dev and held-out
-  gains separately.
+- Treat fresh holdout2 as frozen; iterate further only on new dev splits. v0.4.2's
+  remaining misses point to unseen paraphrase wording and niche encounters; a next
+  iteration needs fresh dev queries and/or a separately evaluated optional
+  cross-encoder reranker (not added in v0.4.2). Report dev and fresh-holdout gains
+  separately and never reuse a previously inspected split as a clean final test.
 - Add long/multi-turn live MCP stdio client sessions and other MCP client models;
   v0.4.1 already ran the full 301-case answer eval over `--transport stdio`.
 - Add more student/judge models and repeated judge runs to quantify LLM-judge
   stochasticity; expand deterministic exact/claim checks beyond numeric/ID tokens.
 - Keep CI evaluation jobs (`Evaluation baseline` and manual
   `Hybrid retrieval evaluation`) green and attach JSON/Markdown artifacts to runs.
-  v0.4.1 ships dev-tuned open-ended retrieval improvements, 301-case answer gold,
-  50-row calibration, locale-tolerant deterministic token checks, paired stats,
-  completed-only error analysis, resumable cache, optional sensitivity judge(s),
-  full stdio transport evaluation and stdio/HTTP transport tests; human
-  spot-check and further open-ended retrieval improvements remain follow-ups.
+  v0.4.2 ships model-free open-ended phase-2 retrieval (fresh holdout2 lexical
+  Hit@5 77.1% / hybrid 72.9%, curated/template 100%, composite 0.950/0.952);
+  answer eval remains the v0.4.1 301-case stdio run, and human spot-check plus
+  releases/Glama verification remain follow-ups.

@@ -3,6 +3,49 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.4.2 — 2026-12-17 (retrieval phase-2, unreleased in this tree)
+
+- **Open-ended retrieval phase-2 (model-free; no new dependency)**: strict
+  version-topic detection (generic "version"/"update" wording no longer disables the
+  `Version ...` page filter; patch/version/notes queries still include it);
+  removed reverse English→Turkish glossary injection from `english_terms`; dense
+  leg now embeds normalized query + up to 8 deduplicated English canonical expansion
+  terms (`retrieval.dense_query_expanded`); kept equal RRF weights after exploratory
+  weight changes reduced dev Hit@5. Concept cards **55→68** (Accuracy, Deflection,
+  Recoup, Modifier, Jewel, Soul core, Summoning Circle, Shrine, Strongbox, Abyss,
+  Currency item, Augment, Damage conversion) and glossary **427→430 terms / 79
+  additions** with general paraphrase/morphology aliases. Fresh corpus build:
+  267 documents / 1,871 chunks (198 wiki + 69 glossary docs).
+- **New evaluation splits and discipline**: added 60-query dev2
+  (`evals/dev/retrieval_open_ended_dev_v2.jsonl`) and a 48-query fresh holdout2
+  (`evals/holdout/retrieval_open_ended_holdout_v2.jsonl`) authored before changes;
+  holdout2 was baselined only as aggregate with v0.4.1 (`c0d88d1`) and evaluated
+  once after freezing v0.4.2. Original 72-query slice is now reported as a legacy
+  (previously inspected) holdout, not a clean final test. Labels remain provisional
+  with no human adjudicator.
+- **Results**: fresh holdout2 lexical Hit@5 **66.7%→77.1%** / nDCG 0.448→0.552 /
+  graded 0.468→0.551; hybrid **58.3%→72.9%** / nDCG 0.393→0.547 / graded
+  0.413→0.572. Legacy 72 open-ended lexical **59.7%→77.8%** and hybrid
+  **68.1%→79.2%** Hit@5. Tuned dev1/dev2 reach 100% Hit@5 (overfit reference, not
+  generalization). Curated 99 lexical **100% / nDCG 0.972**, hybrid **100% / 0.970**;
+  template 100% / 1.000; citations 998/998 and 1005/1005 = 100%; composite server
+  eval **0.9496 lexical / 0.9518 hybrid** (from ~0.929). Facts/item/boss/abstention/
+  grounding/localization remain 100%; answer-level LLM-judge eval was not re-run
+  (latest remains v0.4.1 301-case stdio run). Remaining limits: fresh open-ended
+  is still 73–77% Hit@5, hybrid is not consistently better than lexical on fresh
+  queries, and dev→fresh gap is large. Holdout2 must not be reused for tuning.
+- **Tests/docs**: 162 tests pass, ruff clean; new tests cover version false positives,
+  no reverse expansion, dense query expansion, new split schema/title existence/
+  leakage and colloquial aliases. Reports:
+  `docs/experiments/2026-12-17-open-ended-phase2.md`,
+  `...-baseline.md`, `...-hybrid-retrieval.md`,
+  `...-open-ended-{dev,dev2,holdout2}-{lexical,hybrid}.md`;
+  JSON `evals/results/v0.4.2-*.json` + pre-change baselines
+  `evals/results/v0.4.1-open-ended-{dev2,holdout2}-*.json`.
+- **Release status**: package version bumped to 0.4.2 and committed locally; no
+  v0.4.2 tag/PyPI/GitHub release/Glama sync yet (v0.4.1 remains latest public
+  release).
+
 ## 0.4.1 — 2026-12-17 (public beta patch)
 
 - **Open-ended retrieval tuning on separate dev split (frozen holdout preserved)**:

@@ -1,0 +1,2318 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-17T19:51:07Z",
+  "exile_mentor_version": "0.4.1",
+  "git_commit": "c0d88d1",
+  "gold_dir": "C:\\Users\\berivan\\OneDrive\\Desktop\\poedb\\evals\\gold",
+  "retrieval_file": "evals\\dev\\retrieval_open_ended_dev_v2.jsonl",
+  "suite_selection": [
+    "retrieval"
+  ],
+  "requested_retrieval_mode": "hybrid",
+  "data": {
+    "data_version": "1.0.0.4",
+    "knowledge_ready": true,
+    "documents": 254,
+    "chunks": 1856,
+    "bosses": 135,
+    "knowledge_mode": "hybrid"
+  },
+  "suites": {
+    "retrieval": {
+      "queries": 60,
+      "evaluated": 60,
+      "k": 5,
+      "requested_retrieval_mode": "hybrid",
+      "retrieval_mode": "hybrid",
+      "hit_at_1": {
+        "value": 0.2833,
+        "low": 0.1851,
+        "high": 0.4077,
+        "successes": 17,
+        "n": 60
+      },
+      "hit_at_5": {
+        "value": 0.5667,
+        "low": 0.441,
+        "high": 0.6843,
+        "successes": 34,
+        "n": 60
+      },
+      "mrr_at_5": {
+        "value": 0.3928,
+        "low": 0.2803,
+        "high": 0.4997,
+        "n": 60
+      },
+      "ndcg_at_5": {
+        "value": 0.4271,
+        "low": 0.3155,
+        "high": 0.5303,
+        "n": 60
+      },
+      "graded_ndcg_at_5": {
+        "value": 0.4293,
+        "low": 0.3365,
+        "high": 0.5189,
+        "n": 60
+      },
+      "citation_integrity": {
+        "value": 1.0,
+        "low": 0.9874,
+        "high": 1.0,
+        "successes": 300,
+        "n": 300
+      },
+      "by_lang": {
+        "en": {
+          "queries": 28,
+          "hit_at_1": 0.3929,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.5113,
+          "ndcg_at_5": 0.5533,
+          "graded_ndcg_at_5": 0.5356
+        },
+        "tr": {
+          "queries": 32,
+          "hit_at_1": 0.1875,
+          "hit_at_5": 0.4062,
+          "mrr_at_5": 0.2891,
+          "ndcg_at_5": 0.3167,
+          "graded_ndcg_at_5": 0.3362
+        }
+      },
+      "by_category": {
+        "damage": {
+          "queries": 9,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.5556,
+          "mrr_at_5": 0.1852,
+          "ndcg_at_5": 0.2769,
+          "graded_ndcg_at_5": 0.2815
+        },
+        "defence": {
+          "queries": 17,
+          "hit_at_1": 0.1765,
+          "hit_at_5": 0.3529,
+          "mrr_at_5": 0.2647,
+          "ndcg_at_5": 0.2878,
+          "graded_ndcg_at_5": 0.2796
+        },
+        "endgame": {
+          "queries": 11,
+          "hit_at_1": 0.3636,
+          "hit_at_5": 0.6364,
+          "mrr_at_5": 0.4773,
+          "ndcg_at_5": 0.5175,
+          "graded_ndcg_at_5": 0.5206
+        },
+        "items": {
+          "queries": 11,
+          "hit_at_1": 0.3636,
+          "hit_at_5": 0.7273,
+          "mrr_at_5": 0.4909,
+          "ndcg_at_5": 0.5487,
+          "graded_ndcg_at_5": 0.5597
+        },
+        "multi": {
+          "queries": 12,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.6667,
+          "mrr_at_5": 0.5625,
+          "ndcg_at_5": 0.5428,
+          "graded_ndcg_at_5": 0.5489
+        }
+      },
+      "by_query_type": {
+        "colloquial_tr": {
+          "queries": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.4,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.2893,
+          "graded_ndcg_at_5": 0.2743
+        },
+        "multi_concept": {
+          "queries": 12,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.6667,
+          "mrr_at_5": 0.5625,
+          "ndcg_at_5": 0.5428,
+          "graded_ndcg_at_5": 0.5489
+        },
+        "no_diacritics_tr": {
+          "queries": 8,
+          "hit_at_1": 0.125,
+          "hit_at_5": 0.25,
+          "mrr_at_5": 0.1875,
+          "ndcg_at_5": 0.2039,
+          "graded_ndcg_at_5": 0.2422
+        },
+        "paraphrase": {
+          "queries": 12,
+          "hit_at_1": 0.25,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.4264,
+          "ndcg_at_5": 0.5066,
+          "graded_ndcg_at_5": 0.4606
+        },
+        "scenario": {
+          "queries": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.7,
+          "mrr_at_5": 0.495,
+          "ndcg_at_5": 0.5449,
+          "graded_ndcg_at_5": 0.5519
+        },
+        "scenario_tr": {
+          "queries": 8,
+          "hit_at_1": 0.25,
+          "hit_at_5": 0.5,
+          "mrr_at_5": 0.3438,
+          "ndcg_at_5": 0.3827,
+          "graded_ndcg_at_5": 0.4303
+        }
+      },
+      "by_source": {
+        "open_ended_dev_v2": {
+          "queries": 60,
+          "hit_at_1": {
+            "value": 0.2833,
+            "low": 0.1851,
+            "high": 0.4077,
+            "successes": 17,
+            "n": 60
+          },
+          "hit_at_5": {
+            "value": 0.5667,
+            "low": 0.441,
+            "high": 0.6843,
+            "successes": 34,
+            "n": 60
+          },
+          "mrr_at_5": {
+            "value": 0.3928,
+            "low": 0.2803,
+            "high": 0.4997,
+            "n": 60
+          },
+          "ndcg_at_5": {
+            "value": 0.4271,
+            "low": 0.3155,
+            "high": 0.5303,
+            "n": 60
+          },
+          "graded_ndcg_at_5": {
+            "value": 0.4293,
+            "low": 0.3365,
+            "high": 0.5189,
+            "n": 60
+          }
+        }
+      },
+      "query_results": [
+        {
+          "id": "dev2_en_01",
+          "query": "Why does a heavy blow get past my armor more easily than a quick jab?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Stun",
+            "Stun",
+            "The Bloated Miller"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "dev2_en_02",
+          "query": "What causes my actions to be interrupted after a strong hit?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Stun"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Stun",
+            "The Arbiter of Ash",
+            "Evasion",
+            "Projectile",
+            "The Arbiter of Divinity"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_en_03",
+          "query": "Which resource pays for permanent buffs and summoned helpers?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Spirit"
+          ],
+          "secondary_titles": [
+            "Reservation"
+          ],
+          "top_titles": [
+            "Spirit",
+            "Azmerian wisp",
+            "Spirit",
+            "Mana",
+            "Minion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "dev2_en_04",
+          "query": "What makes my attacks connect more often against agile enemies?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Minion",
+            "Accuracy",
+            "Evasion",
+            "Ignite"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.6885
+        },
+        {
+          "id": "dev2_en_05",
+          "query": "How do I turn a fraction of one harm type into another before bonuses apply?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Trial of the Sekhemas",
+            "The Trial of Chaos",
+            "Waystone",
+            "Damage conversion",
+            "Projectile"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.3558
+        },
+        {
+          "id": "dev2_en_06",
+          "query": "What causes a struck enemy to take more harm from every later hit?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Thorns",
+            "Critical hit",
+            "Thorns",
+            "Projectile",
+            "Stun"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_en_07",
+          "query": "Why do repeated icy strikes leave an enemy unable to act?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Count Geonor",
+            "Stun",
+            "Freeze",
+            "Beira of the Rotten Pack",
+            "Beira of the Rotten Pack"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.4131
+        },
+        {
+          "id": "dev2_en_08",
+          "query": "Which defensive layer takes the first hit before my health bar moves?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "The Beast",
+            "Breach",
+            "The Devourer",
+            "The Aberration",
+            "Benedictus, First Herald of Utopia"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_en_09",
+          "query": "What kind of slot lets me add a bonus property to a piece of gear?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Augment"
+          ],
+          "secondary_titles": [
+            "Rune",
+            "Soul core"
+          ],
+          "top_titles": [
+            "Strongbox",
+            "Passive Skill Tree",
+            "Critical hit",
+            "Verisium Remnant",
+            "Equipment"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_en_10",
+          "query": "How can I avoid incoming attacks without relying on raw toughness?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Evasion"
+          ],
+          "secondary_titles": [
+            "Accuracy",
+            "Deflection"
+          ],
+          "top_titles": [
+            "Trial of the Sekhemas",
+            "Evasion",
+            "Attack",
+            "The Trial of Chaos",
+            "Ailment"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.4582
+        },
+        {
+          "id": "dev2_en_11",
+          "query": "What sort of item is spent to alter or upgrade equipment?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Currency item"
+          ],
+          "secondary_titles": [
+            "Crafting"
+          ],
+          "top_titles": [
+            "Equipment",
+            "Equipment",
+            "Item",
+            "Crafting",
+            "Currency item"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.3869,
+          "graded_ndcg_at_5": 0.4382
+        },
+        {
+          "id": "dev2_en_12",
+          "query": "What kind of skill is cast rather than swung or shot?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Spell"
+          ],
+          "secondary_titles": [
+            "Attack"
+          ],
+          "top_titles": [
+            "Critical hit",
+            "Spell",
+            "Draven, the Eternal Praetor",
+            "Xesht, We That Are One",
+            "Ashar, the Sand Mother"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "dev2_en_13",
+          "query": "Fire, frost and lightning attacks hurt much more than physical ones; what percentage-based stat should I stack?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Resistance"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Damage conversion",
+            "Damage conversion",
+            "Doryani, Royal Thaumaturge",
+            "Stun",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_en_14",
+          "query": "My life never drops below one while a separate barrier from expedition gear soaks the killing blow; what is that shield?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Runic Ward"
+          ],
+          "secondary_titles": [
+            "Expedition",
+            "Life"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Life",
+            "Life",
+            "Abyss",
+            "Expedition"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2464
+        },
+        {
+          "id": "dev2_en_15",
+          "query": "I want to regain some health a few seconds after being hit without attacking; what mechanic handles that?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Block",
+            "Jamanra, the Risen King",
+            "Bleeding",
+            "Viper Napuatzi"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_en_16",
+          "query": "I have too many support stones and only a few active skill slots; which item type holds them?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Belt",
+            "Benedictus, First Herald of Utopia",
+            "Rarity"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_en_17",
+          "query": "A chest in a dungeon can be modified with currency and explodes with monsters; what encounter is that?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Strongbox"
+          ],
+          "secondary_titles": [
+            "Crafting",
+            "Currency item"
+          ],
+          "top_titles": [
+            "Expedition",
+            "Strongbox",
+            "Atziri's Temple",
+            "Encounter",
+            "Encounter"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.4582
+        },
+        {
+          "id": "dev2_en_18",
+          "query": "A tear in reality opened in my map and insect-like monsters poured out; which encounter is that?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Breach"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Breach",
+            "Encounter",
+            "Encounter",
+            "Expedition",
+            "Delirium"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_en_19",
+          "query": "I finished the campaign and met a woman at a refuge; what mode opens next?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Endgame"
+          ],
+          "secondary_titles": [
+            "Atlas"
+          ],
+          "top_titles": [
+            "Endgame",
+            "Endgame",
+            "Vendor",
+            "Vessel of Kulemak",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "dev2_en_20",
+          "query": "My summoned wooden construct casts my spell for me but enemies can destroy it; what is it?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Totem"
+          ],
+          "secondary_titles": [
+            "Minion",
+            "Spell"
+          ],
+          "top_titles": [
+            "Spell",
+            "Breach",
+            "Spell",
+            "Totem",
+            "Attack"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5548
+        },
+        {
+          "id": "dev2_en_21",
+          "query": "What determines whether a monster or item is common, magic, rare or unique?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Rarity"
+          ],
+          "secondary_titles": [
+            "Item"
+          ],
+          "top_titles": [
+            "Rarity",
+            "Item",
+            "Rarity",
+            "Item",
+            "Atziri's Temple"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_en_22",
+          "query": "I found a rare ring with six explicit bonuses; what are those properties called?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Modifier"
+          ],
+          "secondary_titles": [
+            "Item",
+            "Rarity"
+          ],
+          "top_titles": [
+            "The Trial of Chaos",
+            "Rarity",
+            "Rarity",
+            "Atziri, the Red Queen",
+            "Modifier"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.3869,
+          "graded_ndcg_at_5": 0.4337
+        },
+        {
+          "id": "dev2_tr_01",
+          "query": "Vuruşu tamamen ıskalamadıysam ama hasarın bir kısmını yine de kırpıyorsam bu hangi savunma?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Evasion",
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Thorns",
+            "Twisted Domain",
+            "Verisium Remnant",
+            "Mektul, the Forgemaster",
+            "Block"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_02",
+          "query": "Canımı ve enerjimi vuran düşmandan anında geri emmek hangi özellikle oluyor?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Leech"
+          ],
+          "secondary_titles": [
+            "Life",
+            "Mana"
+          ],
+          "top_titles": [
+            "Verisium Remnant",
+            "Leech",
+            "The Immured Fury",
+            "Vessel of Kulemak",
+            "Leech"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.4582
+        },
+        {
+          "id": "dev2_tr_03",
+          "query": "Üzerimde sürekli açık duran bir büyü kaynağımın bir kısmını neden sürekli kilitliyor?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Reservation"
+          ],
+          "secondary_titles": [
+            "Spirit"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Spell",
+            "Spell",
+            "Ailment",
+            "Azmerian wisp"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_04",
+          "query": "Kıvılcım gibi çakan vuruş düşmanı neden daha kırılgan yapıyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "The Trialmaster",
+            "Thorns",
+            "Zicoatl, Warden of the Core",
+            "Ignite",
+            "Twisted Domain"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_05",
+          "query": "Düşmanın kıpırdamasını tamamen engelleyen buz etkisi hangisi?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Block",
+            "Crux of Nothingness",
+            "Block",
+            "Difficulty",
+            "Atziri, the Red Queen"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_06",
+          "query": "Canım sıfıra düşmeden önce beni son anda kurtaran, sefer sonrası eşyalardan gelen ikinci katman nedir?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Runic Ward"
+          ],
+          "secondary_titles": [
+            "Expedition",
+            "Life"
+          ],
+          "top_titles": [
+            "Expedition",
+            "Asinia, the Praetor's Consort",
+            "Distance",
+            "Expedition",
+            "Path of Exile 2"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2421
+        },
+        {
+          "id": "dev2_tr_07",
+          "query": "Çok sayıda destek taşını nereye takıp aktif yeteneklerimi güçlendiririm?",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Quality",
+            "Attribute",
+            "Attribute"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_tr_08",
+          "query": "Bir eşyanın seviyesini yükseltmek için harcanan para birimlerine ne denir?",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Currency item"
+          ],
+          "secondary_titles": [
+            "Crafting"
+          ],
+          "top_titles": [
+            "Quality",
+            "Currency item",
+            "Item",
+            "Currency item",
+            "Item"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "dev2_tr_09",
+          "query": "Bana vuran düşmana kendi vuruşuyla ceza vermek için hangi savunma özelliğini toplarım?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Thorns"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "The Trialmaster",
+            "Thorns",
+            "Ignite",
+            "The Executioner",
+            "Block"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "dev2_tr_10",
+          "query": "Düşman öldürdükçe dolan ve tehlike anında kendiliğinden devreye giren tılsım hangisi?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Charm"
+          ],
+          "secondary_titles": [
+            "Flask",
+            "Stun"
+          ],
+          "top_titles": [
+            "The Trialmaster",
+            "Difficulty",
+            "Xesht, We That Are One",
+            "Block",
+            "Tor Gul, the Defiler"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_11",
+          "query": "vuruslarim bazen neden hedefe hic carpmadan geciyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Captain Hartlin",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "The Immured Fury",
+            "The Crowbell"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_12",
+          "query": "dusmanin canini emerek kendi canimi doldurmak nasil olur",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Leech"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "The Trialmaster",
+            "Crux of Nothingness",
+            "Xesht, We That Are One",
+            "Totem",
+            "Block"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_13",
+          "query": "surekli acik duran buff kaynagimi neden kilitliyor",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Reservation"
+          ],
+          "secondary_titles": [
+            "Spirit"
+          ],
+          "top_titles": [
+            "Azmerian wisp",
+            "Spirit",
+            "Poison",
+            "Bleeding",
+            "Critical hit"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1738
+        },
+        {
+          "id": "dev2_tr_14",
+          "query": "cok fazla destek tasi var kac tanesini ayni anda baglayabilirim",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [],
+          "top_titles": [
+            "Gem",
+            "Passive Skill Tree",
+            "Gem",
+            "Asinia, the Praetor's Consort",
+            "Attribute"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "dev2_tr_15",
+          "query": "agir bir darbe yiyince neden hareket edemiyorum",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Stun"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Bleeding",
+            "Rudja, the Dread Engineer",
+            "Rudja, the Dread Engineer",
+            "Evasion",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_16",
+          "query": "sehirdeki saticiya esya satip para kazanmak hangi sayfada anlatiliyor",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Vendor"
+          ],
+          "secondary_titles": [
+            "Trading"
+          ],
+          "top_titles": [
+            "Trial of the Sekhemas",
+            "Vendor",
+            "Trial of the Sekhemas",
+            "Vendor",
+            "Scourge of the Skies"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "dev2_tr_17",
+          "query": "pasif agactaki yuvalara takilan esyalar ne ise yarar",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Jewel"
+          ],
+          "secondary_titles": [
+            "Passive Skill Tree"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Crafting",
+            "Crux of Nothingness",
+            "Path of Exile 2",
+            "Item"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_18",
+          "query": "kaostaki sinavdan kazanilan ozel cekirdekler ne ise yarar",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_dev_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Soul core"
+          ],
+          "secondary_titles": [
+            "The Trial of Chaos",
+            "Augment"
+          ],
+          "top_titles": [
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "Crux of Nothingness",
+            "Attribute",
+            "Scourge of the Skies"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2421
+        },
+        {
+          "id": "dev2_tr_19",
+          "query": "Atlas cihazında haritayı başlatmak için hangi eşyayı kullanıyorum?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Waystone"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Endgame"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Atlas",
+            "Atziri's Temple",
+            "Waystone",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5548
+        },
+        {
+          "id": "dev2_tr_20",
+          "query": "Kampanyada ikinci perdede açılan, oda oda ilerleyen sınav hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Trial of the Sekhemas"
+          ],
+          "secondary_titles": [
+            "Ascension trials"
+          ],
+          "top_titles": [
+            "The Trial of Chaos",
+            "Trial of the Sekhemas",
+            "Trial of the Sekhemas",
+            "Ascension trials",
+            "Ascension trials"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.6399
+        },
+        {
+          "id": "dev2_tr_21",
+          "query": "Üçüncü perdede bir mektup kullanarak girdiğim kaotik sınav hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "The Trial of Chaos"
+          ],
+          "secondary_titles": [
+            "Ascension trials",
+            "Inscribed Ultimatum"
+          ],
+          "top_titles": [
+            "The Trial of Chaos",
+            "Ascension trials",
+            "Crux of Nothingness",
+            "Trial of the Sekhemas",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.879
+        },
+        {
+          "id": "dev2_tr_22",
+          "query": "Haritada üç taş sütununa dokununca rastgele bir patron çıkarıyorum; bu yapı nedir?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Summoning Circle"
+          ],
+          "secondary_titles": [
+            "Map boss"
+          ],
+          "top_titles": [
+            "Map boss",
+            "Asinia, the Praetor's Consort",
+            "Map boss",
+            "Crux of Nothingness",
+            "Passive Skill Tree"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2754
+        },
+        {
+          "id": "dev2_tr_23",
+          "query": "Haritada bulduğum kutsal dikilitaş çevredeki düşmanları güçlendiriyor; bu yapı hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Shrine"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Difficulty",
+            "The Brambleghast",
+            "Map boss",
+            "Crux of Nothingness",
+            "Freeze"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_24",
+          "query": "Bir sandık açmadan önce üzerine para birimi basıp ödülünü artırıyorum; bu hangi karşılaşma?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Strongbox"
+          ],
+          "secondary_titles": [
+            "Currency item",
+            "Crafting"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Crux of Nothingness",
+            "Verisium Remnant",
+            "Passive Skill Tree",
+            "Currency item"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0936
+        },
+        {
+          "id": "dev2_tr_25",
+          "query": "Aynadan geçince haritanın her yeri gri sisle kaplanıyor ve düşmanlar güçleniyor; bu hangi karşılaşma?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Delirium"
+          ],
+          "secondary_titles": [
+            "Simulacrum"
+          ],
+          "top_titles": [
+            "Delirium",
+            "Sevira, Sovereign of Silas",
+            "Xesht, We That Are One",
+            "Delirium",
+            "The Arbiter of Ash"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "dev2_tr_26",
+          "query": "Haritada yerdeki çatlağı kapatmak için etraftaki düşmanları temizliyorum; hangi karşılaşma bu?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_dev_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Ekbab, Ancient Steed",
+            "Encounter",
+            "Cleansed map",
+            "Trial of the Sekhemas",
+            "Encounter"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1738
+        },
+        {
+          "id": "dev2_en_23",
+          "query": "How do dodging an attack and reducing part of a hit that still lands differ?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Evasion",
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Evasion",
+            "Deflection",
+            "Armour",
+            "Critical hit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197,
+          "graded_ndcg_at_5": 0.8344
+        },
+        {
+          "id": "dev2_en_24",
+          "query": "What separates harm that spreads out over time from harm that lands immediately?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Ailment"
+          ],
+          "secondary_titles": [
+            "Damage",
+            "Ignite",
+            "Poison",
+            "Bleeding"
+          ],
+          "top_titles": [
+            "Bleeding",
+            "The King in the Mists (Freythorn)",
+            "Doryani, Royal Thaumaturge",
+            "Ailment",
+            "Poison"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5414
+        },
+        {
+          "id": "dev2_en_25",
+          "query": "Which three innate stats are needed to equip gear and also raise health and mana pools?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attribute"
+          ],
+          "secondary_titles": [
+            "Strength",
+            "Dexterity",
+            "Intelligence",
+            "Life",
+            "Mana"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Mana",
+            "Intelligence",
+            "Strength",
+            "Mana"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9218
+        },
+        {
+          "id": "dev2_en_26",
+          "query": "When a shield fully negates an incoming blow, what happens to being staggered and to harmful conditions?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Block",
+            "Stun"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Block",
+            "Energy Shield",
+            "Block",
+            "Evasion",
+            "Ailment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.628
+        },
+        {
+          "id": "dev2_en_27",
+          "query": "How do stolen health over time and delayed recovery from past hits differ in timing?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Leech",
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Life",
+            "The Crowbell",
+            "Stun",
+            "Zarokh, the Temporal",
+            "The Aberration"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1854
+        },
+        {
+          "id": "dev2_en_28",
+          "query": "How do drinkable recovery items and charge-based trinkets differ in activation?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Flask",
+            "Charm"
+          ],
+          "secondary_titles": [
+            "Life",
+            "Mana"
+          ],
+          "top_titles": [
+            "Charm",
+            "Flask",
+            "Charm",
+            "The Arbiter of Ash",
+            "Currency item"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8402
+        },
+        {
+          "id": "dev2_tr_27",
+          "query": "Kritik vuruş şansı ile isabet oranı arasındaki farkı nasıl açıklarsın?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Critical hit",
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Critical hit",
+            "Critical hit",
+            "Accuracy",
+            "Thorns",
+            "Evasion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197,
+          "graded_ndcg_at_5": 0.9062
+        },
+        {
+          "id": "dev2_tr_28",
+          "query": "Enerji kalkanı, zırh ve kaçınma birlikte nasıl bir savunma katmanı oluşturur?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Defences"
+          ],
+          "secondary_titles": [
+            "Armour",
+            "Evasion",
+            "Energy Shield"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Zarokh, the Temporal",
+            "Verisium Remnant",
+            "Zicoatl, Warden of the Core"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2192
+        },
+        {
+          "id": "dev2_tr_29",
+          "query": "Rezervasyon ile mana harcaması arasındaki fark kalıcı yeteneklerde nasıl ortaya çıkar?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Reservation"
+          ],
+          "secondary_titles": [
+            "Mana",
+            "Spirit"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Mana",
+            "Mana",
+            "Minion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8473
+        },
+        {
+          "id": "dev2_tr_30",
+          "query": "Ateşin yavaş yakan etkisi ile zehrin birikmesi nasıl karşılaştırılır?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Ignite",
+            "Poison"
+          ],
+          "secondary_titles": [
+            "Ailment",
+            "Bleeding"
+          ],
+          "top_titles": [
+            "Captain Hartlin",
+            "Azarian, the Forsaken Son",
+            "Zarokh, the Temporal",
+            "Azarian, the Forsaken Son",
+            "Tor Gul, the Defiler"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "dev2_tr_31",
+          "query": "Doğuştan gelen üç ana puan can, mana ve ekipman şartlarını nasıl belirliyor?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attribute"
+          ],
+          "secondary_titles": [
+            "Life",
+            "Mana",
+            "Strength",
+            "Dexterity",
+            "Intelligence"
+          ],
+          "top_titles": [
+            "Mana",
+            "Attribute",
+            "Mana",
+            "Weapon",
+            "Intelligence"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.6628
+        },
+        {
+          "id": "dev2_tr_32",
+          "query": "Düşmanın sersemlemesi ile donması arasında ne fark var?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_dev_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Stun",
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "The Trialmaster",
+            "Twisted Domain",
+            "Trial of the Sekhemas",
+            "Xesht, We That Are One",
+            "Block"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        }
+      ]
+    }
+  },
+  "failures": [
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_06",
+      "check": "hit_at_5",
+      "expected": [
+        "Shock"
+      ],
+      "actual": [
+        "Thorns",
+        "Critical hit",
+        "Thorns",
+        "Projectile",
+        "Stun"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_08",
+      "check": "hit_at_5",
+      "expected": [
+        "Energy Shield"
+      ],
+      "actual": [
+        "The Beast",
+        "Breach",
+        "The Devourer",
+        "The Aberration",
+        "Benedictus, First Herald of Utopia"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_09",
+      "check": "hit_at_5",
+      "expected": [
+        "Augment"
+      ],
+      "actual": [
+        "Strongbox",
+        "Passive Skill Tree",
+        "Critical hit",
+        "Verisium Remnant",
+        "Equipment"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_13",
+      "check": "hit_at_5",
+      "expected": [
+        "Resistance"
+      ],
+      "actual": [
+        "Damage conversion",
+        "Damage conversion",
+        "Doryani, Royal Thaumaturge",
+        "Stun",
+        "Atziri, the Red Queen"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_14",
+      "check": "hit_at_5",
+      "expected": [
+        "Runic Ward"
+      ],
+      "actual": [
+        "Energy Shield",
+        "Life",
+        "Life",
+        "Abyss",
+        "Expedition"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_15",
+      "check": "hit_at_5",
+      "expected": [
+        "Recoup"
+      ],
+      "actual": [
+        "Evasion",
+        "Block",
+        "Jamanra, the Risen King",
+        "Bleeding",
+        "Viper Napuatzi"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_01",
+      "check": "hit_at_5",
+      "expected": [
+        "Deflection"
+      ],
+      "actual": [
+        "Thorns",
+        "Twisted Domain",
+        "Verisium Remnant",
+        "Mektul, the Forgemaster",
+        "Block"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_03",
+      "check": "hit_at_5",
+      "expected": [
+        "Reservation"
+      ],
+      "actual": [
+        "Attribute",
+        "Spell",
+        "Spell",
+        "Ailment",
+        "Azmerian wisp"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_04",
+      "check": "hit_at_5",
+      "expected": [
+        "Shock"
+      ],
+      "actual": [
+        "The Trialmaster",
+        "Thorns",
+        "Zicoatl, Warden of the Core",
+        "Ignite",
+        "Twisted Domain"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_05",
+      "check": "hit_at_5",
+      "expected": [
+        "Freeze"
+      ],
+      "actual": [
+        "Block",
+        "Crux of Nothingness",
+        "Block",
+        "Difficulty",
+        "Atziri, the Red Queen"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_06",
+      "check": "hit_at_5",
+      "expected": [
+        "Runic Ward"
+      ],
+      "actual": [
+        "Expedition",
+        "Asinia, the Praetor's Consort",
+        "Distance",
+        "Expedition",
+        "Path of Exile 2"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_10",
+      "check": "hit_at_5",
+      "expected": [
+        "Charm"
+      ],
+      "actual": [
+        "The Trialmaster",
+        "Difficulty",
+        "Xesht, We That Are One",
+        "Block",
+        "Tor Gul, the Defiler"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_11",
+      "check": "hit_at_5",
+      "expected": [
+        "Accuracy"
+      ],
+      "actual": [
+        "Captain Hartlin",
+        "Lachlann of Endless Lament",
+        "Lachlann of Endless Lament",
+        "The Immured Fury",
+        "The Crowbell"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_12",
+      "check": "hit_at_5",
+      "expected": [
+        "Leech"
+      ],
+      "actual": [
+        "The Trialmaster",
+        "Crux of Nothingness",
+        "Xesht, We That Are One",
+        "Totem",
+        "Block"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_13",
+      "check": "hit_at_5",
+      "expected": [
+        "Reservation"
+      ],
+      "actual": [
+        "Azmerian wisp",
+        "Spirit",
+        "Poison",
+        "Bleeding",
+        "Critical hit"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_15",
+      "check": "hit_at_5",
+      "expected": [
+        "Stun"
+      ],
+      "actual": [
+        "Bleeding",
+        "Rudja, the Dread Engineer",
+        "Rudja, the Dread Engineer",
+        "Evasion",
+        "Count Geonor"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_17",
+      "check": "hit_at_5",
+      "expected": [
+        "Jewel"
+      ],
+      "actual": [
+        "Attribute",
+        "Crafting",
+        "Crux of Nothingness",
+        "Path of Exile 2",
+        "Item"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_18",
+      "check": "hit_at_5",
+      "expected": [
+        "Soul core"
+      ],
+      "actual": [
+        "The Trial of Chaos",
+        "The Trial of Chaos",
+        "Crux of Nothingness",
+        "Attribute",
+        "Scourge of the Skies"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_22",
+      "check": "hit_at_5",
+      "expected": [
+        "Summoning Circle"
+      ],
+      "actual": [
+        "Map boss",
+        "Asinia, the Praetor's Consort",
+        "Map boss",
+        "Crux of Nothingness",
+        "Passive Skill Tree"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_23",
+      "check": "hit_at_5",
+      "expected": [
+        "Shrine"
+      ],
+      "actual": [
+        "Difficulty",
+        "The Brambleghast",
+        "Map boss",
+        "Crux of Nothingness",
+        "Freeze"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_24",
+      "check": "hit_at_5",
+      "expected": [
+        "Strongbox"
+      ],
+      "actual": [
+        "Encounter",
+        "Crux of Nothingness",
+        "Verisium Remnant",
+        "Passive Skill Tree",
+        "Currency item"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_26",
+      "check": "hit_at_5",
+      "expected": [
+        "Abyss"
+      ],
+      "actual": [
+        "Ekbab, Ancient Steed",
+        "Encounter",
+        "Cleansed map",
+        "Trial of the Sekhemas",
+        "Encounter"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_en_27",
+      "check": "hit_at_5",
+      "expected": [
+        "Leech",
+        "Recoup"
+      ],
+      "actual": [
+        "Life",
+        "The Crowbell",
+        "Stun",
+        "Zarokh, the Temporal",
+        "The Aberration"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_28",
+      "check": "hit_at_5",
+      "expected": [
+        "Defences"
+      ],
+      "actual": [
+        "Energy Shield",
+        "Energy Shield",
+        "Zarokh, the Temporal",
+        "Verisium Remnant",
+        "Zicoatl, Warden of the Core"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_30",
+      "check": "hit_at_5",
+      "expected": [
+        "Ignite",
+        "Poison"
+      ],
+      "actual": [
+        "Captain Hartlin",
+        "Azarian, the Forsaken Son",
+        "Zarokh, the Temporal",
+        "Azarian, the Forsaken Son",
+        "Tor Gul, the Defiler"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "dev2_tr_32",
+      "check": "hit_at_5",
+      "expected": [
+        "Stun",
+        "Freeze"
+      ],
+      "actual": [
+        "The Trialmaster",
+        "Twisted Domain",
+        "Trial of the Sekhemas",
+        "Xesht, We That Are One",
+        "Block"
+      ]
+    }
+  ],
+  "headline": {
+    "retrieval_scope": "all",
+    "retrieval_hit_rate_at_1": {
+      "value": 0.2833,
+      "low": 0.1851,
+      "high": 0.4077,
+      "successes": 17,
+      "n": 60
+    },
+    "retrieval_hit_rate_at_5": {
+      "value": 0.5667,
+      "low": 0.441,
+      "high": 0.6843,
+      "successes": 34,
+      "n": 60
+    },
+    "retrieval_mrr_at_5": {
+      "value": 0.3928,
+      "low": 0.2803,
+      "high": 0.4997,
+      "n": 60
+    },
+    "retrieval_ndcg_at_5": {
+      "value": 0.4271,
+      "low": 0.3155,
+      "high": 0.5303,
+      "n": 60
+    },
+    "retrieval_all_hit_rate_at_5": {
+      "value": 0.5667,
+      "low": 0.441,
+      "high": 0.6843,
+      "successes": 34,
+      "n": 60
+    },
+    "retrieval_all_mrr_at_5": {
+      "value": 0.3928,
+      "low": 0.2803,
+      "high": 0.4997,
+      "n": 60
+    },
+    "retrieval_all_ndcg_at_5": {
+      "value": 0.4271,
+      "low": 0.3155,
+      "high": 0.5303,
+      "n": 60
+    },
+    "retrieval_citation_integrity": {
+      "value": 1.0,
+      "low": 0.9874,
+      "high": 1.0,
+      "successes": 300,
+      "n": 300
+    },
+    "retrieval_mode": "hybrid",
+    "retrieval_requested_mode": "hybrid"
+  }
+}
