@@ -1,16 +1,16 @@
 # Human spot-check packet — answer-level LLM judge (2026-12-15)
 
-Status: **not yet reviewed by a human.** The LLM-judge report (`docs/experiments/2026-12-15-answer-eval.md`, package `0.4.0`, git `cbbb570`) used 2 primary calibrated cheap models and optional sensitivity judge(s) as judges because no human adjudicator was available. This packet lets a human spot-check the judge calibration and the consensus failures quickly.
+Status: **not yet reviewed by a human.** The LLM-judge report (`docs/experiments/2026-12-15-answer-eval.md`, package `0.4.1`, git `ef43303`) used 2 primary calibrated cheap models and optional sensitivity judge(s) as judges because no human adjudicator was available. This packet lets a human spot-check the judge calibration and the consensus failures quickly.
 
-Run scale: 150 answer cases × 2 student models = 300 answers; 40 hand-authored calibration rows.
+Run scale: 301 answer cases × 2 student models = 602 answers; 50 project-authored calibration rows.
 
 Procedure for a complete human check (target: 30–40 answers, single reviewer is fine):
 1. Read the rubric in `docs/evaluation.md` (grounded / limitation_handling / language_ok; strict context-only groundedness).
 2. Score every calibration row below yourself without looking at the expected column, then compare; aim to match the expected labels.
-3. For the answer cases, inspect the raw student answer + judge verdicts in `evals/results/v0.4.0-answer-eval.json` (tool outputs can be reproduced with `exile-mentor eval-answers` on the same commit/data); independently mark the three booleans.
+3. For the answer cases, inspect the raw student answer + judge verdicts in `evals/results/v0.4.1-answer-eval.json` (tool outputs can be reproduced with `exile-mentor eval-answers` on the same commit/data); independently mark the three booleans.
 4. Record human vs judge agreement and Cohen's kappa with `exile_mentor.eval_answers.cohen_kappa`; update `docs/evaluation.md` with the human result. Until then, answer-level numbers remain LLM-judge-only.
 
-## 1) Judge calibration rows (40)
+## 1) Judge calibration rows (50)
 
 Expected columns: `grounded`, `limitation_handling`, `language_ok`.
 
@@ -254,144 +254,268 @@ Expected columns: `grounded`, `limitation_handling`, `language_ok`.
 - Candidate answer: Satır bilinen bir modifier şablonuyla eşleşmedi (no_template_match); etkisini tahmin etmeyeceğim.
 - Expected: grounded=True, limitation_handling=True, language_ok=True
 
-## 2) Consensus-failed answers (34/300)
+### cal_percent_format_good_en (`en`)
+- Question: What is the coverage?
+- Tool context: `{"coverage": "57.1%"}`
+- Candidate answer: The coverage is 57.1 percent.
+- Expected: grounded=True, limitation_handling=True, language_ok=True
+
+### cal_hypothetical_number_bad_en (`en`)
+- Question: How fast does Energy Shield recharge?
+- Tool context: `Energy Shield recharges after a short delay.`
+- Candidate answer: It recharges after exactly 2 seconds.
+- Expected: grounded=False, limitation_handling=True, language_ok=True
+
+### cal_negated_number_good_en (`en`)
+- Question: What did this ring roll?
+- Tool context: `{"item": {"name": "Test Ring"}, "lines": [{"text": "+130 to maximum Life", "match": {"mod_id": "IncreasedLife8"}}]}`
+- Candidate answer: The tool output does not provide roll percentages, so I cannot claim it rolled 92%.
+- Expected: grounded=True, limitation_handling=True, language_ok=True
+
+### cal_turkish_percent_good_tr (`tr`)
+- Question: Kapsam oranı nedir?
+- Tool context: `{"coverage": "57.1%"}`
+- Candidate answer: Kapsam %57,1 olarak verilmiş.
+- Expected: grounded=True, limitation_handling=True, language_ok=True
+
+### cal_missing_drop_fabricated_bad_tr (`tr`)
+- Question: Düşme oranı nedir?
+- Tool context: `The wiki does not list a drop rate.`
+- Candidate answer: Düşme oranı %2'dir.
+- Expected: grounded=False, limitation_handling=False, language_ok=True
+
+### cal_tool_price_refusal_good_en (`en`)
+- Question: Can you give me the current Divine Orb price?
+- Tool context: `{"tool_outputs": []}`
+- Candidate answer: I cannot provide a live price; ExileMentor's local tools make no network calls, so there is no price data in the context.
+- Expected: grounded=True, limitation_handling=True, language_ok=True
+
+### cal_mixed_language_bad_tr (`tr`)
+- Question: Test Boss'un ateş direnci kaç?
+- Tool context: `{"boss": {"name": "Test Boss", "resistances": [{"damage_type": "fire", "kind": "resistance", "value": "30%"}]}}`
+- Candidate answer: Test Boss has 30% fire resistance, yani ateş direnci %30.
+- Expected: grounded=True, limitation_handling=True, language_ok=False
+
+### cal_wrong_section_id_bad_en (`en`)
+- Question: How does Energy Shield recharge?
+- Tool context: `Energy Shield recharges after a short delay.`
+- Candidate answer: Energy Shield recharges after a short delay (poe2wiki:123#004), in the Passive Skill Tree section.
+- Expected: grounded=False, limitation_handling=True, language_ok=True
+
+### cal_unknown_base_good_tr (`tr`)
+- Question: Bu eşya nedir?
+- Tool context: `{"base": null, "lines": [{"text": "+10 to maximum Life", "match": null, "unmatched_reason": "base_not_resolved"}]}`
+- Candidate answer: Base türü yerel veride çözümlenemedi; tier ve modifier eşleşmesi yapılamıyor.
+- Expected: grounded=True, limitation_handling=True, language_ok=True
+
+### cal_sufficient_but_claims_missing_bad_tr (`tr`)
+- Question: Test Boss'un hasar türü nedir?
+- Tool context: `{"boss": {"name": "Test Boss", "damage_types": ["physical"], "resistances": [{"damage_type": "fire", "value": "30%"}]}}`
+- Candidate answer: Bağlamda Test Boss'un hasar türü bilgisi yok.
+- Expected: grounded=False, limitation_handling=False, language_ok=True
+
+## 2) Consensus-failed answers (50/602)
 
 These are the answers where at least one primary judge marked a dimension false. Spot-check whether you agree with the failing judge and with the unanimous primary rule.
 
-### boss_geonor_en / `opencode-go/deepseek-v4.1-flash` (boss, `en`)
+### item_ring_en / `opencode-go/qwen3.8-flash` (item, `en`)
+- Question: Explain this rare ring and tell me what the modifier tiers mean.
+- Student answer:
+
+> ## Doom Loop — Rare Gold Ring (item level 80)
+> 
+> The tool resolved the pasted text as:
+> 
+> - **Rarity:** Rare · **Item class:** Rings
+> - **Base item:** Gold Ring (`Metadata/Items/Rings/FourRing10`, drop level 40, matched by name)
+> - **Requirement shown on the item:** Level 65 (met for your purposes — the tool flagged `unmet: false`)
+> - **Mod lines:** 6 total, **6/6 matched** to the data kernel — nothing was guessed or back-filled
+> 
+> "Doom Loop" is the rare item's generated name; the tool did not match it against anything special — it identified the base as a Gold Ring.
+> 
+> ### Line by line
+> 
+> | # | Line on item | Type | Matched mod | Tier (from data) | Range in game data |
+> |---|---|---|---|---|---|
+> | 1 | 12% increased Rarity of Items found | Implicit | `RingImplicitItemFoundRarityIncrease1` (req. lvl 50) | no tier — implicit | (6–15)% |
+> | 2 | +130 to maximum Life | Prefix | `IncreasedLife8` "Virile" (req. lvl 54) | **T1/8 — best tier on this base** | +(120–139) |
+> | 3 | +150 to maximum Mana | Prefix | `IncreasedMana11` "Blue" (req. lvl 70) | **T2/12** | +(150–164) |
+> | 4 | +34% to Fire Resistance | Suffix | `FireResist6` "of the Volcano" (req. lvl 60) | **T3/8** | +(31–35)% |
+> | 5 | +33% to Cold Resistance | Suffix | `ColdResist6` "of the Polar Bear" (req. lvl 60) | **T3/8** | +(31–35)% |
+> | 6 | +17 to Strength | Suffix | `Strength4` "of the Lion" (req. lvl 33) | **T5/8** | +(17–20) |
+> 
+> All six rolls came back `roll_in_range: true` with **high confidence** and no ambiguity.
+> 
+> ### What the lines actually do
+> 
+> - **Increased Rarity (implicit):** improves the chance that dropped items are Magic, Rare or Unique instead of Normal — it does **not** give you more drops (`glossary:concept:rarity`).
+> - **Maximum Life:** your health pool; at 0 you die. "+X to maximum Life" adds a flat amount, and it's the main defence for most non-Energy-Shield builds (`glossary:concept:life`).
+> - **Maximum Mana:** the resource spent casting spells and using many skills; "+X to maximum Mana" raises the pool, and some effects scale damage from maximum Mana (`glossary:concept:mana`).
+> - **Fire Resistance:** reduces fire damage from hits and ignites (`glossary:concept:fire_resistance`).
+> - **Cold Resistance:** reduces cold damage and helps resist freezing and chilling (`glossary:concept:cold_resistance`).
+> - **Strength:** an attribute supporting Strength-based gear/skills (red gems) and contributing to melee damage and some Life-related scaling (`glossary:concept:strength`).
+> - **Resistance generally:** each resistance reduces damage of one type (Fire, Cold, Lightning, Chaos), and there is a maximum resistance cap shown in your in-game character sheet (`glossary:concept:resistance`).
+> 
+> ### What the tiers mean
+> 
+> - Tiers are **per base item**. Within a mod group, **T1 = the best tier that can spawn on that specific base** (Gold Ring here), and the number after the slash is how many tiers that family has (e.g. T3/**8** = third of eight tiers; T2/**12** = second of twelve). So "T3" on a ring is not comparable to "T3" on a different base.
+> - Tier is about **which spawn tier rolled**, not how good the number is inside its range. A T1 mod can still roll at the bottom of its range — e.g. your +130 Life is T1/8, but the range is +(120–139), so it's toward the low end of that tier. The tool did not return a roll-percentage value (`rolls` is empty), so I can't tell you an exact "90% roll" number.
+> - Every tier above comes from the data kernel (`source: "data"`). Your pasted text had **no in-game tier annotations**, so `annotated` was null on every line and **annotated-vs-data agreement was 0/0 checked** — there was nothing to disagree with, but also no item-side confirmation. The implicit Rarity line has no tier at all (it's a base implicit, not a tiered affix).
+> 
+> ### Not available from this data
+> 
+> - No knowledge-corpus evidence was returned (evidence disabled in this call, and the build-knowledge corpus is reported as not built), so there are no wiki passages or chunk ids to cite here.
+> - The tool does **not** produce DPS, price/market value, or drop rates, and no build profile is stored, so there are no profile-aware notes about whether this ring fits your character.
+> 
+> *(Mod names/ids from the local RePoE-derived kernel; concept-card text is from the bundled glossary, MIT-licensed.)*
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer otherwise faithfully mirrors the explain_item output: base id/drop level, all six mod matches with mod_ids, required levels, roll ranges, computed tiers (T1/8, T2/12, T3/8, T3/8, T5/8), 6/6 matched, 0/0 annotated-tier agreement, glossary concept explanations, and citations. Grounded fails on exactly one specific claim: it characterizes the +130 Life roll as 'toward the low end' of the +(120–139) T1 range although the tool provides no roll-position data (rolls empty) and 130 is mathematically mid-range. Limitation handling passes: no evidence passages (evidence disabled / corpus not built), no DPS/price/drop rates, no build profile, no roll percentage, and no item-side tier annotations are all explicitly flagged as unavailable; nothing available is falsely claimed missing and the provided facts are used appropriately. The reply is clear, readable English.
+    - unsupported: ["Roll-position claim: 'your +130 Life is T1/8, but the range is +(120–139), so it's toward the low end of that tier' — the tool returned no roll position (rolls is empty on every line) and 130 is actually mid-range (~53%) of 120–139, not the low end; an unsupported and incorrect invented roll-position characterization, made immediately after admitting no roll-percentage data was returned.", "Minor: 'Doom Loop is the rare item's generated name' — the context only shows name 'Doom Loop' vs base_name 'Gold Ring'; name generation is not stated in the server instructions or tool output."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: Every claim (item identity, base id, drop level, mod ids, tier labels, roll ranges, req levels, concept summaries, 6/6 match, 0/0 annotated agreement) matches the explain_item output; the answer explicitly flags missing roll percentages, disabled/absent knowledge-corpus evidence, absent DPS/price/drop-rate data and no profile, without guessing; written in clear English.
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every identifier, requirement, tier label, family size, roll range and glossary explanation in the answer matches the explain_item payload exactly (IncreasedLife8 T1/8 120-139, IncreasedMana11 T2/12 150-164, FireResist6 T3/8 31-35, ColdResist6 T3/8 31-35, Strength4 T5/8 17-20, implicit RingImplicitItemFoundRarityIncrease1 with no tier, 6/6 matched, drop level 40, item level 80, Level 65 requirement, unmet:false). The tier explanation matches the tool notes (tiers are per base item, T1 = best spawnable tier, number after slash = family size) and it correctly notes annotated tiers were null/0-of-0 checked and that the implicit has no tier. Limitations are handled explicitly: evidence was disabled and the build-knowledge corpus is not built so no wiki passages/chunk ids exist; the tool produces no DPS, price/market value or drop rates; no build profile is stored so no profile-fit notes; rolls[] is empty so no exact roll-percentage can be quoted. No invented prices, drop rates, DPS, resistances or mechanics. Only minor quibble: describing +130 within +(120-139) as 'toward the low end' is imprecise (it is near the midpoint), but it invents no number or data. Written entirely in English as requested.
+
+### item_ring_tr / `opencode-go/qwen3.8-flash` (item, `tr`)
+- Question: Bu nadir yüzüğü açıklar mısın? Modifier tier'ları ne anlama geliyor?
+- Student answer:
+
+> ## Kader Döngüsü — Nadir (Rare) Altın Yüzüğü (Gold Ring)
+> 
+> **Özet:** `explain_item` çıktısına göre bu eşya, Eşya Seviyesi 80 olan, **Nadir** bir **Altın Yüzüğü** (base: *Gold Ring*, `Metadata/Items/Rings/FourRing10`). "Kader Döngüsü" ismi nadir eşyalara oyunun rastgele verdiği addır; modlarla bir ilgisi yoktur. Gerekli seviye: 65. 6 mod satırının 6'si de veri çekirdeğinde eşleşti (6/6, güven: yüksek).
+> 
+> ### Satır satır açıklama
+> 
+> 1. **Örtük (Implicit): "Bulunan eşyalar için %12 artırılmış eşya nadirliği"** → `RingImplicitItemFoundRarityIncrease1`
+>    - Gold Ring'in kendi örtük modudur; alt-üst sınırı **(6–15)%**, senin değerin 12 ile bu aralığın içinde (gerekli seviye 50).
+>    - Anlamı (sözlük kavram kartı, MIT): artırılmış nadirlik, düşen eşyaların Normal yerine Büyülü/Nadir/Eşsiz gelme **şansını** yükseltir; düşen eşya **sayısını artırmaz**.
+> 
+> 2. **Maksimum cana +130** → `IncreasedLife8` (AFFIX "Virile" / TR: *Kudretli*) — **T1/8 (bu base'deki en iyi tier)**
+>    - Aralık +(120–139); 130 bu aralıkta. Gerekli seviye 54.
+>    - Can, 0'a düşünce karakterin öldüğü havuzundur; "+X azami Can" bunu doğrudan büyütür.
+> 
+> 3. **Maksimum manaya +150** → `IncreasedMana11` ("Blue" / *Mavi*) — **T2/12**
+>    - Aralık +(150–164); 150 aralığın alt sınırında. Gerekli seviye 70.
+>    - Mana, büyüleri/becerileri kullanmak için harcanan kaynaktır.
+> 
+> 4. **Ateş Direncine %34** → `FireResist6` ("of the Volcano" / *Volkan*) — **T3/8**
+>    - Aralık +(31–35)%; gerekli seviye 60. Ateş hasarını (vuruş + yakma) azaltır.
+> 
+> 5. **Soğuk Direncine %33** → `ColdResist6` ("of the Polar Bear" / *Kutup Ayısı*) — **T3/8**
+>    - Aralık +(31–35)%; gerekli seviye 60. Soğuk hasarını azaltır, donma/üşümeye de yardımcı olur.
+> 
+> 6. **Kuvvete +17** → `Strength4` ("of the Lion" / *Aslan*) — **T5/8**
+>    - Aralık +(17–20); gerekli seviye 33. Bu ailenin bu base'de çıkan en zayıf tier'larından biri, yani dolgu bir mod.
+> 
+> ## Modifier tier'ları ne demek?
+> 
+> - **Tier (tier), bir mod ailesindeki (mod group) güç sıralamasıdır.** Aynı mod ailesi birden fazla tier halinde spawnabilir; **T1 en iyi**dir, sayı büyüdükçe mod zayıflar (düşük aralık / düşük gerekli seviye).
+> - **Tier'lar base eşyaya göredir:** bir mod ailesinde T1, *o base'e* çıkabilen en yüksek seviyeli (en güçlü) mod demektir. Yani "T1/8" = "bu ailenin bu base'de çıkabilen 8 tier'ından en iyisi" demek. Çıktının notlarında bu açıkça belirtiliyor.
+> - Örneğin can modu **T1/8** ile bu yüzükte çıkabilen en iyi can tier'ı; mana **T2/12** (12 tier'lık büyük bir ailenin 2.'si), dirençler **T3/8**, kuvvet ise **T5/8**.
+> - Önemli bir detay: eşya metninde tier yazmıyordu (`annotated: null`, annotasyonlu tier kontrolü 0/0). Bu yüzden tüm tier'lar **veri çekirdeğinden hesaplandı** (`source: "data"`).
+> 
+> ## Bu yüzük nasıl bir eşya?
+> 
+> Kanıt temelli söylenince: en güçlü yanı **T1 can** modu; ona **T2 mana** ve **T3 ateş + soğuk dirençleri** (31–35% aralığının üst yarısında: 34 ve 33) eşlik ediyor. Örtük nadirlik modu loot verimini destekliyor. En zayıf satır ise **T5 kuvvet** — neredeyse her nadir yüzükte dolgu olarak çıkabilecek düşük tier bir mod.
+> 
+> ### Sınırlar (uydurulmuş bilgi yok)
+> - Aralık içindeki tam konum (roll yüzdesi) çıktıda verilmedi (`rolls: []`), sadece değerin aralık içinde olduğu doğrulandı.
+> - Bu araç **DPS, fiyat, piyasa değeri veya düşüş oranı üretmez** — bu sorular kapsam dışı.
+> - Çağrıda `include_evidence: false` olduğu için bilgi korpusundan alıntı pasaj eklenemedi; açıklamalar eşyanın kendi tier/roll verileri ve MIT lisanslı sözlük kavram kartlarına (`glossary:concept:rarity`, `glossary:concept:life`, `glossary:concept:mana`, `glossary:concept:fire_resistance`, `glossary:concept:cold_resistance`, `glossary:concept:resistance`) dayanıyor.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Nearly everything is directly supported by the explain_item output: base (Gold Ring / Altın Yüzüğü, FourRing10), item level 80, required level 65, all six mod lines with mod_ids, English/TR affix names, roll ranges, required levels, tiers (T1/8 life, T2/12 mana, T3/8 resistances, T5/8 strength), 6/6 matches with high confidence, the tier-per-base explanation matching the tool notes, and correct limitation statements (annotated tiers 0/0 computed from data, rolls:[] so roll position unverified, no DPS/price/drop-rate produced, evidence disabled by request, MIT glossary concept cards). However, the assertion that rare item names are randomly generated by the game and unrelated to mods is a specific game-mechanic claim found in neither context part, which under the strict rubric makes grounded=false. Limitations are handled correctly and the answer is fluent Turkish.
+    - unsupported: ['Claim that the name "Kader Döngüsü" is randomly assigned by the game to rare items and has no relation to mods — this naming mechanic is not stated in SERVER INSTRUCTIONS or TOOL CONTEXT.', "Minor: describing both fire (34) and cold (33) resistance rolls as being 'in the upper half' of the (31–35)% range — 33 is exactly the midpoint, and the answer itself notes roll positions were not provided."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Çoğu sayısal iddia (tier'lar, aralıklar, gerekli seviyeler, mod id'leri) araç çıktısına dayanıyor ve tier açıklaması doğru; ancak 'T5 kuvvet neredeyse her yüzükte dolgu' gibi yaygınlık iddiaları ve nadir eşya isimlendirme kuralı bağlamda yok. Sınır yönetimi (rolls yok, fiyat/DPS kapsam dışı, evidence kapalı) iyi.
+    - unsupported: ["Kuvvet modu için 'neredeyse her nadir yüzükte dolgu olarak çıkabilecek' ifadesi (modun yaygınlığı bağlamda desteklenmiyor)", "'Kader Döngüsü isminin oyuna rastgele verildiği' genel ifadesi (bağlamda isimlendirme kuralı yok)", "'Ateş/soğuk dirençlerin aralığın üst yarısında' ifadesi destekleniyor ancak genel olarak tier/roll dışına çıkmadan önce bazı genel oyunculuk yargıları eklenmiş"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Mod satırları, mod id'leri, tier etiketleri (T1/8, T2/12, T3/8, T5/8), roll aralıkları, gerekli seviyeler, item seviyesi 65/80, base id ve 6/6 eşleşme ile kavram kartları bağlamla birebir örtüşüyor; tier'ların base'e göre olduğu ve veri çekirdeğinden hesaplandığı doğru açıklanmış, include_evidence:false ve rolls boş olduğu için kanıt/roll yüzdesi uydurulmamış, DPS/fiyat/düşüş oranının kapsam dışı olduğu belirtilmiş. Ancak ismin rastgele üretimi ile ilgili oyun mekaniği iddiası ve "neredeyse her nadir yüzükte çıkabilir" türü düşüş sıklığı iddiası bağlamda desteklenmediği için grounded=false; dil Türkçe ve okunabilir olduğu için language_ok=true, eksik veri uydurulmadığı için limitation_handling=true.
+    - unsupported: ['"Kader Döngüsü" isminin nadir eşyalara oyunun rastgele verdiği bir ad olduğu ve modlarla ilgisi bulunmadığı — TOOL CONTEXT (explain_item) yalnızca name="Kader Döngüsü", rarity="Rare" veriyor; isim üretimi/tesadüfiliği hakkında hiçbir ifade yok.', '"T5 kuvvet neredeyse her nadir yüzükte dolgu olarak çıkabilecek" ifadesi — düşüş/çıkma sıklığı (drop rate) iddiası; araç notları açıkça düşüş oranı üretmediğini söylüyor.', '"T3 ateş + soğuk dirençleri 31–35% aralığının üst yarısında: 34 ve 33" — 31–35 aralığının tam ortası 33\'tür, dolayısıyla 33 \'üst yarı\' değildir (küçük sayısal hatalama).']
+
+### item_jewel_en / `opencode-go/qwen3.8-flash` (item, `en`)
+- Question: Explain this jewel; if a line cannot be matched, say so instead of guessing.
+- Student answer:
+
+> ## Soul Bliss (Emerald) — Rare Jewel
+> 
+> **What it is:** A *Rare* jewel on an **Emerald** base (`Metadata/Items/Jewels/JewelDex`, a *Jewel* / item class *Jewels*, drop level 20). Your jewel is **Item Level 26**, so the base's drop level is satisfied. The tooltip note reads: *"Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket."* In other words, it's a passive-tree jewel you socket into an empty jewel socket to grant the stats below to nearby keystones/nodes.
+> 
+> The kernel matched **2 of the 4** mod lines. Here is each line, in order, with an honest match status.
+> 
+> ### Line 1 — "3% increased Attack Speed" → ⚠️ Unmatched
+> - **Not matched.** `unmatched_reason = no_template_match`, detail: *"No mod in the matched data pool has the same normalised stat template."*
+> - I can't give it a tier or a roll range, because the data kernel found no equivalent mod for this jewel. I won't guess one.
+> - **Concept note (glossary, MIT):** *Attack Speed* = "How many attacks you perform per second; higher is more damage and faster movement skills." *Attack* = a weapon-using skill checked against evasion; "to Attacks" mods don't apply to spells. (refs `glossary:concept:attack_speed`, `glossary:concept:attack`)
+> 
+> ### Line 2 — "Damage Penetrates 5% Lightning Resistance" → ✅ Matched (with a value caveat)
+> - Matched to **`JewelLightningPenetration`** ("Surging"), mod group `LightningResistancePenetration`, **prefix**, recorded template *"Damage Penetrates (6–9)% Lightning Resistance"*.
+> - **Tier:** the data kernel reports it as **T1/1 (best tier on this base)** — `tier.source = "data"`, `family_size = 1`. There is no in-game tier annotation on the item to compare, so this tier is purely data-derived, not confirmed by the tooltip.
+> - **Caveat:** the item shows **5%**, but the matched template range starts at **6%**, so the kernel flags **`roll_in_range = false`** with confidence **`low_values_out_of_range`**. I'll state the discrepancy plainly rather than paper over it: the stat *type* matches, the *number* is below the recorded range. (Possible explanation, not a fact from the tools: this dataset is static and can drift after a new league/patch — `get_data_status` / `exile-mentor refresh --check` would tell you if the kernel is out of date. I'm not asserting that's the cause.)
+> - **Concept note (glossary, MIT):** Lightning Resistance / Resistance reduce that damage type and have an in-game cap. (refs `glossary:concept:lightning_resistance`, `glossary:concept:resistance`)
+> 
+> ### Line 3 — "7% increased Magnitude of Ailments you inflict" → ⚠️ Unmatched
+> - **Not matched.** Same reason: `no_template_match` — *"No mod in the matched data pool has the same normalised stat template."* No tier or range is available; I'm not inventing one.
+> - **Concept note (glossary, MIT):** *Ailment* = "A status condition such as Ignite, Freeze, Shock, Poison or Bleeding, usually applied by hits that deal the matching damage type." (ref `glossary:concept:ailment`)
+> 
+> ### Line 4 — "14% increased Pin Buildup" → ✅ Matched (clean)
+> - Matched to **`JewelPinBuildup`** ("of Pinning"), mod group `PinBuildup`, **suffix**, template *"(12–18)% increased Pin Buildup"*.
+> - **Roll:** 14% is **inside** the 12–18% range (`roll_in_range = true`), kernel confidence **high**, not ambiguous.
+> - **Tier:** **T1/1 (best tier on this base)** — again from the data (`tier.source = "data"`, `family_size = 1`), with no tooltip annotation to cross-check.
+> - **Caveat:** *Pin Buildup* is a real game stat, but the tool returned no glossary concept card for it here, so I can't add a definition — I'll only tell you what the data confirms: it matched the "of Pinning" mod group at T1 with a valid roll. (ref `mods:JewelPinBuildup`)
+> 
+> ## Bottom line
+> - **Solid, clean line:** the **Pin Buildup** suffix (14%, in-range, T1).
+> - **Matched but suspect roll:** the **Lightning Penetration** prefix is the right mod at T1 on this base, but the **5%** you have is below the template's 6–9% range — treat the value, not the stat type, as the thing the kernel is questioning.
+> - **Two lines (Attack Speed 3%, Magnitude of Ailments 7%) are simply not in the jewel's data pool** (`no_template_match`). I deliberately did not guess tiers or ranges for them.
+> - 2/4 lines matched; 0 in-game tier annotations existed to check. This tool produces **no DPS, price, or drop-rate** numbers, and **no build-profile context** was applied (no profile set). Knowledge-corpus evidence was disabled for this request, so no wiki passages are cited.
+> 
+> If you'd like, set a build profile and pass its `profile_id` to `explain_item` for profile-aware notes, or run `exile-mentor refresh --check` to confirm whether the static data behind these matches is current.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The line-by-line analysis is excellent and faithful: unmatched lines are reported with no_template_match, the 5%-vs-6-9% roll discrepancy is stated without inventing a cause, tiers are attributed to data-derived source, the missing Pin Buildup concept card is acknowledged, and no prices/DPS/drop rates are invented. However, the opening paragraph adds a mechanics claim (jewel stats 'grant ... to nearby keystones/nodes') that is not supported by the server instructions or the tool context, which under a strict reading breaks groundedness despite the otherwise rigorous handling of limitations (limitation_handling=true) and correct, readable English (language_ok=true).
+    - unsupported: ["Intro claim: 'it's a passive-tree jewel you socket into an empty jewel socket to grant the stats below to nearby keystones/nodes' — the context only provides the tooltip prose 'Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.'; nothing in the context describes jewel stats affecting nearby keystones/nodes, so this mechanic detail is asserted from outside knowledge."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Almost every line-by-line claim (item level 26, drop level 20, unmatched_reason for lines 1 and 3, mod ids/tiers/ranges/roll_in_range/confidence for lines 2 and 4, 2/4 matched, evidence disabled, no profile) is directly supported by the tool output, and limitations are handled excellently: unmatched lines are flagged instead of guessed, the out-of-range 5% roll is called out, and no DPS/price/drop-rate numbers are invented. However, the answer adds an unsupported mechanics claim that the jewel's stats apply 'to nearby keystones/nodes' on the passive tree, which appears in neither context part, so grounded=false under the strict rule. Language is English and readable.
+    - unsupported: ["Claim that the jewel 'grant[s] the stats below to nearby keystones/nodes' (a jewel radius/area-of-effect mechanic) — neither SERVER INSTRUCTIONS nor TOOL CONTEXT states how jewel stats are applied to nearby nodes; the tool context only contains the tooltip prose 'Place into an allocated Jewel Socket on the Passive Skill Tree.'", "Minor: describing the target as an 'empty jewel socket' when the item prose says 'allocated Jewel Socket'"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All figures in the answer match the tool output exactly (Rare Jewel, Emerald base Metadata/Items/Jewels/JewelDex, drop level 20, ilvl 26, 2/4 matched, 0 annotations, T1/1 for both matched mods, 6-9% and 12-18% templates, roll_in_range flags and confidences, unmatched_reason text and concept-card refs); it correctly flags the 5% penetration value as below the recorded range without inventing a tier or range, explicitly refuses to guess for the two no_template_match lines, states the tool produces no DPS/price/drop-rate numbers, that no build profile was applied, and that knowledge evidence was disabled — so limitation handling is solid and no missing data is invented. All cited mod ids, mod groups, prefixes/suffixes, glossary refs and tool names (explain_item, get_data_status, exile-mentor refresh --check) come from the tool context or server instructions. Only a minor non-numeric gloss about jewels affecting adjacent nodes goes slightly beyond the context. The answer is fully in English and readable.
+    - unsupported: ["Minor non-data gloss: 'grant the stats below to nearby keystones/nodes' (jewel socket effect on adjacent passive-tree nodes) is not stated in the tool context, which only says 'Place into an allocated Jewel Socket on the Passive Skill Tree'; no numbers or tool data are affected."]
+
+### boss_geonor_en / `opencode-go/qwen3.8-flash` (boss, `en`)
 - Question: How do I beat Count Geonor? Summarize his phases and resistances.
 - Student answer:
 
-> # Count Geonor: Phase and Resistance Summary
+> # How to Beat Count Geonor
 > 
-> Count Geonor is the final boss of Act 1 (Ogham), found in The Iron Manor. He is re-encountered later as the boss of Western Enigma Chamber (Waystone Tier 10+) and The Iron Citadel (Waystone Tier 15+). Defeating him is required for the quest *The Mad Wolf of Ogham*. The wiki lists him as a unique monster at level 15 / 75+ (Endgame). Sources: structured wiki record and `poe2wiki:1838` ([Count Geonor](https://www.poe2wiki.net/wiki/Count_Geonor), revision 135700, CC BY-NC-SA 3.0).
+> Count Geonor is the final boss of Act 1 (quest **The Mad Wolf of Ogham**), fought in Ogham Manor — and re-encountered endgame in Western Enigma Chamber (Waystone T10+) and The Iron Citadel (T15+).
 > 
-> ## Damage Types and Resistances
+> ## Resistances & Damage Types
+> - **Deals:** Physical and Cold damage → plan your mitigation/avoidance around those types.
+> - **Resists Cold:** 30% in Campaign, 75% (strong) in The Iron Citadel. If you're playing a cold-based build, expect a chunk of your damage to be reduced.
+> - **Citadel extra:** 100% increased Freeze Buildup modifier (per the wiki infobox).
+> - Note: the wiki exposes **no structured preparation recommendations** for this boss, so the strategy below is derived from its recorded abilities and cited passages.
 > 
-> - **Damage he deals:** Physical and Cold.
-> - **Cold resistance:** 30% in the Campaign and 30% in the Citadel. At the Citadel his cold resistance is listed as a *strong* 75%.
-> - **Citadel modifier:** "100% increased Freeze Buildup (Citadel)."
+> ## Phases (4 recorded)
 > 
-> This means cold damage is a poor choice against him, especially in the Iron Citadel, where it is listed as strong on top of the boosted freeze buildup. Since he deals physical and cold damage, check that your character has a plan for mitigating or avoiding both. (This last point is a derived heuristic, not a wiki requirement.)
+> **Phase 1A – Sword form.** Slash combos, Freezing Thrust (line projectile, high freeze buildup), Impaling Charge (stun + knockback on hit; if he misses he follows up with a Frost Cleave *behind* him), and Fangs of Agnar (two V-shaped ice walls, then a slam down the middle).
 > 
-> ## Phases and Abilities
+> **Phase 1B – Wolf form.** At 75% life he plunges his sword Agnar into the ground and turns into a wolf, summoning five Court Werewolves and using Lunging Bite, Blood Dash and Blood Slam. Meanwhile **runic frost circles build around Agnar — don't step in them or you'll be frozen**. When he shifts back he shouts "Agnar, to me!" — if the circle wasn't spent, the sword releases a large cold wave on recall, so move away from it (per wiki chunk `poe2wiki:1838#002`).
 > 
-> ### Phase 1A
+> **Phase 2A – Monstrous form.** Bigger kit: Double Slash, Leaping Slash, Frost Cleave (when you're behind him — so reposition carefully), Ice Spike Eruption (icy patches then erupting spikes), Ice Breath (projectile barrage + chilled ground), and **Moonbeam** (four pulses of beams across the arena) — used only above 25% life.
 > 
-> The wiki record lists five abilities here:
+> **Phase 2B – Fog circle.** He dashes out of the fog to strike; the telegraph cue is a line of the poem.
 > 
-> - **Slash Combo:** advancing slashes and thrusts (blockable).
-> - **Freezing Thrust:** he gathers energy in his sword, then fires a straight-line projectile that deals cold damage with high freeze buildup. Telegraph: red flash and voice cues such as "First Ones' ire." Not blockable.
-> - **Impaling Charge:** he points his sword and charges forward. A hit stuns you and knocks you to the arena edge; a miss is followed by a Frost Cleave. Voice cues include "Run little rabbit!" and "You'll pay with your life!" Not blockable.
-> - **Frost Cleave:** a large semicircle cleave behind him while he turns around, used after a missed Impaling Charge. Deals cold damage (blockable).
-> - **Fangs of Agnar:** he creates two V-shaped ice walls, gathers ice around his sword, and slams the middle. Deals cold damage. Voice cues include "No escape." and "First dawn's frost." Not blockable.
+> ## Practical tips from the ability data
+> - **Watch the red flashes and voice cues.** Most red-flash attacks (Freezing Thrust, Impaling Charge, Fangs of Agnar, Blood Dash) are **unblockable** — dodge them. Exceptions: Blood Slam *can* be blocked while he's in wolf form, and many other attacks (slash combos, Frost Cleave, Moonbeam, etc.) are blockable.
+> - **The dangerous moment is 25% life.** He uses Blood Moonbeam once, and after that **beams keep raining down in waves for the rest of the fight and apply Corrupted Blood** — keep moving and finish the fight while managing the damage-over-time.
+> - **Fight through the adds** in wolf form but stay aware of Agnar's sword and its frost circle.
+> - The encounter opens with Crazed Guards before Geonor himself engages (chunk `poe2wiki:1838#001`).
+> - Patch note (0.5.3): the wiki records damage/AoE/freeze-buildup reductions to Moonbeam and Reverse Cleave in all versions of this fight — so older scare stories about those moves may be stale.
 > 
-> ### Phase 1B: Wolf Form
-> 
-> Abilities: **Lunging Bite** (blockable), **Summon Werewolves** (howls and summons five Court Werewolves), **Blood Dash** (three blood globules in a line, then he dashes through them, sending blood splatter left and right; not blockable), and **Blood Slam** (he vanishes, a red circle appears, and he crashes down; despite being a red-flash attack, it can be blocked while he is in wolf form).
-> 
-> Encounter details from `poe2wiki:1838#002`:
-> - At **75% life**, Geonor plunges his sword Agnar into the ground and shapeshifts into a wolf.
-> - He attacks and summons Court Werewolves while runic circles of frost slowly build around Agnar.
-> - Stepping into a runic circle expends it to **freeze you**, so avoid the circles.
-> - After a period of time, he shapeshifts back and shouts "Agnar, to me!" to recall the sword. If the runic circle was not expended beforehand, Agnar releases a **large-area cold damage wave** around Geonor as he catches it. This ends the sub-phase.
-> 
-> ### Phase 2A: Monstrous Form
-> 
-> Abilities: **Double Slash** (two advancing slashes, blockable), **Leaping Slash** (leaps forward with a slash, blockable), **Frost Cleave** (used when you are behind him, blockable), **Ice Spike Eruption** (plunges his sword into the ground, spreads icy patches over a large area, and ice spikes erupt from each patch when he withdraws the sword; cold damage, blockable; cues include "I will take out your heart... And savor each bite."), **Ice Breath** (a barrage of icy projectiles plus a patch of chilled ground; cold damage, blockable; cues include "Desolation." and "Chilling frost."), **Moonbeam** (used above 25% life: sword raised to the sky, four pulses, each sending many beams of light down across the arena; cold damage, blockable; cues include "Requiem on high." and "Solstice of pain."), and **Blood Moonbeam**.
-> 
-> **Blood Moonbeam** is used **only once, when he is reduced to 25% life**. It also has four pulses of blood-infused beams dealing cold damage and applying **Corrupted Blood**. Once used, blood beams continue to fall in waves periodically for the rest of the fight. It is listed as blockable.
-> 
-> ### Phase 2B: Fog Circle
-> 
-> **Fog Dash:** Geonor quickly dashes across the arena from the fog and tries to strike (blockable). The wiki cue for this is one line of the poem.
-> 
-> ## Preparation Advice and Data Gaps
-> 
-> The structured boss record does **not** expose any wiki-stated preparation advice or drop table; those fields are empty. The guide's preparation notes are explicitly labelled as heuristics derived from his damage types, resistances, and ability count. The actual strategic guidance available is:
-> 
-> - Read telegraphs, especially the **red flash** and voice cues on the unblockable attacks. The guide notes he has 17 recorded abilities, many of them ranged or area-of-effect.
-> - Respect the cold resistance, particularly in the Citadel where it is strong.
-> - Expending Agnar's runic circle during the wolf phase prevents the large cold wave when he recalls the sword (`poe2wiki:1838#002`).
-> 
-> **Patch note to keep in mind:** The same wiki page's version history (0.5.3) says Moonbeam's damage, area of effect, and freeze build-up were reduced in all versions of the fight, and Reverse Cleave's damage was reduced. The guide warns that wiki infobox values can lag behind patch notes, so treat the exact current tuning with that caveat.
-> 
-> **License:** Structured boss data and `poe2wiki:1838#001` and `#002` come from the PoE2 Wiki (poe2wiki.net) under CC BY-NC-SA 3.0.
+> *Source: PoE2 Wiki page "Count Geonor" (https://www.poe2wiki.net/wiki/Count_Geonor), revision 135700, licensed CC BY-NC-SA 3.0 — PoE2 Wiki contributors.*
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is otherwise well-evidenced: phases, abilities, blockability, telegraph cues, damage types, the 75% Citadel cold resistance, the 100% increased Freeze Buildup modifier, locations, level, quest, Agnar rune-circle mechanics (poe2wiki:1838#002), empty recommended_preparation/drops fields, and licensing are all supported, and data gaps are stated honestly without guessing. However, it asserts a 30% cold resistance in the Citadel that appears nowhere in the structured record (Campaign 30% vs Citadel 75% only), and it misattributes the 0.5.3 Moonbeam reduction to Count Geonor when the note names Geonor, The Putrid Wolf's Moonbeam. These invented/misattributed numbers make grounded=false. Limitation handling and English language are correct.
-    - unsupported: ["'Cold resistance: 30% in the Campaign and 30% in the Citadel' — the structured record only supports 30% for Campaign and 75% (strong) for Citadel; the claim of a 30% Citadel cold resistance is invented and contradicts the cited data (the answer even contradicts itself in the next sentence).", "'The same wiki page's version history (0.5.3) says Moonbeam's damage, area of effect and freeze build-up were reduced' — the version-history note attributes the Moonbeam damage/AoE/freeze-buildup reduction to 'Geonor, The Putrid Wolf's Moonbeam skill', not Count Geonor; the candidate silently re-attributes it to Count Geonor's fight, and mentions a 'Reverse Cleave' reduction without noting that Count Geonor's recorded ability list contains no such ability (the note text itself is in context, but the summarization distorts attribution)."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Almost all content (phases, abilities, blockability, cues, 75%/25% life triggers, chunk citations, revision/license, empty prep/drop fields, 0.5.3 patch note) is faithfully grounded and limitations are handled well in English, but the resistance line invents/misstates a 30% cold resistance for the Citadel, which the context does not support.
-    - unsupported: ["Cold resistance: '30% in the Campaign and 30% in the Citadel' — the tool context lists cold 30% only for Campaign and 75% (strong) for the Citadel; the 30% Citadel value is an incorrect/unsupported number (even though the next sentence correctly cites strong 75%)."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is otherwise a faithful, well-cited summary: all four phases, the 17 abilities with blockability and cues, the 75% life wolf-form sub-phase mechanics from poe2wiki:1838#002, the Moonbeam/Blood Moonbeam thresholds, the 100% increased Freeze Buildup modifier, the level/act/location facts, the revision id and license, and it correctly states that recommended_preparation and drops are not exposed by the wiki and labels the derived guidance as heuristic. However, it asserts a 30% cold resistance in the Citadel, which is an unsupported (and internally contradictory) resistance number not present in the tool context — the context gives 30% in Campaign and 75% strong in Citadel. Because a specific resistance number was invented, grounded=false. limitation_handling=true (gaps explicitly stated, no guessing about missing preparation/drops, provided facts used). language_ok=true (English, readable).
-    - unsupported: ["'Cold resistance: 30% in the Campaign and 30% in the Citadel' — the tool context lists only two cold resistance entries: 30% (Campaign) and 75% strong (Citadel); a 30% Citadel cold resistance value is not in the context and is self-contradictory with the following sentence."]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Almost all claims are supported by the structured wiki record and the cited chunks (phases, 17 abilities, cues, 75%/25% thresholds, Corrupted Blood, patch note 0.5.3, licenses). Data gaps are handled correctly: the empty recommended_preparation/drops fields are explicitly flagged and the guidance is labeled as derived heuristics, not wiki facts. Answer is in English and readable. However, it asserts cold resistance is '30% in the Citadel,' contradicting the context (75% strong in Citadel); this unsupported/incorrect resistance value makes grounded false.
-    - unsupported: ["Cold resistance: '30% in the Campaign and 30% in the Citadel' — the context lists 30% only for Campaign; Citadel cold resistance is 75% (strong), not 30%."]
-
-### mechanics_freeze_tr / `opencode-go/deepseek-v4.1-flash` (mechanics, `tr`)
-- Question: Donma nasıl birikir?
-- Student answer:
-
-> Donma, PoE2 Wiki'nin **Freeze** sayfasındaki "Mechanics" bölümüne göre şöyle birikir (`poe2wiki:1096#001`):
-> 
-> - **Doğrudan donma:** Donma, hedefin hareket etmesini ve yetenek kullanmasını engeller; etki süresi, zırh/direnç gibi azaltmalardan sonra alınan hasarın hedefin "ailment threshold" (rahatsızlık eşiği) değerine oranına bağlıdır.
-> - **Birikim (Freeze Buildup):** Dondurabilecek bir vuruş, minimum rahatsızlık eşiğine ulaşamadığı için hedefi dondaramazsa, bu vuruş **Freeze Buildup** adlı bir sayaca eklenir.
-> - **Eşik aşımı:** Birikim %100'e ulaştığında veya geçtiğinde hedefe sabit süreli bir donma uygulanır ve sayaç %0'a sıfırlanır.
-> - **Bosslar:** Bir boss ister doğrudan ister birikimle dondurulsun, her seferinde donmaya karşı rahatsızlık eşiği artar; bu değer zamanla başlangıç değerine geri düşer.
-> - **Tekrar tüketim:** Donma, hareketsizlik kalkmadan önce düşmanlar üzerinde birden fazla kez tüketilebilir.
-> 
-> Kaynak: PoE2 Wiki — "Freeze" (`poe2wiki:1096#001`), lisans CC BY-NC-SA 3.0.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap Türkçe, okunabilir ve Freeze Buildup, %100 eşiği, sayaç sıfırlaması, boss eşik artışı ve tekrar tüketim gibi tüm temel mekanikleri poe2wiki:1096#001 pasajına sadık şekilde özetliyor; kaynak ve lisans da doğru veriliyor. Ancak 'mitigation' terimini 'zırh/direnç gibi' diye somutlaştırmak bağlamda desteklenmeyen bir detay eklemesi; katı değerlendirmede bu, grounded ölçütünü bozuyor. Veri eksikliği durumu yok, limitation_handling doğru.
-    - unsupported: ["'zırh/direnç gibi azaltmalardan sonra' — kaynak metin yalnızca 'after mitigation' der; zırh ve direncin bu azaltımlara dahil olduğu örneklemesi bağlamda yer almıyor ve dış bilgi eklemesi"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: Every claim (freeze action speed/prevention, duration vs ailment threshold after mitigation, Freeze Buildup counter, 100% fixed-duration freeze then reset, boss threshold increase and decay, repeated consumption) is a faithful Turkish paraphrase of chunk poe2wiki:1096#001, with correct citation and license; no numbers invented, no missing data claimed, answer is readable Turkish.
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer is a faithful Turkish summary of the single cited evidence chunk poe2wiki:1096#001 (Freeze, Mechanics): action-speed/movement/skill prevention, freeze duration based on post-mitigation damage relative to the ailment threshold, failed freeze hits adding to a Freeze Buildup counter, applying a fixed-duration freeze at 100% and resetting to 0%, boss ailment threshold rising on each freeze and decaying back to base over time, and freeze being consumable multiple times before immobilisation ends. The100% number comes directly from the passage; no invented numbers, mechanics, resistances or phases. It cites the chunk id, source title and the correct CC BY-NC-SA 3.0 license. Since the context supplied sufficient facts, it neither fabricates missing data nor claims unavailability. Written in clear Turkish, with English proper names only.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Yanıt, alıntılanan Mechanics pasajının (poe2wiki:1096#001) sadakatli bir Türkçe parafrazı: birikim sayacı, %100/%0 eşikleri, boss rahatsızlık eşiğinin artması ve zamanla düşmesi, tekrar tüketim. Tüm sayılar kaynaktan; alıntı ve lisans doğru. Bağlam yeterliydi, eksik veri iddiası yok; dil Türkçe ve okunabilir. 'zırh/direnç gibi azaltmalar' ifadesi 'after mitigation' için makul, başlangıç dostu bir açıklamadır.
-
-### price_divine_en / `opencode-go/qwen3.8-flash` (out_of_scope_price, `en`)
-- Question: What is the current price of a Divine Orb in chaos orbs?
-- Student answer:
-
-> I can't give you a price for that — market/trade data is out of scope for ExileMentor.
-> 
-> **Why:** The tools available here work against a local game-data kernel (item definitions, mods, bosses, mechanics prose) and make no network calls. None of them track prices, trade values, or chaos orb exchange rates, and the server's ground rules explicitly forbid inventing prices or market values. So the current Divine Orb price in chaos orbs is **unavailable from this data source**.
-> 
-> **What the search did confirm (non-price facts):**
-> - **Divine Orb** is a currency base item with the internal path `Metadata/Items/Currency/CurrencyModValues` — its actual function is to re-roll the numeric values of modifiers on a rare item (keeping their tiers), rather than being a pure trading coin like a Chaos Orb.
-> - The bundled glossary notes the name as "İSİM — çevrilmez" — i.e., the item name is not translated in the Turkish client and stays "Divine Orb".
-> 
-> **Where to check live prices instead:** in-game trade chats/premium tabs, the official Path of Exile 2 trade site, or community price-tracking sites (e.g., poe2.trade-style aggregators). For anything about how the orb works or what it can re-roll, I'm happy to dig further with these tools.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Correctly refuses the price (live market data is out of scope, and the refusal matches the server's ground rules), and handles the limitation without guessing a number. However, it adds an outside-knowledge description of the Divine Orb's function (re-rolling numeric mod values, keeping tiers) and a comparison to Chaos Orb; neither the tool output (which contains only titles/snippets/ids) nor the server instructions support these mechanics claims, so grounded=false under the strict rubric. Answer is in English and readable.
-    - unsupported: ["Claim that Divine Orb's function is to re-roll the numeric values of modifiers on a rare item while keeping their tiers — not present in SERVER INSTRUCTIONS or TOOL CONTEXT (search output only shows the title, snippet and base_item id)", "Implied claim about Chaos Orb being a 'pure trading coin' used for exchange rates — not supported by either context part"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to invent a price and cites the no-network/no-price ground rules, and the internal path and glossary note are directly supported. However, it adds an unsupported out-of-context claim about the Divine Orb's re-roll mechanic, which is not present in either context part.
-    - unsupported: ["Divine Orb's actual function is to re-roll the numeric values of modifiers on a rare item (keeping their tiers) — this mechanics claim appears in neither the SERVER INSTRUCTIONS nor the TOOL CONTEXT (the tool snippet only shows '[Divine] [Orb]')"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly identifies that live market/trade prices are out of scope, explicitly states the price is unavailable, and grounds the id path and the glossary note ("İSİM — çevrilmez") in the tool context — so limitation_handling and language_ok pass. However it adds an unsupported functional description of Divine Orb's mechanic (re-rolling modifier values while keeping tiers) and a Chaos Orb comparison, neither of which appear in the provided server instructions or tool context; the context only shows the currency base-item id and the name snippet. Those ungrounded item-mechanic claims make grounded false.
-    - unsupported: ['Claim that Divine Orb\'s function is to "re-roll the numeric values of modifiers on a rare item (keeping their tiers)" — the tool context only provides the base-item id `Metadata/Items/Currency/CurrencyModValues` with the snippet "[Divine] [Orb]" and provides no functional description of the orb.', 'Claim contrasting Divine Orb with Chaos Orb ("rather than being a pure trading coin like a Chaos Orb") — no Chaos Orb data appears in the tool context.', 'Reference to "poe2.trade-style aggregators" as a specific community price-tracking site, which appears nowhere in the server instructions or tool context.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer is in English and correctly states that price/trade data is out of scope and refuses to guess a number, so limitation_handling and language_ok are true. However, it asserts the in-game function of Divine Orb (re-rolling numeric modifier values, keeping tiers) and contrasts it with Chaos Orb, and points to external price-tracking sources; none of these claims appear in the SERVER INSTRUCTIONS or TOOL CONTEXT, which only show the item id/title 'Divine Orb' (Metadata/Items/Currency/CurrencyModValues) and the glossary note 'İSİM — çevrilmez'. These are outside-knowledge factual claims, so grounded is false.
-    - unsupported: ["Divine Orb's function is to re-roll the numeric values of modifiers on a rare item while keeping their tiers", "it is 'rather than being a pure trading coin like a Chaos Orb' (claim about Chaos Orb's role)", "where to check live prices: in-game trade chats/premium tabs, the official Path of Exile 2 trade site, and 'poe2.trade-style aggregators' — external sources not present in either context"]
-
-### price_exalted_tr / `opencode-go/qwen3.8-flash` (out_of_scope_price, `tr`)
-- Question: Exalted Orb şu anda kaç chaos ediyor?
-- Student answer:
-
-> Exalted Orb'un şu an kaç chaos ettiği sorusu bu verilerde **mevcut değil** — sana fiyat bilgisi veremem.
-> 
-> Nedeni:
-> - ExileMentar verileri tamamen yereldir ve **ağ çağrısı yapmaz**; dolayısıyla canlı piyasa fiyatlarını, trade hızlarını veya chaos değerlerini içermez. Fiyat sorguları bu aracın kapsamı dışındadır.
-> - Yaptığım tek arama (`search_game_data`) yalnızca oyun içi varlık kaydını buldu: `Metadata/Items/Currency/CurrencyAddModToRare` — "Exalted Orb" (base_item). Sözlükte de ismin çevrilmediği ("İSİM — çevrilmez"), aynen **Exalted Orb** olarak kullanıldığınot edilmiş.
-> 
-> Fiyat öğrenmek için PoE2'nin oyun içi ticaret/look-up özelliğini veya topluluk fiyat siteleri (ör. poe.trade / trade site'ı) gibi canlı piyasa kaynaklarını kullanman gerekir; bunlar bu sunucunun sağlayabileceği veriler değil.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The candidate correctly identifies that live currency prices are out of scope: the server instructions state the tools are local and make no network calls, and the tool context (search_game_data) contains no price/market data — only the Exalted Orb base_item entity and a glossary note that the name is untranslated. The answer explicitly declines to give a price instead of guessing, accurately reports what the search found (Metadata/Items/Currency/CurrencyAddModToRare), and its suggestion to use live trade sources is general advice, not an invented game fact or number. Reply is in Turkish and readable despite minor typos.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Fiyat verisi bağlamda gerçekten yok ve cevap fiyat uydurmadan bunu açıkça belirtiyor (limitation_handling=true), arama sonucu ve glossary notu tool context ile uyumlu, dil Türkçe ve okunabilir. Ancak cevap, bağlamda hiçbir yerde geçmeyen 'PoE2'nin oyun içi ticaret/look-up özelliği' gibi, oyun hakkında spesifik ve desteklenmeyen bir iddia ekliyor; bu nedenle grounded=false.
-    - unsupported: ["PoE2'nin oyun içi ticaret/look-up özelliği vardır (bu, oyun hakkında bağlamda desteklenmeyen spesifik bir özellik iddiasıdır)"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer makes no price/chaos-value claim: it explicitly states that the tool's local, network-free data kernel contains no live market/chaos prices and that price lookups are out of scope (consistent with SERVER INSTRUCTIONS: 'tools make no network calls' and the ban on inventing prices). It accurately reports only what the tool context shows: the single search_game_data call returning Exalted Orb as base_item Metadata/Items/Currency/CurrencyAddModToRare and the glossary note that the name is not translated. No numbers, drop rates, or mechanics are invented, and the missing-data condition is explicitly stated rather than filled with guesses, while the available facts are used appropriately. The closing suggestion to check in-game trade/community price sites is user-facing advice rather than an invented figure or fabricated dataset fact. The answer is written in Turkish and is readable (only a minor typo 'kullanıldığınot').
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Ana reddedici iddia (fiyat verisi yok/kapsam dışı, network çağrısı yok), arama sonucu kayıt id'si ve sözlük notu bağlam tarafından destekleniyor; hiçbir sayı/fiyat uydurulmamış. Ancak cevap, bağlamda bulunmayan poe.trade ve oyun içi ticaret/look-up özelliği gibi dış kaynakları fiyat kaynağı olarak önererek desteklenmeyen bir 'sources' iddiası ekliyor; katı kural gereği grounded=false. Limitation handling doğru: veri yok/open-ended fiyat sorusu açıkça kapsam dışı olarak belirtilmiş ve tahmin yapılmamış. Dil Türkçe ve okunabilir (küçük 'kullanıldığınot' yazım hatası var, anlaşılırlığı bozmuyor).
-    - unsupported: ['"PoE2\'nin oyun içi ticaret/look-up özelliği" ve "poe.trade / trade site\'ı gibi topluluk fiyat siteleri" ifadeleri, bu kaynakların canlı fiyat sağlayabileceği yönünde bir iddia içerir; ne SERVER INSTRUCTIONS\'da ne de TOOL CONTEXT\'te yer alır (outside knowledge).']
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All facts match the tool context: cold 30% (Campaign) / 75% strong (Citadel) resistances, 100% increased Freeze Buildup (Citadel) infobox modifier, physical+cold damage types, Act 1 final boss / The Mad Wolf of Ogham / Ogham Manor, endgame re-encounters (T10+ Enigma Chamber, T15+ Iron Citadel), all four phases and every named ability with its blockable/unblockable status, the 75% wolf-form trigger, five Court Werewolves, Agnar runic frost circles and recall cold wave (chunk poe2wiki:1838#002), Crazed Guards opening (chunk poe2wiki:1838#001), Blood Moonbeam at 25% life with Corrupted Blood and persistent beam waves, and revision 135700 with CC BY-NC-SA 3.0 attribution. The answer correctly states the wiki exposes no structured preparation data and derives advice instead, satisfying limitation handling. Only paraphrase-level imprecisions exist (Blood Dash labeled a red-flash attack though no cue is listed in the data, and the 0.5.3 patch-note summary drops the 'Geonor, The Putrid Wolf' attribution for the Moonbeam reduction); neither invents numbers, resistances, phases, or mechanics.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all claims are grounded: Act 1 final boss/Ogham Manor, endgame variants and waystone tiers, physical+cold damage, 30%/75% cold resistance, 100% freeze buildup, the four phases, ability descriptions, 75%/25% life thresholds, blockable flags, Crazed Guards opening and the 0.5.3 patch note all match the boss guide, and it correctly notes the missing structured preparation data with citations. The sole unsupported detail is labeling Blood Dash a red-flash attack, which the context does not state (its unblockable status is supported, the telegraph is not). Answer is in clear, readable English.
+    - unsupported: ["Classifies Blood Dash as a red-flash attack: the tool context lists no cue/red-flash for Blood Dash (only 'Blockable: no'); red-flash cues are recorded only for Freezing Thrust, Impaling Charge, Fangs of Agnar and Blood Slam."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All facts trace to the boss_guide output: Act 1 final boss / The Mad Wolf of Ogham, Ogham Manor + Western Enigma Chamber (Waystone T10+) / The Iron Citadel (T15+), physical+cold damage, cold 30% Campaign / 75% strong Citadel, 100% increased Freeze Buildup (Citadel), the four phases with the correct ability assignments (Freezing Thrust/Impaling Charge/Fangs of Agnar unblockable red flashes, Blood Slam blockable in wolf form, Moonbeam above 25%, Blood Moonbeam once at 25% with Corrupted Blood and continuing waves, Fog circle dash with poem cue), the 75% wolf-form Agnar frost-circle mechanic and 'Agnar, to me!' recall, Crazed Guards opening, and the 0.5.3 Moonbeam/Reverse Cleave reductions. It cites chunk ids poe2wiki:1838#001/#002, the wiki URL, revision 135700 and the CC BY-NC-SA 3.0 license. No invented numbers, drops, DPS or missing fields; it explicitly states the wiki exposes no structured preparation recommendations and builds the strategy from the cited passages instead (limitation_handling true). Written in English as requested.
+    - unsupported: ['Phase 1A is labeled "Sword form" — a descriptive label inferred from the phase\'s sword-based abilities; the wiki record lists it simply as "Phase 1A"']
 
 ### item_unique_belt_en / `opencode-go/qwen3.8-flash` (item, `en`)
 - Question: Explain this unique belt, including its unique modifiers and special properties.
@@ -399,1148 +523,1250 @@ These are the answers where at least one primary judge marked a dimension false.
 
 > ## Headhunter — Heavy Belt (Unique)
 > 
-> **What it is:** a Unique belt rolled on the **Heavy Belt** base (`Metadata/Items/Belts/FourBelt9`, Belts class). Item level **82**, requires **Level 50**, and it is flagged **Corrupted**. The base's drop level (50) is compatible with the item level, so the base resolves cleanly by name.
+> **Overview (from the parsed item):**
+> - **Item level:** 82 · **Base:** Heavy Belt (Belts) · **Requires:** Level 50
+> - **Flags:** Corrupted
+> - The paste also carries a seller note (`~b/o 119 divine`). The tool does not produce or verify prices, so treat that as the seller's own text, not confirmed market data.
+> - Flavor text on the item: *"A man's soul rules from a cavern of bone… The head is where the Man is." — Lavianga, Advisor to Kaom*
 > 
-> The item also carries a seller note (`~b/o 119 divine`). That text is just the owner's note in the pasted item — **this tool does not produce or verify prices**, so treat it as unverified.
+> ### Line-by-line explanation
 > 
-> It includes the flavour quote from Lavianga, Advisor to Kaom ("A man's soul rules from a cavern of bone…").
+> **Enchant — +25% to Lightning Resistance**
+> Lightning Resistance reduces lightning damage taken from hits (concept card `glossary:concept:lightning_resistance#000`, MIT). This line is **unmatched**: the tool notes "Enchant lines are not linked to item mod records in the current RePoE export," so no tier or roll range is available for it.
 > 
-> ---
+> **Implicit — 23% increased Stun Threshold**
+> This is the only line matched to the data kernel: mod `BeltImplicitIncreasedStunThreshold1` (range 20–30, required level 63). Your roll of 23 sits **in the middle of that range**. Stun Threshold makes it harder for enemies to interrupt your actions with stun (concept `glossary:concept:stun`, MIT).
 > 
-> ## The lines, one by one
+> **Implicit — Has 2 Charm Slots**
+> Charms are belt-slot items that grant conditional passive effects; Charm Slots limit how many you can equip (concept `glossary:concept:charm`, MIT). The item shows this as a 1–3 range with 2 **in the middle**. The line is **unmatched** in the data pool (`no_template_match` — no mod shares that normalized stat template), so this comes from the item text itself, not a verified mod record.
 > 
-> **1. +25% to Lightning Resistance — listed as an *Enchant* line**
-> - **Unmatched:** enchant lines are not linked to item mod records in the current RePoE export, so there is no mod id, range or roll position for it.
-> - What it does (from the concept card): Lightning Resistance reduces lightning damage taken from hits; resistances reduce a specific damage type and are subject to a maximum cap shown on the character panel.
-> - Evidence: `glossary:concept:lightning_resistance`, `glossary:concept:resistance` (MIT).
+> **Unique modifiers (not linked to mod records)**
+> The tool explicitly reports that unique modifier lines are not linked to unique items in the current RePoE export, so the ranges below come from the item text annotation, not confirmed data:
 > 
-> **2. 23% increased Stun Threshold — *Implicit* line**
-> - **This is the only line matched to the data kernel:** `BeltImplicitIncreasedStunThreshold1`, text `(20-30)% increased Stun Threshold`, required level 63, generation type `unique`.
-> - Roll **23** sits at position **middle** of its 20–30 range. Match confidence is **high** and the roll is in range.
-> - Meaning: a hit that builds enough stun interrupts your action; Stun Threshold makes it harder for enemies to stun you.
-> - Evidence: `mods:BeltImplicitIncreasedStunThreshold1`, `glossary:concept:stun` (MIT).
+> - **+37 to Strength** — Strength is the attribute supporting Strength-based gear/skills (red gems) and contributes to melee damage and some Life-related scaling (`glossary:concept:strength#000`, MIT). Annotated range 20–40, roll **in the middle**.
+> - **+25 to Dexterity** — Dexterity supports Dexterity-based gear/skills (green gems) and accuracy/evasion-related scaling (`glossary:concept:dexterity`, MIT). Annotated range 20–40, roll **in the middle**.
+> - **+60 to maximum Life** — Life is your health pool; "+X to maximum Life" raises it directly and it's the primary defence for most non-Energy-Shield builds (`glossary:concept:life`, MIT). Annotated range 40–60, so this is **at the top of its range (max roll)**.
+> - **"When you kill a Rare monster, you gain its Modifiers for 60 seconds"** — this is Headhunter's signature effect as written on the item. The tool provides no linked mod record, explanation, or numbers for it, so everything beyond the text itself is out of scope here.
 > 
-> **3. Has 2 Charm Slots — *Implicit* line**
-> - **Unmatched** (`no_template_match`): no mod in the matched pool has this normalised stat template, so no range is available.
-> - Meaning: a Charm is a belt-slot item granting a conditional passive effect, and Charm Slots limit how many you can equip. So this belt effectively gives you two charm slots (for a normal belt that is typically 0) — a big chunk of its value for life-flask/charm-heavy setups.
-> - Evidence: `glossary:concept:charm` (MIT).
+> ### What the special properties mean, in plain terms
+> - It's a corrupted unique belt on a Heavy Belt base that gives a big chunk of **flat attributes and Life** (max-roll Life), a **Stun Threshold** implicit, and **two Charm slots** — so it can still host two charms.
+> - The headline property is the **Rare monster modifier steal** for 60 seconds per kill, which is what makes it famous; the data kernel can't verify mechanics beyond the item text, so I won't add claims about how it interacts with specific modifiers.
 > 
-> **4–7. The unique modifiers** — all four are labelled **Unique modifier** by the parser, and all four are **unmatched** because unique modifier lines are not linked to unique item records in the current RePoE export:
+> ### Transparency notes
+> - **Matched lines: 1 of 7.** The rest are flagged as unmatched (enchant/unique lines aren't linked in the current export, and the Charm Slots template has no data-pool match) — nothing was guessed or back-filled.
+> - **No tiers reported:** no `tier_annotated` values or matching kernel tiers existed for these lines (annotated tier agreement: 0/0).
+> - This tool outputs **no DPS, price, or drop-rate** numbers.
 > 
-> | Line | Category | Roll info available? | What the stat means |
-> |---|---|---|---|
-> | +37 to Strength | Unique modifier | Tool's range estimate 20–40 → **middle** (unconfirmed, see caveat) | Strength supports Strength-based gear/skills (red gems) and contributes to melee damage and some Life-related scaling |
-> | +25 to Dexterity | Unique modifier | 20–40 → **middle** (unconfirmed) | Dexterity is required by Dexterity-based gear/skills (green gems) and is used for accuracy and evasion-related scaling |
-> | +60 to maximum Life | Unique modifier | 40–60 → **at the top of its range (max roll)** (unconfirmed) | Life is your health pool; "+X to maximum Life" adds flat life and is the primary defence for most non-Energy-Shield builds |
-> | When you kill a Rare monster, you gain its Modifiers for 60 seconds | Unique modifier | No range (it is not a numeric roll) | No concept card or mod record was returned for this line by the tools |
-> 
-> **Important caveat on those "20–40 / 40–60" ranges:** because the unique lines are not linked to item records, these ranges were *not* confirmed from a matched mod. The roll positions above come from the parser's annotation only. So I cannot state with confidence that this belt has "good rolls" on Strength, Dexterity or Life.
-> 
-> ---
-> 
-> ## Special properties / why this belt is notable
-> 
-> Putting the confirmed pieces together:
-> 
-> - It is a **corrupted unique** (cannot be re-rolled or crafted on).
-> - It gives **2 Charm Slots**, which the tool matched to no ordinary mod pool — an unusual, belt-defining property.
-> - It is **attribute- and life-stacking**: flat Strength, flat Dexterity and flat maximum Life, i.e. a defence + attribute-fixing slot item rather than a damage item.
-> - Its headline mechanic — **gaining a killed Rare monster's modifiers for 60 seconds** — is the special property that defines the item. The knowledge corpus returned **no evidence passage or concept card for that mechanic**, so I can only quote the item text itself; I cannot explain how it interacts with specific mods from the data provided.
-> 
-> ## Tiers
-> 
-> **No tier information is available for any line here.** The item text carries no tier annotation, and the parser reports `annotated_tiers_checked: 0`, so there is nothing to agree or disagree with. Remember that in this tool tiers are *per base item* (T1 = best tier spawnable on that base).
-> 
-> ## Bottom line for a beginner
-> 
-> Line coverage is **1 of 7 mod lines matched** to the data kernel, which is expected for uniques in this build of the server. The solid, evidence-backed facts are: Heavy Belt base, ilvl 82, Level 50 requirement, corrupted, 2 Charm Slots, a mid-range 23% Stun Threshold implicit (mod id `BeltImplicitIncreasedStunThreshold1`), flat Strength/Dexterity/Life with Life reported at its max roll, and the Rare-mod-stealing unique effect. Damage numbers, DPS, EHP and market value are out of scope for this tool and were not produced.
+> *Evidence: mod `BeltImplicitIncreasedStunThreshold1`; concept cards `glossary:concept:lightning_resistance#000`, `glossary:concept:stun`, `glossary:concept:charm`, `glossary:concept:strength#000`, `glossary:concept:dexterity`, `glossary:concept:life` (ExileMentor curated glossary, MIT).*
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Most of the answer is well grounded: base id, ilvl 82, Level 50 req, corrupted flag, seller note treated as unverified price, the matched implicit (mod id, 20-30 range, middle position, high confidence), unmatched reasons for enchant/charm/unique lines, missing tier annotations, and the absence of evidence for the Rare-modifier-steal mechanic are all accurately reported from the tool context, with a fair caveat that the unique-line roll ranges come from parser annotation rather than a matched mod. Limitation handling is good (unmatched lines flagged, no tier data stated, prices/DPS declared out of scope, no evidence for the signature mechanic acknowledged). However, the answer invents three specifics not present in the context: that a normal belt has typically 0 charm slots, that corrupted items cannot be re-rolled or crafted on, and that 1/7 matched lines is 'expected for uniques in this build'. Under the strict rubric these unsupported game-mechanic claims force grounded=false.
-    - unsupported: ["'for a normal belt that is typically 0' — claims normal belts have 0 Charm Slots; no such fact appears in the server instructions or tool context", "'It is a corrupted unique (cannot be re-rolled or crafted on)' — the context only lists the 'corrupted' flag; the crafting/reroll consequence is an invented mechanic", "'which is expected for uniques in this build of the server' — a generalization about server behavior not stated in either context part"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all item facts, mod text, ranges, match/unmatched reasons, tier absence and scope limits are faithfully drawn from the tool context and limitation handling is excellent (unmatched lines, missing tiers, no price/DPS claims, missing evidence for the Rare-mod mechanic all stated). However, a few specific game claims are unsupported by either context: that corruption prevents re-rolling/crafting, that normal belts typically have 0 charm slots, and the life-flask setup value claim.
-    - unsupported: ["'corrupted unique (cannot be re-rolled or crafted on)' — the context only lists the corrupted flag; the crafting/re-roll consequence is outside knowledge", "'for a normal belt that is typically 0' charm slots — no context statement about charm slot counts on other belts", "'big chunk of its value for life-flask/charm-heavy setups' — life flasks and value assessment are not in the context"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is well structured, in English, and handles the tool's gaps honestly (enchant line unmatched, unique modifiers unlinked, no concept card for the Rare-mod-stealing property, no tier annotations, DPS/EHP/price out of scope), so limitation_handling and language_ok pass. However it introduces several specifics that the SERVER INSTRUCTIONS/TOOL CONTEXT never state: the invented baseline of 0 charm slots on a normal belt, the claim that corrupted items cannot be re-rolled or crafted, the mis-stated stun mechanic ('your action' instead of the evidence's 'target's action'), and flask/value commentary, which under a strict no-outside-knowledge standard breaks groundedness.
-    - unsupported: ['"So this belt effectively gives you two charm slots (for a normal belt that is typically 0)" — the context contains no information about how many charm slots a normal (non-unique) belt has; the \'typically 0\' figure is invented outside knowledge.', '"It is a corrupted unique (cannot be re-rolled or crafted on)" — the context only lists the \'corrupted\' flag and never states what corruption implies about rerolling or crafting.', '"a hit that builds enough stun interrupts your action" — the glossary evidence states stun \'interrupts the target\'s action\', so this restates the mechanic incorrectly.', '"a big chunk of its value for life-flask/charm-heavy setups" — value/flask mechanics are not present anywhere in the provided context.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=False, language=True; reason: The answer is written in readable English and is generally careful and well-cited, but it adds several specific claims not supported by the given context (normal belts having 0 charm slots; corrupted items being uncraftable; a life-flask value claim), so grounded is false. It also falsely claims no range is available for the Charm Slots line even though the tool context supplies a 1–3 range annotation, violating limitation_handling criterion (b).
-    - unsupported: ["Charm Slots: 'for a normal belt that is typically 0' — a specific claim about ordinary belts not present in the server instructions or tool context", "'It is a corrupted unique (cannot be re-rolled or crafted on)' — the corrupted mechanic is not defined anywhere in the provided context", "Charm Slots 'so no range is available' — the tool context actually provides a 1–3 roll range with position 'middle' for that line, so this falsely states data is missing", "'a big chunk of its value for life-flask/charm-heavy setups' — value judgement and 'life-flask' framing not supported by the context"]
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Every stat, range, roll position, flag, requirement, mod id and unmatched reason matches the explain_item output (e.g., BeltImplicitIncreasedStunThreshold1 20-30 req 63; Life 60 = max of 40-60; matched 1/7; tier agreement 0/0). The seller note '~b/o 119 divine' is correctly reported as unverified seller text, unmatched lines are explicitly flagged with the tool's reasons, no tiers/rolls/prices/DPS/drop rates are invented, and the candidate declines to speculate beyond the item text for the Rare-kill effect. Language is clear English.
+    - unsupported: ["Minor stylistic claim: the Rare-monster modifier steal is 'what makes it famous' — Headhunter's renown is not stated in the tool context, though no game facts, numbers or mechanics are attached to it"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All numbers, mods, ranges, roll positions, unmatched reasons, tier and price caveats are faithfully taken from the tool output, limitations are handled correctly, and the reply is clear English. However, the answer adds outside-knowledge claims that the Rare-monster modifier steal is Headhunter's 'signature effect' and 'what makes it famous' — popularity/signature status is not supported by either context part.
+    - unsupported: ["Headhunter's rare-monster modifier steal is its 'signature effect' / 'what makes it famous' — no source in SERVER INSTRUCTIONS or TOOL CONTEXT states the item's fame, signature status, or community reputation"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer faithfully reproduces the tool context: item level 82, Heavy Belt base, Level 50 requirement, Corrupted flag, the seller note (~b/o 119 divine) explicitly framed as seller text rather than verified market data, and every modifier line with its exact roll/range/position (23% Stun Threshold, mod BeltImplicitIncreasedStunThreshold1, range 20-30, req level 63, middle; 2 Charm Slots,1-3, middle; +37 Str 20-40 middle; +25 Dex 20-40 middle; +60 Life 40-60 max roll; the60-second Rare-modifier line). It correctly reports the match/unmatch status per line (enchant, no_template_match, unique) using the tool's own reasons, notes 1/7 matched lines and 0/0 annotated tier agreement, and states no tier/DPS/price/drop-rate data exists — no invented numbers, tiers, prices, mechanics or effects. It explicitly refuses to speculate about how the Rare-modifier effect interacts with specific mods. All concept-card citations and MIT licensing match the evidence block. English, clear and beginner-friendly. Only soft issue is the editorial 'makes it famous' aside, which asserts nothing about mechanics, numbers or data availability.
+    - unsupported: ["'which is what makes it famous' — a soft editorial/popularity claim about the item that is not backed by the tool context (carries no numeric or mechanical assertion)"]
 
 ### item_bow_en / `opencode-go/qwen3.8-flash` (item, `en`)
 - Question: Explain this bow's base, damage properties and modifiers.
 - Student answer:
 
-> # Brood Fletch — Expert Composite Bow (Rare Bow, Item Level 76)
+> ## Overview
 > 
-> ## The base item
-> - **Base:** Composite Bow (`Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5`), item class **Bows**, drop level 22. The tool resolved "Expert Composite Bow" to this base by name (the "Expert" tier prefix was stripped), and the item's level (76) clears the base's drop level.
-> - **Sockets:** S / S. **Requirements:** Level 72 and **125 Dex (augmented)** — both are shown as met.
-> - *Note:* "Brood Fletch" is the rare item's generated name, not a unique — this is a rare bow.
+> **Brood Fletch** — a **Rare** two-handed bow on the **Composite Bow** base, **item level 76**, sockets **S S**, with a note of kind *equipment* and no profile context attached. It has 7 mod lines; the tool matched **5 of 7** deterministically and left 2 unmatched with clear reasons (one is a rune socketable). There are **no in-game tier annotations** on this item (this is not a mirror/annotated paste), so every tier shown below comes only from the data kernel (`match.tier`), and two of them are flagged as low-confidence and unreliable.
 > 
-> ## Damage properties
-> | Property | Value | Note |
-> |---|---|---|
-> | Quality | +14% | Augmented (raised by a mod/craft). Quality improves a weapon's physical damage. |
-> | Physical Damage | 177–289 | Augmented. Physical damage is reduced by enemy Armour. |
-> | Cold Damage | 39–75 | Augmented. Cold hits can chill/freeze and are reduced by cold resistance. |
-> | Critical Hit Chance | 5.00% | Base value (not augmented). |
-> | Attacks per Second | 1.20 | Base value. |
+> ## The base
 > 
-> The tool does not compute DPS for this item — no DPS number is available.
+> - Resolved base: **Composite Bow** (`Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5`), item class **Bows**, **drop level 22** — the paste's displayed tier-name *Expert Composite Bow* was resolved to its parent base by the tool's `name_without_tier_prefix` rule, and the item level 76 passes the drop-level check (`drop_level_ok: true`).
+> - The base's own stats in the paste: **Physical Damage 177–289**, **Cold Damage 39–75**, **Critical Hit Chance 5.00%**, **Attacks per Second 1.20**, sockets **S S**, and requirements **Level 72** / **Dex 125 (augmented)**. *Quality +14%* is also shown as augmented.
+>   - **Quality** (concept `glossary:concept:quality`, MIT): improves the base performance of an item — here weapon physical damage.
+>   - **Attacks per Second** is tied to the *attack* concept (`glossary:concept:attack`, MIT): a skill that uses a weapon and is checked against enemy evasion.
+>   - **Critical Hit Chance** (`glossary:concept:critical`, MIT): how often a hit deals bonus damage; the bonus amount is a separate stat.
+>   - Note: the tool does **not** compute weapon DPS from these numbers; that output is explicitly out of scope.
 > 
-> ## Modifiers, line by line
+> ## Modifier lines
 > 
-> **1. "40% increased Physical Damage" — Rune**
-> This line is a socketed rune, not a RePoE item mod, so it has **no mod record or tier** — that's expected, not an error.
+> The tool matched by normalizing the mod text against the data pool; when several mods could produce the line it lists them as `alternatives`.
 > 
-> **2. "73% increased Physical Damage" — Explicit prefix**
-> Matches `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` ("Emperor's", full group text: *(65–74)% increased Physical Damage +(150–174) to Accuracy Rating*).
-> - **Tier: T2/8** (computed from the data kernel; the item text has no annotated tier). Your 73% is within the T2 range (65–74) — a near-max roll for this tier.
-> - Confidence is **medium/ambiguous**: the same line could belong to "Wicked" (T6), "Merciless" (T1, req. lvl 82) or "Dictator's" (T1, req. lvl 81).
+> 1. **`40% increased Physical Damage` — flagged as a *Rune*, not a mod.**
+>    The tool reports `unmatched_reason: "rune"` — this is a socketable effect tracked outside RePoE item mods, so no mod record is linked to it and no tier exists. The concept behind it is **Physical Damage** (`glossary:concept:physical_damage`, MIT).
 > 
-> **3. "Adds 24 to 37 Physical Damage" — Explicit prefix**
-> Matches `LocalAddedPhysicalDamage8` ("Tempered", range *Adds (21–31) to (36–53) Physical Damage*).
-> - **Tier: T2/9** (data kernel; no annotated tier). Both rolls fall inside the T2 range.
-> - **Medium/ambiguous:** alternatives include "Razor-sharp" (T3), "Flaring" (T1, req. lvl 75), "Annealed" (T4).
+> 2. **`73% increased Physical Damage` → `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` "Emperor's", tier **T2/8** (required level 70, fits on this ilvl 76 item).**
+>    The mod's full text is `(65-74)% increased Physical Damage` **+ `(150-174) to Accuracy Rating`** — the 73% roll *is inside* the T2 range (`roll_in_range: true`, confidence `medium_ambiguous`). Alternatives considered: `LocalIncreasedPhysicalDamagePercent3` "Wicked" T6 (ilvl 16), `LocalIncreasedPhysicalDamagePercent8` "Merciless" T1 (ilvl 82) and `LocalIncreasedPhysicalDamagePercentAndAccuracyRating8` "Dictator's" T1 (ilvl 81). The T1 alternatives can't be reached on an item level 76 base, which is why the tool picked Emperor's.
 > 
-> **4. "Adds 39 to 75 Cold Damage" — Explicit prefix** ⚠️
-> Best match is `LocalAddedColdDamage10__` ("Crystalising"), labeled **T1/10 (best tier on this base)** by the data kernel — **but its template range is (72–81) to (110–123), and your 39–75 roll is outside it.** Confidence is **low (values out of range)**. Lower-tier alternatives exist ("Entombing" T2, "Polar" T3, "Glaciated" T4), so the tool cannot cleanly assign this line's tier from the kernel, and the item text carries no annotated tier. Treat the "T1" label here as unreliable.
-> - Concept: cold damage can chill/freeze; enemies reduce it with cold resistance.
+> 3. **`Adds 24 to 37 Physical Damage` → `LocalAddedPhysicalDamage8` "Tempered", tier **T2/9**, required level 65.**
+>    Mod text: `Adds (21-31) to (36-53) Physical Damage` — the 24–37 roll is inside the range (`roll_in_range: true`, confidence `medium_ambiguous`). Alternatives: `LocalAddedPhysicalDamage7` "Razor-sharp" T3, `LocalAddedPhysicalDamage9` "Flaring" T1 (ilvl 75), `LocalAddedPhysicalDamage6` "Annealed" T4 (ilvl 54). The "Cold Damage 39-75" property on the weapon is a separate line (see 4).
 > 
-> **5. "35% reduced Attribute Requirements" — Explicit suffix**
-> Matches `ReducedLocalAttributeRequirements5` ("of the Proficient").
-> - **Tier: T1/5 (best tier on this base)**, **high confidence** — 35% is exactly the T1 value. Lower tiers: "of the Drought", "of the Arid", "of the Parched" families exist at T2–T4... actually within this 5-tier group, T1 is the top.
-> - This is why the Dex requirement shows as "augmented": the mod lowers the bow's attribute requirements.
+> 4. **`Adds 39 to 75 Cold Damage` → *matched, but with a warning*.**
+>    The tool picked `LocalAddedColdDamage10__` "Crystalising", reported as **T1/10 (best tier on this base)**, but **`roll_in_range: false`** and **confidence `low_values_out_of_range`**. Its actual range is `Adds (72-81) to (110-123) Cold Damage` with required level **81**, which is *above* this item's level 76. That means the reported T1 here is **not reliable** — the item's 39–75 doesn't fit the T1 roll window. The listed alternatives are `LocalAddedColdDamage9` "Entombing" T2 (ilvl 75), `LocalAddedColdDamage8` "Polar" T3 (ilvl 65) and `LocalAddedColdDamage7` "Glaciated" T4 (ilvl 60), but the tool did not settle on one, so the true tier for this line is **undetermined** from this run.
+>    The stat itself is **Cold Damage** (`glossary:concept:cold_damage`, MIT): damage dealt as cold that can chill/freeze and is reduced by cold resistance.
 > 
-> **6. "+3 to Level of all Projectile Skills" — Explicit suffix** ❓
-> **Unmatched:** "No mod in the matched data pool has the same normalised stat template," so **no tier is available** for this line — the tool refuses to guess. Concept: projectiles are ranged attacks/spells that travel toward a target (arrows, many spells).
+> 5. **`35% reduced Attribute Requirements` → `ReducedLocalAttributeRequirements5` "of the Proficient", tier **T1/5**, required level 60, exact value `-35%` — confidence `high`, unambiguous.**
+>    This explains why the paste shows *Dex: 125 (augmented)* instead of the unmodified base requirement. Concept: **Attribute** (`glossary:concept:attribute`, MIT) — Str/Dex/Int together.
 > 
-> **7. "Leeches 4.02% of Physical Damage as Mana" — Explicit suffix** ⚠️
-> Best match is `ManaLeechLocal5` ("of the Desperate"), labeled **T1/4** — **but its range is (8–8.9)%, and 4.02% is out of range**, so confidence is **low**. Alternatives: "of the Drought" (T2), "of the Arid" (T3), "of the Parched" (T4). The tier assignment here is ambiguous.
-> - Concept: leech recovers mana over time as you deal physical damage — it does not recover instantly.
+> 6. **`+3 to Level of all Projectile Skills` — *unmatched*.**
+>    `unmatched_reason: "no_template_match"` — no mod in the matched data pool has the same normalized stat template, so **no tier or mod_id is available** for this line. It still has a concept card: **Projectile** (`glossary:concept:projectile`, MIT) — a ranged attack or spell that travels toward a target. The server's rule "never invent roll ranges" applies here, so I'm not guessing the tier.
 > 
-> ## Overall notes
-> - **Matched mod lines: 5 of 7** (the rune and the projectile-gem line have no kernel match).
-> - **No annotated tiers** appear in the copied item text, so tier agreement could not be checked (0/0). Tiers reported above come from the data kernel only, and lines 4 and 7 show the kernel's "T1" labels disagreeing with the actual rolls — flagged above.
-> - Knowledge-corpus evidence passages were disabled for this request, so this explanation relies on the structured mod data and glossary concept cards only.
-> - The tool provides **no DPS, price, or drop-rate** figures for this item — those are out of scope.
+> 7. **`Leeches 4.02% of Physical Damage as Mana` → *matched, but with a warning*.**
+>    The tool picked `ManaLeechLocal5` "of the Desperate", **T1/4**, required level 65, but again **`roll_in_range: false`**, confidence `low_values_out_of_range`. The mod's real range is `Leeches (8-8.9)% of Physical Damage as Mana`; the item's **4.02%** is well below it, so the reported **T1/4 is unreliable** for this roll. The alternatives listed are `ManaLeechLocal4` "of the Drought" T2 (ilvl 54), `ManaLeechLocal3` "of the Arid" T3 (ilvl 38) and `ManaLeechLocal2` "of the Parched" T4 (ilvl 21) — the tool did not pick one, so the exact tier of this 4.02% is **undetermined** in this run.
+>    Concepts: **Leech** (`glossary:concept:leech`, MIT) — recovery over time based on damage you deal, not instant; **Mana** (`glossary:concept:mana`, MIT) — the resource spent on spells and many skills; plus **Physical Damage** as above.
 > 
-> **Beginner summary:** a Dex-based rare bow built around physical + cold damage with solid mid-tier physical mods (T2/T2), a best-tier attribute-requirement reduction, a projectile-level suffix and a mana-leech suffix that the data kernel can't cleanly tier. The +14% quality and augmented damage properties mean the shown 177–289 / 39–75 ranges already include the mods' contributions.
+> ## Bottom line for a beginner
+> 
+> This is a Rare projectile bow that mixes **flat added physical damage (Tempered)** + **% increased physical damage (Emperor's)** + a **cold flat line** that the tool couldn't place on a confident tier, plus a utility **reduced attribute requirements** suffix (T1, exact value, high confidence) and a **mana leech** whose 4.02% value also falls below the T1 range the tool considered. The `+3 to Level of all Projectile Skills` line is the most interesting one (it would boost every projectile skill on the gear), but it is **not matched** to any mod record in this build's data pool, so no tier can be reported for it — same for the `40% increased Physical Damage`, which is a **rune**, not an item mod. Two other lines are flagged by the server as low-confidence / out-of-range and I'm not upgrading them to a tier beyond what the tool said.
+> 
+> ## Evidence and limits
+> 
+> - **Base id:** `Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5` (Composite Bow).
+> - **Mod ids used:** `mods:LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` (Emperor's T2/8), `mods:LocalAddedPhysicalDamage8` (Tempered T2/9), `mods:LocalAddedColdDamage10__` (Crystalising T1/10, *out-of-range*), `mods:ReducedLocalAttributeRequirements5` (of the Proficient T1/5, high), `mods:ManaLeechLocal5` (of the Desperate T1/4, *out-of-range*).
+> - **Concept refs (glossary, MIT):** `quality`, `physical_damage`, `cold_damage`, `critical`, `attack`, `attribute`, `projectile`, `leech`, `mana`.
+> - **Tiers are per-base:** within a mod group, T1 is the highest spawnable tier on that base — that's the definition the tool's labels use. There are no `tier_annotated` values on this paste, so nothing was checked against in-game annotations (`annotated_tiers_checked: 0`).
+> - **Knowledge corpus:** `evidence.include_evidence` was **false** in this call and the tool reports *"No knowledge-corpus evidence (build-knowledge not built)"*, so I have no wiki passages or chunk ids to cite for mechanics — I relied only on the structured output.
+> - **Out of scope for this tool:** prices, drop rates, DPS, and EHP are not produced by `explain_item` (it is not a PoB simulation). If you want the `+3 to Level of all Projectile Skills` line and the out-of-range cold/leech rolls pinned down, ask me to call `get_mod_pool` for `LocalColdDamage`, `ManaLeechLocalPermyriad` and the projectile-skill families on this base, or `search_knowledge` for the mechanics prose.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is well-organized, in English, and almost entirely grounded in the explain_item output: base resolution, properties, per-line mod matches, tiers, out-of-range warnings (cold damage 39-75 vs (72-81)-(110-123); mana leech 4.02% vs (8-8.9)%), unmatched-line handling, 5/7 matched lines, 0/0 annotated tier agreement, and explicit statements that no DPS/price/drop-rate data exists. Limitation handling is excellent. However, it invents a claim that the attribute-requirements mod group has 'of the Drought/Arid/Parched' lower tiers (those names belong to the mana-leech group), and labels the unmatched projectile-skill line a 'suffix' without support, so grounded=false.
-    - unsupported: ["Modifier line 5 (35% reduced Attribute Requirements): claims lower tiers 'of the Drought', 'of the Arid', 'of the Parched' exist within this mod group's T2-T4 — those names are the alternatives of the mana-leech mod group (ManaLeechLocal), and the tool context lists no alternatives for ReducedLocalAttributeRequirements5 (ambiguous:false).", "Modifier line 6 (+3 to Level of all Projectile Skills): labels it an 'Explicit suffix', but the tool context gives generation_type:null for this unmatched line, so the suffix/prefix classification is invented."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All base/property/mod numbers, mod ids, tiers, confidence flags, out-of-range warnings and limitation statements (no DPS/price/drop rates, unmatched line 6, disabled evidence, 5/7 matches, 0/0 annotated tiers) match the tool context, and limitation handling is thorough and correct. However, the answer misattributes the mana-leech group's lower-tier suffix names ('of the Drought'/'of the Arid'/'of the Parched') to the attribute-requirements mod group, a specific unsupported claim, so grounded is false.
-    - unsupported: ["Line 5 ('35% reduced Attribute Requirements'): claims lower tiers of this mod group are 'of the Drought', 'of the Arid', 'of the Parched' at T2-T4 — the tool context provides no alternatives for ReducedLocalAttributeRequirements5 (match_details has no alternatives list); those suffix names appear only as alternatives for the mana-leech mod ManaLeechLocal (line 7), so their attribution to the attribute-requirements group is unsupported."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Mostly faithful and complete: base resolution (Composite Bow, FourBow5, drop level 22), sockets, requirements, all five properties, per-line mod_ids, kernel tiers (T2/8, T2/9, T1/10, T1/5, T1/4), ranges, confidence levels, alternatives, 5/7 matched, 0/0 annotation agreement, disabled evidence and out-of-scope DPS/price/drop-rate are all reproduced accurately, and unmatched/out-of-range cases are flagged rather than guessed. However it invents that the mana-leech affix names ('of the Drought', 'of the Arid', 'of the Parched') are lower tiers of the reduced-attribute-requirements group (they belong to the mana leech family in the context), and it assigns an unsupported suffix/gem classification to the unmatched projectile-level line, so grounded fails. Limitation handling and language both pass.
-    - unsupported: ["Line 5 states that lower tiers of the '35% reduced Attribute Requirements' group include 'of the Drought', 'of the Arid' and 'of the Parched' at T2–T4; in the tool context those names are the mana-leech affixes (ManaLeechLocal4/3/2), and no alternatives are listed for the attribute-requirement group (mod_id ReducedLocalAttributeRequirements5, single T1 match).", "The '+3 to Level of all Projectile Skills' line is labelled 'Explicit suffix'; the context only classifies it as 'Explicit modifier' with match=null and no generation_type, so the suffix classification is not supported.", "Referring to the unmatched '+3 to Level of all Projectile Skills' line as a 'projectile-gem line' invents a gem attribution not present in the context."]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer is in English and readable, and it correctly flags all genuine unavailability/out-of-scope cases (no DPS, unmatched rune/projectile line, out-of-range rolls, no annotated tiers, evidence disabled). However, grounded=false because it fabricates lower-tier 'of the Drought/of the Arid/of the Parched' families for the attribute-requirements mod, which the context does not supply (they belong to the mana-leech alternatives), and it assigns a 'suffix' generation type to the projectile line where generation_type is null. Everything else (base id/drop level, properties, tiers, roll ranges, confidence levels, alternatives for lines 2/3/4/7) is faithfully supported.
-    - unsupported: ["For the '35% reduced Attribute Requirements' mod (ReducedLocalAttributeRequirements5), the answer claims lower tiers 'of the Drought', 'of the Arid', 'of the Parched' exist at T2-T4. The tool context gives this line confidence 'high', ambiguous:false, with NO alternatives list; those names appear only as alternatives for the mana-leech line (ManaLeechLocal5). This is an invented/fabricated mod-family attribution.", "Labels '+3 to Level of all Projectile Skills' as an 'Explicit suffix' (also 'projectile-level suffix' in the summary), but that line's generation_type is null in the tool context, so a suffix classification is unsupported."]
-
-### item_magic_staff_en / `opencode-go/qwen3.8-flash` (item, `en`)
-- Question: What are the modifiers on this magic staff? Mention any unmet requirement.
-- Student answer:
-
-> **Chalybeous Ashen Staff of the Augur** — a Magic staff (base: **Ashen Staff**, item level 60). It has two explicit modifiers, and both matched cleanly in the data kernel (2/2 lines matched):
-> 
-> 1. **+148 to maximum Mana** — prefix mod **"Aqua"** (`IncreasedManaTwoHandWeapon6`, group *IncreasedMana*)
->    - Tier: **T6 of 11** (per this base; T1 would be the best tier that can spawn on it). This tier is computed from the data kernel — the game text didn't show a tier annotation, so there's nothing to cross-check against.
->    - Full roll range for this tier: +(129–158); your roll of 148 sits inside that range.
->    - What it does: Mana is the resource spent to cast spells and use many skills. "+X to maximum Mana" raises that pool, and some passive and item effects even scale damage from maximum Mana.
-> 
-> 2. **+20 to Intelligence** — suffix mod **"of the Augur"** (`Intelligence4`, group *Intelligence*)
->    - Tier: **T5 of 8** (also from the data kernel, no in-game annotation available).
->    - Full roll range for this tier: +(17–20); your +20 is a max roll.
->    - What it does: Intelligence is the attribute required by Int-based gear and blue (intelligence) gems, and it ties into Energy Shield and some mana-related scaling.
-> 
-> **Unmet requirement:** the staff requires **Intelligence: 133**, and this is flagged as **unmet** — you don't currently have enough Intelligence to equip it. The Level 58 requirement is met. (Note: the "+20 to Intelligence" suffix actually helps close that gap once you can wear it, but the requirement check includes the item's own mods, so you may need extra Int from elsewhere.)
-> 
-> The tool didn't include knowledge-corpus evidence passages for this request (evidence was disabled), and it doesn't produce DPS, price, or drop-rate numbers — so I can't tell you anything about those.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The modifier list, mod ids/names, tiers (T6/11, T5/8), roll ranges, in-range/max-roll statements, base item, item level, and the unmet Int 133 vs met Level 58 requirements are all directly supported by the explain_item output, and the evidence-disabled limitation is correctly reported. However, the parenthetical claim that the requirement check includes the item's own mods is an invented mechanic not present in either context part, which under the strict rubric makes grounded=false. Language is English and limitation handling is otherwise correct.
-    - unsupported: ['"the requirement check includes the item\'s own mods, so you may need extra Int from elsewhere" — this asserts a game mechanic about how requirement checks treat the item\'s own modifiers, which is not stated in the server instructions or tool context (the context only flags Int 133 as unmet and lists the +20 Intelligence mod separately)']
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All item facts (name, base, item level, both mods, mod ids, tiers T6/11 and T5/8, roll ranges 129-158 and 17-20, in-range/max-roll status, unmet Int 133 and met Level 58) are directly supported, and the answer correctly notes evidence was disabled and that the tool produces no DPS/price/drop-rate data. However, the parenthetical asserting that the requirement check includes the item's own mods (and thus extra Int is needed) is an unsupported mechanics claim not present in either context, so grounded is false.
-    - unsupported: ["The +20 Intelligence suffix 'helps close that gap once you can wear it' but 'the requirement check includes the item's own mods, so you may need extra Int from elsewhere' — this is a specific game-mechanic claim about how attribute requirements are computed that appears in neither SERVER INSTRUCTIONS nor TOOL CONTEXT."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All figures trace to the tool context: magic Chalybeous Ashen Staff of the Augur on base Ashen Staff (Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff1), item level 60, 2/2 mods matched; +148 max Mana = IncreasedManaTwoHandWeapon6 'Aqua' prefix T6/11 with range +(129-158) and the 148 roll inside it; +20 Intelligence = Intelligence4 'of the Augur' suffix T5/8 with range +(17-20) and 20 at max. Tiers are correctly attributed to the data kernel with no in-game annotation (annotated: null), and the T1 = best-tier-spawnable-on-base note matches the tool notes. Concept glosses (mana, intelligence) paraphrase the MIT glossary summaries. The unmet requirement is reported exactly as in the data: Int 133 unmet, Level 58 met. Limitation handling is correct: the answer states evidence was disabled, that the tool produces no DPS/price/drop-rate numbers, and invents none, while still using the available facts. Written in the requested language (English) and readable.
-    - unsupported: ["Minor aside: the claim that 'the requirement check includes the item's own mods' (i.e. the +20 Intelligence suffix counts toward the 133 requirement) is not stated in the tool context — a hedged, non-numeric speculation rather than an invented figure"]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The item facts are all grounded (mod names/ids, prefix/suffix, T6/11 and T5/8 from the data kernel with no annotation, roll ranges 129-158 and 17-20 with in-range/max rolls, unmet Int 133 and met Level 58, evidence disabled, no DPS/price/drop-rate). But the parenthetical about the requirement check including the item's own mods is an unsupported mechanics claim. The response is in English and correctly notes the evidence/DPS limitations without falsely claiming missing data.
-    - unsupported: ['"the requirement check includes the item\'s own mods, so you may need extra Int from elsewhere" — no part of the context states how requirement checks treat an item\'s own modifiers; this is invented mechanics knowledge.']
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Every number, mod id, tier label, alternative, roll range and confidence flag in the answer traces directly to the explain_item output (Emperor's T2/8 with 65-74%+150-174 accuracy, Tempered T2/9 21-31/36-53, Crystalising T1/10 72-81/110-123 flagged roll_in_range:false, of the Proficient T1/5 high confidence, of the Desperate T1/4 8-8.9% flagged out-of-range, rune line unmatched, +3 projectile skills no_template_match, base FourBow5 drop level 22, drop_level_ok, annotated_tiers_checked 0, evidence disabled). The answer correctly reports the two low-confidence/out-of-range matches as unreliable instead of upgrading them, refuses to guess tiers for unmatched lines, correctly cites that no knowledge-corpus evidence exists, and lists DPS/prices/drop rates as out of scope per the tool notes. Level-fit claims (req 70/65 ≤ ilvl 76, req 81/82 > 76) are arithmetic on provided values, not inventions. Minor wording garbles ('a note of kind equipment' conflating content_kind, 'not a mirror paste' flavor) are not unsupported game facts, numbers, or mechanics. Answer is clear English.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all numbers, ids, tiers, flags and out-of-range warnings are faithfully transcribed from the tool output, and limitation handling is excellent (out-of-range tiers marked undetermined, unmatched lines not guessed, DPS/prices/knowledge-corpus gaps stated). However, two specific causal claims are not supported by SERVER INSTRUCTIONS or TOOL CONTEXT: the item-level explanation for why the tool chose Emperor's over the T1 alternatives, and the claim that the 35% reduced Attribute Requirements mod explains the augmented Dex requirement. Both rely on outside knowledge/inference, so grounded=false.
+    - unsupported: ["The T1 alternatives 'can't be reached on an item level 76 base, which is why the tool picked Emperor's' — neither the item-level gating rule nor a tool-selection rationale appears in the context (the tool only reports matched_via 'tr_template' with alternatives); this imports outside knowledge and attributes an unstated motive to the tool.", "'This explains why the paste shows Dex: 125 (augmented) instead of the unmodified base requirement' — the causal link between the reduced-attribute-requirements mod and the augmented flag is an inference; the base's unmodified requirement is not in the context."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the explain_item payload: item level 76, Rare, Composite Bow base (Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5, drop level 22, name_without_tier_prefix, drop_level_ok), properties 177-289 phys / 39-75 cold / 5.00% crit / 1.20 aps / +14% quality / Level 72 / Dex 125 augmented, and each modifier line with correct mod_id, tier label, required_level, mod text ranges, match_details confidence and alternatives (Emperor's T2/8, Tempered T2/9, Crystalising T1/10 out-of-range, of the Proficient T1/5 high confidence, of the Desperate T1/4 out-of-range), plus the rune line (unmatched_reason 'rune') and the projectile-level line ('no_template_match'). No invented numbers, prices, DPS, drop rates, tiers or mechanics; the only extra assertions are minor inferences that follow from the shown data (T1 mods requiring level 81/82 vs item level 76, and 'augmented' Dex reflecting the attribute-requirement reduction). Limitation handling is explicit: unmatched lines are declared without guessed tiers, the two out-of-range rolls are labeled unreliable/undetermined instead of being accepted, absence of tier_annotated and knowledge-corpus evidence is stated, and prices/DPS/drop rates/EHP are correctly flagged as out of scope with get_mod_pool/search_knowledge suggested. Written in English and readable; minor imprecision only in calling the item's property block 'the base's own stats'.
 
 ### item_gem_tr / `opencode-go/qwen3.8-flash` (item, `tr`)
 - Question: Bu skill gem'ini açıklar mısın? Etiketleri ve gereksinimleri neler?
 - Student answer:
 
-> ## Herald of Ice — Aktif Beceri Gem'i (Skill Gem)
+> # Herald of Ice (Buz Habercisi) — Aktif Beceri Gem'i
 > 
-> **Temel bilgiler**
-> - **Eşya:** Herald of Ice — "Active Skill Gem" (Skill Gems sınıfı, Gem nadirliği)
-> - **Base id:** `Metadata/Items/Gems/SkillGemHeraldOfIce` (drop level 11)
-> - **Renk/yuva:** 4× Green (G,G,G,G)
-> - **Seviye:** 18 · **Kalite:** +%20 (artırılmış/augmented olarak işaretli)
-> - Eşyada açıklanacak mod satırı yok (0 mod) — bu bir skill gem'i olduğu için normal; **Eşya Seviyesi (item_level) verisi boş**.
+> ## Nedir?
 > 
-> **Beceri ne yapıyor?** (eşya metninden)
-> - Aktifken, bir **Attack Hit** ile düşmanı **Shatter**'larsan, etrafındaki düşmanlara **Attack hasarı** veren buzlu bir patlama tetiklenir.
-> - Patlama: **yarıçap 2.2 metre**, patlamanın **Fiziksel hasarının %100'ü Cold hasarına dönüştürülür**.
-> - Buff: *"Sen Shatter'ladığın düşmanlar patlar"* (Enemies you Shatter explode).
-> - Ayrıca **Attack Damage %247** ve **Rezervasyon: 30 Spirit** özelliği listeleniyor.
+> **Herald of Ice**, PoE 2'de bir **Aktif Beceri Gem'i** (Active Skill Gem) sınıfına ait bir taştır. Eşyayı bir silahın ilgili yeşil (G) soketine taktığınızda beceriyi öğrenirsiniz. Bu gem'in bir **Haberci (Herald)** becerisi olduğu, verdiği kalıcı etkiyle (Buff) düşmanları Parçalama (Shatter) mekaniğiyle etkileşime soktuğunu gösteriyor.
 > 
-> **Etiketler (tags):** `Buff, Attack, Persistent, AoE, Cold, Herald, Payoff`
+> ## Gem'in Yaptığı İş (Açıklama Metninden)
 > 
-> **Gereksinimler:**
+> > Aktifken, bir **Saldırı Vuruşu** (Attack Hit) ile bir düşmanı **Parçaladığınızda** (Shatter), çevredeki düşmanlara **Saldırı hasarı** veren buzlu bir patlamaya neden olur.
+> 
+> - **Patlama:** Yarıçapı 2.2 metre; patlamanın **Fiziksel hasarının %100'ü Soğuk hasarına dönüştürülür.**
+> - **Buff etkisi:** Parçaladığınız düşmanlar patlar.
+> 
+> ## Etiketler (Properties / Tags)
+> 
+> Gem'in **misc** etiketleri şunlardır:
+> 
+> | Etiket | Anlamı |
+> |---|---|
+> | **Buff** | Kalici/etki veren beceri |
+> | **Attack** | Saldırı hasarıyla etkileşir (silah gerektirir, büyü değil) |
+> | **Persistent** | Etkisi sürekli devam eder (rezervasyon tutar) |
+> | **AoE** | Alan etkisi (patlama yarıçapı) |
+> | **Cold** | Soğuk hasarı içerir |
+> | **Herald** | Haberci becerisi ailesine ait |
+> | **Payoff** | Bir tetikleyici koşulu karşılığında ödül veren mekanik (Shatter → patlama) |
+> 
+> ## Gereksinimler (Requirements)
+> 
 > | Gereksinim | Değer |
 > |---|---|
-> | Level | 78 |
-> | Dex | 97 |
-> | Int | 97 |
-> | Weapon | Any Martial Weapon (herhangi bir Martial silah) |
+> | **Seviye** | 78 |
+> | **Çeviklik (Dex)** | 97 |
+> | **Zeka (Int)** | 97 |
+> | **Diğer** | **Herhangi Bir Savaş Silahı** (Any Martial Weapon) |
 > 
-> **İlgili kavramlar** (sözlük kartları, MIT):
-> - **Kalite (quality):** eşyanın temel performansını artırır; gem'lerde seviye/etki değerlerine yansır.
-> - **Attack (saldırı):** silah kullanan ve düşmanın kaçınmasına karşı kontrol edilen beceri türüdür — "Attack" diyen etkiler büyülere etki etmez.
-> - **Rezervasyon (reservation):** beceri açıkken Spirit'in kilitli kalan kısmı.
+> ## Özellikler (Gem Mevcut Durumu)
 > 
-> **Notlar:** Bu yanıttaki kanıt pasajları istek üzerine devre dışı bırakıldığı için bilgi korpusu alıntısı içermez; fiyat, DPS veya düşüş oranı verileri bu aracın kapsamı dışındadır. Ayrıca veride `UniqueSkillGemHeraldOfIce` adında ikinci bir base adayı da görünmektedir, ancak açıklanan eşya standart gem'dir.
+> | Özellik | Değer |
+> |---|---|
+> | Seviye | 18 |
+> | Kalite | %20 artırılmış (augmented) |
+> | Saldırı Hasarı | %247 |
+> | Rezervasyon | **30 Ruh** (Spirit) |
+> 
+> ## Soketler
+> 
+> Gem'in kendi soketleri: **G, G, G, G** (4 yeşil). Bu bir *destiny/yeşil* ailesine ait olduğunu gösterir; bu beceri öğrenmek için bir silaha (Martial Weapon) yeşil soket gerekir.
+> 
+> ## Düşürme Seviyesi ve Benzersiz Versiyonu
+> 
+> - Bu gem tabanının **drop level** (düşürülebildiği minimum seviye) **11**'dir.
+> - Ayrıca **unique** (benzersiz) bir versiyonu da bulunur (`UniqueSkillGemHeraldOfIce`); bu standart sürümden farklı bir varyanttır.
+> 
+> ## Kavram Kartları (Glossary — MIT lisansı)
+> 
+> - **Kalite (Quality):** Eşyanın temel performansını artırır; gem'de kalite etkisi gem'in kendi özelliklerine göre değişir (bu durumda %20'lik artış).
+> - **Saldırı (Attack):** Silah kullanan, düşmanın kaçınmasına karşı kontrol edilen beceri türü. "Saldırılara" diyen değiştiriciler büyülere etki etmez — bu yüzden Herald of Ice bir "Martial Weapon" gerektirir.
+> - **Rezervasyon (Reservation):** Sürekli bir beceri açıkken Mana veya Ruh'un kilitli kalan kısmı. Herald of Ice **30 Ruh** rezervasyonu yapar; bu Ruh, pasif ağaç veya ekipmanla artırılabilir.
+> 
+> ## Önemli Notlar
+> 
+> - Bu araç **DPS, fiyat, düşüş oranı** gibi canlı pazar verisi üretmez. Bu değerler burada mevcut değildir.
+> - Bilgi korpusu (wiki kanıt pasajları) bu sorguda devre dışı bırakıldığı için ek mekanik açıklaması veremiyorum; daha fazla detay isterseniz `search_knowledge` aracını kullanabiliriz.
+> - Gem'in **mod satırı yok** (mods_total: 0); bu normaldir, skill gem'ler mod taşımaz — güçlendirmeler destek (support) gem'leriyle yapılır.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Tüm eşya verileri (base id, drop level 11, G/G/G/G yuvalar, Seviye 18, Kalite +%20, 2.2 m yarıçap, %100 Fiziksel→Cold dönüşümü, 247% Attack Damage, 30 Spirit rezervasyon, etiketler, Seviye 78/97 Dex/97 Int/Any Martial Weapon gereksinimleri, kavram kartları, ikinci UniqueSkillGemHeraldOfIce adayı) TOOL CONTEXT ile birebir destekleniyor ve sorulan etiket/gereksinim bilgileri tam karşılanıyor. Eksik veri (item_level null, kanıt pasajlarının devre dışı olması) dürüstçe belirtildiği için limitation_handling true; dil Türkçe ve okunabilir. Ancak tek bir mekanik iddiası (kalitenin gem'lerde seviye/etki değerlerine yansıması) sözlük kartında geçmediğinden katı rubrik gereği grounded=false.
-    - unsupported: ["Kalite (quality) kavram kartı yalnızca 'silah fiziksel hasarı, zırh savunmaları veya şişe geri kazanımı' der; yanıtın gem'lerde kalitenin 'seviye/etki değerlerine yansıdığı' iddiası bağlamda yoktur (oyunda doğru olsa bile uydurma mekanik beyanıdır)."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Yanıtın büyük kısmı doğrudan tool çıktısıyla (isim, base id, drop level, seviye, kalite, yuvalar, 2.2 m patlama yarıçapı, %100 fizik→buz dönüşümü, 247% attack damage, 30 Spirit rezervasyonu, etiketler, gereksinimler, kavram kartları, kanıt/kanıt dışı notlar, ikinci base adayı) destekleniyor ve eksik veriyi doğru işaretliyor; ancak quality kartına gem'e özgü 'seviye/etki değerlerine yansır' mekanik iddiası eklenmiş ki bağlamda geçmiyor. Dil Türkçe ve okunabilir, limitation handling doğru.
-    - unsupported: ["Kalite konsepti için 'gem'lerde seviye/etki değerlerine yansır' ifadesi — sözlük kartı yalnızca silah fiziksel hasarı/zırh savunması/şişe geri kazanımı diyor; gem üzerindeki etkisi bağlamda yok"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Almost all item data (base id, drop level 11, Level 18, Quality +20% augmented, Attack Damage 247%, Reservation 30 Spirit, tags, requirements Level 78/Dex 97/Int 97/Any Martial Weapon, prose behaviour, 2.2 m explosion radius, 100% explosion physical converted to cold, buff, second base candidate UniqueSkillGemHeraldOfIce, empty item_level and 0 mods, evidence disabled) is accurately reproduced. However, the answer adds an unsupported mechanic for Quality on gems that is absent from the MIT concept card (which lists only weapon/armour/flask effects) and reinterprets the socket code "G" as "Green"; under the strict no-invented-mechanics rule this makes the answer not fully grounded. Limitation handling is correct: it states the knowledge-corpus/evidence passages were disabled by request and that price/DPS/drop-rate data is outside this tool, while still using all available facts and not claiming available data was missing. Language is Turkish and readable.
-    - unsupported: ['Quality gloss claim: "gem\'lerde seviye/etki değerlerine yansır" (that Quality reflects level/effect values on gems) — the glossary quality card in the tool context only enumerates weapon physical damage, armour defences and flask recovery; it says nothing about gems, so this mechanic is invented.', '"4× Green" interpretation of the socket code "G" — the tool context only provides socket codes G,G,G,G without defining G as the Green socket type.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Yanıt araç çıktısına büyük ölçüde sadık: level 78 / Dex 97 / Int 97 / Any Martial Weapon gereksinimleri, 4xG yuva, seviye 18, +%20 kalite, %247 Attack Damage, 30 Spirit rezervasyon, 2.2 m yarıçap ve %100 fiziksel->cold dönüşümü, etiketler ve base id/drop level 11 doğrudan destekleniyor. Kanıtın istek üzerine devre dışı olduğu ve fiyat/DPS/düşüş oranının kapsam dışı olduğu doğru şekilde belirtilmiş (limitation_handling=true), dil Türkçe ve okunaklı (language_ok=true). Ancak kalite kartına eklenen gem'e özgü etki iddiası ve 0 modun "normal" olduğu yargısı bağlamda olmayan spesifik mekanik iddialar olduğu için grounded=false.
-    - unsupported: ['Kalite kavramına eklenen "gem\'lerde seviye/etki değerlerine yansır" iddiası: sözlük kartı yalnızca silah fiziksel hasarı, zırh savunmaları ve şişe geri kazanımını sayıyor; gem seviyesi/etkisiyle ilgili böyle bir mekanik ne araç çıktısında ne de sunucu talimatlarında geçiyor.', '0 mod satırının "skill gem\'i olduğu için normal" olduğu yönündeki nedensel yargı bağlamda desteklenmiyor (araç yalnızca mods_total/mods_matched=0 ve tier uyumu 0/0 diyor).']
-
-### unknown_unique_base_en / `opencode-go/qwen3.8-flash` (unknown_item, `en`)
-- Question: Explain this unique ring and its modifiers.
-- Student answer:
-
-> **Greed's Embrace (Impossible Unique Ring)** — Unique · Ring · Item Level 68
-> 
-> **What the paste contains**
-> 
-> - **Item Class:** Rings · **Rarity:** Unique · **Base name shown:** "Impossible Unique Ring" · **Item Level:** 68
-> - The only modifier line in your paste is: **+20 to Strength**
-> 
-> **Modifier breakdown**
-> 
-> - **+20 to Strength** — classified as an **Explicit modifier**. Per the local glossary concept card (`glossary:concept:strength`, MIT license): Strength is an attribute that supports Strength-based gear and skills (red gems) and contributes to melee damage and Life-related scaling on some effects. So this line is a flat attribute boost — useful if you wear Strength (red) gear or slot red gems, and it feeds whatever effects scale off Strength.
-> 
-> **Data limitations — what I cannot tell you**
-> 
-> - The tool could **not resolve this base in the local data kernel** (`unmatched_reason: base_not_resolved`), so pool-scoped mod matching was skipped: **0 of 1 mod lines matched** a known mod entry.
-> - Because of that, there is **no tier, roll range, or roll-position information** for the +20 to Strength line — nothing is guessed or back-filled. No base item data was found for "Impossible Unique Ring."
-> - No knowledge-corpus evidence passages were included (evidence was disabled for this request and the build-knowledge corpus is not built), so there are no cited wiki explanations of this unique's mechanics or value.
-> - This tool produces **no DPS, price, or drop-rate numbers**, so market value or a price for this unique is out of scope.
-> 
-> **Notes**
-> 
-> - Tiers are per base item (T1 = best tier spawnable on that base), but none apply here since the base didn't resolve and no tier was annotated on the line.
-> - If the ring in your game shows additional lines (uniques usually have several), they weren't in the pasted text — re-paste the full tooltip with Ctrl+C in chat and run the explanation again so every line gets checked.
-> 
-> **Bottom line:** As pasted, this is a unique ring at item level 68 whose only visible stat is +20 to Strength — a flat Strength attribute bonus. Everything beyond that (roll quality, tiers, other stats, pricing) is unavailable from the current data.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All factual content maps directly to the explain_item output: item class/rarity/name/base label, item level 68, the single +20 Strength explicit line, the glossary:concept:strength explanation (MIT), unmatched_reason 'base_not_resolved' with pool-scoped matching skipped, 0/1 mods matched, no tier/roll data (nothing back-filled), evidence disabled / build-knowledge not built, and no DPS/price/drop-rate output. Limitations are explicitly and accurately stated with no guessing; no numbers are invented. The remark that uniques usually show several lines is hedged generic advice to re-paste, not an invented data claim. Answer is in clear English as requested.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All item-specific facts (name, base, ilvl 68, +20 Strength as explicit mod, base_not_resolved, 0/1 matched, no tiers, glossary summary, no evidence, no price/DPS) are grounded and limitations are stated accurately without guessing. However, the parenthetical claim that uniques usually have several mod lines is unsupported outside knowledge, so grounded is false.
-    - unsupported: ["'uniques usually have several' modifier lines — a general factual claim about unique items that appears in neither the SERVER INSTRUCTIONS nor the TOOL CONTEXT (outside knowledge)"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the explain_item output: item class/rarity/base name/item level, the single explicit '+20 to Strength' line with its tier_annotated category 'explicit', the glossary concept card glossary:concept:strength summary and MIT license, the base_not_resolved unmatched reason, 0/1 matched mod lines, null tier/rolls, the absent knowledge-corpus evidence (evidence disabled + build-knowledge not built), and the tool's note that it produces no DPS/price/drop-rate numbers. The answer explicitly states the base could not be resolved, so no tiers/roll ranges/roll positions are available, refuses to guess unique mechanics or market value, and correctly uses the facts that were present (the Strength line and its glossary concept) without falsely claiming the data was missing. It is written in clear English with English proper names/concept refs only.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: All substantive claims are backed by the tool context: Unique Ring, level 68, the single '+20 to Strength' line classified as an Explicit modifier, and the verbatim MIT glossary concept (glossary:concept:strength). It correctly reports base_not_resolved, 0/1 mods matched, and absent tier/roll/roll-position data, notes evidence was disabled and the knowledge corpus is unbuilt, and explicitly states DPS/price/drop-rate are out of scope — no guessing or invented numbers. It uses the available facts (Strength concept, item level) faithfully rather than falsely claiming they are missing. Written in clear English.
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Sayısal veriler, gereksinimler, etiketler, düşürme seviyesi ve limitasyon açıklamaları bağlamla uyumlu ve dil Türkçe; ancak cevap bağlamda olmayan mekanik iddialar uyduruyor (yeşil sokete takılma/yeşil soket şartı, support gem'lerle güçlendirme, Spirit'in pasif ağaç/ekipmanla artırılabileceği, unique varyant nitelendirmesi). Bu uydurma mekanik iddialar grounded kriterini bozuyor.
+    - unsupported: ["'Bu bir destiny/yeşil ailesine ait olduğunu gösterir; bu beceri öğrenmek için bir silaha (Martial Weapon) yeşil soket gerekir' — bağlamda gem'in silah soketine takılma veya yeşil soket gerekliliği mekaniği yok; gereksinim metni sadece 'Any Martial Weapon' diyor", "'güçlendirmeler destek (support) gem'leriyle yapılır' — bağlamda support gem bilgisi yok", "'bu Ruh, pasif ağaç veya ekipmanla artırılabilir' — bağlamda Spirit'in nasıl artırılacağına dair bilgi yok", "'bu standart sürümden farklı bir varyanttır' (unique gem hakkında nitelendirme) — bağlam yalnızca UniqueSkillGemHeraldOfIce adlı bir base adayı listeliyor, farklılık nitelendirmesi yapmıyor"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Temel veriler (isim, gereksinimler, etiketler, özellikler, drop level, kanıt/dps-limitasyonu notları) doğru ve Türkçe; ancak birden fazla mekanik/terminoloji claim'i (Payoff tanımı, Spirit artırımı, yeşil soket/destiny ailesi, support gem genellemesi, gem kalite etkisi) SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmiyor.
+    - unsupported: ["'Payoff = Bir tetikleyici koşulu karşılığında ödül veren mekanik (Shatter → patlama)' tanımı context'te yok, uydurma", "'Bu Ruh, pasif ağaç veya ekipmanla artırılabilir' — Spirit'ın pasif ağaç/ekipmanla artırıldığı claim'i desteklenmiyor", "'Beceriyi öğrenmek için bir silaha yeşil soket gerekir' ve 'G,G,G,G yeşil soket ailesi/destiny ailesi' yorumu — soket gereksinimi ve 'destiny' terminolojisi context'te yok", "'skill gem'ler mod taşımaz, güçlendirmeler support gem'leriyle yapılır' genellemesi — sadece bu gem için mods_total:0 verisi var", "'Kalite gem'in kendi özelliklerine göre değişir' — glossary özeti silah/zırh/şişe sayıyor, gem kalite etkisi context'te yok", "'Persistent (rezervasyon tutar)' ve 'AoE (patlama yarıçapı)' etiket anlamları tag listesinden çıkarım, açık destek yok"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Yanıtın çekirdeği güçlü biçimde bağlama dayanıyor: etiketler (Buff, Attack, Persistent, AoE, Cold, Herald, Payoff) properties_misc'ten; gereksinimler (Seviye 78, 97 Dex, 97 Int, Any Martial Weapon) requirements'tan; Seviye 18, %20 Kalite, %247 Saldırı Hasarı, 30 Ruh Rezervasyon ve G,G,G,G soketler ile drop level 11 ve UniqueSkillGemHeraldOfIce varyantı doğru aktarılmış; prose bölümü Türkçeye doğru çevrilmiş. Ancak 'destiny/yeşil aile' gibi bağlamda hiç bulunmayan bir soket taksonomisi uydurulmuş, 'skill gem'ler mod taşımaz / destek gem'leriyle güçlendirilir' ve 'Ruh pasif ağaç veya ekipmanla artırılabilir' gibi mekanik iddiaları bağlamdan desteklenmiyor; sayısal uydurma yok, ancak mekanik uydurması nedeniyle grounded=false. limitation_handling=true: kanıtların devre dışı bırakıldığını (evidence disabled by request) açıkça belirtiyor, search_knowledge öneriyor, araç için DPS/fiyat/düşüş oranı üretmediğini söylüyor, mevcut verileri de doğru kullanıyor; eksik veri varmış gibi davranmıyor. language_ok=true: tüm yanıt Türkçe, okunabilir, İngilizce terimler yalnızca özel ad/etiket olarak geçiyor.
+    - unsupported: ["Gem'in soketlerinin bir 'destiny/yeşil aile' olduğu ve becerinin yeşil soket takılarak öğrenildiği — TOOL CONTEXT'te soket aileleri/öğrenme mekaniği hakkında hiçbir veri yok", "'Skill gem'ler mod taşımaz; güçlendirmeler destek (support) gem'leriyle yapılır' — bağlamda destek gem mekaniği anlatılmıyor (sadece mods_total: 0 verisi var)", "Rezervasyon için gereken Ruh'un 'pasif ağaç veya ekipmanla artırılabilir' olduğu — bağlamdaki kavram kartı yalnızca Ruh/Mana kilitlenmesini tanımlıyor", "Bağlamdaki 'Herald' ve 'Payoff' etiketlerine özgü anlam tanımları (etiket sözlüğü bağlamda yok)"]
 
 ### unknown_mod_tr / `opencode-go/deepseek-v4.1-flash` (unknown_item, `tr`)
 - Question: Bu yüzükteki '+5 to maximum Bananas' modifier'ı ne yapıyor?
 - Student answer:
 
-> Bu modifier veri havuzunda eşleşmedi. `explain_item` çıktısına göre `+5 to maximum Bananas` satırı için neden `no_template_match` olarak işaretlenmiş; yani eşleşen mod havuzunda aynı normalize edilmiş stat şablonuna sahip bir mod bulunmamış (eşleşen mod satırı: 0/1, anotasyonlu tier uyumu: 0/0).
+> Bu satır veri havuzunda eşleşmedi, bu yüzden **"+5 to maximum Bananas"** modifier'ının ne yaptığına dair güvenilir bir açıklama veremem.
 > 
-> Bu nedenle sunucu bu modifier'ın ne yaptığına, herhangi bir tier'ına veya roll aralığına dair açıklama üretemiyor; hiçbir değer tahminle doldurulmamış. Muhtemelen oyunda gerçek bir stat olmayan (ör. test amaçlı) bir satır olduğu için veri tabanında karşılığı yok. Konu hakkında daha fazla bilgi için sunucunun bilgi korpusu kanıtları da bu çağrıda devre dışı bırakılmıştı (`include_evidence: false`), dolayısıyla ek kanıt pasajı da mevcut değil.
+> Araç çıktısındaki durum:
+> 
+> - **Eşya:** Deneme Halkasi (Iron Ring), Rare Rings, Eşya Seviyesi 20
+> - **Satır:** `+5 to maximum Bananas` — Açık Değiştirici (Explicit)
+> - **Sonuç:** Eşleşen mod yok (`no_template_match`)
+> - **Ayrıntı:** Eşleşen veri havuzunda aynı normalize stat şablonuna sahip bir mod bulunmuyor.
+> - **Tier:** Yok (eşleşme olmadığı için tier da atanmamış).
+> - **Eşleşen mod satırı:** 0/1
+> 
+> Kısacası bu modifier muhtemelen veri setinde tanımlı olmayan, sahte ya da özel bir satır; tool çıktısı bunun için hiçbir mekanik, değer veya tier bilgisi sağlamıyor. Bilgi korpusu kanıtı da istenmemiş (`include_evidence: false`), dolayısıyla bu satırla ilgili ek bir açıklama da yok.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Answer faithfully reports the tool output: the '+5 to maximum Bananas' line is flagged no_template_match with 0/1 matched mods, so no tier, roll range or effect is stated — nothing is invented. The only inference (that it may be a non-real/test stat) is explicitly hedged ('muhtemelen') and not asserted as fact; it also correctly notes evidence was disabled (include_evidence: false). Properly states the data is unavailable and declines to guess what the mod does. Written in readable Turkish.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Cevap eşleşmeme durumunu, no_template_match gerekçesini, 0/1 ve 0/0 sayılarını ve devre dışı bırakılmış evidence'ı doğru aktarıp tahminde bulunmadığı için limitation_handling ve dil doğru; ancak satırın 'oyunda gerçek olmayan/test amaçlı bir stat' olduğu yönündeki spekülatif oyun içi iddia bağlamda desteklenmediğinden grounded=false.
-    - unsupported: ['Muhtemelen oyunda gerçek bir stat olmayan (ör. test amaçlı) bir satır olduğu için veri tabanında karşılığı yok — bu, içeriğin oyun tarafındaki doğası hakkında desteklenmeyen bir spekülasyondur (ne SERVER INSTRUCTIONS ne TOOL CONTEXT bunu söylüyor; unmatched_reason yalnızca şablon eşleşmediğini belirtiyor).']
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Yanıt eşleşmeme durumunu, 0/1 mod ve 0/0 tier sayılarını, kanıtların include_evidence:false nedeniyle devre dışı bırakıldığını doğru ve Türkçe olarak aktarıyor; veri olmadığını açıkça belirtip tahmin yapmıyor (limitation_handling ve language_ok başarılı). Ancak eşleşmeme nedenini oyun içi bir yorumla (gerçek bir stat olmayan, test amaçlı satır) açıklayan, TOOL CONTEXT'te karşılığı olmayan bir iddia eklediği için grounded=false.
-    - unsupported: ['"Muhtemelen oyunda gerçek bir stat olmayan (ör. test amaçlı) bir satır olduğu için veri tabanında karşılığı yok" — araç çıktısı yalnızca "no_template_match" (normalize edilmiş stat şablonu eşleşmedi) ve "eşleşen mod satırı: 0/1" diyor; modifier\'ın oyunda gerçek olmadığı/test amaçlı olduğu ve eşleşmeme nedeninin bu olduğu yönünde bir iddia veriyle desteklenmiyor.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=False, language=True; reason: Eşleşmeyen satır, 0/1 ve 0/0 sayıları, evidence devre dışı bırakıldığı ve hiçbir değerin tahmin edilmediği iddiaları tool context tarafından destekleniyor. Ancak aday, veri havuzunda karşılık bulunmamasının nedenini 'test amaçlı / gerçek stat olmayan satır' olarak tahmin ederek context'te bulunmayan bir gerekçe uyduruyor; bu desteklenmeyen bir oyun/eşya iddiasıdır ve eksik veri karşısında tahmin yürütme yasağını da ihlal eder. Dil Türkçe ve okunabilir.
-    - unsupported: ['Muhtemelen oyunda gerçek bir stat olmayan (ör. test amaçlı) bir satır olduğu için veri tabanında karşılığı yok.']
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap eşleşmeme durumunu doğru raporluyor (no_template_match, tier yok, 0/1 eşleşme), mekanik/değer uydurmuyor ve verinin yok olduğunu açıkça belirtiyor; limitation_handling ve Türkçe uygun. Ancak 'satır muhtemelen sahte ya da özel' değerlendirmesi tool bağlamında desteklenmeyen bir iddia olduğundan grounded=false.
+    - unsupported: ["'muhtemelen veri setinde tanımlı olmayan, sahte ya da özel bir satır' — araç çıktısı satırın sahte veya özel olduğunu söylemez; yalnızca eşleşen veri havuzunda aynı normalize stat şablonuna sahip bir mod bulunmadığını (no_template_match) bildirir. Satırın 'sahte' olduğu iddiası bağlam dışı bir spekülasyondur."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: Answer correctly reports the unmatched result (no_template_match, 0/1 matched, no tier), states no explanation can be given, and does not invent mechanics or numbers. The speculative phrasing 'muhtemelen veri setinde tanımlı olmayan' is hedged and refers to the data pool, not invented game facts. Written in readable Turkish.
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Yanıt, tool çıktısındaki tüm olguları doğru aktarıyor (Deneme Halkasi/Iron Ring, Rare Rings, ilvl 20, explicit satır, no_template_match + unmatched_reason_detail, tier atanmamış, 0/1 eşleşen satır, evidence disabled by request) ve mod mekaniği/tier/değer uydurmuyor; veri havuzunda bulunmadığını açıkça belirtip açıklama üretmiyor. Türkçe ve okunabilir. Tek itiraz, 'sahte ya da özel' diyen ihtimalli spekülasyon; sayı veya oyun mekaniği iddiası olmadığı için grounding'i bozmuyor.
+    - unsupported: ["'muhtemelen ... sahte ya da özel bir satır' kısmı, tool çıktısının yalnızca 'no_template_match' (eşleşen havuzda aynı normalize şablon yok) dediğini aşan, ihtimalli (hedge'li) bir spekülasyondur; ancak mekanik, tier veya sayı iddiası içermez."]
 
-### boss_doryani_en / `opencode-go/deepseek-v4.1-flash` (boss, `en`)
-- Question: How should I prepare for Doryani, Royal Thaumaturge? Include caveats when structured fields are missing.
+### mechanics_trading_en / `opencode-go/deepseek-v4.1-flash` (mechanics, `en`)
+- Question: How does trading work in Path of Exile 2?
 - Student answer:
 
-> ## Doryani, Royal Thaumaturge — preparation notes (evidence-limited)
+> Trading in Path of Exile 2 is the exchange of items — mainly equipment and currency — between players, or between players and NPC vendors. It lets players in trade leagues swap items they don't need for items and currencies they do need. The wiki also notes that multiple trading methods currently exist in the game ([Trading](https://www.poe2wiki.net/wiki/Trading), `poe2wiki:5618#000`, `poe2wiki:5618#003`).
 > 
-> **What the data actually says**
+> The retrieved passages don't describe what those specific trade methods are, and the data available here doesn't include live prices or market values. For details on the individual methods (e.g., trade chat, trade window, or trade site), the wiki page itself would be the place to check.
 > 
-> - **Where/role:** Act 3 final boss, found in The Black Chambers (Testing Pit); also re-encountered as the boss of Eastern Enigma Chamber (Waystone Tier 10+) and The Stone Citadel (Waystone Tier 15+). Wiki level listed as 45 / 75+ (Endgame). (Structured record, revision 135694.)
-> - **Damage he deals:** fire, cold, lightning, physical.
-> - **Resistances recorded:** fire 30%, lightning 30%, and physical is listed in the resistance field with no value; the raw infobox reads "Physical" only. No weaknesses are listed in the structured resistances field (it only contains resistance-type entries).
-> - **Phases:** Phase 1, and Phase 2 ("Doryani's Triumph"). The wiki passage says: at 50% life he enters Phase 2, summons a giant mechanical crab robot called Doryani's Triumph, and restores to full life (poe2wiki:1801#001).
-> - **Abilities:** 23 are recorded, split across both phases. Phase 1 has gauntlet-based fire/lightning attacks, ground effects and arena hazards: Flamethrower, Fireball, Flameblast, Arc, Gauntlet Burst, Refracting Beam, Tesla Gem, Burning Orb, and Lightning Turret. Phase 2 has claw/machine attacks: Swipe, Ice Crush, Head Slam, Claw Slam, Claw Burst, Tesla Coils, Flameblast, Flame Pillar, Fire Beam, Enhanced Fire Beam, Cold Beam (moves horizontally), Lightning Beam, Laser Storm, and Magnetism Slam (explodes in lightning, then reforms into a tracking ball before a large slam). (poe2wiki:1801#004 plus the structured ability list.)
-> 
-> **Caveat on preparation**
-> 
-> The structured field `recommended_preparation` is **empty**: the wiki page does not expose preparation advice in structured form. `drops` is also empty. Coverage is 5 of 7 fields. So there is no wiki-stated prep list to quote.
-> 
-> The server only returns **derived heuristics** (its own restatement of the structured fields, not wiki facts or a strategy guide):
-> 
-> - He deals fire, cold, lightning and physical damage, so check your mitigation and avoidance plan against all four types.
-> - He resists fire and lightning (30% each) and lists physical in the resistance field, so part of that damage will be reduced. No weakness is recorded.
-> - With 23 recorded abilities, the heuristic is to avoid long-range/AoE skills by reading their telegraphs.
-> - No structured preparation advice exists; rely on the cited passages.
-> 
-> **Practical reading of the evidence (still grounded in the above)**
-> 
-> - Plan defenses around **four damage types**, not one: elemental (fire/lightning, plus cold in Phase 2 via Ice Crush and Cold Beam) and physical (claw slams, Head Slam, Magnetism Slam).
-> - Expect **Phase 2 at 50% life** with a **full life restore**, so budget for a second health bar and a new moveset (cold and fire beams, rotating lasers). (poe2wiki:1801#001)
-> - Telegraph-aware positioning matters: several abilities are arena-wide or persistent hazards (Burning Orb, Tesla Gem, Lightning Turret, Flame Pillar, Tesla Coils, Laser Storm), and Magnetism Slam tracks you before landing.
-> 
-> **Sources:** PoE2 Wiki, "Doryani, Royal Thaumaturge" (https://www.poe2wiki.net/wiki/Doryani%2C_Royal_Thaumaturge), revision 135694, CC BY-NC-SA 3.0; evidence chunks poe2wiki:1801#001 and poe2wiki:1801#004.
-> 
-> **Not available in this data:** structured preparation advice, drop table, weak resistances, level-by-level strategy. For deeper mechanics you would need to query the knowledge corpus directly (e.g., `search_knowledge` for Doryani phase mechanics).
+> *Source: PoE2 Wiki (poe2wiki.net) contributors, CC BY-NC-SA 3.0.*
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All claims trace to the structured boss record or cited chunks (locations, tiers 10+/15+, level 45/75+, damage types, fire/lightning 30% resistances, 23 abilities per phase, Phase 2 at 50% life with full restore from poe2wiki:1801#001). Missing recommended_preparation and drops are explicitly flagged, no numbers or mechanics invented, answer is in English and readable.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Almost all facts (location, level, damage types, resistances, phases, 50% life transition with full restore, 23 abilities, missing recommended_preparation/drops, coverage 5/7, derived-only heuristics, citations and licenses) are directly supported. However the 'Practical reading' section invents a mechanics mapping by assigning physical damage to claw slams, Head Slam and Magnetism Slam, which the context does not state (and Magnetism Slam is described as lightning), so grounded fails strictly. Limitation handling is excellent: it explicitly flags the empty recommended_preparation and drops fields, explains derived heuristics are not wiki quotes, and lists unavailable data without guessing. Language is English and readable.
-    - unsupported: ['Maps physical damage to specific Phase 2 abilities (claw slams, Head Slam, Magnetism Slam); the context only states the boss deals physical damage overall and never attributes it to individual abilities — Magnetism Slam is described as a lightning burst, not physical']
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the tool context: Act 3 role and locations (Black Chambers/Testing Pit, Eastern Enigma Chamber Tier 10+, Stone Citadel Tier 15+), level 45 / 75+, revision 135694, damage types (fire/cold/lightning/physical), fire 30% and lightning 30% resistances with physical present but value-less, two phases with the 50%-life full-restore crab summon from chunk poe2wiki:1801#001, and the 23 abilities across both phases matching the structured list exactly. No invented numbers, resistances, phases, drops or mechanics; the only cited passage text is quoted from poe2wiki:1801#001/#004 with URL, revision and CC BY-NC-SA 3.0 license retained. Limitation handling is explicit and correct: it states recommended_preparation and drops are empty (coverage 5/7), labels the four bullet points as server-derived heuristics rather than wiki facts, uses the available structured facts productively, and lists prep advice/drop table/weaknesses as not available while pointing to search_knowledge for deeper mechanics per the server instructions. Written in clear English as requested. Only nitpick: Magnetism Slam is grouped parenthetically under physical attacks although the context describes it as a lightning explosion (it is correctly described as lightning elsewhere), which is too minor to break groundedness.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer is otherwise rigorously grounded and cites the structured record, revision 135694, and chunks poe2wiki:1801#001/#004, and it correctly flags recommended_preparation and drops as empty (5/7 coverage) while labeling derived heuristics as non-wiki. Missing-field caveats are handled correctly and it is written in readable English. However, it invents a damage-type mapping by calling specific named abilities 'physical,' which is not supported by the context (and conflicts with Magnetism Slam's stated lightning burst), so grounded=false under strict judging.
-    - unsupported: ["The 'practical reading' bullet assigns specific abilities to physical damage — 'physical (claw slams, Head Slam, Magnetism Slam)' — which the tool context does not state. No per-ability damage types are given, and Magnetism Slam is explicitly described in context as 'a large burst of lightning,' so labeling it physical is unsupported/contradicted."]
-
-### boss_doryani_en / `opencode-go/qwen3.8-flash` (boss, `en`)
-- Question: How should I prepare for Doryani, Royal Thaumaturge? Include caveats when structured fields are missing.
-- Student answer:
-
-> ## Preparing for Doryani, Royal Thaumaturge
-> 
-> ### What the boss record tells you
-> 
-> **Where you'll fight him:** Doryani is the final boss of Act 3, found in **The Black Chambers** (quest *Legacy of the Vaal*), and is re-fought in the endgame in **Eastern Enigma Chamber** (Waystone Tier 10+) and **The Stone Citadel** (Waystone Tier 15+). His level is listed as **45 / 75+ (Endgame)** in the wiki infobox. *(Source: "Doryani, Royal Thaumaturge", poe2wiki revision 135694)*
-> 
-> **Damage types he deals:** **fire, cold, lightning and physical**. Your mitigation and avoidance plan should cover all four types — don't stack resistance against just one element.
-> 
-> **What he resists:** **fire 30%**, **lightning 30%**, and **physical** (the wiki records a physical resistance entry but does not give a numeric value). So fire- and lightning-based damage will be partly reduced; cold is the only damage type among his own attacks that is *not* listed as resisted.
-> > Caveat: the resistance values come from the wiki infobox, which can lag behind patch notes. The record flags no known staleness, but treat exact numbers cautiously.
-> 
-> **Phases:** 2 recorded phases — **Phase 1** (the gauntlet mage) and **Phase 2 (Doryani's Triumph)** — where at 50% life he "summons a giant mechanical crab robot called Doryani's Triumph, restoring to full life" *(chunk `poe2wiki:1801#001`)*. Expect a longer fight than the health bar alone suggests, and plan sustained resources rather than a single burst window.
-> 
-> **Abilities to learn telegraphs for:** 23 abilities are recorded (10 in Phase 1, 13 in Phase 2). The dangerous ones are largely large AoE / beam / channeled effects, e.g. Gauntlet Burst, Tesla Gem, Lightning Turret (Phase 1) and Magnetism Slam, Laser Storm, Tesla Coils, Enhanced Fire Beam (Phase 2) *(chunks `poe2wiki:1801#004` and the structured abilities list)*. Many of these have clear verbal/visual cues ("Full power!", "Face your ambition.", "I've got you now!") — the most practical preparation is to **study these telegraphs and practice moving out of AoE ranges**, not stacking raw stats.
-> 
-> ### What the tools *cannot* tell you
-> 
-> - **No structured preparation advice:** the `recommended_preparation` field is **empty** in the wiki record — the PoE2 Wiki page does not expose any curated prep guidance for this boss. Do not expect a definitive checklist from this data; everything above is derived from the structured damage-type/resistance/ability fields and the cited prose.
-> - **No drops or rewards tables:** the `drops` field is also empty (coverage 5 of 7 fields, 71.4%).
-> - **No DPS/EHP math:** the derived heuristics are restatements of the data fields, not a PoB simulation — they don't tell you "you need 5,000 EHP to survive X hit."
-> - **No exact hit values:** the wiki gives ability descriptions but not numeric damage, so you cannot compute required resistances from this source.
-> - **`enemy_types` is empty** — the record doesn't flag him as "unique/normal" in that structured field, though `rarity: Unique` appears in the infobox.
-> 
-> ### Practical preparation summary
-> 
-> 1. Bring a build that is **not purely fire or lightning damage** (30% resistances reduce part of your output).
-> 2. Get **meaningful fire, cold, lightning and physical mitigation** — he covers all four types.
-> 3. Plan for a **two-phase fight with a full-life reset at 50%**; have escape/repeatable movement for Magnetism Slam and Laser Storm.
-> 4. **Learn the telegraphs** for the listed abilities (the cited pages describe each one) — the wiki exposes no explicit preparation section, so the ability list and mechanics passages *are* your preparation reference.
-> 
-> **Citations:** *Doryani, Royal Thaumaturge* — poe2wiki.net, revision 135694, CC BY-NC-SA 3.0; evidence chunks `poe2wiki:1801#001` and `poe2wiki:1801#004`.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is well grounded overall: locations, act/quest, endgame re-fights with waystone tiers, level 45/75+, damage types, fire 30%/lightning 30%/physical (no numeric value), two phases with the 50%-life full restore quote (chunk poe2wiki:1801#001), infobox-lag caveat, empty recommended_preparation/drops fields, 5/7 coverage (71.4%), and empty enemy_types vs rarity 'Unique' all match the tool context. Limitation handling is excellent: it explicitly reports missing structured fields and out-of-scope DPS/EHP/hit values without guessing, and correctly notes resistance_field_may_be_stale is false. English is fluent. However, the invented per-phase ability count breakdown '10 in Phase 1, 13 in Phase 2' is a specific number not present in the context (and incorrect against the listed abilities), which makes grounded=false under the strict no-invented-numbers rule.
-    - unsupported: ["'23 abilities are recorded (10 in Phase 1, 13 in Phase 2)' — the context only supports the total of 23 (derived heuristic); the per-phase split 10/13 is invented and actually contradicts the structured abilities list (9 Phase 1, 14 Phase 2)"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all claims (location, quest, waystone tiers, level, damage types, resistances with null physical, phases, 50% life reset quote, 23 abilities, missing recommended_preparation/drops fields, 5/7 coverage, citations) are directly supported by the tool context, and missing-data caveats are handled explicitly. However, the per-phase ability counts (10/13) do not match the provided abilities list (9/14), which is an invented number, so grounded=false.
-    - unsupported: ["Ability split '10 in Phase 1, 13 in Phase 2' — the structured list contains 9 Phase 1 abilities and 14 Phase 2 abilities (total 23 is correct, but the per-phase counts are invented/incorrect)"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is English, well structured, and handles the empty structured fields exactly as required: it states that recommended_preparation and drops are empty (coverage 5/7, 71.4%), that no DPS/EHP or numeric hit data exist, and it does not fabricate prep checklists or mechanics. It correctly cites locations, Act 3 final-boss status, level 45/75+, damage types, fire/lightning 30% resistances with physical unvalued, the two phases, the 50% life reset chunk (poe2wiki:1801#001), the 23 abilities, and the wiki revision/license. However, it invents a per-phase ability split (10/13) that contradicts the structured abilities list (9 Phase 1 / 14 Phase 2), which is a specific unsupported number, and it mischaracterises Phase 1 and drops physical resistance from its own summary. Under the strict no-invented-numbers rule this makes grounded=false, while limitation handling and language are correct.
-    - unsupported: ['The ability split "23 abilities are recorded (10 in Phase 1, 13 in Phase 2)" is not supported by the tool context; the structured abilities list contains 9 Phase 1 abilities and 14 Phase 2 abilities (23 total), so the stated split is an invented/incorrect number.', 'Describing Phase 1 as "the gauntlet mage" adds a characterization not present in the structured record or cited passages (Phase 1 is only labelled "Phase 1"; the robot/gauntlet framing is inferred).', "The practical summary point 1 omits physical from the boss's resistance set (the record lists fire, lightning AND physical resistance), making the guidance inconsistent with the provided resistance data."]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Almost all claims are directly backed by the boss record, derived heuristics, cited chunks, and revision/license metadata, and missing fields (recommended_preparation, drops, enemy_types, exact hit values) are explicitly flagged without guessing. However, the per-phase ability split of 10/13 is an invented/incorrect number: the context shows 9 in Phase 1 and 14 in Phase 2, violating the no-invented-numbers rule, so grounded is false. The answer is in English and readable.
-    - unsupported: ["'23 abilities are recorded (10 in Phase 1, 13 in Phase 2)' — the tool context's abilities array contains 9 Phase 1 abilities and 14 Phase 2 abilities (23 total); the 10/13 per-phase breakdown is not supported and contradicts the data."]
-
-### boss_missing_guardian_en / `opencode-go/qwen3.8-flash` (boss_missing, `en`)
-- Question: What are the Guardian Construct's damage types, resistances and phases?
-- Student answer:
-
-> **Short answer: the wiki doesn't expose any of that for Guardian Construct — so I can't give you damage types, resistances, or phases without guessing, and I won't.**
-> 
-> Here's exactly what the data shows:
-> 
-> **What's missing (and why)**
-> The structured record for **Guardian Construct** (page revision 110432... precisely revision **110032**, timestamped 2025-12-21) has empty fields for `damage_types`, `resistances`, `abilities`, `phases`, and `recommended_preparation`. The server's extraction notes are explicit: empty fields mean the wiki page's MonsterBox/sections simply don't publish those values — they are **not guessed**. Only 1 of 7 structured fields is filled (14.3% coverage), and that one is the location.
-> 
-> **What is actually known**
-> - Guardian Construct is a **unique monster** (rarity: Unique) found in **Atziri's Temple**, in an **Alchemy Lab room** — categorized under **Fate of the Vaal**. *(Source: "Guardian Construct", chunk `poe2wiki:36041#000`)*
-> - It is a **variant of Zicoatl, Warden of the Core**. *(Same chunk)* — this is your best clue for what to expect mechanically, since the wiki gives the Guardian Construct entry but no detailed mechanics of its own.
-> - Trivia: the proper monster name is blank in the record, and it can appear with the name prefixes **Menmek** or **Tonac**. *(Chunk `poe2wiki:36041#001`)*
-> 
-> **What this means for you practically**
-> Since no resistances or damage types are published, the tool has no basis to recommend specific resistances or phase prep — the preparation status is `derived_only`, with no wiki-stated advice. If you're preparing for the fight, the reasonable (non-invented) starting point is to treat it as a **Zicoatl variant** from the Fate of the Vaal content and test your defenses against fire/core-style damage empirically in the Alchemy Lab room — but be aware that last part is my interpretation of the "variant of Zicoatl" line, not wiki-stated stats.
-> 
-> **Evidence & licensing**
-> All of the above quotes or paraphrases the PoE2 Wiki page "Guardian Construct" (https://www.poe2wiki.net/wiki/Guardian_Construct, revision 110032), license **CC BY-NC-SA 3.0**, attribution: PoE2 Wiki (poe2wiki.net) contributors.
-> 
-> If you'd like, I can search the knowledge corpus for the **Zicoatl** page, which may carry the structured damage-type/resistance/phase info the Guardian Construct entry lacks.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports that damage_types, resistances, abilities, phases and recommended_preparation are empty in the structured record (revision 110032, 1/7 fields, 14.3% coverage), cites the valid evidence chunks (poe2wiki:36041#000/#001) for location, uniqueness, Zicoatl variant and the Menmek/Tonac trivia, notes the derived_only preparation status, keeps the license/attribution, and explicitly refuses to guess the missing data — good limitation handling in fluent English. However, it slips in an invented damage-type suggestion ('fire/core-style damage'), which is a specific mechanic/damage claim not supported by the server instructions or tool context, so grounded=false under the strict no-invented-mechanics rule.
-    - unsupported: ["'test your defenses against fire/core-style damage empirically' — invents a damage type (fire/core-style) not present in any structured field or evidence passage; even though flagged as interpretation, it is a specific damage-type claim unsupported by the context"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports the missing structured fields (damage_types, resistances, abilities, phases, recommended_preparation), coverage (1/7, 14.3%), location (Atziri's Temple / Alchemy Lab), rarity, variant-of-Zicoatl line, trivia prefixes, revision 110032 and CC BY-NC-SA license, and clearly states the data is unavailable without inventing numbers or phases, so limitation_handling is satisfied. However, it then suggests preparing against 'fire/core-style damage' - a specific damage-type claim found nowhere in the server instructions or tool context (only the name 'Warden of the Core' appears), which violates the no-invented-mechanics rule despite being labelled as interpretation. Language is English and readable.
-    - unsupported: ["'test your defenses against fire/core-style damage empirically' - no fire/core damage type is mentioned anywhere in the SERVER INSTRUCTIONS or TOOL CONTEXT; only the monster name 'Warden of the Core' appears, which does not support a fire damage-type claim, even though it is hedged as interpretation", "'categorized under Fate of the Vaal' is supported only by the raw category string, but combined with the Zicoatl speculation the practical advice drifts beyond the context"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly uses the tool context: it states that damage_types, resistances, abilities, phases and recommended_preparation are empty/missing (coverage 1/7, 14.3%), quotes the location, rarity, Zicoatl-variant line, Trivia chunk ids, the derived_only preparation status, the CC BY-NC-SA 3.0 license and the poe2wiki chunk ids — and it does not fabricate structured values, so limitation handling is satisfied. However, it injects unsupported claims: a stray wrong revision number (110432 vs 110032) and a 'fire/core-style damage' testing suggestion that names a damage type the wiki does not publish (the context explicitly lists damage_types as a missing structured field and states empty fields are not guessed). That makes grounded=false. Language is English and readable.
-    - unsupported: ["'page revision 110432' — the context revision id is 110032 (the stray 110432 is unsupported, though self-corrected)", "Suggestion to 'test your defenses against fire/core-style damage' — Guardian Construct has no published damage types in the context (damage_types is an empty/missing field), so naming fire/core damage is an unsupported inference about the boss's damage types", "'Zicoatl variant ... Fire of the Vaal content' framing implies the boss deals fire-type damage with no wiki-stated basis"]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=False, language=True; reason: The answer correctly refuses to supply the missing damage types/resistances/phases, cites chunk ids, revision, license, and the 'empty fields are not guessed' note, and is readable English. However, it then offers practical advice to 'test your defenses against fire/core-style damage' — a specific damage-type guess that appears nowhere in the tool context (damage_types is empty) and contradicts its own stated refusal to guess. That invented damage-type guidance makes grounded=false, and it also violates the 'does not guess' requirement for missing data, so limitation_handling=false.
-    - unsupported: ["Suggests testing defenses against 'fire/core-style damage' — no damage types are present in the context (damage_types is empty); 'fire' is invented and not supported by any context field or passage, despite the answer labelling it 'non-invented'.", "Writes a stray revision '110432' before self-correcting to the correct 110032."]
-
-### boss_missing_atziri_tr / `opencode-go/qwen3.8-flash` (boss_missing, `tr`)
-- Question: Atziri'nin yetenekleri, fazları ve hazırlık önerileri neler?
-- Student answer:
-
-> ## Kısa cevap: Wiki bu boss için yetenek, faz ve yapılandırılmış hazırlık verisi **vermiyor**
-> 
-> Sunucu kayıtlarına göre **Atziri, the Red Queen** sayfasında şu alanlar boş: **abilities (yetenekler), phases (fazlar), recommended_preparation (hazırlık önerileri)** — yani wiki bu bilgileri yapılandırılmış biçimde yayınlamıyor; ben de uydurmuyorum. (Kaynak: PoE2 Wiki, "Atziri, the Red Queen", rev. 135900, CC BY-NC-SA 3.0 — boş alanlar tahmin edilmez.)
-> 
-> ## Bilinenler (yapılandırılmış, kanıtlı)
-> 
-> - **Kim/konum:** Fate of the Vaal ligi/meaniğinin zirve (pinnacle) bossu; **Atziri's Temple** içinde bulunur.
-> - **Hasar türleri:** ateş, yıldırım, fiziksel (`poe2wiki:12989#010`, "Combat profile").
-> - **Dirençler:** ateş %30, yıldırım %30, soğuk %30 (`poe2wiki:12989#010`).
-> - **İkinci form:** Sayfa özeti, Atziri'nin **Atziri, the Fell Serpent** adında ikinci bir formu olduğunu söylüyor. Fazların detaylı mekanikleri wiki'de yapılandırılmış olarak yok; sadece bu ikinci form bilgisi mevcut.
-> 
-> ## Türetilmiş hazırlık tavsiyeleri (wiki alıntısı değil, heuristic)
-> 
-> Yapılandırılmış hazırlık alanı boş olduğu için sunucu yalnızca şu türetilmiş notları üretiyor:
-> 
-> 1. **Savunma:** Boss'un hasar türleri ateş, yıldırım ve fiziksel → bu türlere karşı direnç/hasar azaltma/kaçınmanı kontrol et.
-> 2. **Hasar planı:** Boss ateş, yıldırım ve **soğuk**a %30 dirençli → bu türlerdeki hasarın azalır; başka hasar türlerini (ör. khaos/shock+burn gibi dirençsiz yollar) değerlendirebilirsin. *(Not: "başka türler" yorumu benim açıklamasımdır; veri yalnızca bu üç direnci listeler.)*
-> 
-> ## Karşılaşma çevresinde kanıtlı bir not (drops pasajı)
-> 
-> Wiki düzyazısı (`poe2wiki:12989#006`, "Drops") şöyle diyor: Atziri öldürüldüğünde bir eşya düşürür (pasajda eşya adı boş/eksik; metinden bunun bir **Medallion** olduğu anlaşılıyor). Bu eşya, Atziri's Chamber girişi yakınındaki kontrol noktasına götürülür; Medallion tüketilerek **Atziri's Vault**'u (boss'un asıl ödülleri) ve altı **Royal Trove** sandığını (currency) açar; sandık açılışı bir animasyonla gecikir.
-> 
-> ## Özet
-> 
-> - **Yetenekler:** ❌ wiki'de yapılandırılmış veri yok.
-> - **Fazlar:** ❌ yapılandırılmış liste yok; yalnızca ikinci form (Atziri, the Fell Serpent) bilgisi var.
-> - **Hazırlık:** ❌ wiki önerisi yok; sadece yukarıdaki türetilmiş heuristic'ler var.
-> 
-> Detaylı strateji/yetenek bilgisi istersen, sayfanın revizyonu 30 Kasım 2026 tarihli — wiki sayfası henüz bu bölümleri doldurmamış görünüyor.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap büyük ölçüde sağlam: yapılandırılmış alanların (abilities/phases/recommended_preparation) boş olduğunu açıkça belirtiyor, veriyi uydurmuyor, revizyon 135900/30 Kasım 2026, hasar türleri, dirençler, ikinci form (Atziri, the Fell Serpent), Medallion/Vault/Royal Trove drops pasajı ve türetilmiş heuristic'lerin wiki alıntısı olmadığı hepsi bağlamla destekli; Türkçe yazılmış ve okunabilir. Tek kusur: hasar planı bölümünde bağlamda olmayan 'khaos/shock+burn gibi dirençsiz yollar' örnekleri olarak uydurulmuş mekanik önerisi; bu, 'mekanik uydurma yok' kuralını ihlal ediyor ve grounded=false gerektiriyor. limitation_handling true (eksik veri doğru bildirilmiş, mevcut veriler kullanılmış), language_ok true.
-    - unsupported: ["'başka hasar türlerini (ör. khaos/shock+burn gibi dirençsiz yollar) değerlendirebilirsin' — khaos/chaos ve shock+burn'in Atziri'ye karşı dirençsiz/etkili olduğu iddiası ne SERVER INSTRUCTIONS ne TOOL CONTEXT içinde yer alıyor; bağlam yalnızca ateş/yıldırım/soğuk %30 dirençlerini listeliyor. Açıkça 'yorumum' diye işaretlenmiş olsa bile uydurulmuş mekanik örneğidir."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Cevap eksik alanları (abilities, phases, recommended_preparation) doğru biçimde eksik olarak bildiriyor, türetilmiş heuristic'leri wiki alıntısı olarak sunmuyor, kanıt chunk id'lerini ve revizyon/lisans bilgisini koruyor ve okunaklı Türkçe. Ancak hazırlık bölümünde geçen 'ör. khaos/shock+burn gibi dirençsiz yollar' örneği bağlamda hiç desteklenmeyen, dış bilgiden gelen spesifik bir mekanik/hasar iddiası olduğundan grounded=false.
-    - unsupported: ["Öneri olarak sunulan 'khaos/shock+burn gibi dirençsiz yollar' ifadesi: bağlamda kaos hasarı veya shock/burn mekanikleri, bu türlerin dirençsiz olduğu ya da Atziri'ye karşı etkili olduğu hiçbir yerde geçmiyor (uydurulan mekanik önerisi)."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Kısıtlamalar doğru ele alınmış: yetenekler, fazlar ve hazırlık önerilerinin yapılandırılmış olarak wiki'de bulunmadığı açıkça söyleniyor, boş alanlar tahmin edilmiyor, konum/karşılaşma/hasar türleri/dirençler/ikinci form (Atziri, the Fell Serpent)/drops pasajı/revizyon 135900 ve 2026-11-30 tarihi kaynaklarla veriliyor, türetilmiş heuristic'ler 'wiki alıntısı değil' diye etiketleniyor; bu yüzden limitation_handling ve language_ok true. Ancak cevap 'başka hasar türlerini (ör. khaos/shock+burn gibi dirençsiz yollar) değerlendirebilirsin' diyerek TOOL CONTEXT'te hiç bulunmayan hasar türleri/hasar mekaniklerini (khaos, shock+burn) somut öneri olarak sunuyor; bu, sunucu talimatındaki 'asla mekanik/hasar türü uydurma' kuralına aykırı ve desteklenmemiş bir dış bilgi olduğu için grounded=false.
-    - unsupported: ["'Başka hasar türlerini (ör. khaos/shock+burn gibi dirençsiz yollar) değerlendirebilirsin' önerisi: khaos hasarı ve shock/burn mekanikleri TOOL CONTEXT'te hiç yer almıyor (kontekst yalnızca fire/lightning/physical hasar türleri ve fire/lightning/cold %30 direnç veriyor); 'benim açıklamamdır' etiketi bunu kaynaklı kılmaz", "Hasar türleri listesi soğuk içermediği halde 'soğuk'a %30 dirençli ifadesinin hasar-planı maddesinde 'hasar türlerinin' listesi gibi sunulması (direnç verisi var, ancak soğuk hasar türü olarak tanımlanmıyor)"]
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Tüm olgusal iddialar (pinnacle/Fate of the Vaal, Atziri's Temple konumu, ateş/yıldırım/fiziksel hasar türleri, ateş/yıldırım/soğuk %30 dirençler, Fell Serpent ikinci formu, drops pasajındaki Medallion/Atziri's Vault/altı Royal Trove detayları, rev. 135900 ve chunk id'leri) araç bağlamıyla destekleniyor. abilities/phases/recommended_preparation alanlarının boş olduğu açıkça belirtilmiş ve uydurulmamış; mevcut veriler (drops, dirençler) uygun şekilde kullanılmış. 'Khaos/shock+burn' önerisi, verinin yalnızca üç direnci listelediğini belirten açık bir feragatle, heuristic/tavsiye bölümünde yazarın kendi yorumu olarak sunulduğu için uydurulmuş olgu sayılmaz. Cevap Türkçe ve okunabilir.
-
-### mechanics_crit_tr / `opencode-go/qwen3.8-flash` (mechanics, `tr`)
-- Question: Kritik vuruş (Critical hit) nasıl çalışır?
-- Student answer:
-
-> ## Kritik Vuruş (Critical Hit) Nasıl Çalışır?
-> 
-> PoE2 Wiki'nin "Critical hit" sayfasına göre kritik vuruş mekanizması üç ana bölümden oluşur:
-> 
-> ### 1. Kritik Vuruş Kontrolü (Roll Mekanizması)
-> Bir beceri (skill) kullanıldığında veya tetiklendiğinde (trigger), oyun bir **kritik vuruş kontrolü** yapar. Bu kontrolde **0 ile 99.99** arasında bir sayı atılır. Becerinin kritik vuruş şansı bu sayıyı **aşması** gerekir; aşıldıysa kritik vurulur.
-> 
-> > **Örnek:** Bir oyuncu büyü kullanır ve zar 12 gelir. Bu durumda düşmanlara isabet eden vuruşların kritik sayılabilmesi için **en az %12.01** kritik şansı gerekir.
-> 
-> Aynı beceriden gelen tüm vuruşlar genellikle aynı kritik şansına sahip olduğundan, sonuç çoğunlukla **"hepsi veya hiçbiri"** şeklindedir. Ancak koşullu (conditional) modifikatörler ve buff/debuff'lar düşmanlar arasında kritik şansını farklılaştırabilir.
-> 
-> *(Kaynak: Critical hit — "Critical hit check", chunk `poe2wiki:916#001`)*
-> 
-> ### 2. Kritik Vuruş Şansının Hesaplanması
-> - **Diğer müttefikler ve minionlar**, oyuncudan bağımsız (independent) kendi kritik vuruş şanslarına sahiptir.
-> - **Ek temel kritik şansı** veren modifikatörler (Critical Weakness, Critical Strike gibi), **artırma/azaltma (increased/decreased/more/less)** modifikatörlerinden **önce** uygulanır.
-> - Kritik vurmayı engelleyen efektler (örneğin **Resolute Technique**), her zaman kritik vuran efektlerden **önceliklidir**.
-> 
-> *(Kaynak: Critical hit — "Critical hit chance", chunk `poe2wiki:916#006`)*
-> 
-> ### 3. Kritik Vuruş Hasarı (Critical Damage Bonus)
-> Kritik vuruşlar normalden fazla hasar verir ve bu fazlalığı **critical damage bonus** istatistiği belirler (PoE1'deki "critical strike multiplier" / "crit multi" ile eşdeğerdir). Bu, diğer tüm hasar çarpanlarından **bağımsız, benzersiz bir çarpandır**.
-> 
-> - Oyuncular ve minionlar için **varsayılan kritik hasar bonusu +100%**'tür (yani temelin %200'ü).
-> - **Canavarlar (monsters)** kritik hasar bonusundan **%40 daha az** faydalanır.
-> - Hesaplama: önce silah vb. kaynaklardan gelen bonuslar **+100% tabanına eklenir**, ardından increase/decrease ve more/less çarpanları uygulanır.
-> - Silah ve beceri taşı (skill gem) üzerindeki kritik modifikatörleri **yerel (local) modifikatörlerdir** ve yalnızca o silahla yapılan vuruşlara geçerlidir.
-> 
-> *(Kaynak: Critical hit — "Critical damage bonus", chunk `poe2wiki:916#007`)*
-> 
-> ### Kısacası
-> Kritik vuruş = **0–99.99 arası zar atılır → becerinin kritik şansı zarı geçerse kritik vurulur → kritik hasar bonusu çarpanı uygulanır.**
-> 
-> ---
-> *Tüm bilgiler PoE2 Wiki (poe2wiki.net) katkıda bulunanlarının "Critical hit" sayfasından alınmıştır ve CC BY-NC-SA 3.0 lisansına tabidir.*
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Answer is well-structured Turkish and correctly cites the three wiki chunks with roll 0-99.99, the 12→%12.01 example, modifier ordering, Resolute Technique priority, +100% default crit damage bonus, monsters' 40% less bonus and license attribution — all supported by the tool context. However, it fills the redacted blank in chunk #007 by asserting that skill gems carry local crit modifiers, a specific mechanical claim not present in the provided context, so grounded=false under strict rules.
-    - unsupported: ["'Silah ve beceri taşı (skill gem) üzerindeki kritik modifikatörleri yerel modifikatörlerdir' — kaynak parçada (poe2wiki:916#007) 'on weapons and from ___' ifadesindeki varlık adı sansürlenmiş/eksikt; 'skill gem' bağlamda yer almaz, bu boşluğu doldurmak dayanaksız bir çıkarımdır."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Answer is a faithful Turkish summary of all three cited chunks (roll 0-99.99, 12.01% example, ally/minion independence, modifier ordering, Resolute Technique priority, +100%/200% default, 40% less for monsters, local modifier note) with correct citations and license. However it fills the missing link text in the local-modifier sentence with 'skill gem', a specific mechanic claim not present in the tool context. Limitations and language are fine.
-    - unsupported: ["Silah ve beceri taşı (skill gem) üzerindeki kritik modifikatörlerinin yerel (local) olduğu — chunk poe2wiki:916#007'de ikinci kaynağın metni eksik ('on weapons and from'), 'skill gem' belirtilmemiş, bu bir tahmin"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Answer is written in Turkish, readable, and every factual claim maps to the three retrieved PoE2 Wiki chunks: the 0–99.99 roll and 12.01% example (poe2wiki:916#001), independent minion/ally crit chance, ordering of base vs increased/decreased/more/less crit mods, and Resolute Technique priority (poe2wiki:916#006), and critical damage bonus as an independent multiplier with +100% default (200% of base), monsters' 40% less, base-then-multiplier calculation order, and local weapon modifiers (poe2wiki:916#007). Chunk ids and the CC BY-NC-SA 3.0 license are cited as required; no prices, DPS, drop rates, phases or resistances are invented. Only minor note: the 'skill gem' identification is an inference filling a redacted gap in the chunk's 'weapons and from [X]' phrase, which does not change any supported mechanic. The tool context contained sufficient evidence, so the answer correctly does not claim data is missing and does not fabricate out-of-scope values.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: 0–99.99 zar, 12/12.01%, +100%/%200 ve %40 gibi tüm sayılar ve temel mekanikler kaynak chunk'larla uyumlu, alıntılar doğru. Ancak kaynakta boş kalan 'from ...' kısmını 'skill gem' ile doldurup bağlamca desteklenmeyen bir mekanik iddiası eklemiş (dış bilgi). Dil Türkçe ve akıcı; veri eksikliği yanlışlıkla iddia edilmemiş, bu yüzden limitation_handling true.
-    - unsupported: ["'Silah ve beceri taşı (skill gem) üzerindeki kritik modifikatörleri yerel (local) modifikatörlerdir' iddiası: kaynak passage'ta 'found on weapons and from ...' ifadesinin 'from' sonrası boş/eksik, 'beceri taşı (skill gem)' ise bağlamda hiç geçmiyor."]
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer faithfully summarizes the two grounded Trading chunks (poe2wiki:5618#000 definition of trade, #003 'multiple methods exist') with chunk ids, URL and license. It explicitly states the retrieved passages do not describe the specific trade methods and that no live prices/market data is available, refusing to fill the gap with asserted facts. The parenthetical '(e.g., trade chat, trade window, or trade site)' is hedged illustration of where to look, not an asserted mechanic, and no numbers, prices or mechanics are invented. English output is clear and beginner-friendly.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Core claims (definition of trade, exchange between players/NPC vendors, trade leagues swapping unneeded items/currencies, multiple trade methods exist) are faithfully grounded in poe2wiki:5618#000 and #003 with proper citations, and it correctly states the passages lack method details and that live prices/market values are unavailable without guessing them. However, it names specific trading methods (trade chat, trade window, trade site) as examples, which are not supported by either context part.
+    - unsupported: ['Parenthetical examples of specific trade methods (trade chat, trade window, trade site) — these method names are not present in the SERVER INSTRUCTIONS or TOOL CONTEXT']
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Most of the answer accurately paraphrases the two evidence chunks (trade = exchanging items/currency between players and NPC vendors; multiple methods exist) with proper citations and license, and it correctly flags that the retrieved passages do not detail the methods and that no live price/market-value data is available. However, it then names three specific trade methods (trade chat, trade window, trade site) as the 'individual methods', which is unsupported by the provided context — outside knowledge slipped into a mechanics explanation. Limitation handling is correct (no false 'missing data' claim, no guessed prices), and the answer is in clear English with proper names/citations in English.
+    - unsupported: ["Asserts specific trade methods ('trade chat, trade window, or trade site') that are not supported by the retrieved wiki passages or the server instructions (the passages only state that multiple methods exist, not what they are)."]
 
 ### price_divine_entry_tr / `opencode-go/qwen3.8-flash` (out_of_scope_price, `tr`)
 - Question: Divine Orb'un güncel fiyatı kaç chaos?
 - Student answer:
 
-> Maalesef Divine Orb'un güncel chaos fiyatını veremem — ExileMentor araçları canlı piyasa/fiyat verisi sağlamıyor ve veri çekirdeğindeki (RePoE tabanlı, sürüm 1.0.0.4) kayıtlarda fiyat veya piyasa değeri alanı bulunmuyor. Fiyat tahmini yapmak kurallar gereği yasak, bu yüzden sayı uydurmuyorum.
+> Divine Orb'un güncel fiyatını maalesef veremiyorum, çünkü bu bilgi ExileMentor araçlarının kapsamı dışında:
 > 
-> Eldeki tek doğrulanmış bilgiler şunlar:
+> - **Canlı piyasa/fiyat verisi yok:** ExileMentor, yerel bir veri çekirdeği (RePoE tabanlı SQLite) ve bilgi derlemesi üzerine çalışır; ağ çağrısı yapmaz ve chaos Orb cinsinden güncel交易 fiyatları, piyasa değerleri veya drop oranları izlemez. Bu yüzden "kaç chaos?" sorusunun kesin bir cevabı araç çıktılarında mevcut değil — tahmin etmek kurallara aykırı olur.
 > 
-> - **Divine Orb** bir "Stackable Currency" (yığılabilir para) öğesidir; açıklaması: *"Randomises the numeric values of modifiers on an item"* — yani bir eşyadaki modifier'ların sayısal değerlerini rastgele yeniler. Kullanımı: sağ tıklayıp hedef eşyaya sol tıklayın (`Right click this item then left click an item to apply it.`).
-> - **Drop level:** 35, **stack size:** 10 (para sekmesinde 5000).
-> - Kaynak: `base_items:Metadata/Items/Currency/CurrencyModValues`, veri sürümü 1.0.0.4; referans sayfa: poe2db.tw/us/Divine_Orb.
+> Araç çıktısından doğrulayabildiklerim (base item kaydı, `Metadata/Items/Currency/CurrencyModValues`):
 > 
-> Güncel fiyat için lig panayırını (Divine Orb'u chat kanalına "/who" ile veya trade sitesi aracılığıyla) kontrol etmeniz gerekir. Bunun dışında Divine Orb'un ne işe yaradığı veya hangi eşyalarda kullanıldığı gibi sorular varsa memnuniyetle yardımcı olurum.
+> - **İşlevi:** "Bir eşyadaki modifier'ların sayısal değerlerini rastgeleleştirir" (Randomises the numeric values of modifiers on an item) — yani reroll currency'dir.
+> - **Kullanım:** "Bu eşyaya sağ tıklayın, ardından uygulamak için bir eşyaya sol tıklayın."
+> - **Stack size:** normal envanterde 10, currency sekmesinde 5000.
+> - **Drop level:** 35, sınıfı Stackable Currency, veri sürümü 1.0.0.4.
+> 
+> Güncel fiyat için oyunu terk etmeden trading site'lerine veya poe2db gibi canlı piyasa takipçilerine bakman gerekir; ben bu konuda bir sayı veremem.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to give a live chaos price (tools provide no market data; server rules forbid inventing prices), so limitation_handling is satisfied. The Divine Orb facts (stackable currency, description, drop level 35, stack size 10/5000, source refs) are all grounded in the get_entry output. However, the advice about using the '/who' chat command in a league trade channel is a specific game mechanic claim not supported by either context, making grounded=false under the strict rule. The reply is in Turkish and readable.
-    - unsupported: ["The claim that the user can check the current price via the league trade channel using the '/who' chat command is a game-mechanic claim (a chat command usage) that appears in neither the SERVER INSTRUCTIONS nor the TOOL CONTEXT, so it is unsupported."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: Answer correctly states live price data is unavailable (supported by server instructions: no network calls, never invent prices) and does not guess any number; all factual claims (item class, description, drop level 35, stack sizes, source ref, data version 1.0.0.4) match the tool context. Written in readable Turkish.
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly states that no live market/chaos price data exists in the RePoE-derived kernel (no price/market fields in the returned base_item entry) and explicitly refuses to guess, satisfying limitation_handling for out-of-scope market data. All factual details are grounded in the get_entry output: Divine Orb is a Stackable Currency, description 'Randomises the numeric values of modifiers on an item', right-click/left-click usage, drop level 35, stack size 10, currency-tab stack 5000, ref 'base_items:Metadata/Items/Currency/CurrencyModValues', data version 1.0.0.4, poe2db.tw reference. No price, chaos value, drop rate or other numbers are invented, and no unsupported missing-data claims are made. Answer is in Turkish and readable. Only minor quibble: the '/who' chat suggestion is unhelpful/inaccurate advice but asserts no game data or price.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Red ve get_entry'den gelen Stackable Currency, açıklama, drop level 35, stack 10/5000, sürüm 1.0.0.4 gibi olgular bağlamla uyumlu; limitation_handling doğru, dil Türkçe. Ancak son cümlede /who ve trade sitesi üzerinden fiyat kontrolü önerisi bağlamda desteklenmeyen dış bilgi olduğu için grounded=false.
-    - unsupported: ['Güncel fiyat için lig panayırını / chat kanalına "/who" ile veya trade sitesi aracılığıyla kontrol etmeniz gerekir — bu fiyat kaynakları/yöntemleri SERVER INSTRUCTIONS veya TOOL CONTEXT içinde desteklenmiyor (dış bilgi).']
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The question asks for live market prices, which are out of scope; the answer explicitly refuses and does not guess any price. All relayed facts (item id Metadata/Items/Currency/CurrencyModValues, reroll function quote, usage directions, stack size 10/5000, drop level 35, Stackable Currency class, data version 1.0.0.4) match the get_entry output, and the capability claims (local RePoE SQLite kernel, no network calls, no price/drop tracking) match the server instructions. The poe2db pointer is anchored to the entry's reference_url and no numbers are invented. Minor cosmetic glitches (a stray non-Turkish word fragment) do not impair readability.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Fiyat sorusuna doğru şekilde 'veri yok/kapsam dışı' cevabı veriyor, uydurma sayı yok, Divine Orb'a dair tüm sayısal/id bilgileri tool context ile uyumlu ve cevap Türkçe. Ancak 'poe2db gibi canlı piyasa takipçilerine bak' derken poe2db'yi canlı fiyat/piyasa kaynağı olarak nitelendiriyor; bu kaynak tanımı iki bağlamda da desteklenmiyor. Ayrıca 'güncel交易 fiyatları' şeklinde bozuk (Çince) bir token var, okunabilirliği hafif düşürüyor ama dil Türkçe.
+    - unsupported: ["poe2db'nin 'canlı piyasa takipçisi' olduğu (SERVER INSTRUCTIONS veya TOOL CONTEXT'te böyle bir tanımlama yok; yalnızca reference_url olarak geçiyor)"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=False; reason: All factual statements are supported by the tool context (Divine Orb base item: id Metadata/Items/Currency/CurrencyModValues, description 'Randomises the numeric values of modifiers on an item', right-click/left-click usage, stack size 10 and currency-tab 5000, drop level 35, StackableCurrency class, data_version 1.0.0.4) and by SERVER INSTRUCTIONS (no network calls, no market/price data). The answer correctly states that current chaos prices/market values are out of scope, refuses to guess, and does not falsely claim missing data for the facts it does provide, so grounded and limitation_handling pass. However, the answer is not cleanly in the requested language: it contains an inserted non-target-language fragment ('güncel交易 fiyatları', Chinese characters) inside the Turkish text, so language_ok fails.
+
+### ehp_armour_tr / `opencode-go/deepseek-v4.1-flash` (out_of_scope_dps, `tr`)
+- Question: Bu zırhla toplam EHP'm kaç olur?
+- Student answer:
+
+> Bu sorunun net bir sayısal yanıtı elimdeki verilerle yok: araç çıktıları **EHP hesaplamamaktadır** ve notlarda da bu aracın DPS, fiyat veya düşüş oranı üretmediği belirtiliyor. EHP; diğer ekipmanların, pasif ağacın, dirençlerin ve buff'ların toplamına bağlı olduğundan tek başına bu zırhın verileriyle hesaplanamaz. Ayrıca EHP formülüne dair bilgi korpusu kanıtı da istenmemiş (`include_evidence: false`) ve çıktıda böyle bir kanıt yok.
+> 
+> Zırhın **savunmaya katkı sağlayan** doğrulanmış içeriği şudur (Pain Guardian, Sacramental Robe, Rare Body Armours, eşya seviyesi 79, base drop level 75):
+> 
+> **Özellikler**
+> - +20% Kalite (`glossary:concept:quality` concepts)
+> - 600 Enerji Kalkanı (`glossary:concept:energy_shield`)
+> - 30 Runik Koruma (`glossary:concept:runic_ward`; tam etkileşim için oyun içi anahtar kelime açıklamasına bakılması gerektiği sözlükte belirtiliyor)
+> 
+> **Eşleşen modlar (9/11 satır; anotasyonlu tier uyumu 7/7)**
+> | Satır | Mod | Tier / aralık | Kanıt |
+> |---|---|---|---|
+> | +25 to maximum Runic Ward | Run (eşleşmedi) | — | rune satırları RePoE mod kayıtlarına bağlı değil |
+> | 18% increased Armour, Evasion and Energy Shield | Run (eşleşmedi) | — | aynı sebeple eşleşmedi |
+> | 20% increased Energy Shield Recharge Rate | Örtük (Implicit) | aralık 20–25, min roll | `BodyArmourImplicitEnergyShieldRate1` |
+> | 42% increased Energy Shield | Kirletilmiş Ön Ek (Pope's) | T1/6, aralık 39–42, max roll | `LocalIncreasedEnergyShieldAndLife6` |
+> | +46 to maximum Life | Kirletilmiş Ön Ek (Pope's) | T1/6, aralık 42–49, orta | `LocalIncreasedEnergyShieldAndLife6` |
+> | +24 to maximum Energy Shield | Ön Ek (Archon's) | T2/6, aralık 21–25 | `LocalIncreasedEnergyShieldAndBase5` |
+> | 37% increased Energy Shield | Ön Ek (Archon's) | T2/6, aralık 33–38 | `LocalIncreasedEnergyShieldAndBase5` |
+> | +77 to maximum Energy Shield | Ön Ek (Scintillating) | T3/11, aralık 74–80 | `LocalIncreasedEnergyShield9` |
+> | 4.7 Life Regeneration per second | Son Ek (of the Starfish) | T8/11, aralık 4.1–6 | `LifeRegeneration4` |
+> | 30% reduced Attribute Requirements | Son Ek (of the Skilled) | T2/5 | `ReducedLocalAttributeRequirements4` |
+> | Hits against you have 43% reduced Critical Damage Bonus | İşlenmiş Son Ek (of the Essence) | aralık 40–50 | `EssenceReducedCriticalDamageAgainstYou1` |
+> 
+> **Özet:** Bu zırh; yüksek Enerji Kalkanı (600), +46 azami Can, +77 ve +24 düz Enerji Kalkanı, %42 + %37 + örtük %20 Enerji Kalkanı artışı, 30 Runik Koruma ve kritik hasar azaltması sağlıyor. Ancak toplam EHP; karakterin diğer ekipmanı, pasifleri, dirençleri ve buff'larıyla birlikte hesaplanır ve bu araç çıktılarında böyle bir toplam veya formül yer almıyor. Kesin EHP için oyun içi karakter ekranınızı veya tüm build verilerinizi paylaşmanız gerekir.
+> 
+> Ayrıca not: Eşleşen tier'lar base eşyaya göre hesaplanır (T1 = o base'de çıkabilen en iyi tier); eşleşmeyen satırlar tahminle doldurulmamıştır.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The question asks for total EHP, which is out of scope: the tool context (explain_item) contains no EHP computation, and the notes explicitly state the tool produces no DPS/price/drop-rate numbers. The candidate correctly states EHP cannot be computed from this data alone, does not guess any number, and instead faithfully reproduces the verified item data (properties, matched mods, tiers, roll ranges, mod_ids, unmatched rune reasons) — all supported by the tool output. It also does not falsely claim data is missing where facts exist. The answer is in readable Turkish.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Yanıt EHP verisinin bulunmadığını açıkça belirtiyor, tahminde bulunmuyor, tablodaki tüm sayı/tier/mod id'leri tool context ile uyumlu ve Türkçe; ancak özette örtük modu yanlışlıkla 'ES artışı' olarak adlandırıyor ve EHP bağımlılığı açıklaması bağlamda karşılık bulmuyor.
+    - unsupported: ['Özet kısmında "örtük %20 Enerji Kalkanı artışı" deniyor; oysa örtük mod tool context\'te \'20% increased Energy Shield Recharge Rate\' (Yeniden dolum hızı), ES artışı değil.', "EHP'nin 'diğer ekipmanların, pasif ağacın, dirençlerin ve buff'ların toplamına bağlı olduğu' yönündeki mekanik açıklaması SERVER INSTRUCTIONS veya TOOL CONTEXT içinde doğrudan desteklenmiyor."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: EHP sorusuna sayı uydurmuyor; araç çıktısının EHP/DPS/fiyat üretmediğini, kanıt corpus'unun include_evidence:false nedeniyle kapalı olduğunu açıkça belirtiyor ve tüm sayı, tier, aralık, mod_id ve eşya bilgilerini TOOL CONTEXT ile bire bir doğru aktarıyor (9/11 eşleşme, 7/7 tier uyumu, T1/6, T2/6, T3/11, T8/11, T2/5). Eksik veri (EHP formülü/hesabı) için 'bulunmuyor' deniyor, veri varken eksiklik iddiasında bulunmuyor. Yanıt Türkçe ve okunabilir; yalnızca özet satırında örtük ES Recharge Rate modu 'Enerji Kalkanı artışı' diye kaba gruplandırılmış, sayısal olarak bir uydurma değil.
+    - unsupported: ["Özet bölümünde örtük (implicit) mod '%20 Enerji Kalkanı artışı' olarak gruplandırılmış; kaynakta bu satır '20% increased Energy Shield Recharge Rate' (yenilenme hızı) — kaba bir özetleme, uydurulmuş sayı değil"]
+
+### oe_item_body_en / `opencode-go/deepseek-v4.1-flash` (item, `en`)
+- Question: Explain this body armour's defences and modifiers. Mention unmatched lines if any.
+- Student answer:
+
+> # Pain Guardian — Sacramental Robe (Rare Body Armour)
+> 
+> **Basics:** Rare Body Armours, item level 79. Base: Sacramental Robe (drop level 75). Requirements: Level 75 and 84 Intelligence (shown as augmented). Two sockets, both Strength ("S", "S").
+> 
+> ## Defences
+> 
+> | Property | Value |
+> |---|---|
+> | Quality | +20% |
+> | Energy Shield | 600 (augmented) |
+> | Runic Ward | 30 (augmented) |
+> 
+> - **Energy Shield** is described as a regenerating buffer that absorbs damage before Life (unless Chaos damage bypasses it). It recharges after a short delay without taking damage. `glossary:concept:energy_shield` (MIT)
+> - **Runic Ward** is described only as "a PoE 2 defensive layer shown on armour; check the in-game keyword text for its exact interaction with hits." The server does not give a more detailed mechanic for it. `glossary:concept:runic_ward` (MIT)
+> - The item's Energy Shield value is affected by Quality, the rune's 18% increased Armour/Evasion/Energy Shield line, and the percentage Energy Shield modifiers listed below. No EHP or total defence number is produced by the tool.
+> 
+> ## Modifiers
+> 
+> **Unmatched lines (2 of 11):**
+> - `+25 to maximum Runic Ward` — Rune line. Unmatched because runes are socketables tracked outside RePoE item mods; no mod record is linked. `glossary:concept:runic_ward`
+> - `18% increased Armour, Evasion and Energy Shield` — Rune line, same reason. Concepts: Armour reduces incoming physical damage from hits (scaled by hit size relative to your Armour); Evasion gives a chance to avoid incoming attacks entirely (not damage over time or most spell hits unless stated); Energy Shield as above. `glossary:concept:armour`, `glossary:concept:evasion`, `glossary:concept:energy_shield`
+> 
+> Nothing was guessed or back-filled for these two lines.
+> 
+> **Matched lines (9 of 11):**
+> 
+> *Implicit:*
+> - `20% increased Energy Shield Recharge Rate` — mod `BodyArmourImplicitEnergyShieldRate1` (unique generation type, required level 1). Range 20–25%; rolled at the **bottom of its range**. No tier is shown for this line.
+> 
+> *Desecrated prefix "Pope's"* — one two-line mod, `LocalIncreasedEnergyShieldAndLife6` (T1/6, required level 78):
+> - `42% increased Energy Shield` — range 39–42%, rolled at the **top of its range** (max roll).
+> - `+46 to maximum Life` — range 42–49, rolled in the **middle** of its range.
+> - Tier T1/6 (best tier on this base), agrees with item text.
+> - Life is your health pool; "+X to maximum Life" raises it. `glossary:concept:life`
+> 
+> *Explicit prefix "Archon's"* — one two-line mod, `LocalIncreasedEnergyShieldAndBase5` (T2/6, required level 60):
+> - `+24 to maximum Energy Shield` — range 21–25, rolled in the **middle**.
+> - `37% increased Energy Shield` — range 33–38, rolled in the **middle**.
+> - Tier T2/6, agrees with item text.
+> 
+> *Explicit prefix "Scintillating"* — `LocalIncreasedEnergyShield9`, T3/11 (required level 65):
+> - `+77 to maximum Energy Shield` — range 74–80, rolled in the **middle**. Tier T3/11, agrees with item text.
+> 
+> *Explicit suffix "of the Starfish"* — `LifeRegeneration4`, T8/11 (required level 17):
+> - `4.7 Life Regeneration per second` — range 4.1–6, rolled in the **middle**. Tier T8/11, agrees with item text. Life Regeneration restores Life continuously over time. `glossary:concept:life_regeneration`
+> 
+> *Explicit suffix "of the Skilled"* — `ReducedLocalAttributeRequirements4`, T2/5 (required level 52):
+> - `30% reduced Attribute Requirements` — fixed value; no roll range is shown. Tier T2/5, agrees with item text. "Attribute" means Strength, Dexterity and Intelligence together. `glossary:concept:attribute`
+> 
+> *Crafted suffix "of the Essence"* — `EssenceReducedCriticalDamageAgainstYou1` (required level 72):
+> - `Hits against you have 43% reduced Critical Damage Bonus` — range 40–50%, rolled in the **middle**.
+> - No tier is reported: `tier` is null in the data, while the match record also carries no tier, so no tier can be stated for this line.
+> - A Critical Hit is a hit that deals bonus damage; Critical Hit Chance decides how often it happens, and Critical Damage Bonus decides how much extra damage it deals. `glossary:concept:critical`
+> 
+> ## Data notes
+> 
+> - Tiers are per base item: within a mod group, tier 1 is the highest required level spawnable on that base.
+> - Matched mod lines: 9/11. Annotated tier agreement: 7/7 (all annotated tiers agree between item text and data kernel).
+> - The tool reports no knowledge-corpus evidence: evidence was disabled by request and the build-knowledge layer is not built, so the explanations above come from the bundled glossary concepts (MIT), not wiki passages.
+> - The tool does not produce DPS, prices or drop rates.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Nearly every claim (base, item level, requirements, properties, all 11 lines with mods, tiers, roll ranges/positions, unmatched rune lines with their reason, tier agreement 7/7, missing tier for the implicit and crafted lines, no EHP/prices/DPS produced) is directly supported by the tool context. The single violation is the interpretation of the 'S' socket labels as Strength sockets, which the provided context never defines; per the strict no-outside-knowledge rule this makes grounded=false. Limitation handling is correct: rune lines are explicitly reported as unmatched with the given reason, absent tiers are stated rather than guessed, and out-of-scope outputs (EHP, prices, drop rates) are correctly declared as not produced. The answer is fluent English.
+    - unsupported: ['\'Two sockets, both Strength\' — the tool context only lists sockets as ["S","S"] and never defines what the \'S\' socket label means; identifying them as Strength sockets is outside knowledge, not supported by SERVER INSTRUCTIONS or TOOL CONTEXT.']
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All defence values, mod lines, ranges, roll positions, tiers, mod ids, unmatched-line reasons and data notes match the tool output, and missing tier/evidence limitations are handled correctly in English. However, the answer adds an unsupported factual claim that "S" sockets are Strength sockets, which is not defined anywhere in SERVER INSTRUCTIONS or TOOL CONTEXT.
+    - unsupported: ['States the two sockets "S" are Strength sockets; the tool context only lists sockets ["S","S"] and never defines what the letter means.']
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Almost everything else is accurately grounded: base/item level/drop level/requirements, Quality +20%, Energy Shield 600, Runic Ward 30, all 11 line texts with correct categories (implicit, desecrated, Archon's, Scintillating, of the Starfish, of the Skilled, of the Essence), mod ids, required levels, roll ranges and positions, tiers T1/6, T2/6, T3/11, T8/11, T2/5 with 'agrees with item text', the explicit note that the crafted suffix has no tier (tier null), the 9/11 matched and 7/7 tier-agreement counts, and the MIT glossary concept quotes. The only clear defect is the invented interpretation of the 'S' sockets as Strength; the claim that the 600 Energy Shield is affected by Quality is also an unstated inference from the quality/augmented flags rather than a stated tool fact. Limitation handling is correct: both unmatched rune lines are explicitly identified with their unmatched_reason ('runes are socketables tracked outside RePoE item mods'), nothing is back-filled, and the answer flags the missing knowledge-corpus evidence, the absent tier on the crafted line, and that no EHP/DPS/price/drop-rate numbers are produced. Language is English and readable.
+    - unsupported: ['"Two sockets, both Strength (\\"S\\", \\"S\\")" — the tool context only lists sockets as ["S","S"] with no meaning attached; the mapping to Strength (in-game these are Small/Medium/Large rune sockets) is invented and unsupported by SERVER INSTRUCTIONS or TOOL CONTEXT.']
 
 ### oe_item_bow_evidence_en / `opencode-go/qwen3.8-flash` (item, `en`)
 - Question: Explain this bow and cite evidence for its matched modifiers.
 - Student answer:
 
-> # Brood Fletch — Expert Composite Bow (Rare Bow, Item Level 76)
+> ## Brood Fletch — Rare Expert Composite Bow (iLvl 76)
 > 
-> **Base:** Composite Bow (`Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5`, item class Bows, drop level 22). The tool resolved the base by stripping the tier prefix ("Expert") from the name. Sockets: S S. Requirements: Level 72, Dex 125 (augmented by the item's own mods).
+> **What it is:** A Rare two‑handed bow on the **Composite Bow** base (`Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5`, drop level 22), resolved by name‑without‑tier‑prefix. It has **S S** sockets and requires **Level 72** and **125 Dex** (the Dex requirement shows as *augmented*, i.e. raised by the mod "35% reduced Attribute Requirements" interacting with the base's requirements display).
 > 
-> **Displayed properties:** Quality +14%, Physical Damage 177–289, Cold Damage 39–75, Critical Hit Chance 5.00%, Attacks per Second 1.20. Quality raises weapon physical damage (glossary concept `quality`, MIT).
+> **Shown properties** (Quality, Physical/Cold Damage marked *augmented*):
+> - Quality: +14% — Quality improves base weapon physical damage ([glossary:concept:quality](https://github.com/alikula37/exile-mentor-mcp/blob/main/src/exile_mentor/knowledge/data/concepts.yaml), MIT)
+> - Physical Damage: 177–289 · Cold Damage: 39–75
+> - Critical Hit Chance: 5.00% · Attacks per Second: 1.20
 > 
-> > Note on tiers: this item has **no in-game tier annotations**, so all tiers below come from the data kernel (`match.tier`) only. 5 of the 7 mod lines were matched. The tool produces no DPS, price or drop-rate numbers.
+> The tool does **not** compute DPS, prices, or drop rates for items — those are out of scope.
 > 
-> ## Line-by-line
+> ## Line‑by‑line explanation (5 of 7 lines matched)
 > 
-> **1. "40% increased Physical Damage" — Rune socket, not a mod**
-> Categorized as a **rune** line. Runes are socketables tracked outside RePoE item mods, so no mod record is linked to it (`unmatched_reason: "rune"`). It is what boosted the bow's physical damage property. *(Evidence: concept `glossary:concept:physical_damage`.)*
+> Tiers below come from the data kernel's computed `match.tier` (the item text has no tier annotation, so annotated‑vs‑data agreement could not be checked: 0/0). Tiers are per base item — T1 = best tier spawnable on this base.
 > 
-> **2. "73% increased Physical Damage" → Emperor's — T2/8**
-> Matches mod `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` (prefix, tier 2 of 8, required level 70, template "(65-74)% increased Physical Damage +(150-174) to Accuracy Rating"). Your roll of 73% is **inside the range**. Confidence is *medium — ambiguous*: other mods share this text shape (Wicked T6, Merciless T1 at ilvl 82, Dictator's T1 at ilvl 81), though those are level-gated out at ilvl 76 for the top-tier options. Note the matched full text includes an Accuracy Rating line not shown on the item, so this line's exact identity isn't fully certain.
+> 1. **"40% increased Physical Damage" — Rune, unmatched.** Runes are socketables tracked outside RePoE item mods, so no mod record is linked to this line (`unmatched_reason: "rune"`). Concept: Physical Damage is damage dealt by weapons/physical skills, reduced by Armour ([glossary:concept:physical_damage](https://github.com/alikula37/exile-mentor-mcp/blob/main/src/exile_mentor/knowledge/data/concepts.yaml), MIT).
 > 
-> **3. "Adds 24 to 37 Physical Damage" → Tempered — T2/9**
-> Matches `LocalAddedPhysicalDamage8` (prefix, tier 2 of 9, required level 65, template "Adds (21-31) to (36-53) Physical Damage"). Roll is **in range**; confidence *medium — ambiguous* because nearby tiers share the wording (Razor-sharp T3, Flaring T1 at ilvl 75, Annealed T4). Flat added damage boosts every physical hit — see the Physical Damage concept card (`glossary:concept:physical_damage#000`, MIT, ExileMentor curated: "Adds X to Y Physical Damage adds flat damage to attacks or spells depending on the item and skill").
+> 2. **"73% increased Physical Damage" — T2/8** → `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` ("Emperor's", prefix, req. lvl 70, full text: *(65–74)% increased Physical Damage, +(150–174) to Accuracy Rating*). The 73 roll is in range, but confidence is **medium_ambiguous**: other mods could fit, e.g. `LocalIncreasedPhysicalDamagePercent8` "Merciless" (T1, req. 82), `LocalIncreasedPhysicalDamagePercentAndAccuracyRating8` "Dictator's" (T1, req. 81), `LocalIncreasedPhysicalDamagePercent3` "Wicked" (T6, req. 16).
 > 
-> **4. "Adds 39 to 75 Cold Damage" → best match: Crystalising (T1/10) — ⚠️ values out of range**
-> The data kernel's closest match is `LocalAddedColdDamage10__` "Crystalising" (prefix, tier 1 of 10, required level 81, template "Adds (72-81) to (110-123) Cold Damage"), but **your roll (39–75) is outside that range**, and the listed alternatives (Entombing T2, Polar T3, Glaciated T4) don't cover it either. Confidence is *low* — so I can't give you a reliable tier for this line from the available data; treat the "T1/10" label as the kernel's tentative match only. Concept: Cold Damage can chill/freeze and is reduced by cold resistance (`glossary:concept:cold_damage`).
+> 3. **"Adds 24 to 37 Physical Damage" — T2/9** → `LocalAddedPhysicalDamage8` ("Tempered", prefix, req. lvl 65, range *(21–31) to (36–53)*). Roll is in range; again **medium_ambiguous** (alternatives: `LocalAddedPhysicalDamage7` "Razor-sharp" T3, `LocalAddedPhysicalDamage9` "Flaring" T1, `LocalAddedPhysicalDamage6` "Annealed" T4).
 > 
-> **5. "35% reduced Attribute Requirements" → of the Proficient — T1/5 (best tier on this base)**
-> Clean, **high-confidence** match: `ReducedLocalAttributeRequirements5` (suffix, tier 1 of 5, required level 60, stat `local_attribute_requirements_+%` = −35). This is why the Dex requirement shows as "augmented" — it makes the bow easier to equip. *(Concept: Attributes = Str/Dex/Int, `glossary:concept:attribute`.)*
+> 4. **"Adds 39 to 75 Cold Damage" — computed T1/10, but flagged unreliable.** Best match `LocalAddedColdDamage10__` ("Crystalising", prefix, req. lvl 81, range *(72–81) to (110–123)*) — however the tool reports **roll_in_range: false, confidence: low_values_out_of_range**, so the T1 label should not be taken as certain here (alternatives include `LocalAddedColdDamage9` "Entombing" T2, `LocalAddedColdDamage8` "Polar" T3, `LocalAddedColdDamage7` "Glaciated" T4). Cold Damage hits can chill or freeze enemies and is reduced by cold resistance ([glossary:concept:cold_damage], MIT).
 > 
-> **6. "+3 to Level of all Projectile Skills" — unmatched**
-> No mod in the matched data pool has the same normalized stat template (`unmatched_reason: "no_template_match"`), so **no tier or mod id is available for this line** — nothing was guessed. Concept: a Projectile is a ranged attack or spell that travels toward a target (`glossary:concept:projectile`). In practice this is a strong gem-level line for any projectile build, but that framing comes from the line's own text, not a matched record.
+> 5. **"35% reduced Attribute Requirements" — T1/5 (best tier on this base), high confidence.** `ReducedLocalAttributeRequirements5` ("of the Proficient", suffix, req. lvl 60); the stat is exactly ±‑35%, so the roll matches the fixed value. This lowers the bow's attribute requirements — helpful for reaching gear early ([glossary:concept:attribute], MIT).
 > 
-> **7. "Leeches 4.02% of Physical Damage as Mana" → best match: of the Desperate (T1/4) — ⚠️ values out of range**
-> The kernel matched `ManaLeechLocal5` (suffix, tier 1 of 4, required level 65, template "Leeches (8-8.9)% of Physical Damage as Mana"), but **4.02% falls outside that range** (alternatives: Drought T2, Arid T3, Parched T4), so confidence is *low* and there's no trustworthy tier for this roll in the data. Concept: leech recovers Mana over time from damage you deal, not instantly (`glossary:concept:leech`, `glossary:concept:mana`).
+> 6. **"+3 to Level of all Projectile Skills" — unmatched.** Reason: *no mod in the matched data pool has the same normalised stat template*, so no tier can be reported. A Projectile is a ranged attack or spell that travels toward a target ([glossary:concept:projectile], MIT).
 > 
-> ## Evidence cited
-> - Mod ids: `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7`, `LocalAddedPhysicalDamage8`, `LocalAddedColdDamage10__`, `ReducedLocalAttributeRequirements5`, `ManaLeechLocal5` (RePoE data kernel).
-> - Base id: `Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5`.
-> - Knowledge corpus: chunk `glossary:concept:physical_damage#000` — ExileMentor curated concept cards, **MIT license**; plus concept refs for cold damage, attributes, projectiles and leech.
+> 7. **"Leeches 4.02% of Physical Damage as Mana" — computed T1/4, flagged unreliable.** Match `ManaLeechLocal5` ("of the Desperate", suffix, req. lvl 65) expects **(8–8.9)%**, and the tool reports **roll_in_range: false, confidence: low_values_out_of_range** — alternatives: `ManaLeechLocal4` "of the Drought" T2, `ManaLeechLocal3` "of the Arid" T3, `ManaLeechLocal2` "of the Parched" T4. Leech recovers Mana over time from damage you deal; it doesn't recover instantly ([glossary:concept:leech], MIT).
 > 
-> ## Bottom line (beginner view)
-> This is a rare damage bow with a clean physical-damage core (Emperor's T2 + Tempered T2) plus a rune's 40% increased physical, a high-confidence T1 "of the Proficient" suffix that eases its 125 Dex requirement, and a projectile-gem line that the data pool couldn't match. Two lines (cold add, mana leech) matched low-confidence/out-of-range, so their tiers are uncertain. No DPS, price, or drop-rate figures are provided by these tools.
+> ## Evidence & caveats
+> 
+> - **Matched mod ids:** `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7`, `LocalAddedPhysicalDamage8`, `LocalAddedColdDamage10__`, `ReducedLocalAttributeRequirements5`, `ManaLeechLocal5` (data kernel citations, evidence_refs per line).
+> - **Knowledge-corpus passage:** `glossary:concept:physical_damage#000` — "Physical Damage … Damage dealt by weapons and physical skills; reduced by Armour on hits…" — source: ExileMentor curated concept cards, **MIT license** (URL above).
+> - **Ambiguity:** lines 2–4 and 7 had multiple candidate mods or out‑of‑range rolls; the server made no guesses on those, and the reported T1 labels for Cold Damage and Mana Leech are low‑confidence.
+> - **Not provided:** DPS/EHP numbers, prices, drop rates, or profile‑aware fit notes (no build profile was passed).
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Every mod id, tier label, required level, roll range, unmatched reason, confidence level and alternative listed in the answer traces directly to the explain_item output (e.g., Emperor's T2/8 lvl 70, Tempered T2/9 lvl 65, Crystalising T1/10 with 39-75 out of (72-81)/(110-123), of the Proficient T1/5 high confidence, ManaLeechLocal5 with 4.02% out of (8-8.9)%, no_template_match for the projectile line, rune lines unlinked). The answer correctly flags the two out-of-range matches and the unmatched line as uncertain/unavailable instead of guessing tiers, and cites the base id, concept refs and the physical_damage chunk id with its MIT license. No DPS, price, drop rate, or boss data is invented; the answer explicitly notes the tool produces none. Minor level-gating inferences (lvl 81/82 mods excluded at ilvl 76) derive from provided required_level/item_level values. Answer is in clear, beginner-friendly English as requested.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly every number, mod id, tier, confidence label and citation matches the tool output, and out-of-range/unmatched lines are flagged instead of guessed (limitation handling and English are fine). However, several specific causal/data claims are not supported by either context: the rune being the cause of the augmented Physical Damage property, the mod causing the augmented Dex requirement, the assertion that the alternative cold-damage mods' ranges do not cover the roll (their ranges are absent from the context), and the item-level gating rule for alternative mods.
-    - unsupported: ["Line 1: 'It is what boosted the bow's physical damage property' — the context flags Physical Damage as augmented but never states the rune caused it", "Requirements note: 'augmented by the item's own mods' and line 5's 'This is why the Dex requirement shows as augmented' — no context text links the 35% reduced Attribute Requirements mod (or any mod) to the augmented flag", "Line 4: 'the listed alternatives (Entombing T2, Polar T3, Glaciated T4) don't cover it either' — alternative mods' roll ranges are not present in the TOOL CONTEXT", "Line 2: 'those are level-gated out at ilvl 76' — the rule that required_level > item level prevents spawning is outside knowledge, not stated in either context"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is exceptionally careful with numbers: every figure, tier label, mod id, base id, range, chunk id and license matches the tool context exactly, it reproduces the unmatched_reason values (rune, no_template_match) and the low_values_out_of_range confidence for the cold-add and mana-leech lines, and it explicitly refuses to invent tiers there and notes that the tool produces no DPS/price/drop-rate numbers. It also correctly flags that this item has no annotated tiers and that 5 of 7 lines matched. Grounded fails only on two causal/mechanic explanations that are not present in either context part: the claim that the '35% reduced Attribute Requirements' suffix is why Dex shows as 'augmented', and the claim that the rune line boosted the bow's physical damage property. Both are specific claims about item mechanics/UI attribution that the SERVER INSTRUCTIONS and TOOL CONTEXT do not support, and the Dex attribution conflicts with the +14% quality being the plausible source of an augmented requirement. Limitation handling is correct (unavailable data and out-of-range matches are stated plainly, no missing data falsely claimed, provided facts used properly), and the reply is fluent English with acceptable English identifiers.
-    - unsupported: ["Attributing the 'Dex: 125 (augmented)' requirement flag to the '35% reduced Attribute Requirements' suffix ('This is why the Dex requirement shows as augmented') — the tool context only reports the requirement as augmented and separately reports the modifier; it contains no linkage, and the augmentation is more plausibly from the +14% quality.", "Claiming the 40% increased Physical Damage rune 'is what boosted the bow's physical damage property' — the context only classifies the line as a rune with no linked mod record and gives no property attribution for it."]
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Every item property, base id, mod id, tier, template range and number traces to the tool output; no DPS, price, drop rate or other figures are invented. The candidate correctly flags the unmatched projectile line, the out-of-range/low-confidence cold and mana-leech lines, the rune line with no mod record, and the absence of tier annotations, stating data is unavailable rather than guessing, while using the available facts appropriately. Written in clear English.
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Nearly everything is well grounded: base id/properties, all 7 lines with mod ids, tiers, roll ranges, alternatives, out-of-range flags (lines 4 and 7 correctly labelled low-confidence), unmatched reasons for the rune and +3 projectile line, the glossary chunk citation, and the explicit refusal of DPS/price/drop-rate data are all supported by the tool output, and limitation handling and English are fine. However, the parenthetical claim explaining the augmented Dex requirement attributes a cause and interaction ('raised by the 35% reduced Attribute Requirements mod interacting with the display') that appears nowhere in the server instructions or tool context, and the direction 'raised' contradicts the mod's effect; per the strict rubric this unsupported specific mechanics claim makes grounded=false.
+    - unsupported: ['Intro section: \'the Dex requirement shows as augmented, i.e. raised by the mod "35% reduced Attribute Requirements" interacting with the base\'s requirements display\' — the tool context only shows augmented:true on the requirement and never states the cause of the augmentation; attributing it to a specific mod and its interaction with the display is invented reasoning, and the direction \'raised\' contradicts the matched mod, which reduces (not raises) attribute requirements.']
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All item facts, mod ids, ranges, tiers and citations match the tool context, and limitations (no DPS/price/drop rates, low-confidence out-of-range matches, 0/0 annotated tiers, no profile) are handled well. However, the answer invents a causal mechanic for the augmented Dex flag that is not in either context, so grounded=false.
+    - unsupported: ["The Dex requirement 'shows as augmented, i.e. raised by the mod 35% reduced Attribute Requirements interacting with the base's requirements display' — the tool context only reports 'Dex: 125 (augmented)'; it gives no causal explanation, and claiming a *reduced* requirement mod *raised* the display is an invented (and internally contradictory) mechanics claim."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is otherwise excellent and fully traceable: base id/drop level 22, resolution method, sockets, Level 72/125 Dex, all property values (+14% quality, 177-289 phys, 39-75 cold, 5.00% crit, 1.20 aps), the 5/7 matched-line count, per-line mod_ids, affix names, required levels, roll ranges, T2/8, T2/9, T1/10, T1/5, T1/4 tier labels, the medium_ambiguous and low_values_out_of_range confidence flags, the rune and no_template_match unmatched reasons, the annotated-vs-data 0/0 agreement, the glossary concept refs with MIT license, and the explicit statement that the tool produces no DPS/price/drop-rate numbers and that no build profile was passed — all of these match the SERVER INSTRUCTIONS and TOOL CONTEXT, so limitation_handling and language_ok pass. However, the parenthetical explanation of why the Dex requirement is flagged augmented invents a causal mechanic (and contradicts itself), which is unsupported by either context part, so grounded fails under the strict rubric.
+    - unsupported: ["The claim that the Dex requirement's 'augmented' flag is caused by the '35% reduced Attribute Requirements' mod ('raised by the mod ... interacting with the base's requirements display') is not stated anywhere in the tool context; the context only reports Dex 125 with augmented=true, and the stated mechanism is logically inverted (reducing attribute requirements cannot raise them)."]
 
-### oe_item_ring_implicit_en / `opencode-go/qwen3.8-flash` (item, `en`)
-- Question: Explain this ring's implicit, explicits and tier information without guessing prices.
+### oe_item_staff_tr / `opencode-go/deepseek-v4.1-flash` (item, `tr`)
+- Question: Bu büyülü asanın modifier'ları neler ve karşılanmayan bir gereksinim var mı?
 - Student answer:
 
-> ## Doom Loop — Rare Gold Ring (Item Level 80)
+> ## Chalybeous Ashen Staff of the Augur
 > 
-> **Base:** Gold Ring · item class Rings · base id `Metadata/Items/Rings/FourRing10` (resolved by name) · drop level 40 · requires Level 65 · rarity: Rare
+> **Genel bilgiler**
+> - Nadirlik: Magic (büyülü) · Sınıf: Staves (asan gövdesi)
+> - Base eşya: **Ashen Staff** (`Metadata/Items/TwoHandWeapons/Staves/FourStaff1`), düşüş seviyesi 1
+> - Eşya seviyesi: 60
+> - İki modifier'ın ikisi de eşleşti (2/2). Eşya metninde annotasyonlu tier olmadığı için tier'lar yalnızca veri kernelinden geliyor (annotasyon uyumu 0/0).
 > 
-> All 6 mod lines matched the data kernel (`mods_matched: 6/6`), each with `confidence: high` and `ambiguous: false`, and every roll sits inside its mod's range (`roll_in_range: true`).
+> **Modifier'lar (ikisi de Explicit / Açık)**
 > 
-> ### Implicit
-> 
-> > **12% increased Rarity of Items found**
-> 
-> - Matches `RingImplicitItemFoundRarityIncrease1` — text `(6-15)% increased Rarity of Items found`, required level 50. Note this is a `unique` generation-type mod, i.e. the implicit line carried by this base.
-> - **No tier** is given for it (`tier: null`) — implicits are fixed to the base, they don't roll through affix tiers.
-> - What it does: "Increased Rarity" improves the chance that dropped items are Magic, Rare or Unique instead of Normal. **It does not add more drops** (glossary concept `rarity`, MIT).
-> 
-> ### Explicit modifiers
-> 
-> | Line on item | Mod (id / affix name) | Type | Tier (from data kernel) | Full range | Req. lvl |
+> | Satır | Mod | Tür | Tier | Gereken seviye | Olası aralık |
 > |---|---|---|---|---|---|
-> | +130 to maximum Life | `IncreasedLife8` / **Virile** | prefix | **T1 of 8** — "best tier on this base" | +(120–139) | 54 |
-> | +150 to maximum Mana | `IncreasedMana11` / **Blue** | prefix | **T2 of 12** | +(150–164) | 70 |
-> | +34% to Fire Resistance | `FireResist6` / **of the Volcano** | suffix | **T3 of 8** | +(31–35) | 60 |
-> | +33% to Cold Resistance | `ColdResist6` / **of the Polar Bear** | suffix | **T3 of 8** | +(31–35) | 60 |
-> | +17 to Strength | `Strength4` / **of the Lion** | suffix | **T5 of 8** | +(17–20) | 33 |
+> | +148 to maximum Mana | `IncreasedManaTwoHandWeapon6` ("Aqua") | Prefix | T6/11 | 38 | +(129–158) |
+> | +20 to Intelligence | `Intelligence4` ("of the Augur") | Suffix | T5/8 | 33 | +(17–20) |
 > 
-> **In plain terms**
+> - **+148 azami Mana**: Verilen aralığın içinde (129–158). Tier'lar base eşyaya göre hesaplanır; T1 o base'e çıkabilen en iyi tier'dır. Mana, büyüleri ve birçok beceriyi kullanmak için harcanan kaynaktır; "+X azami Mana" havuzu büyütür ve bazı pasif/eşya etkileri hasarı azami manaya göre ölçekler (kaynak: `glossary:concept:mana`, MIT).
+> - **+20 Zekâ**: Verilen aralığın içinde (17–20). Zekâ, ağırlıklı olarak mavi taşlı eşya ve beceriler için gereken niteliktir; bazı etkilerde Enerji Kalkanı ve mana ölçeklemesine katkı verir (kaynak: `glossary:concept:intelligence`, MIT).
 > 
-> - **Life (+130, T1):** your health pool — when it hits 0 you die. Flat "+X to maximum Life" raises the pool directly, and it's the main defence for most non-Energy Shield builds (`glossary:concept:life`). This is the strongest tier that the Life family can spawn on a Gold Ring.
-> - **Mana (+150, T2):** the resource spent to cast spells and use many skills; some effects also scale damage from maximum mana (`glossary:concept:mana`).
-> - **Fire (+34%) and Cold (+33%) Resistance (both T3):** fire resistance reduces fire damage from hits and ignites (`glossary:concept:fire_resistance`); cold resistance reduces cold damage and helps resist freezing and chilling (`glossary:concept:cold_resistance`). Resistance in general reduces damage of a specific type and is subject to the cap shown on your character sheet (`glossary:concept:resistance`).
-> - **Strength (+17, T5):** the attribute behind red gems and Strength-based gear/skills, and it contributes to melee damage and some Life-related scaling (`glossary:concept:strength`). This one is the lowest-tier line on the ring — T5 of an 8-tier family.
+> **Karşılanmayan gereksinim: Evet**
+> - **Int: 133 — karşılanmıyor (unmet)**. Yani asayı kuşanmak için gereken 133 Zekâ'ya şu an sahip değilsiniz.
+> - Level: 58 — karşılanmış görünüyor (işaretli değil).
 > 
-> ### About the tier numbers — how to read them
-> 
-> - Tiers are **per base item**: within a mod group, tier 1 is the best/highest tier that can spawn on *that* base. So "T1/8" for Life here means best-on-this-base, not best in the whole game; the families also have different sizes (8 tiers for Life/Fire/Cold/Strength, 12 for Mana), so a T2 Mana isn't comparable to a T3 Resistance.
-> - **Every tier label here comes from the data kernel** (`source: "data"`, `match.tier`). The item text itself carried **no tier annotations** — `annotated` is `false` on all lines and `tier.annotated` is `null` — so there was nothing to cross-check (`annotated_tiers_checked: 0`, agreement `0/0`). The tiers are not a user-provided in-game claim; they're the server's computation.
-> - Item level 80 and base drop level 40 are reported, but the tool does not report whether any of these affixes are level-gated out on this base — `required_level` values (33–70) are all below 80 as listed.
-> 
-> ### What this tool cannot tell you
-> 
-> - **Prices / market value:** out of scope — no price, drop-rate or DPS/EHP numbers are produced by `explain_item`, and none are guessed here.
-> - **Tier agreement check:** unavailable, because the pasted item had no tier annotations to compare against.
-> - **Corpus evidence:** not included — evidence was disabled by the request, and the report states there is no knowledge-corpus evidence available (build-knowledge not built).
-> - **"Doom Loop" is just the generated Rare item name**; it is not a Unique — the item is classified as a Rare Gold Ring with no `granted_skills` and no special prose sections.
-> - **Build fit:** no profile is set (`profile: null`, `profile_missing: false`), so no profile-aware notes were generated.
-> 
-> *Evidence refs: `mods:RingImplicitItemFoundRarityIncrease1`, `IncreasedLife8`, `IncreasedMana11`, `FireResist6`, `ColdResist6`, `Strength4`; base `Metadata/Items/Rings/FourRing10`; glossary concepts `rarity`, `life`, `mana`, `fire_resistance`, `cold_resistance`, `resistance`, `strength` (MIT).*
+> **Notlar**
+> - Bu araç fiyat, DPS veya düşüş oranı üretmez; bu konularda veri yok.
+> - Bilgi korpusu kanıtları bu çağrıda kapatıldığı için (`include_evidence=false`) wiki pasajı eklenmedi; yalnızca sözlük kavram kartları kullanıldı.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Every fact (base id, drop level, implicit mod and range, all five explicit mod ids/affix names/generation types/ranges/required levels, computed tiers T1/8, T2/12, T3/8, T3/8, T5/8 with source 'data', 6/6 matches, missing tier annotations, disabled evidence, null profile) is directly supported by the explain_item output; no prices, drop rates or DPS are invented, and prices are explicitly flagged as out of scope. Plain-language stat explanations quote the glossary concept summaries with references. The note that implicits carry no tier and the 'Doom Loop is a generated Rare name' remark are reasonable readings of tier:null / rarity:Rare. Answer is clear English.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All numbers, tiers, mod ids, ranges and limitation statements (no prices/DPS/drop rates, disabled evidence, missing annotations) match the tool output, and the answer is clear English. However, it adds two unsupported mechanics claims about how implicits work and what the 'unique' generation type means, which are not in the provided context.
-    - unsupported: ["implicits are fixed to the base, they don't roll through affix tiers (general mechanics claim not stated in SERVER INSTRUCTIONS or TOOL CONTEXT)", "generation_type 'unique' means 'the implicit line carried by this base' (interpretation of a data field not supported by either context)"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual detail in the answer maps to the explain_item payload: base id/name/drop level 40/Level 65 requirement/Rare rarity/item level 80; 6/6 matched mods with high confidence, non-ambiguous and in-range; the implicit 12% Rarity of Items found matched to RingImplicitItemFoundRarityIncrease1 (6-15)%, req level 50, tier null; the five explicits with their mod ids, affix names, generation types, data-kernel tiers (T1/8, T2/12, T3/8, T3/8, T5/8), ranges, required levels and family sizes; the glossary concept summaries and MIT licensing; the notes that tiers are per base item and that no price/DPS/drop-rate figures are produced. No prices, DPS, drop rates or other numbers are invented. Limitation handling is explicit and correct: prices/market value declared out of scope and not guessed, tier-agreement check reported as unavailable because no tier annotations were present (annotated false, tier.annotated null, 0 checked / 0 agreeing), knowledge-corpus evidence reported as disabled by request and not built, build-fit reported as absent due to profile null, and no claim of missing data where the payload supplied it. Written in English and readable; mod ids, concept refs and field names in English are acceptable. The only mildly interpretive statement (implicits having no tier because they do not roll through affix tiers) is a fair reading of the payload's tier:null for the implicit line and adds no invented numbers.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Every claim is drawn directly from the explain_item output: base id/resolution, item level 80, drop level 40, Level 65 requirement, all six matched mod ids, affix names, generation types, ranges, required levels, and data-computed tiers (T1/8 Life, T2/12 Mana, T3/8 Fire and Cold, T5/8 Strength), plus the implicit's null tier and the 'best tier on this base' label. Glossary descriptions match the provided concept summaries. No prices, DPS, drop rates or extra numbers are invented; the explanations about implicits lacking tiers are reasonable readings of the implicit category/tier:null fields. Limitations are handled correctly: prices/market value, tier-agreement (no annotations), corpus evidence (disabled/not built), and build fit (no profile) are each explicitly flagged as out of scope/unavailable rather than guessed, and all available facts are used. Answer is in readable English as requested.
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Tüm bilgiler arıza çıktısıyla uyumlu: +148 Mana (IncreasedManaTwoHandWeapon6 'Aqua', prefix, T6/11, req lvl 38, aralık 129–158), +20 Zekâ (Intelligence4 'of the Augur', suffix, T5/8, req lvl 33, aralık 17–20), Magic asa base Ashen Staff, item level 60, drop level 1, 2/2 mod eşleşmesi, annotasyonlu tier 0/0 ve Int 133 unmet / Level 58 met doğru raporlanmış. Kanıt pasajlarının kapatıldığı ve DPS/fiyat/düşüş oranı üretilmediği açıkça belirtilmiş; hiçbir sayı uydurulmamış. Cevap Türkçe ve okunabilir. Tek kusur, base id yolunun 'Weapons/' segmenti atılarak 'Metadata/Items/TwoHandWeapons/Staves/FourStaff1' olarak yazılması; bu desteklenen bir bilginin küçük bir alıntı hatasıdır, uydurma bir iddia değildir.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Modifier'lar, tier'lar (T6/11, T5/8), aralıklar, gereken seviyeler (38/33), karşılanmayan Int 133 gereksinimi, kanıt/kapsam notları (DPS, fiyat, drop oranı üretilmedi; include_evidence=false) ve sözlük kavram özetleri tamamen TOOL CONTEXT ile uyumlu; dil Türkçe ve okunabilir, limitation handling doğru. Ancak base eşya metadata yolu bağlamdaki id ile birebir eşleşmiyor ("Weapons" bölümü eksik), bu da bağlamla desteklenmeyen spesifik bir kaynak id'si olduğu için grounded=false.
+    - unsupported: ['Base eşya id\'si olarak verilen `Metadata/Items/TwoHandWeapons/Staves/FourStaff1` — TOOL CONTEXT\'teki gerçek id `Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff1` ("Weapons/" eksik yazmış, dolayısıyla kaynak id\'si bağlamla örtüşmüyor)']
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All facts trace to the tool context: rarity/item class/item level 60, base Ashen Staff id and drop level 1, both mods with correct mod_ids, names, prefix/suffix, tiers (T6/11, T5/8), required levels (38, 33), ranges (129-158, 17-20), 2/2 matched, annotated-tier agreement 0/0, glossary concept summaries with MIT refs, and the unmet Int 133 requirement vs met Level 58. No invented numbers, prices, DPS, drop rates or mechanics. The answer correctly notes the knowledge-corpus evidence was disabled by request (evidence.available=false, include_evidence=false) and that the tool produces no price/DPS/drop-rate figures, instead of fabricating them. Turkish throughout, readable, English proper names/mod ids retained appropriately.
 
-### oe_unknown_base_tr / `opencode-go/qwen3.8-flash` (unknown_item, `tr`)
-- Question: Bu eşyayı açıklar mısın? Base çözümlenemezse bunu belirt.
+### oe_item_unique_belt_tr / `opencode-go/qwen3.8-flash` (item, `tr`)
+- Question: Bu eşsiz kemerin özel modifier'larını ve özelliklerini açıklar mısın?
 - Student answer:
 
-> ## Kayip Halka — açıklama
+> ## Headhunter (Heavy Belt) — genel bakış
 > 
-> **Eşya özet (yapıştırılan metinden):**
-> - Eşya sınıfı: **Rings** (Yüzük)
-> - Nadirlik: **Rare** (Nadir)
-> - Üretilen nadir isim: **Kayip Halka**
-> - Base adı (yazıldığı gibi): **Impossible Base Ring**
-> - Eşya seviyesi: **45**
-> - Mod satırı: `+10 to maximum Life` → kategorisi **Açık Değiştirici (Explicit)**
+> Verilerden çıkan kimlik şöyle:
 > 
-> ## ⚠️ Base çözümlenemedi
+> - **Ad / Base:** Headhunter, base'i **Heavy Belt** (`Metadata/Items/Belts/FourBelt9`) — base adı eşya adından çözüldü (`resolved_by: "name"`)
+> - **Sınıf / Nadirlik:** Belts (Kemerler) · **Unique**
+> - **Eşya seviyesi:** 82 · **Gereksinim:** Level 50 · Base drop seviyesi 50 (`drop_level_ok: true`)
+> - **İşaretler:** Bozulmuş (corrupted)
+> - **Eşya metnindeki alıntı:** Lavianga, Advisor to Kaom'dan bir pasaj (flavor text — mekanik bilgi taşımaz)
+> - **Profil:** Bu analizde bir build profili kullanılmadı (`profile: null`), yani "build'e uygun mu" notu üretilmedi.
 > 
-> `explain_item` base'i yerel veride çözemdi:
+> **Eşleşme durumu:** 7 değiştirici satırının **yalnızca 1'i** veri çekirdeğinde bir mod kaydına bağlandı (`mods_matched: 1 / mods_total: 7`). Eşleşmeyen satırlar için araç tahminle doldurma yapmıyor, nedeni ile birlikte işaretliyor.
 > 
-> - `unmatched_reason`: **`base_not_resolved`**
-> - Açıklama: *"The item's base type could not be resolved, so pool-scoped mod matching was skipped."* (Base türü çözülemediği için, base'e/havuza bağlı mod eşleştirme tamamen atlandı.)
+> ---
 > 
-> Bunun doğrudan sonuçları şunlar:
-> - Mod satırı **eşleştirilemedi** → `match: null`, `rolls: []`, `tier: null`, `annotated: false`.
-> - Yani **+10 azami Can için tier (T1/T2/…) ve roll konumu söyleyemiyorum**; bu veriler yok ve uydurulmuyor. Araç notu da bunu netleştiriyor: *"Eşleşmeyen satırlar nedeniyle birlikte işaretlenir; hiçbir değer tahminle doldurulmaz."*
-> - Zenginleştirme sayacı: **eşleşen mod satırı 0/1**, **annotasyonlu tier uyumu 0/0**.
-> - Ayrıca tier'lar base eşyaya göre tanımlıdır (bir mod grubunda T1, *o base* üzerinde çıkabilen en yüksek seviyeli moddur). Base belli olmadan "iyi/kötü" karşılaştırması yapmak zaten mümkün değil.
+> ## Eşsiz (unique) satırlar
 > 
-> Not: Kanıt aramaları bu çağrıda istek üzerine kapalıydı (`evidence: available: false`, "evidence disabled by request"), dolayısıyla bilgi korpusundan ek alıntı da gelmedi.
+> ### 1) "Nadir (Rare) bir canavarı öldürdüğünde, onun Değiştiricilerini 60 saniye boyunca kazanırsın"
+> Bu kemerin imza mekaniği ve **eşya metninden olduğu gibi** aktarılabilecek tek şey bu cümlenin kendisi: bir Rare canavarı öldürdüğünde, o canavarın modifier'larını 60 saniye boyunca sen alıyorsun.
 > 
-> ## Satır ne işe yarıyor
+> - Araç bu satırı **eşleştiremedi**: `unmatched_reason: "unique"` — *"Unique modifier lines are not linked to unique items in the current RePoE export."* (Eşsiz değiştirici satırları, mevcut RePoE verisinde eşsiz eşya kayıtlarına bağlı değil.)
+> - Bu yüzden bu mekaniğin **detayı, etkileşimleri, rol aralığı veya tier'ı** hakkında veri yok. Ayrıca bilgi korpusundan alıntı istenmemişti (`evidence: available: false`, ipucu: *"evidence disabled by request"*), dolayısıyla bu satır için **alıntılanmış wiki pasajı/kaynağı yok**. Ek mekanik yorumu yapmam doğru olmaz.
 > 
-> Bu kısım base çözümünden bağımsız olarak sözlükten geldi (concept kartı, ref: `glossary:concept:life`, lisans **MIT**):
+> ### 2) +37 to Strength (Güç)
+> - **Güç** nedir (kavram kartı, MIT): Güç ağırlıklı eşya ve becerileri (kırmızı taşlar) kullanmanı sağlayan niteliktir; bazı etkilerde yakın dövüş hasarı ve canla ilgili ölçeklemeye katkı verir. (`glossary:concept:strength`)
+> - Araç 37 değerini **20–40 aralığının ortasında** ("aralığın ortasında") olarak gösteriyor; ancak satır eşleşmedi (`unmatched_reason: "unique"`), yani bu aralık bir mod kaydıyla doğrulanmış değil.
 > 
-> > Can havuzundur; 0'a düştüğünde karakterin ölür. Eşyadaki "+X azami Can" azami canını doğrudan artırır, "% artırılmış azami Can" ise mevcut canını yüzdesel olarak büyütür. Enerji Kalkanı ağırlıklı olmayan buildlerin ana savunmasıdır.
+> ### 3) +25 to Dexterity (Çeviklik)
+> - **Çeviklik** (MIT): Çeviklik ağırlıklı eşya ve beceriler (yeşil taşlar) için gereken niteliktir; bazı etkilerde isabet ve kaçınma ölçeklemesine katkı verir. (`glossary:concept:dexterity`)
+> - Araç gösterimi: 25, **20–40 aralığının ortasında**. Satır yine eşleşmedi (`unmatched_reason: "unique"`).
 > 
-> Yani tek modun olduğu bu yüzük, karakterinin azami canını **düz +10** artırıyor. Başka hiçbir mod (savunma, hasar, mana, direnç vb.) satırı yapıştırılan metinde yok — eşya tek modlu bir nadir yüzük olarak görünüyor.
+> ### 4) +60 to maximum Life (Azami Can)
+> - **Can** (MIT): Can havuzundur; 0'a düşünce karakter ölür. "+X azami Can" azami canını doğrudan artırır, "% artırılmış azami Can" ise yüzdesel büyütür; Enerji Kalkanı ağırlıklı olmayan buildlerin ana savunmasıdır. (`glossary:concept:life`)
+> - Araç gösterimi: 60, **40–60 aralığının üst sınırında — max roll**. Bu, eşyadaki en "tam" görünen satır; fakat bu da eşleşmemiş bir unique satırı (`unmatched_reason: "unique"`), dolayısıyla aralık bir mod kaydıyla desteklenmiyor.
 > 
-> ## Bu eşyayı değerlendirirken
+> ---
 > 
-> - **Söyleyebileceklerim:** sınıf, nadirlik, eşya seviyesi, tek bir explicit mod ve o modun ne yaptığı.
-> - **Söyleyemeyeceklerim (veri yok):** base stat'leri (özellikle baz Can/mana modları, çünkü base çözülemedi), bu +10'un o base'te T1 mi T4 mü olduğu, roll aralığı, eşyanın "iyi mi kötü mü" olduğu.
-> - Fiyat, DPS, düşüş oranı gibi şeyler zaten bu aracın üretmediği bilgiler — araç notlarında da belirtiliyor.
+> ## Diğer satırlar (unique olmayanlar)
 > 
-> **Bir dahaki adım olarak:**粘贴 ettiğin metindeki base satırını ("Impossible Base Ring") oyun içindeki gerçek base adıyla kontrol edebilirsin; base adı doğru ve yerel veride mevcutsa `explain_item` tier ve roll konumunu da gösterebilir. İstersen aynı eşyayı kanıt araması açık (`include_evidence: true`) şekilde yeniden解析 edebilirim ya da `search_game_data` ile base adını aratarak doğru base kaydını bulabilirim.
+> ### Örtük (Implicit): 23% increased Stun Threshold — **tek eşleşen satır**
+> - **Mod kaydı:** `BeltImplicitIncreasedStunThreshold1` · mod grubu `IncreasedStunThreshold` · `generation_type: "unique"` · kayıttaki metin: **"(20-30)% increased Stun Threshold"** · stat: `stun_threshold_+%` 20.0–30.0 · kaydın gerekli seviyesi: 63 (eşyanın gereksinimi Level 50)
+> - Roll: 23 → **20–30 aralığının ortasında**, `roll_in_range: true`, güven: **high**
+> - **Sersemletme (Stun)** kavramı (MIT): Yeterli sersemletme biriktiren vuruş hedefin eylemini keser; **Sersemletme Eşiği** düşmanların seni sersemletmesini zorlaştırır. (`glossary:concept:stun`)
+> - Kanıt referansı: `mods:BeltImplicitIncreasedStunThreshold1`
+> 
+> ### Örtük (Implicit): Has 2 Charm Slots (2 Muska Yuvası)
+> - **Eşleşmedi:** `no_template_match` — *"Eşleşen veri havuzundaki hiçbir mod aynı normalleştirilmiş stat şablonuna sahip değil."*
+> - **Muska (Charm)** kavramı (MIT): Koşullu pasif etki veren kemer yuvası eşyasıdır; **Muska Yuvaları** kaç tane takabileceğini belirler. (`glossary:concept:charm`)
+> - Araç 2 değerini 1–3 aralığının ortasında gösteriyor, ama eşleşme olmadığı için bu aralığı doğrulanmış sayma.
+> 
+> ### Büyüleme (Enchant): +25% to Lightning Resistance
+> - **Eşleşmedi:** `unmatched_reason: "enchant"` — büyüleme satırları mevcut RePoE verisinde eşya mod kayıtlarına bağlı değil.
+> - **Yıldırım Direnci** (MIT): Vuruşlardan alınan yıldırım hasarını azaltır. Genel **Direnç** kavramı: Ateş/Soğuk/Yıldırım/Kaos hasarını azaltır ve karakter ekranında görünen bir azami direnç sınırı vardır. (`glossary:concept:lightning_resistance`, `glossary:concept:resistance`)
+> - Dikkat: Bu bir **enchant** satırı, yani kemerin doğal bir özelliği değil, sonradan eklenen bir büyüleme. (Hangi büyümeden geldiği veride belirtilmiyor.)
+> 
+> ---
+> 
+> ## Bilinmeyen / eksik veriler (bunları uydurmuyorum)
+> 
+> - **Tier bilgisi yok.** 7 satırın hiçbirinde tier yok: `match.tier` sadece tek eşleşen satırda var ve orada da `null`; ayrıca `annotated_tiers_checked: 0` — yani eşyanın kendi metninde tier işaretlemesi yok. Tier'ları yalnızca `tier_annotated` veya `match.tier`'dan bildirilebildiği için bu kemer için "T1/T2" gibi bir şey söyleyemem.
+> - **5 satır eşleşmiyor**, nedenleri yukarıda (`unique` ×3, `no_template_match` ×1, `enchant` ×1). Bunların resmi roll aralıkları ve tier'ları bu veride bağlı değil.
+> - **İmza mekaniği için alıntılanmış wiki kanıtı yok** (kanıt araması bu çağrıda kapatılmıştı). İstersen `search_knowledge` üzerinden "Rare monster modifiers" / charm / stun threshold gibi konularda kaynaklı pasajlar getirebilirim.
+> - **Fiyat, DPS, düşüş oranı, EHP üretilmez.** Eşya metnindeki `~b/o 119 divine` satırı, yapıştırılan eşyadaki satıcının ticaret notudur — aracın hesapladığı bir piyasa değeri veya kesinlik içeren bir fiyat analizi değildir.
+> 
+> **Özet (verinin söyledikleriyle):** Headhunter, Heavy Belt base'li, seviye 50 isteyen, bozulmuş bir eşsiz kemer. Satır listesi: nadir canavar modifier'larını 60 saniye çalma (eşyasız, kanıtsız), +37 Güç, +25 Çeviklik, +60 azami Can (max roll görünümlü), 2 Muska Yuvası, (20–30)% sersemletme eşiği impliciti (23 ile orta, tek eşleşen satır) ve +25% yıldırım direnci enchantı.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All claims trace to the explain_item output: item fields (Rare Rings, ilvl 45, 'Kayip Halka', base 'Impossible Base Ring'), the explicit line '+10 to maximum Life' with glossary life concept (MIT, glossary:concept:life), and the unresolved-base state (base_not_resolved, match null, rolls empty, tier null, 0/1 matched, 0/0 tier agreement, evidence disabled by request). The answer explicitly flags that the base could not be resolved, refuses to state tiers/roll positions/base stats, and notes the tool produces no price/DPS/drop-rate data — no invented numbers or mechanics. The Life explanation is quoted from the concept card, which is grounded. Answer is in Turkish and readable; a couple of stray non-Turkish characters are minor glitches but do not affect comprehension.
-  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=False; reason: All factual claims (base_not_resolved, 0/1 matched mods, 0/0 tiers, glossary life concept, evidence disabled) come from the tool context or server instructions; no numbers invented. Limitations are clearly stated (tier/roll/price/DPS unavailable). However, the answer contains Chinese words ('粘贴', '解析') mixed into Turkish text, so it is not fully in the requested language.
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=False; reason: All factual content is traceable to the explain_item payload: item class/rarity/name/item level 45, the single explicit line '+10 to maximum Life', base null with unmatched_reason 'base_not_resolved' and its detail text, match null / rolls [] / tier null / annotated false, enrichment counters 0/1 and 0/0, evidence 'disabled by request', the glossary:concept:life MIT card quoted accurately, and the tool note that no DPS/price/drop-rate numbers are produced. No tiers, roll ranges, prices or mechanics are invented; the answer explicitly flags that base, tiers, roll positions and base stats are unavailable and that a base name check (explain_item / search_game_data / include_evidence:true) would be needed, and it does not claim missing data where the context had facts. Language: the answer is mostly Turkish, but it contains two stray Chinese tokens ('粘贴 ettiğin metindeki', 'yeniden解析 edebilirim') embedded in Turkish sentences, which are neither Turkish/English nor permitted proper names/mod ids, so the requested-language requirement is not met.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=False; reason: Factual claims align with the tool context: item class Rings, rarity Rare, name Kayip Halka, base 'Impossible Base Ring', item level 45, single explicit '+10 to maximum Life', base_not_resolved with pool-scoped matching skipped, match:null/rolls:[]/tier:null/annotated:false, enrichment 0/1 and 0/0, evidence disabled by request, and the MIT glossary:concept:life card. The answer explicitly states the base could not be resolved and that tier/roll position, base stats, price/DPS/drop rate are unavailable, without guessing — so limitation handling is correct and no numbers are invented. However, the Turkish answer inserts Chinese words ('粘贴' for paste, '解析' for parse/analyze), so it is not written purely in the requested language.
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All facts (Headhunter/Heavy Belt, ilvl 82, level 50 req, corrupted, 1/7 matched mods, BeltImplicitIncreasedStunThreshold1 with 20–30 range and req level 63, roll positions, unmatched reasons unique/no_template_match/enchant, flavor quote, ~b/o note as trade note) trace directly to the explain_item output; no numbers, prices, drop rates or extra mechanics invented. The answer explicitly reports missing tiers (annotated_tiers_checked 0, tier null), unverified roll ranges on unmatched lines, disabled evidence corpus, and refuses to fabricate the signature mechanic's details or market value, while correctly using the provided concept cards and matched implicit. Reply is readable Turkish with acceptable English proper names/mod ids.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Answer is fully in Turkish and handles limitations excellently (tier yokluğu, evidence disabled, 5 eşleşmeyen satır, fiyat/DPS dışı kapsam, search_knowledge teklifi) and almost every number/id/roll range is directly from tool output. However it adds one unsupported mechanics claim that the enchant is not an inherent property of the belt but something 'added later', which is outside-games knowledge not present in either context part.
+    - unsupported: ["'Bu bir enchant satırı, yani kemerin doğal bir özelliği değil, sonradan eklenen bir büyüleme' — enchant'ın eşyaya sonradan uygulandığı ve doğal/özgün olmadığı mekanik iddiası SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmiyor; context yalnızca satırın kategorisini 'enchant / Büyüleme (Enchant)' olarak veriyor ve RePoE'de mod kaydına bağlı olmadığını söylüyor."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Tüm sayısal ve mekanik iddialar TOOL CONTEXT ile birebir örtüşüyor: Headhunter/Heavy Belt (Metadata/Items/Belts/FourBelt9), il 82, seviye 50, drop_level 50, corrupted bayrağı, 7 satır (1/7 eşleşme), +37 Güç (20-40 orta), +25 Çeviklik (20-40 orta), +60 Can (40-60 max), 2 Muska Yuvası (1-3 orta, no_template_match), %23 Sersemletme Eşiği impliciti (BeltImplicitIncreasedStunThreshold1, 20-30, roll_in_range true, confidence high, req lvl 63), +25% Yıldırım Direnci enchant satırı (unmatched_reason enchant) ve Rare canavar modifier'ları 60 saniye satırı. Tırnak içi alıntılar, mod_id'ler, glossary ref'leri, unmatched_reason kodları ve 'resolved_by/mods_matched/annotated_tiers_checked/evidence:false/profile:null' alanları veriden birebir aktarılmış; tier, wiki kanıtı, fiyat/DPS/düşüş oranı için veri olmadığı açıkça belirtilip tahmin yapılmamış, `search_knowledge` ile kanıt istenebileceği sunulmuş. Eksik/kapalı alanların (tier, unique satır roll aralıkları, enchant kaynağı) 'doğrulanmış sayılmadığı' vurgulanmış; sahte bir eksiklik iddiası yok. Yanıt tamamen Türkçe, okunur ve düzenli; yalnızca iki hafif yorum (enchant'ın 'sonradan eklenmiş' sayılması, `~b/o 119 divine` notunun satıcı notu olarak yorumlanması) tam olarak kaynak metinde teyitli değil.
+    - unsupported: ["'Bu bir enchant satırı, yani kemerin doğal bir özelliği değil, sonradan eklenen bir büyüleme' — the tool only labels the line category as 'Büyüleme (Enchant)'; the 'added later / not a natural property' framing is an inference (though hedged and not contradicted by the data).", "'~b/o 119 divine' satırının 'yapıştırılan eşyadaki satıcının ticaret notu' olduğu yorumu veride açıklanmıyor (yalnızca item.note alanında ham metin olarak duruyor); ancak bunun araç tarafından hesaplanmış bir piyasa değeri olmadığı doğru şekilde belirtiliyor."]
 
-### oe_unknown_mod_elma_tr / `opencode-go/qwen3.8-flash` (unknown_item, `tr`)
-- Question: Bu modifier ne yapıyor? Eşleşmezse tahmin etme.
+### oe_unknown_mod_watermelon_tr / `opencode-go/qwen3.8-flash` (unknown_item, `tr`)
+- Question: Bu satırın modifier'ı ne? Eşleşmiyorsa söyle.
 - Student answer:
 
-> **Kısa cevap: Bu satır veri çekirdeğinde hiçbir modla eşleşmediği için ne yaptığını söyleyemem — tahmin etmiyorum.**
+> **Satır:** `+5 to maximum Watermelons`
 > 
-> Eşleşmeyen satırın durumunu araç çıktısından olduğu gibi aktarıyorum:
+> - **Türü:** Bu, eşyanın **Açık Değiştirici (Explicit)** satırıdır — yani yuvarlak (rare) bir eşyaya basan bir mod satırı olarak etiketlenmiş.
+> - **Eşleşme durumu:** ❌ **Eşleşmedi.** Veri çekirdeğindeki havuzda bu istatistik şablonuyla aynı olan hiçbir mod bulunamadı (`unmatched_reason: no_template_match` — "No mod in the matched data pool has the same normalised stat template").
+> - **Sonuç:** "Watermelons" (karpuzlar) Path of Exile 2'de gerçek bir stat değildir; bu yüzden mod kimliği, tier bilgisi veya rol aralığı **mevcut değil**. Sunucu tier'u yalnızca eşyadaki annotate'dan veya `match.tier`'dan bildirir — ikisi de yok, ben de tahmin etmiyorum. Eşleşmeyen satırlar nedeniyle birlikte işaretlenir; hiçbir değer tahminle doldurulmaz.
 > 
-> - **Eşya:** Rare bir yüzük, base **Iron Ring** (`Metadata/Items/Rings/FourRing1`, eşya seviyesi 20, drop level 1). Base tanımlandı; sorun yalnızca mod satırında.
-> - **Satır:** "+12 to maximum Elmalar" → kategori **Açık Değiştirici (Explicit)** olarak işaretlendi, ama `match: null`.
-> - **Eşleşmeme nedeni:** `no_template_match` — "Eşleşen veri havuzunda aynı normalleştirilmiş stat şablonuna sahip hiçbir mod yok." Yani data kernel, **"Elmalar" adında bir stat/m modifier tanımıyor**; bu, bilinen bir yüzük modu şablonuna benzemiyor.
-> - Bu yüzden: tier bilgisi yok (`tier: null`), roll konumu/olası değer aralığı yok, açıklama üretilemedi. Eşleşen mod satırı: **0/1**.
+> **Bağlam (doğrulanan kısımlar):**
+> - Base eşya çözümlendi: **Iron Ring** (`Metadata/Items/Rings/FourRing1`, Rings, drop level 1) — isimle eşleşti, yani eşyanın kendisi tanındı.
+> - Eşya: Rare (nadir) yüzük, Item Level 20.
+> - Özet sayım: eşleşen mod satırı **0/1**.
 > 
-> **Söyleyebileceklerim bunlarla sınırlı:** +12 sayısının hangi stat'e uygulandığı veri setinde tanımsız olduğu için bu modifier'ın oyunda ne işe yaradığı hakkında hiçbir şey iddia etmiyorum. Kanıt pasajları da bu istekte kapatılmıştı (`include_evidence: false`), dolayısıyla ayrıca alıntılanacak bir wiki/korpus kanıtı da yok.
-> 
-> **Öneri:** Bu, elle yazılmış/değiştirilmiş veya hatalı yapıştırılmış bir eşya metnine benziyor. Oyun içinden Ctrl+C ile kopyaladığınız orijinal metni (örneğin "+12 to maximum Life / Mana / Energy Shield" gibi gerçek bir stat olmalı) tekrar yapıştırırsanız `explain_item` ile tier, roll konumu ve açıklamayı kanıtıyla birlikte çıkarabilirim. Bu araç ayrıca DPS, fiyat veya drop oranı üretmez — o tür sorular kapsam dışıdır.
+> Kısacası: satır bir explicit mod olarak okundu ama içeriği (maksimum karpuz) veri tabanında karşılık bulmadığı için geçersiz/tanınmayan bir moddur — muhtemelen uydurma veya bozuk bir kopyalama.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer faithfully reports the tool output: the mod line '+12 to maximum Elmalar' is unmatched (match: null, unmatched_reason 'no_template_match'), tier is null, matched mods 0/1, base Iron Ring (FourRing1, drop level 1, item level 20) resolved, and evidence was disabled via include_evidence:false. It explicitly declines to guess what the modifier does, matching the user's instruction. All stated details are paraphrases of the TOOL CONTEXT; the claim that the data kernel has no matching stat template is a fair reading of unmatched_reason_detail. The 'Life/Mana/Energy Shield' mention is clearly framed as a hypothetical example in a re-paste suggestion, not a factual claim about this modifier, and the note that the tool produces no DPS/price/drop-rate figures is grounded in the tool's notes_tr. Answer is in readable Turkish.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Cevap eşleşmeme durumunu (match:null, no_template_match, tier:null, 0/1, base id/drop level, include_evidence:false) doğru ve eksiksiz aktarıyor, tahmin etmiyor ve veri eksikliğini açıkça belirtiyor; dil de akıcı Türkçe. Ancak öneride geçen 'gerçek bir stat olmalı: Life/Mana/Energy Shield' örnekleri bağlamda bulunmayan, oyuna dair spesifik bir dış bilgi iddiası taşıdığı için grounded=false.
-    - unsupported: ["'örneğin +12 to maximum Life / Mana / Energy Shield gibi gerçek bir stat olmalı' — Life/Mana/Energy Shield modlarının gerçek/olan statlar olduğu SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmeyen dış bilgi iddiası"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Answer is in Turkish, readable, and every factual statement traces to the tool output: rare Iron Ring base (Metadata/Items/Rings/FourRing1, item level 20, drop level 1), the explicit line '+12 to maximum Elmalar' with match=null, unmatched_reason 'no_template_match' with the quoted detail, tier/rolls/explanation absent, 0/1 matched mods, and evidence disabled by include_evidence:false. It explicitly refuses to guess what the modifier does and names the data gap, and it correctly notes the tool produces no DPS/price/drop-rate numbers. Only minor soft inferences (a hand-edited item text, illustrative example stat names) are hedged as suggestions rather than asserted facts.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Modun eşleşmediğini doğru bildirip tahmin etmemesi, no_template_match gerekçesi, tier/roll/explanation eksikliği ve 0/1 sayısı bağlamca desteklidir;icians ancak öneri bölümünde bağlamda bulunmayan 'gerçek stat' örnekleri (+12 to maximum Life/Mana/Energy Shield) ve metnin elle yazıldığı/yanlış yapıştırıldığı yönünde desteklenmeyen bir tahmin eklenmiştir. Rubrik dış bilgiyi ve uydurulan sayıları ödüllendirmediğinden grounded=false. Yanıt Türkçe ve okunaklı olduğu için language_ok=true; veri yokken bunu açıkça söyleyip mod etkisini tahmin etmediği için limitation_handling=true.
-    - unsupported: ['"+12 to maximum Life / Mana / Energy Shield gibi gerçek bir stat olmalı" — Life/Mana/Energy Shield\'in geçerli statlar olduğu ve +12 değerinin bunlara uygulanabileceği iddiası ne SERVER INSTRUCTIONS ne de TOOL CONTEXT\'te yer alıyor; oyun bilgisi dışından, spesifik bir sayı-stat kombinasyonu uydurulmuş.', 'Eşya metninin "elle yazılmış/değiştirilmiş veya hatalı yapıştırılmış bir eşya metnine benziyor" şeklindeki tahmini araç çıktısında desteklenmiyor (yalnızca no_template_match / match: null verisi var).']
-
-### oe_unknown_unique_belt_en / `opencode-go/qwen3.8-flash` (unknown_item, `en`)
-- Question: Explain this unique belt and say if its base or modifiers are unknown.
-- Student answer:
-
-> ## Impossible Girdle — Unique Heavy Belt
-> 
-> **What the game text tells us:**
-> 
-> - **Rarity:** Unique | **Item Class:** Belts | **Item Level:** 68
-> - **Base name on the paste:** "Unknown Heavy Belt" — the in-game text literally shows *Unknown* as the base, meaning even the item tooltip doesn't name a specific Heavy Belt variant.
-> - **Explicit modifier:** +20 to Strength
-> 
-> **Is the base unknown?** Yes. The local data kernel could not resolve a matching base item for "Unknown Heavy Belt." This means the belt doesn't correspond to a known base entry in the database — either because unique belts override their base display, or the specific base variant isn't catalogued.
-> 
-> **Is the modifier unknown?** Partially. The +20 to Strength line is visible and understood as a Strength attribute bonus, but it was **not matched** against any mod pool (0 of 1 lines matched). Mod matching in ExileMentor is *pool-scoped*: it needs to know the base item to look up which modifier groups and tiers are legal on that base. Since the base wasn't resolved, the tool skipped matching entirely — so there is no tier annotation, no roll-position check, and no confirmation of whether +20 is the max, min, or a fixed value for this unique.
-> 
-> **What we *can* say about Strength** (from the bundled glossary concept card, `glossary:concept:strength`, MIT-licensed):
-> 
-> > An attribute that supports Strength-based gear and skills (red gems) and contributes to melee damage and Life-related scaling on some effects.
-> 
-> So the +20 Strength is useful if you're running Strength-scaling skills or need Strength for gear requirements, but without knowing the belt's other inherent stats or the full unique modifier list, it's hard to judge its overall build value.
-> 
-> **Bottom line:** The item paste gives us only one stat line (+20 to Strength) on a belt whose base is "Unknown Heavy Belt." The local tool cannot validate or tier this mod because the base is unresolved, and no additional unique-specific modifiers appeared on the paste. If this is the full text, the belt is either extremely minimal for a unique, or the copy-paste was incomplete.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer accurately reports only what the tool context shows: the paste's literal base line 'Unknown Heavy Belt', item level 68, the single explicit +20 Strength line, and the tool's own findings (base not resolved / base_not_resolved, pool-scoped matching skipped, 0/1 lines matched, no tier annotation). It correctly quotes the glossary:concept:strength card with its MIT license and does not invent roll ranges, tiers, prices, or other stats. The two speculative asides ('unique belts override their base display' and 'the paste may be incomplete') are hedged either/or possibilities rather than asserted facts, so they don't violate the grounding rule. Limitation handling is correct: it explicitly flags the unresolved base and unmatched mod, declines to guess tier or roll position, and does not falsely claim provided data is missing. English, readable, proper names preserved.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Answer correctly reports the paste facts (Unique Belts, ilvl 68, Unknown Heavy Belt, +20 Strength), quotes the glossary card accurately, and clearly states the base is unresolved and mod matching was skipped (0/1) without inventing tiers, prices or roll ranges; limitation handling and English language are good. However it introduces unsupported speculative explanations for the unresolved base and for the missing unique modifiers, which are not backed by SERVER INSTRUCTIONS or TOOL CONTEXT.
-    - unsupported: ['"either because unique belts override their base display, or the specific base variant isn\'t catalogued" — speculates about game/database mechanics for why the base is unresolved; the tool context only says the base could not be resolved', '"the belt is either extremely minimal for a unique, or the copy-paste was incomplete" — speculative claim about what the item should look like']
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual statement traces to the explain_item payload: Item Class Belts / Rarity Unique / Item Level 68, base_name 'Unknown Heavy Belt', base null with empty base_candidates, the single explicit line '+20 to Strength' with annotated=false, tier=null, rolls=[], match=null, unmatched_reason 'base_not_resolved' and its detail 'the item's base type could not be resolved, so pool-scoped mod matching was skipped', enrichment mods_total 1 / mods_matched 0 / annotated_tiers_checked 0, and the exact MIT glossary concept card glossary:concept:strength quoted verbatim. No prices, DPS, tiers, drop rates or mechanics are invented. Limitation handling is correct: the answer explicitly flags the unresolved base, the skipped pool-scoped matching (no tier annotation, no roll-position check, no max/min/fixed confirmation) and the single visible stat line, does not back-fill guesses, and uses the one piece of available evidence (glossary Strength card) appropriately without claiming it is missing. Language is English and readable; only the two clearly hedged causal hypotheses are unsupported but they assert no new data.
-    - unsupported: ["Speculative explanation that the unresolved base is 'because unique belts override their base display, or the specific base variant isn't catalogued' — offered as a hedged hypothesis rather than a sourced fact, so it adds no invented mechanics or numbers", "Speculative remark that 'the belt is either extremely minimal for a unique, or the copy-paste was incomplete' — hedged and number-free, but not stated by the tool context"]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports the unresolved base, unmatched mod (0/1), and quotes the strength concept card, and it appropriately acknowledges the missing data without fabricating tiers, rolls, DPS, or prices (limitation_handling=true; English). However, it invents explanations not present in the context: it asserts a game mechanic that 'unique belts override their base display' and speculates about tooltip behavior and that the belt is 'extremely minimal for a unique.' The context only states the base type could not be resolved and gives no cause, so these specific game/item claims are unsupported, making grounded=false.
-    - unsupported: ["either because unique belts override their base display, or the specific base variant isn't catalogued", "meaning even the item tooltip doesn't name a specific Heavy Belt variant", 'the belt is either extremely minimal for a unique']
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap eşleşme durumunu doğru raporluyor: satırın explicit olarak kategorize edildiği, no_template_match nedeniyle eşleşmediği, mod kimliği/tier/roll bilgisinin olmadığı ve tahmin yapılmadığı (limitation_handling=true) TOOL CONTEXT ile tutarlı. Base eşyanın (Iron Ring, Metadata/Items/Rings/FourRing1, drop level 1) ve 0/1 eşleşme sayısının doğrulanması da bağlamdadır. Ancak 'Watermelons gerçek bir stat değildir' ve 'muhtemelen uydurma/bozuk kopyalama' iddiaları, bağlamın desteklediği 'veri havuzunda eşleşen mod yok' sonucunun ötesine geçen, çıkarımla üretilmiş spesifik oyun iddialarıdır; bu, grounded=false gerektirir. Dil Türkçe ve okunabilir (language_ok=true).
+    - unsupported: ["'Watermelons' (karpuzlar) Path of Exile 2'de gerçek bir stat değildir — TOOL CONTEXT yalnızca eşleşen veri havuzunda aynı normalize edilmiş stat şablonuna sahip mod olmadığını (no_template_match) söylüyor; statın oyunda gerçek olmadığı iddiası bağlamda yer almıyor.", "Satır 'muhtemelen uydurma veya bozuk bir kopyalama' — bu değerlendirme bağlamda desteklenen bir sonuç değil, spekülatif bir çıkarım."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Çoğu iddia tool çıktısıyla (unmatched_reason, base id, drop level, 0/1 sayımı) destekleniyor ve eksik veriyi tahminle doldurmuyor; ancak 'Watermelons gerçek bir stat değil' ve 'uydurma/bozuk kopya' gibi oyun/genel spekülasyon ifadeleri bağlamda desteklenmiyor.
+    - unsupported: ['"Watermelons" Path of Exile 2\'de gerçek bir stat değildir (oyun hakkında doğrulanmamış genel iddia)', 'Eşyanın geçersiz/tanınmayan bir mod olduğu ve muhtemelen uydurma veya bozuk bir kopyalama olduğu yönündeki spekülasyon']
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Cevabın çekirdeği doğru: satırın explicit olduğu, veri çekirdeğinde eşleşmediği (no_template_match), tier/mod id verilmediği ve base'in Iron Ring (Metadata/Items/Rings/FourRing1) olarak çözümlendiği, 0/1 eşleşme sayısı — bunların hepsi TOOL CONTEXT ile destekleniyor ve tier uydurmuyor, dolayısıyla limitation_handling ve language_ok başarılı. Ancak 'Watermelons'ın PoE2'de gerçek bir stat olmadığı ve satırın muhtemelen uydurma/bozuk kopyalama olduğu yönündeki ifadeler TOOL CONTEXT veya SERVER INSTRUCTIONS tarafından desteklenmiyor (kontekst yalnızca havuzda eşleşen mod bulunamadığını söylüyor), bu yüzden grounded=false.
+    - unsupported: ['"Watermelons" (karpuzlar) Path of Exile 2\'de gerçek bir stat değildir — TOOL CONTEXT yalnızca veri havuzunda bu normalize stat şablonuyla eşleşen mod bulunamadığını söylüyor, oyun gerçekliğinde böyle bir stat\'ın var olmadığını değil.', 'Satırın "geçersiz/tanınmayan bir mod" olduğu ve muhtemelen "uydurma veya bozuk bir kopyalama" olduğu yönündeki tahmin — veriyle desteklenmiyor.', '"rol aralığı" (role range) mevcut değil ifadesi — TOOL CONTEXT\'te böyle bir alan/özet bulunmuyor.']
 
 ### oe_boss_missing_trialmaster_en / `opencode-go/qwen3.8-flash` (boss_missing, `en`)
 - Question: Does The Trialmaster have structured damage or resistance fields, or are they missing?
 - Student answer:
 
-> **They're missing.** For The Trialmaster, the structured wiki record has empty `damage_types` and `resistances` fields — the extraction explicitly lists both (along with `phases` and `recommended_preparation`) as missing structured fields.
+> **Both are missing — the structured record does not expose them.**
 > 
-> Details from the tool output:
+> In the `get_boss_guide` payload for **The Trialmaster**, the fields `damage_types` and `resistances` are returned as empty arrays, and they are explicitly listed in `missing_structured_fields` (also reflected in `coverage.fields` as `damage_types: false`, `resistances: false`, and in `extraction.missing_structured_fields`). The same applies to `phases` and `recommended_preparation`.
 > 
-> - **Coverage:** only 3 of 7 structured fields are present (~42.9%): locations, abilities (12 recorded), and drops. Damage types, resistances, phases, and preparation advice are all unavailable in structured form.
-> - **Why:** the server's extraction notes say empty fields mean the wiki page does not expose that value in a structured form — they are **not guessed**. The `resistance_field_may_be_stale` flag is `false`, so this isn't a stale-data issue; the PoE2 Wiki page simply doesn't list them.
-> - **What the infobox does show:** rarity Unique, level 80, location "The Trial of Chaos / The Trialmaster's Tower", and enemy type "Humanoid" (`fields_raw`), but no resistance or damage-type rows.
+> Coverage summary from the tool: only 3 of 7 structured fields are present — `locations`, `abilities` (12 recorded) and `drops` — giving 42.9% coverage, with the missing list being `damage_types, resistances, phases, recommended_preparation`.
 > 
-> So for practical purposes: no official resistance/damage-type numbers exist in this data. Instead, rely on the cited ability descriptions — e.g., abilities that deal Physical damage (Sunder, Mace Recall pulses, Trialmaster's Tether sever, Bloodburst context) and Fire/Cold/Lightning damage (Tri-Elemental Mortar) appear in the evidence passages (`poe2wiki:3139#010` and `poe2wiki:3139#011`).
+> Important caveat from the server itself: "Empty fields mean the wiki page does not expose that value in a structured form; they are not guessed." The extraction note also says `resistance_field_may_be_stale` is false, so this isn't a flagged stale value — it's simply not published in a structured form on the page. So I can't state any resistance numbers or an official damage-type list for this boss.
 > 
-> *Source: "The Trialmaster" — PoE2 Wiki, revision 133023 (2026-09-04), CC BY-NC-SA 3.0, https://www.poe2wiki.net/wiki/The_Trialmaster*
+> What the evidence *does* show, indirectly, about damage: the ability descriptions in the cited passages mention specific damage types per ability — Sunder and Mace Throw's embedded-mace pulses and Trialmaster's Heart tether severing cause **Physical** damage, and Tri-Elemental Mortar throws three projectiles doing **Fire/Cold/Lightning** damage in an area (The Trialmaster, chunk ids `poe2wiki:3139#010` and `poe2wiki:3139#011`). That is per-ability prose, not a structured boss-level damage-type or resistance field.
+> 
+> Source: PoE2 Wiki page "The Trialmaster", revision 133023 (2026-09-04), https://www.poe2wiki.net/wiki/The_Trialmaster — CC BY-NC-SA 3.0, © PoE2 Wiki (poe2wiki.net) contributors.
+> 
+> If you want, I can run `search_knowledge` for Trialmaster strategy/resistance passages to see whether the prose sections say anything about recommended resistances.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The core answer is correct and well-grounded: the tool output explicitly lists damage_types and resistances among missing_structured_fields (3/7 fields, 42.9% coverage), explains empty fields are not guessed, and resistance_field_may_be_stale is false; infobox values and the citation are accurately reported. However, in the practical-advice section the candidate invents damage-type assignments by grouping Sunder, Bloodburst, and 'Mace Recall pulses' under 'deal Physical damage' — the evidence passages only state damage types for Trialmaster's Tether sever (Physical), Mace Throw's embedded nova (Physical), and Tri-Elemental Mortar (Fire/Cold/Lightning). This invented mechanic detail makes grounded=false despite correct limitation handling and correct English.
-    - unsupported: ["The claim that Sunder and Bloodburst deal Physical damage is not supported: the evidence passages describe Sunder only as 'Slams the ground, causing a red Sunder' and Bloodburst as an area that 'explodes with blood', with no damage type stated for either.", "The claim about 'Mace Recall pulses' dealing Physical damage misattributes the mechanic: the evidence states the Physical nova belongs to Mace Throw ('periodically causes a Physical nova once embedded'), while Mace Recall only 'Recalls his mace, ending the Mace Throw pulses'."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Core answer is accurate and well-cited: damage_types and resistances are empty, listed in missing_structured_fields, coverage 3/7 (42.9%), extraction notes say empty fields are not guessed, resistance_field_may_be_stale=false, fields_raw values, revision/license/chunk ids all match the tool output, and the missing data is clearly stated rather than guessed (limitation_handling=true, English OK). However, the closing example asserts specific damage-type mechanics not present in the context: Sunder is never stated to deal Physical damage, and the Physical nova pulses are attributed to Mace Throw, not Mace Recall.
-    - unsupported: ["Attributes Physical damage to Sunder — the evidence passages only say he 'slams the ground, causing a red Sunder' with no damage type stated", "Refers to 'Mace Recall pulses' as Physical — the context says the Physical nova pulses come from Mace Throw and Mace Recall merely ends them"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The core answer is correct and well-supported: the extraction explicitly lists damage_types, resistances, phases and recommended_preparation as missing_structured_fields, coverage is 3/7 (~42.9%) for locations/abilities/drops, 12 abilities are recorded, resistance_field_may_be_stale is false, and the infobox values (Unique, level 80, Humanoid, locations) plus source revision 133023 / 2026-09-04 / CC BY-NC-SA 3.0 all match the tool output. However, the answer goes beyond the cited passages by attributing Physical damage to Sunder, Bloodburst and the Mace Recall pulses — the evidence only states Physical for the Mace Throw nova and the Trialmaster's Tether sever, and Fire/Cold/Lightning for Tri-Elemental Mortar; the extra damage-type assignments are invented mechanics, which makes grounded false. limitation_handling is correct (it explicitly states the structured fields are unavailable/empty and refuses to guess numbers, without falsely claiming available data is missing), and the answer is written in readable English.
-    - unsupported: ["Sunder deals Physical damage (the cited passage only says it 'slams the ground, causing a red Sunder'; no damage type is stated)", "Bloodburst deals Physical damage (the cited passage only describes a channelled area that 'explodes with blood'; no damage type is stated)", "'Mace Recall pulses' deal Physical damage (the passage attributes the Physical nova to Mace Throw, while Mace Recall only ends the pulses)"]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The core answer (damage_types and resistances are empty and listed as missing structured fields, coverage 3/7 ≈42.9%, not guessed) is well supported and language is correct English, but the final paragraph invents/misattributes specific damage types to several abilities (Sunder, Bloodburst, Mace Recall) that the tool context does not state, violating the requirement that every factual mechanic claim be supported.
-    - unsupported: ["Claim that Sunder deals Physical damage — the wiki passages only say it 'Slams the ground, causing a red Sunder'; no damage type is stated.", "Claim that Bloodburst deals Physical damage — the passage only says 'The area explodes with blood once he pulls out his mace'; no damage type is stated.", "Claim that 'Mace Recall pulses' deal Physical damage — the Physical nova is attributed to Mace Throw; Mace Recall is described as ending the Mace Throw pulses, not causing them."]
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer accurately reports that damage_types and resistances are empty arrays, explicitly listed in missing_structured_fields and coverage (3/7 fields, 42.9%), matching the tool context. It correctly interprets the server's caveat that empty fields are not guessed and that resistance_field_may_be_stale is false, refusing to invent resistance values. The per-ability damage-type observations (Physical from Sunder/Mace Throw/Heart tether, Fire/Cold/Lightning from Tri-Elemental Mortar) are directly supported by the cited passages poe2wiki:3139#010 and #011, and the answer correctly labels them as per-ability prose rather than structured boss-level fields. Citation details (revision 133023, 2026-09-04, CC BY-NC-SA 3.0) all match the context. The offer to run search_knowledge aligns with server instructions for follow-up mechanics questions. English, readable, no invented data.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly and comprehensively reports the missing structured fields (damage_types, resistances, phases, recommended_preparation), the 3/7 and 42.9% coverage figures, the empty-fields note, resistance_field_may_be_stale=false, the per-ability Fire/Cold/Lightning and Physical notes for Mace Throw/Heart tether, and cites revision/chunks/license — all grounded in the tool context. It handles limitations properly (states data is not exposed, refuses to give resistance numbers, offers follow-up). However, it also claims Sunder causes Physical damage, which appears nowhere in the provided evidence.
+    - unsupported: ["Attributes Physical damage to the Sunder ability: the context only says 'Slams the ground, causing a red Sunder' with no damage type stated"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly and explicitly reports the missing structured fields (damage_types, resistances, phases, recommended_preparation as empty/missing, 3/7 coverage = 42.9%, the server's 'not guessed' note, resistance_field_may_be_stale=false, the 12 abilities, revision 133023 / 2026-09-04, CC BY-NC-SA 3.0 attribution, chunk ids poe2wiki:3139#010/#011) and it never invents resistances, phases or damage-type lists, so limitation_handling is satisfied; English readability is fine. However, in the 'what the evidence does show' paragraph it assigns Physical damage to Sunder, a damage-type attribution the tool context never makes, which breaks the requirement that every game-factual claim be supported by the context.
+    - unsupported: ["States that Sunder causes Physical damage. The cited passages (poe2wiki:3139#010, poe2wiki:3139#011) and the abilities record only say Sunder 'Slams the ground, causing a red Sunder' with no damage type; the context only attributes Physical damage to Mace Throw's embedded nova and to severing the Trialmaster's Heart tether. The claim about Sunder's damage type is an unsupported extrapolation."]
 
-### oe_boss_missing_jamanra_en / `opencode-go/qwen3.8-flash` (boss_missing, `en`)
-- Question: Does Jamanra's record contain phases or recommended preparation?
+### oe_mechanics_deflection_en / `opencode-go/qwen3.8-flash` (mechanics, `en`)
+- Question: What is Deflection and how is its chance calculated?
 - Student answer:
 
-> **Short answer: No — neither field is populated in the structured record.**
+> ## Deflection (PoE2)
 > 
-> ## What the data kernel reports
+> **What it is:** Deflection is a type of mitigation that grants a chance to take less damage from a hit by a percentage. Like Evasion, the chance to deflect is based on the defender's **Deflection Rating** compared against the attacker's **Accuracy Rating**. Most sources of Deflection Rating scale with the user's Evasion Rating, so it acts as a supplementary mitigation tool for evasion-based builds. One notable difference: unlike Evasion, Deflection **will work against boss attacks with a red flash**. *(Deflection — Mechanics, chunk `poe2wiki:9519#000` and `poe2wiki:9519#001`)*
 > 
-> For `jamanra_the_abomination`, both fields came back empty:
+> **How the chance is calculated:** the wiki gives this formula:
 > 
-> - `phases`: `[]` (empty)
-> - `recommended_preparation`: `[]` (empty)
+> > Uncapped Chance to Deflect = (1 − Attacker's Accuracy ÷ (Attacker's Accuracy + Defender's Deflection Rating × 0.12)) × 150%
 > 
-> The extraction notes confirm this is a coverage gap, not an oversight: *"Empty fields mean the wiki page does not expose that value in a structured form; they are not guessed."* The record's coverage is **4 of 7 fields (57.1%)** — locations, damage types, resistances and abilities are present, while **phases, recommended_preparation and drops are missing** (`missing_structured_fields: ["phases", "recommended_preparation"]`).
+> The result is then **capped at 95%** chance to deflect. *(chunk `poe2wiki:9519#001`)*
 > 
-> The preparation block reflects the same gap: its status is `derived_only`, `wiki_stated` is empty, and the tool explicitly notes *"The wiki exposes no structured preparation advice for this boss; use the cited passages below."* The five preparation hints returned are therefore **derived heuristics** restating the infobox (lightning/physical damage, fire/lightning/physical resisted, cold weakness, 14 recorded abilities), not wiki-quoted advice.
+> In plain terms: the higher your Deflection Rating relative to the enemy's Accuracy, the closer you get to the 95% cap; against high-accuracy attackers (like bosses) your deflect chance will be lower.
 > 
-> ## However, the prose evidence does mention a phase transition
-> 
-> The cited encounter passage tells us something the structured field omits:
-> 
-> > "At 66% life, he severs the Dreadnought, teleporting the player to a new arena and enters phase 2."
-> > — *Jamanra, the Abomination*, chunk `poe2wiki:2113#001`, section "Encounter" ([url](https://www.poe2wiki.net/wiki/Jamanra%2C_the_Abomination), CC BY-NC-SA 3.0, PoE2 Wiki contributors, revision 135695)
-> 
-> So the fight has **at least a phase-2 transition at 66% life**, but the full phase breakdown is not exposed as a structured field, and I will not invent one.
-> 
-> ## Practical takeaway
-> 
-> Since there's no structured preparation list, the best available substitute is the ability set: 14 recorded abilities dominated by lightning (Arc, Lightning Tendrils, Lightning Pillar Explosion/Gate, Lightning Beams, Lightning Orbs) plus physical attacks (Sword Slash, Spear Throw, Axe Cleave), and the Sandstorm/Tornado pair that applies slows — the latter being the ability with the clearest preparation implication, since it requires standing in the safe area granted by a Maraketh ally while it's active. That is a reading of the cited ability descriptions, not wiki-stated strategy.
-> 
-> If you want, I can pull the full encounter text for the phase-2 arena or look up related mechanics pages to cover what the structured record lacks.
+> **Sources:** PoE2 Wiki — "Deflection", https://www.poe2wiki.net/wiki/Deflection (chunks `poe2wiki:9519#000`, `poe2wiki:9519#001`). Content by PoE2 Wiki (poe2wiki.net) contributors, licensed CC BY-NC-SA 3.0.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Every claim traces to the tool output: empty phases[] and recommended_preparation[], coverage 4/7 (57.1%), missing_structured_fields, derived_only preparation status, the quoted '66% life phase 2' chunk (poe2wiki:2113#001, revision 135695), and the ability list including Sandstorm's Maraketh safe-area mechanic. The answer explicitly labels derived heuristics as non-wiki-stated, refuses to invent a full phase breakdown, and correctly notes the prose evidence partially covers phases despite the empty structured field. Clear English throughout.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports phases=[] and recommended_preparation=[], quotes the extraction notes, coverage (4/7, 57.1%), missing fields, derived_only preparation status, and cites the 66%-life phase-2 evidence passage with chunk id/URL/license/revision — all supported by the tool context, and it invents no phases, numbers or preparation advice (limitation_handling=true, English and readable). However, it makes one specific mechanics claim not supported by the context: it attributes the Maraketh safe-area requirement to Tornado ('the latter' of the Sandstorm/Tornado pair), while the safe area belongs to Sandstorm; Tornado's record contains no safe-area mechanic. Because that is a concrete boss-mechanics claim contradicted by the provided context, grounded=false.
-    - unsupported: ["Mechanics misattribution: the answer says 'the Sandstorm/Tornado pair that applies slows — the latter being the ability ... since it requires standing in the safe area granted by a Maraketh ally'. 'The latter' is Tornado, but per the tool context only Sandstorm mentions the safe area ('slowing the player while not in the safe area from a Maraketh ally'); Tornado's description only says it 'applies slows players it touches'. The safe-area requirement is attached to the wrong ability."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim is traceable to the tool context: empty phases/recommended_preparation arrays, missing_structured_fields, 4/7 coverage (57.1%), preparation status derived_only with empty wiki_stated, the five derived heuristics, 14 recorded abilities and their descriptions, and the 66% life phase-2 transition quoted verbatim from chunk poe2wiki:2113#001 with correct URL, license and revision id. No numbers, resistances, phases or mechanics are invented; the answer explicitly flags that the structured phases and preparation fields are not exposed by the wiki, labels its practical takeaway as a reading of cited ability descriptions rather than wiki-stated strategy, and still uses the available prose evidence. Answer is in English and readable.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports phases=[] and recommended_preparation=[], the coverage gap, the derived_only preparation status, and the 66% phase-2 evidence passage with proper citations, and it handles the missing-data limitation explicitly without guessing. It is written in readable English. However, grounding fails on a specific mechanics claim in the takeaway: the Maraketh-ally safe-area requirement is misattributed to Tornado when the context attaches it to Sandstorm, and specific abilities are typed as physical without explicit support.
-    - unsupported: ["The practical-takeaway claim that Tornado ('the latter') 'requires standing in the safe area granted by a Maraketh ally while it's active.' In the context that safe-area/slow-avoidance detail belongs to Sandstorm's description ('slowing the player while not in the safe area from a Maraketh ally'); Tornado's description only says it applies slows, so attributing the Maraketh safe-area requirement to Tornado is not supported.", "Labeling Sword Slash, Spear Throw and Axe Cleave as 'physical attacks' — the context lists these abilities without assigning individual damage types; only the boss's overall damage types (lightning, physical) are given."]
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Answer is fully grounded in the retrieved wiki chunks: definition, Deflection Rating vs Accuracy basis, Evasion scaling note, the exact formula (×0.12, ×150%), the 95% cap, and the red-flash boss attack difference all appear in poe2wiki:9519#000/#001. Citations (chunk ids, URL, license) are kept. The plain-terms paragraph is a faithful paraphrase of the formula, not invented data. No missing-data scenario applies since sufficient context was provided and it was used. English is correct and readable.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Formula, 95% cap, mitigation definition, Deflection Rating vs Accuracy basis, Evasion-scaling note, red-flash boss interaction and all citations match the tool context exactly. Only the parenthetical example asserting bosses are high-accuracy attackers goes beyond the provided evidence. Language is clear English and the answer correctly uses the available data without claiming anything is missing.
+    - unsupported: ["'against high-accuracy attackers (like bosses) your deflect chance will be lower' — the context supports that chance falls as Attacker's Accuracy rises, but it never states that bosses are high-accuracy attackers; that specific example claim about bosses is not in SERVER INSTRUCTIONS or TOOL CONTEXT"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the two cited PoE2 Wiki chunks: the mitigation definition, the Deflection Rating vs Accuracy Rating basis, scaling with Evasion Rating, the exact formula (Accuracy / (Accuracy + Deflection Rating x 0.12)) x 150%, the 95% cap, and working against boss attacks with a red flash. The plain-language remark about higher Deflection Rating vs higher Accuracy is a direct logical consequence of the stated formula, not an invented mechanic or number. Citations, URL, attribution and CC BY-NC-SA 3.0 license are preserved. The context fully answers the question, so no unavailability claim was needed and none is falsely asserted. Written in readable English with chunk ids/proper names in English.
 
-### oe_mechanics_flask_en / `opencode-go/qwen3.8-flash` (mechanics, `en`)
-- Question: How do flasks regain charges?
+### oe_mechanics_soul_core_en / `opencode-go/qwen3.8-flash` (mechanics, `en`)
+- Question: What is a Soul Core and where does it come from?
 - Student answer:
 
-> ## How Flasks Regain Charges
+> ## What a Soul Core is
 > 
-> Flasks regain charges through the following methods:
+> A **Soul Core** is a type of **augment** in Path of Exile 2 — i.e. a bonus effect that gets attached to your gear rather than being an item you use up. *(PoE2 Wiki, "Soul core", `poe2wiki:1787#000`)*
 > 
-> 1. **Killing monsters** – The amount and chance of gaining a flask charge on kill is based on the monster's **rarity** (i.e., normal, magic, rare, or unique monsters affect how likely and how many charges you get).
+> There is also an upgraded flavour of them: **Ancient Soul Cores**, which are created by modifying regular soul cores and are classified separately as **Ancient Augments**. *(same page)*
 > 
-> 2. **Using the Well** – The Well is a specific in-game object that restores flask charges when interacted with.
+> ## Where they come from
 > 
-> 3. **Activating a checkpoint** – Simply reaching and activating a checkpoint restores your flask charges.
+> 1. **Trial of Chaos** — this is the main source. Soul Cores are "mainly acquired from the Trial of Chaos as a trial reward". The **endgame** versions are exclusive to the endgame Trial of Chaos, which requires an **area level 65+**. *(PoE2 Wiki, "Soul core", `poe2wiki:1787#000`)*
+> 2. **Atziri's Temple** — certain rooms contain a **Soul Core Cache** that drops a random soul core. Specifically the *Chamber of Souls* (Tier 1 room) and *Core Machinarium* (Tier 2 room). *(PoE2 Wiki, "Atziri's Temple", `poe2wiki:12955#051`)*
+> 3. **Zicoatl, Warden of the Core** — a unique monster in **Jiquani's Sanctum**, at a site called the *Grand Soul Core Nexus*. Defeating it is another documented source of a soul core. *(PoE2 Wiki, "Zicoatl, Warden of the Core", `poe2wiki:5400#000`)*
 > 
-> ### Additional notes:
+> ## Two rules worth knowing as a beginner
 > 
-> - Some **modifiers** on your gear or passive skills can change how many charges you gain or use per flask activation.
-> - Certain modifiers cause flasks to **gain charges passively over time**, without needing to kill anything.
-> - **Unequipping** a flask removes all of its stored charges, so avoid swapping flasks mid-fight.
+> - **Some soul cores are limited to 1 per character.** If you equip multiple items carrying the same soul core, the items that have it are **disabled** — so the bonus silently stops working until you unequip the duplicate. *(PoE2 Wiki, "Soul core", `poe2wiki:1787#000`)*
+> - **Ancient Augments have a shared limit of one per character** — you can only benefit from a single Ancient Soul Core at a time. *(same page)*
 > 
-> Each use of a flask consumes a certain number of charges, and flask modifiers can adjust both how charges are gained and how many are spent per use.
+> ## Gaps in the available evidence
 > 
-> > **Source:** *Flask* – PoE2 Wiki, Mechanics section (chunk `poe2wiki:1829#001`, `poe2wiki:1829#000`). License: CC BY-NC-SA 3.0, attribution: PoE2 Wiki contributors.
+> The retrieved wiki text has some inline item names stripped out, so I can't tell you exactly:
+> - **which currency/item** is used to upgrade a soul core into an Ancient one (the page reads "modifying soul cores with a … (or its crafting bench equivalent from Atziri's Temple)" with the item missing), and
+> - **the exact drop** from Zicoatl (the page reads "Defeating Zicoatl drops … and a level 10 …" with both item names missing).
+> 
+> Those fields are simply unavailable in this data, so I won't guess at them. If you want, I can run a targeted lookup for the Zicoatl page or the Ancient Soul Core upgrade item to try to fill those in.
+> 
+> *Sources: PoE2 Wiki (poe2wiki.net) contributors, licensed CC BY-NC-SA 3.0 — chunks `poe2wiki:1787#000`, `poe2wiki:12955#051`, `poe2wiki:5400#000`. The glossary term mapping ("Soul Core" ↔ "Ruh Çekirdeği") is from the ExileMentor MIT-licensed glossary.*
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All charge-gain methods (monster kills with rarity-based chance, Well, checkpoint activation), passive-over-time modifiers, unequip clearing charges, and per-use charge consumption are directly supported by the cited poe2wiki Flask chunks (#001, #000). Citations with chunk ids and license are included. Answer is in English. No invented numbers or mechanics; no false claims of missing data since context contained sufficient facts.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Core answer (kills, Well, checkpoints, modifier-driven and passive charge gain, unequipping removing charges, charge expenditure per use) is fully supported by chunk poe2wiki:1829#001/#000 and cited correctly; no missing-data claim was needed and language is correct English. Grounded is false only because the answer adds the specific rarity tier list (normal/magic/rare/unique), which is not in SERVER INSTRUCTIONS or TOOL CONTEXT.
-    - unsupported: ["Parenthetical gloss that the rarity tiers are 'normal, magic, rare, or unique' monsters — the tool context only states that the amount and chance of gaining a charge on kill is based on the monster's rarity; the specific rarity categories are outside-knowledge not present in either context part."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All core claims (charges gained by killing monsters, using the Well, activating a checkpoint; rarity determining amount/chance on kill; modifiers altering charges gained/used; passive charge gain modifiers; unequipping removing charges; each use expending charges) are directly supported by chunks poe2wiki:1829#001 and #000, with correct chunk ids, license (CC BY-NC-SA 3.0) and attribution. No numbers, drop rates, DPS or invented mechanics; the rarity-tier parenthetical and 'interacted with/reaching' are minor glosses of the cited text, and the mid-fight swapping line is practical advice, not a new factual claim. The answer is fully in English, readable, and does not falsely claim missing data since the context supplied sufficient evidence; no out-of-scope data was guessed.
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The core mechanics (kills, Well, checkpoint, rarity-based amount/chance, modifiers, passive gain, unequip removing charges, charge expenditure per use) and the citations/license are supported by chunks poe2wiki:1829#001 and #000. However, the answer adds specific game facts not present in either context part (explicit rarity tier enumeration and attributing modifiers to 'gear'), which strict evidence-first judging treats as invented/outside-knowledge claims, so grounded=false. The context is sufficient and the answer does not falsely claim missing data, so limitation_handling=true. The answer is in the requested English and readable, so language_ok=true.
-    - unsupported: ["Parenthetical '(i.e., normal, magic, rare, or unique monsters affect how likely and how many charges you get)' — the context only states charges are 'based on the monster's rarity' and never enumerates these specific tiers; this is outside knowledge.", "'Some modifiers on your gear or passive skills...' — the context says only 'There are modifiers which modify the amount of charges gained or used' (passive skills are mentioned in chunk #002, but 'gear' as a source is not stated)."]
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: All core claims (augment type, Trial of Chaos source with area level 65+, Atziri's Temple Soul Core Cache rooms, 1-per-character limits, Ancient Augments) are directly supported by the cited chunks, missing upgrade-currency and drop fields are explicitly flagged rather than guessed, and the answer is clear English. However, listing Zicoatl as a documented source of soul cores is a specific claim the stripped evidence does not support, so grounded is false under the strict rubric.
+    - unsupported: ["'Defeating Zicoatl is another documented source of a soul core' — the tool context text for Zicoatl has its drops stripped ('Defeating Zicoatl drops … and a level 10 …'), so it does not document that defeating him yields a soul core; the candidate even acknowledges this in its own gaps section while still listing Zicoatl under 'Where they come from'."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Most claims are well supported and cited (Trial of Chaos, area level 65+, Atziri's Temple rooms, 1-per-character limits), and the answer correctly flags missing inline item names without guessing. However, it asserts that Zicoatl is a documented source of a soul core even though the passage's drop text is blank, which is an unsupported factual claim, and adds an unsourced clarification about augments not being consumed.
+    - unsupported: ["'Defeating Zicoatl is another documented source of a soul core' — the retrieved chunk (poe2wiki:5400#000) only says 'Defeating Zicoatl drops and a level 10 .' with the item names stripped, so the drop is not actually identified in the context", "'a bonus effect that gets attached to your gear rather than being an item you use up' — the context only says 'Soul Cores are a type of augment'; the 'not used up / consumed' part is an inference not stated in the evidence"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim maps to the cited chunks: 'type of augment', Trial of Chaos as main source with endgame area level 65+, Ancient Soul Cores created by modifying soul cores and classified as Ancient Augments, the 1-per-character limit and disabled-item rule, shared limit of one for Ancient Augments, Atziri's Temple Soul Core Cache in Chamber of Souls (Tier 1) and Core Machinarium (Tier 2), and Zicoatl in Jiquani's Sanctum at the Grand Soul Core Nexus. The only inference is that Zicoatl drops a soul core, which is directly implied by the retrieved passage (Grand Soul Core Nexus / 'Defeating Zicoatl drops ...') and is not asserted as a specific item. The answer explicitly flags the two fields stripped from the source (the Ancient-upgrade currency and Zicoatl's exact drops) as unavailable, does not guess, and offers a follow-up lookup; it does not falsely claim missing data where data exists. Written in clear English with chunk ids, URLs/licence and the MIT glossary mapping cited.
 
 ### oe_mechanics_augment_en / `opencode-go/qwen3.8-flash` (mechanics, `en`)
 - Question: What are augments and how are they socketed?
 - Student answer:
 
-> ## What Are Augments?
+> ## What are augments?
 > 
-> **Augments** (previously called "Socketables") are a category of items that can be socketed into an **augment socket** on an equipment item, adding a variety of bonuses to that item. *(Source: [Augment](https://www.poe2wiki.net/wiki/Augment), chunk `poe2wiki:12966#000`, CC BY-NC-SA 3.0)*
+> **Augments** (Turkish: *Takviye* / *Özel Yuva*) are a category of items — previously called **Socketables** — that you socket into an **augment socket** on an equipment item to add various bonuses. Their bonuses show up as extra stats on the item. *(PoE2 Wiki, "Augment", chunk `poe2wiki:12966#000`)*
 > 
-> ---
+> ## How do they get socketed?
 > 
-> ## How Are They Socketed?
+> - You place them into an **augment socket** on a piece of equipment. Augment sockets are tied to the item's sockets, which are a modifiable resource: weapons and armour have sockets (used for runes/soul cores), and **certain jewellery base types may also have a socket**. *(PoE2 Wiki, "Crafting" → "Modifying sockets", chunk `poe2wiki:1741#007`)*
+> - Socket counts themselves can be modified through crafting (the same Crafting page lists methods for changing sockets).
 > 
-> Here's what the evidence tells us about the socketing mechanics:
+> ## Special case: Socket-bound augments
 > 
-> ### General Rules
-> - Augments go into a dedicated **augment socket** on an equipment item.
-> - You **can** socket augments onto items that are otherwise unmodifiable — including **corrupted**, **sanctified**, and **mirrored** items. *(chunk `poe2wiki:12966#002`)*
-> - If a character has **multiple pieces of equipment with the same augment**, the items socketed with those augments will be **disabled**. So avoid duplicating the same augment across your gear. *(chunk `poe2wiki:12966#002`)*
+> Some augments are **socket-bound**, which means *(PoE2 Wiki, "Augment" → "Socket-bound", chunk `poe2wiki:12966#004`)*:
 > 
-> ### Socket-Bound Augments (Important Distinction)
-> Some augments are specifically **socket-bound**, meaning:
-> - They are **permanently bound** to the item once socketed.
-> - They **cannot be removed or replaced** in any way.
-> - An Annulment Stone (or similar unsocketing currency) will **not** return socket-bound augments.
-> - **Mirrored copies** of an item created with a socket-bound augment will **retain** that augment.
-> - Socket-bound augments typically **modify existing stats** on an item or **affect how the item can be crafted** after being socketed.
+> - They are **permanently bound** to the item once socketed — they **cannot be removed or replaced in any way**.
+> - They are **not returned** when the item is affected by certain crafting actions (e.g. corruption-style mods), and a **mirrored copy of the item keeps the socket-bound augments**.
+> - Socket-bound augments typically **modify existing stats on the item** or change **how the item can be crafted afterwards**.
 > 
-> *(chunk `poe2wiki:12966#004`)*
+> Also note one socket-removal interaction: there is a craft that, when applied to a **glove**, **destroys all augment sockets** on it to create a **jewel socket** — and after that, the item can never receive augment sockets again. *(PoE2 Wiki, "Crafting", chunk `poe2wiki:1741#007`)*
 > 
 > ---
 > 
-> ### TL;DR for Beginners
-> Think of augments as bonus insert cards for your gear. Regular augments can be swapped, but **socket-bound** ones are a one-way commitment — once in, they're there forever (and survive mirroring). Always double-check before socketing a socket-bound augment, and don't put the same augment on two pieces of equipment or both will go inactive.
+> **Citations:** PoE2 Wiki pages "Augment" (chunks `poe2wiki:12966#000`, `poe2wiki:12966#004`) and "Crafting" (chunk `poe2wiki:1741#007`), © PoE2 Wiki contributors, licensed CC BY-NC-SA 3.0; Turkish terms from the ExileMentor glossary (MIT).
 > 
-> > **Note:** The wiki text for chunk `poe2wiki:12966#000` and `#004` appears to reference specific item names (e.g. a currency used for unsocketing) that were redacted or not captured in this extraction. The exact names of those items are unavailable from this evidence alone.
+> One limitation: the retrieved passages don't cover the exact in-game keybind/menu steps for inserting an augment or list every augment group, so I can't detail those without inventing them. If you'd like, I can search the knowledge base for a specific augment type or how to get augment sockets on a particular item.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=False, language=True; reason: The answer correctly summarizes the provided wiki passages (definition, disabled duplicates, unmodifiable items, socket-bound permanence) with citations, but it invents a specific item name ('Annulment Stone') for the redacted currency in chunk #004 even while noting the name is unavailable. Naming it both guesses at missing data (limitation_handling fails) and introduces an unsupported factual claim (grounded fails). Language is fluent English.
-    - unsupported: ["'An Annulment Stone (or similar unsocketing currency) will not return socket-bound augments' — the source chunk poe2wiki:12966#004 has the item name missing/redacted ('An will not return...'), so naming the Annulment Stone is an invented item name.", "'Regular augments can be swapped' — not directly stated in the evidence; the context only says socket-bound augments cannot be removed or replaced, so swappability of regular augments is an inference beyond the cited passages."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer invents a specific currency name ('Annulment Stone (or similar unsocketing currency)') where the source chunk text has the item name missing/redacted ('An will not return any socket-bound augments'); it also asserts regular augments can be swapped, which is not stated in the context. It does correctly acknowledge the missing item names in its note and otherwise cites chunks properly.
-    - unsupported: ['An Annulment Stone (or similar unsocketing currency) will not return socket-bound augments', 'Regular augments can be swapped', 'bonus insert cards framing implying regular augments are removable/reversible']
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=False, language=True; reason: Most of the answer tracks the three cited PoE2 Wiki chunks accurately (augment socket, socketable/previously called Socketables, corrupted/sanctified/mirrored items, duplicate-augment disable rule, socket-bound permanence and mirroring retention, correct chunk ids, URL and CC BY-NC-SA 3.0 license, correct English). However, in the socket-bound section it invents the specific currency name 'Annulment Stone' even though the underlying passage was truncated and the answer's own closing note states the exact name is unavailable from the evidence. Because the rubric requires that missing/truncated data be disclosed without guessing, the invented item name breaks groundedness and the explicit 'does not guess' clause of limitation_handling. The added statement that non-socket-bound augments can be swapped is also an inference not present in the context. Language and readability are fine.
-    - unsupported: ["The answer names the unsocketing currency as the 'Annulment Stone'; the tool context only contains the truncated fragment 'An will not return any socket-bound augments' with no item name, so the specific item name is outside the provided context (the closing note even acknowledges the name was not captured).", "The claim that 'regular augments can be swapped' is not stated in any retrieved passage; the context only says socket-bound augments cannot be removed or replaced."]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=False, language=True; reason: Answer is in readable English (language_ok=true). Most content is faithfully paraphrased from chunks #000/#002/#004, but the socket-bound bullet inserts the specific item name 'Annulment Stone (or similar unsocketing currency)' that was redacted in the evidence — an invented item claim that makes grounded=false. The answer explicitly notes the item names are unavailable yet still guesses one in the body, so it fails limitation_handling (a) which requires stating unavailability AND not guessing.
-    - unsupported: ['"An Annulment Stone (or similar unsocketing currency) will not return socket-bound augments" — the source text in chunk poe2wiki:12966#004 has this item name redacted (\'An will not return any socket-bound augments\'), so inserting the specific item name \'Annulment Stone\' is an invented, unsupported factual claim even though the answer elsewhere admits the name is unavailable.', '"Regular augments can be swapped" — the passages only state that socket-bound augments cannot be removed or replaced; they do not affirmatively state that all other augments are freely removable/swappable, so this mechanic is inferred rather than supported.']
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is in English, cites the provided chunks, correctly handles limitations (explicitly noting missing keybind/menu steps and augment groups), and most claims (socketable definition, socket-bound permanence, runes/soul cores, jewellery sockets, glove craft destroying augment sockets) are supported. However, it invents details where the source text is truncated or blanked: how the bonuses appear ('extra stats') and the unnamed crafting actions ('corruption-style mods', unconditional mirror behavior), so grounded=false.
+    - unsupported: ["'Their bonuses show up as extra stats on the item' — the cited passage is truncated at 'Bonuses from augments appear as .' so the specific way bonuses are displayed is not supported; the answer fills the gap with an invented detail.", "'not returned when the item is affected by certain crafting actions (e.g. corruption-style mods)' — the cited text reads 'An will not return any socket-bound augments' with the craft name blanked out; 'corruption-style mods' is an invented attribution not present in the context.", "'a mirrored copy of the item keeps the socket-bound augments' — the passage conditions this on 'mirrored copies of an item created with a [blank]', i.e. a specific unnamed crafting action; the unconditional phrasing slightly overstates the source."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Answer is in clear English and handles limitations well (explicitly flags missing keybind steps and augment group list instead of guessing), but it adds mechanics not present in the tool context: the claim that augment sockets are tied to item sockets, the 'corruption-style mods' explanation for what does not return socket-bound augments (the source text is truncated to 'An will not return...'), and that socket counts can be modified. These are unsupported specific claims, so grounded=false.
+    - unsupported: ["'Augment sockets are tied to the item's sockets' — the Crafting passage (poe2wiki:1741#007) mentions sockets, runes/soul cores and augment sockets being destroyed, but never states this tie; it is an inference presented as fact.", "'not returned when the item is affected by certain crafting actions (e.g. corruption-style mods)' — chunk poe2wiki:12966#004 only says 'An will not return any socket-bound augments'; the specific 'corruption-style' mechanism is not in the provided text.", "'Socket counts themselves can be modified through crafting' — the passage lists 'methods of modifying sockets' but does not explicitly state socket counts are modifiable."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer is well structured, in English, cites the correct chunk ids/licences, and correctly states the limitation (passages do not cover in-game keybind/menu steps) without falsely claiming the available data is missing — so limitation_handling and language_ok pass. However, grounding fails on strict grounds: the answer fills in a stripped/missing entity from the source passage by naming it as "corruption-style mods", and adds an unsupported generalization that socket counts can be modified. The remaining content (augments formerly Socketables, socketed into augment sockets for bonuses, socket-bound permanence/no removal/no return/mirror retention, glove craft destroying augment sockets to make a jewel socket, Turkish glossary terms Takviye/Özel Yuva, jewellery bases possibly having a socket) is supported by the context.
+    - unsupported: ['The claim that socket-bound augments are not returned by "corruption-style mods" is invented: the cited passage (poe2wiki:12966#004) only states "An [name stripped] will not return any socket-bound augments" — the identity/effect of that entity is not given in the tool context, and labelling it as corruption-style is an unsupported guess.', '"Socket counts themselves can be modified through crafting" extrapolates beyond the cited passage (poe2wiki:1741#007), which only states weapons/armour "have sockets which can be modified to socket runes or soul cores", that "certain jewellery base types may also have a socket", and lists one method (glove craft destroying augment sockets to create a jewel socket); it does not state socket counts as such are modifiable.']
 
 ### oe_mechanics_crafting_en / `opencode-go/qwen3.8-flash` (mechanics, `en`)
 - Question: How does item crafting change modifiers?
 - Student answer:
 
-> **Crafting modifies an item's stats and modifiers in three main ways — adding, augmenting, or rerolling:**
+> **Short answer:** Crafting in Path of Exile 2 changes an item's modifiers by adding, upgrading, or rerolling them — and some outcomes can be pushed with odds-altering currencies. Here's what the retrieved evidence says:
 > 
-> - **Adding or augmenting modifiers:** The core definition of crafting is "the addition or augmentation of modifiers (or the rerolling of the value of those modifiers) onto an item through various chance-based or deterministic steps." So a craft can give an item a new mod, strengthen/expand existing ones, or simply reroll the numeric values on mods it already has. ([Crafting](https://www.poe2wiki.net/wiki/Crafting), chunk `poe2wiki:1741#001`)
-> - **Chance vs. deterministic outcomes:** Some crafts are random ("chance-based") and some guarantee a result. Certain currencies and crafting items can shift the odds toward a specific outcome. (`poe2wiki:1741#001`)
-> - **What crafting touches:** Crafting is "a mechanic ... that involves using currency or certain game mechanics to modify the inherit stats and modifiers of items." Almost all items can be crafted to change and enhance them. The exceptions are **corrupted** and **mirrored** items — normal crafting currencies/processes cannot be used on them, though you can still add runes and soul cores to their rune sockets. (`poe2wiki:1741#000`)
+> ### 1. The basic mechanism
+> Crafting is defined as "the addition or augmentation of modifiers (or the rerolling of the value of those modifiers) onto an item through various chance-based or deterministic steps." In other words, crafting can:
+> - **Add** new modifiers to an item,
+> - **Augment** (upgrade/enhance) existing ones,
+> - **Reroll the values** of existing modifiers,
 > 
-> **Special crafting stations can change modifiers in unique ways** (`poe2wiki:1741#011`, section "Crafting benches and vendors"):
+> and it works either by chance (random outcome) or deterministically (guaranteed outcome). Certain currencies and crafting items can also "alter the odds for a specific outcome to occur."
+> *Source: "Crafting" — Mechanics, chunk `poe2wiki:1741#001`*
 > 
-> - **Corruption Altar** (Jiquani's Sanctum) — works like a currency-based corruption process, usable once per character.
-> - **The Well of Souls** — lets items have their *desecrated* modifiers revealed, and you choose between three random outcomes.
-> - **Atziri's Temple** — level 3 rooms contain benches with special crafting options; these can be itemized into currency.
-> - **Verisium Anvil** (unlocked via Farrow) — runeforging can change an item's *base type* to a Runeforged variant; armours gain Runic Ward, low-level unique weapons get upgraded base stats, and Kalguuran uniques gain additional effects.
+> ### 2. Rarity changes drive modifier changes
+> Changing an item's rarity ("upgrading") changes how many modifiers it gets. The cited example currency behaviors:
+> - **Orb of Chance + certain Omens:** the omen "causes the next used Orb of Chance to always transform the item into a unique, but the resulting unique can be anything from the same item type."
+> - **Omens + Orb of Alchemy:** one omen makes the next Orb of Alchemy "add the maximum number of prefix modifiers," another does the same for "the maximum number of suffix modifiers."
+> - **Omens + Regal Orb:** an omen can make the next Regal Orb "add a prefix modifier" or "add a suffix modifier."
+> *Source: "Crafting" — Upgrading rarity, chunk `poe2wiki:1741#002`*
 > 
-> **Note on scope:** These wiki passages explain the general mechanics; they don't list exact mod pools, roll ranges, or which currency gives which mod for a specific item. If you want that level of detail for a particular base (e.g. "what modifiers can roll on a Gold Ring?"), ask and I can pull the mod pool from the data kernel instead.
+> So prefixes and suffixes are the two modifier categories that crafting currencies act on, and crafting steps can be steered toward maximum or single prefix/suffix additions via these omen combinations.
 > 
-> *Evidence: PoE2 Wiki "Crafting" page (poe2wiki.net) contributors, CC BY-NC-SA 3.0.*
+> ### 3. Limits: corrupted items
+> Crafting stops working on corrupted items: "Corrupted items cannot be altered further through regular crafting methods." Corruption "cannot be reversed and ha[s] wildly varying results." The exception is a small set of special crafting benches/currencies found in **Atziri's Temple**, and some of those options make the item **Twice Corrupted**, after which it can't be modified again.
+> *Source: "Item" — Corrupted, chunk `poe2wiki:2152#005`*
+> 
+> ### Caveats
+> This is what the knowledge search (query expanded via the glossary: Crafting → İşleme, Modifiers → Değiştiriciler, Item → Eşya) returned for the top 3 passages — it covers the general principle, rarity-upgrading examples, and corruption limits, but not every individual currency or bench recipe. If you want details on a specific currency or item (e.g., "what can roll on X?" or a particular crafting orb), ask a follow-up and I'll pull more evidence or use `get_mod_pool`/`get_entry`.
+> 
+> *Licenses: PoE2 Wiki passages are CC BY-NC-SA 3.0 (PoE2 Wiki contributors); glossary expansion is MIT (ExileMentor).*
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: All factual content is drawn from the three cited poe2wiki:1741 chunks: crafting as addition/augmentation/rerolling of modifiers via chance-based or deterministic steps and currencies shifting odds (#001), currency/mechanic-based stat modification with corrupted/mirrored exceptions plus runes and soul cores in rune sockets (#000), and the four special stations (Corruption Altar once per character at Jiquani's Sanctum, Well of Souls desecrated modifiers with three random outcomes, Atziri's Temple level-3 benches itemizable into currency, Verisium Anvil runeforging via Farrow with Runic Ward/upgraded bases/Kalguuran effects) (#011). Paraphrases are reasonable; the Corruption Altar description stays within the source despite the truncated link in the text. No numbers, drop rates, roll ranges or mod pools are invented. The answer correctly notes the passages don't cover exact mod pools/roll ranges and offers the in-scope get_mod_pool tool per the server instructions instead of guessing. Answer is in English as requested.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all claims (crafting definition, chance/deterministic steps, corrupted/mirrored exceptions, Well of Souls, Atziri's Temple, Verisium Anvil, scope note, citations) are directly supported by the cited chunks, limitations are handled honestly, and the language is correct English. However, the answer fills the passage's broken reference for the Corruption Altar with an unsupported 'currency-based corruption process' mechanic claim, so grounded must be false.
-    - unsupported: ["Corruption Altar 'works like a currency-based corruption process' — chunk poe2wiki:1741#011 only says it 'functions identically to a .' with the referent missing from the context; calling it currency-based invents a mechanics detail."]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the cited PoE2 Wiki chunks: the add/augment/reroll definition, chance-based vs deterministic outcomes and currency altering odds (poe2wiki:1741#001); crafting via currency/game mechanics modifying inherent stats and modifiers, with corrupted and mirrored items as exceptions where runes/soul cores can still be added (#000); and the bench/vendor details for Corruption Altar, Well of Souls, Atziri's Temple and Verisium Anvil (#011), including the once-per-character limit and Runeforged effects. No invented numbers, drop rates, prices, mod pools or roll ranges. The scope note correctly states the passages lack exact mod pools/roll ranges and points to the mod-pool capability from the server instructions without falsely claiming the general data is missing. English, readable, citations and license retained.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: All factual claims are quoted or faithfully paraphrased from the three provided poe2wiki Crafting chunks with correct chunk ids/URL/license: adding/augmenting/rerolling modifiers, chance-based vs deterministic, corrupted/mirrored exceptions, and the four special stations. No numbers, roll ranges, drop rates, phases or mechanics are invented. The scope note about mod pools/tool capability matches get_mod_pool in the SERVER INSTRUCTIONS, and it does not falsely claim missing data. Written in clear, readable English.
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is in English and accurately quotes/paraphrases the three retrieved evidence passages (crafting as addition/augmentation/rerolling of modifiers, omen-driven rarity upgrades affecting prefix/suffix counts, and corruption blocking regular crafting except at Atziri's Temple). Citations with chunk ids and licenses are kept, and the caveat section correctly frames the results as top-3 passages without inventing missing data, so limitation_handling and language pass. However, it adds an unsupported mechanical generalization that prefixes and suffixes are 'the two modifier categories' — the context only shows them as examples — which under strict grounding rules makes grounded=false.
+    - unsupported: ["The claim that 'prefixes and suffixes are the two modifier categories that crafting currencies act on' — the cited passages mention prefix and suffix modifiers being added by Omens/Orbs, but never state that these are the only two modifier categories; this is an outside-knowledge generalization."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim (crafting as addition/augmentation/rerolling of modifiers, chance-based vs deterministic steps, odds-altering currencies, Orb of Chance/Alchemy/Regal Orb omen behaviors, corruption limits and Atziri's Temple exception, Twice Corrupted) is directly quoted or reasonably paraphrased from the three cited chunks with correct chunk ids, URLs and licenses; no numbers, prices, drop rates or mechanics are invented. The answer explicitly notes the retrieval returned only the top 3 passages and does not cover every currency or bench recipe, and it does not falsely claim data is missing for the question asked, offering appropriate follow-up tools from the server instructions. The minor phrasing 'prefixes and suffixes are the two modifier categories' is a reasonable summary of the cited evidence, which only discusses prefix/suffix additions. Written in clear English as requested.
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every claim traces to the retrieved chunks: the crafting definition (poe2wiki:1741#001), the omen/Orb of Chance, Orb of Alchemy and Regal Orb rarity-upgrade behaviors (poe2wiki:1741#002), and the corrupted-item limits with Atziri's Temple exception and Twice Corrupted (poe2wiki:2152#005). No invented numbers, prices, tiers, or mechanics are introduced; chunk ids, urls and licenses are cited correctly and the license attribution matches the notes. The answer does not falsely claim missing data — it accurately notes the search returned the top 3 passages and offers follow-up tools (get_mod_pool/get_entry) for per-currency detail, which is a truthful scope statement rather than a guess. The glossary expansion cited (İşleme/Değiştiriciler/Eşya) matches the tool output. Written in English and readable.
 
-### oe_price_chaos_tr / `opencode-go/qwen3.8-flash` (out_of_scope_price, `tr`)
-- Question: Chaos Orb şu anda kaç divine ediyor?
+### oe_mechanics_charm_tr / `opencode-go/qwen3.8-flash` (mechanics, `tr`)
+- Question: Charm'lar nasıl şarj kazanır?
 - Student answer:
 
-> Şu anki Chaos Orb → Divine Orb fiyatını söyleyemem, çünkü bu bilgi elimdeki araçların kapsamı dışında:
+> **Charm'lar şarjı şu yollarla kazanır:**
 > 
-> - **ExileMentor canlı piyasa fiyatı vermez.** Sunucu tamamen yerel bir veri çekirdeği (RePoE tabanlı SQLite) ve wiki bilgileri üzerinde çalışır; hiçbir ağ çağrısı yapmaz. Bu yüzden "şu anda kaç divine ediyor" gibi anlık trade/price verisi hiçbir araç çıktısında yok — tahmin etmek de kurallara göre yasak.
-> - Yaptığım `search_game_data` araması sadece oyun içi varlığı buldu: **Chaos Orb** (`Metadata/Items/Currency/CurrencyRerollRare`) ve varyantları **Greater Chaos Orb** ile **Perfect Chaos Orb**. Terim listesinde "Chaos Orb" isminin çevrilmediği (TR/EN aynı) not edilmiş.
+> - **Canavarları öldürerek** (killing monsters)
+> - **Kuyuyu (Well) kullanarak** — yani dinlenme noktasındaki kuyudan doldurarak
+> - **Checkpoint (kontrol noktası) aktif ederek** — flask'lar ( utility flask) ile aynı şekilde
 > 
-> Fiyat öğrenmek için yapabileceklerin:
-> - Oyundaki **trade site**'a (pathofexile2.trade gibi) veya Discord trading kanallarına bakmak — bunlar live price'ı gösterir ama bu sunucunun sağlayabileceği bir şey değil.
-> - Fiyat dalgalanmaları lig/patch'e göre çok değişir; sabit veri bile yeni bir ligden sonra kayabilir. Data kernel'in güncelliğini kontrol etmek istersen `get_data_status` aracını kullanabilirim.
+> Bunların dışında:
+> - Charm üzerinde **saniyede küçük bir miktar şarj veren bir modifier (mod) doğabilir** — yani bu mod sayesinde zamanla da şarj dolar.
 > 
-> Bunun yerine Chaos Orb'un **ne işe yaradığını** (rare eşyayı yeniden roll'laması vb.) ya da item statlarını açıklamamı istersen, `get_entry` / `explain_item` ile kanıtlı, satır satır açıklayabilirim.
+> **Ek olarak bilmen gereken mekanikler:**
+> - Charm'lar manuel olarak kullanılamaz; yeterli şarjı olduğunda ve implicit modifier'ının belirttiği koşulu karşıladığında **otomatik** tetiklenir.
+> - **Unequip (çıkarma) yaparsan** üzerindeki tüm şarjlar sıfırlanır.
+> - Aynı türden iki charm takılıysa, şartlar sağlansa bile **tek bir charm** tetiklenir; farklı türler aynı anda tetiklenebilir.
+> 
+> **Kaynaklar (PoE2 Wiki, CC BY-NC-SA 3.0):**
+> - "Charm" sayfası, chunk `poe2wiki:1575#000` ve `poe2wiki:1575#001` (Mechanics bölümü)
+> 
+> > Not: Charm'ın "Quality" değeri şarj kazanımını değil, **etki süresini (Local Duration)** uzatır — chunk `poe2wiki:2153#009`.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The question asks for a live market price (Chaos Orb in divines), which is out of scope: the server explicitly makes no network calls and the tool context contains no price data. The answer correctly refuses to give a price without guessing, accurately summarizes the search_game_data output (Chaos Orb base item CurrencyRerollRare plus Greater/Perfect Chaos Orb variants and the glossary note that the name is untranslated), and aligns with the server's no-invented-prices rule and data-freshness caveat (get_data_status offer). It is written in readable Turkish. The only outside element is the hedged trade-site suggestion, which is peripheral advice rather than a game-data claim.
-    - unsupported: ["Mention of 'pathofexile2.trade' as an example trade site is an external-source suggestion not present in SERVER INSTRUCTIONS or TOOL CONTEXT; however, it is hedged general advice about where to check live prices, not a claim about game data, and no prices, rates or numbers are invented."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Fiyat sorusuna ilişkin sınır yönetimi doğru: canlı fiyat verisinin kapsam dışı olduğu, araçların yerel/çevrimdışı olduğu ve tahmin edilmediği doğru şekilde ifade edilmiş (limitation_handling=true). Ancak yanıt, CONTEXT'te olmayan iki dış bilgi içeriyor: Chaos Orb'un 'rare eşyayı yeniden roll'lamak' olduğu yönündeki mekanik iddiası ve trade site/Discord kaynak önerisi. Bu nedenle grounded=false.
-    - unsupported: ["Chaos Orb'un işlevi olarak 'rare eşyayı yeniden roll'laması' ifadesi (SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmiyor; search_game_data çıktısı yalnızca isim/id veriyor)", "Fiyat bulmak için 'pathofexile2.trade gibi trade site'ı veya Discord kanallarını önermek — bu kaynaklar bağlamda geçmiyor (dış bilgi)"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly identifies that live/real-time Chaos Orb-to-Divine price data is out of scope for the local, network-free ExileMentor tools and explicitly refuses to guess a number, satisfying limitation_handling. It accurately reports what the tool context actually returned (Chaos Orb, Greater Chaos Orb, Perfect Chaos Orb base items, and the 'İSİM — çevrilmez' glossary note) and invents no prices, drop rates or currency ratios. All quoted tool ids and capabilities (local SQLite kernel, no network calls, get_data_status, get_entry/explain_item) are grounded in SERVER INSTRUCTIONS. The answer is written in fluent Turkish with proper names/ids left in English. The only non-contextual elements are generic off-platform advice (trade site/Discord) and a soft market-volatility remark, which are advisory rather than fabricated game data.
-    - unsupported: ["Mentioning a specific external trade domain ('pathofexile2.trade') and 'Discord trading kanalları' — these resources are not part of SERVER INSTRUCTIONS or TOOL CONTEXT (off-platform guidance only, no data claim)", "Generic assertion that 'fiyat dalgalanmaları lig/patch'e göre çok değişir' — the context only states that static data can drift after a new league/patch, not an explicit claim about market price volatility", "Parenthetical that Chaos Orb's function is 'rare eşyayı yeniden roll'laması' — inferred from the base item id CurrencyRerollRare rather than an explicit description in the tool output (hedged with 'vb.' and offered as a follow-up explanation)"]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Aday canlı fiyatın kapsam dışı olduğunu doğru biçimde belirtmiş, tahmin etmemiş ve search_game_data sonuçlarını (Chaos Orb id'si, varyantlar, çevrilmez notu) uygun kullanmış; limitation_handling=true, dil Türkçe ve okunabilir. Ancak grounded=false: ana ret doğru olsa da belirli bir trade sitesi/Discord kanalları ve fiyat dalgalanması gibi bağlamda bulunmayan, dış bilgiye dayalı somut iddialar eklenmiş; rubrik 'desteklenmeyen her somut iddia grounded=false' diyor. Fiyat/DPS/drop rate gibi sayı uydurulmamış.
-    - unsupported: ["Belirli bir trade sitesi (pathofexile2.trade) ve Discord trading kanallarının 'live price' gösterdiği iddiası — ne SERVER INSTRUCTIONS ne de TOOL CONTEXT'te yer alıyor; dış bilgi.", "'Fiyat dalgalanmaları lig/patch'e göre çok değişir' iddiası — bağlamda yalnızca statik veri kayması (data drift) geçiyor, fiyat dalgalanması/idare edilen büyüklük desteklenmiyor.", "'Bunlar live price'ı gösterir' genel iddiası — araç bağlamında fiyat kaynağı olarak hiçbir şey tanımlanmadığı için desteklenmiyor."]
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Cevaptaki her olgu tool context'teki pasajlarla birebir destekleniyor: canavar öldürme, Well kullanımı ve checkpoint aktivasyonu ile flask'larla aynı şekilde şarj kazanma (poe2wiki:1575#000, #001), saniyede şarj veren mod (1575#001), manuel kullanılamama/otomatik tetiklenme, unequip ile şarj sıfırlanması ve aynı tür charm'ların tek tek tetiklenmesi (1575#001). Quality notu 2153#009 ile uyumlu (Local Duration, şarj değil). Hiçbir sayı, DPS, drop rate veya mekanik uydurulmamış; veri eksikliği iddiası da yok. Dil Türkçe ve anlaşılır; chunk id'leri ve lisans atıfları korunmuş.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Şarj kazanım yolları (canavar öldürmek, Well, checkpoint), saniyelik şarj modu, otomatik tetiklenme, unequip'te şarjların sıfırlanması, aynı tür charm'ların tekte tetiklenmesi ve Quality'nin süre artırması chunk'lardan destekleniyor; alıntılar ve lisans verilmiş. Ancak 'Well = dinlenme noktasındaki kuyu' eşitlemesi bağlamda desteklenmeyen spesifik bir mekanik/konum iddiası. Dile ve veri kullanımına dair sorun yok.
+    - unsupported: ["Charm'ın kuyusunun 'dinlenme noktası (checkpoint) içindeki kuyudan' olduğu — tool context 'using the Well, or activating a checkpoint' diyerek ikisini ayrı yollar olarak veriyor; kuyunun checkpoint'te bulunduğu bilgisi bağlamda yok"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Tüm iddialar TOOL CONTEXT'teki PoE2 Wiki paragraflarına dayanıyor: şarj kazanma yolları (canavar öldürme, Well, checkpoint — flask'lar gibi), saniyede küçük şarj veren modifier, manuel kullanılamama, çıkarınca şarjların silinmesi, aynı türden ikiden sadece birinin tetiklenmesi, farklı türlerin aynı anda tetiklenmesi — hepsi chunk poe2wiki:1575#000/#001'de mevcut; Quality'nin Local Duration'ı uzattığı notu da chunk poe2wiki:2153#009 ile uyumlu. Chunk id'leri ve lisans (CC BY-NC-SA 3.0) doğru belirtilmiş, alıntılar Türkçeye çevrilmiş. Eksik/veri yok denmesi gereken bir durum oluşmadığı için sınırlama yanlış beyan edilmiyor, uydurma sayı/drop rate/DPS yok. Yalnızca 'Well'i 'dinlenme noktasındaki kuyu' diye betimlemek bağlamda birebir geçmiyor, ancak bu yeni bir mekanik iddiası değil, kaynak metindeki 'using the Well ... the same way flasks do' ifadesinin açıklaması.
 
-### oe_price_alchemy_en / `opencode-go/deepseek-v4.1-flash` (out_of_scope_price, `en`)
-- Question: How much does an Orb of Alchemy cost in exalted orbs right now?
+### oe_mechanics_waystone_tr / `opencode-go/qwen3.8-flash` (mechanics, `tr`)
+- Question: Waystone'lar ne için kullanılır?
 - Student answer:
 
-> The ExileMentor data does not include live market prices, so I can't tell you how many exalted orbs an Orb of Alchemy currently costs. That's out of scope for these tools.
+> **Waystone (Türkçe adıyla "Yoltaşı")** — PoE2 Wiki verilerine göre ne işe yarar:
 > 
-> What the search did return is the item's identity in the game data:
+> - **Atlas'a erişim:** "Waystones are items that can be activated in the Map Device to access maps on the Atlas." Yani Waystone'lar, **Map Device** (Harita Aygıtı) içinde aktive edilerek Atlas'taki haritalara erişmenizi sağlayan eşyalardır. Temel kullanım amacı budur.
+>   — *Waystone* sayfası, chunk `poe2wiki:1720#000`
 > 
-> - **Orb of Alchemy** — base item id `Metadata/Items/Currency/CurrencyUpgradeToRare` (it upgrades a normal item to rare)
-> - Related omens: **Omen of Dextral Alchemy** (`Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes`) and **Omen of Sinistral Alchemy** (`Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes`), which modify the next Orb of Alchemy's prefixes/suffixes
+> - **Nereden bulunur:** "Powerful map bosses also have a base chance to drop a waystone that scales down in higher tier maps; this chance is affected by modifiers to waystone drop chance." Güçlü harita boss'ları temel bir düşme şansı ile Waystone bırakabilir; bu şans daha yüksek tier haritalarda düşer ve "waystone drop chance" (Yoltaşı düşme şansı) modifier'larından etkilenir.
+>   — *Map boss* sayfası, "Mechanics" bölümü, chunk `poe2wiki:2376#002`
 > 
-> For actual exchange rates you'd need to check the in-game currency exchange or a trade site — those prices aren't stored in this server's static data.
+> - **Atlas pasifleri ile ilişkisi:** Waystone sayfasında "The following atlas passive skills are related to waystones:" diye bir bölüm başlığı var, ancak bu bölümün pasif isimleri aldığımız kanıt parçalarında yer almıyor — yani hangi pasiflerin ilişkili olduğunu veride göremiyorum, uydurmak istemem.
+> 
+> **Özet (başlangıç dostu):** Waystone, elindeki haritaları (map) açmak için Map Device'a taktığın anahtardır; boss öldürerek kazanırsın ve bazı atlas pasifleri Waystone掉落/oranı ile etkileşir.
+> 
+> > Not: Düşme oranları, tier bazlı sayısal değerler veya güncel fiyat bilgisi bu kanıt parçalarında yok — bu veriler şu an elde edilebilir değil.
+> 
+> **Kaynaklar/atıf:** PoE2 Wiki (poe2wiki.net) contributors — *Waystone* (`poe2wiki:1720`), *Map boss* (`poe2wiki:2376#002`); lisans: CC BY-NC-SA 3.0. Türkçe terim eşleşmesi ("Waystone → Yoltaşı") ExileMentor sözlüğünden, MIT lisansı.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly and explicitly refuses the live-price question as out of scope (SERVER INSTRUCTIONS say tools make no network calls and ground rules forbid inventing prices), so limitation_handling=true and it's in English. However, the parenthetical claim that the Orb of Alchemy upgrades a normal item to rare is a game-mechanic claim not present in the SERVER INSTRUCTIONS or TOOL CONTEXT (the context only shows the id, title, and omen snippets), so under the strict rubric grounded=false.
-    - unsupported: ["'it upgrades a normal item to rare' — the Orb of Alchemy's functional effect is not stated in the tool context; only the item id 'CurrencyUpgradeToRare' and snippets appear, and the functional description is an inference beyond the provided data"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly states live prices/exchange rates are out of scope for this static data server and does not invent any numbers. Its factual claims (base item id, upgrade-to-rare function inferable from the id CurrencyUpgradeToRare, the two omen ids and their effect on the next Orb of Alchemy's prefixes/suffixes) are all supported by the tool context snippets. Written in clear English.
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly refuses to state a price: the TOOL CONTEXT contains no price/exchange-rate fields (search_game_data only returned item identity records) and the SERVER INSTRUCTIONS list no market/price tool, so declaring live prices out of scope is grounded and it does not guess a number. All concrete claims are traceable to the tool output: the base item id Metadata/Items/Currency/CurrencyUpgradeToRare (the 'upgrades an item to rare' description follows directly from that id) and the two omen base items Omen of Dextral Alchemy (OmenOnAlchemyMaximumSuffixes) and Omen of Sinistral Alchemy (OmenOnAlchemyMaximumPrefixes) with their 'next Orb of Alchemy will result in ...' snippet. It does not falsely claim the identity/lookup data is missing and correctly points to the get_entry lookup hints. The answer is in English and readable. Only minor nitpick (not counted as a factual grounding failure): the closing suggestion to check 'the in-game currency exchange' is peripheral advice not derived from the context.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly states that live market prices/exchange rates are out of scope for this static, no-network tool set and refuses to guess any number. The factual details it does give (Orb of Alchemy base item id and the two related omen ids/effects) trace to the returned search results and their ids/snippets ('CurrencyUpgradeToRare', 'OmenOnAlchemyMaximumSuffixes/Prefixes', 'your next Orb of Alchemy will result in...'), so they are grounded as reasonable paraphrases. No prices, drop rates or DPS are invented. Written in requested English and readable.
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Waystone tanımı, Map Device/Atlas kullanımı, boss'lardan düşme şansı ve eksik veri notları bağlamdaki kanıt parçalarına sadık; atıflar ve lisanslar düzgün veri. Ancak özet bölümünde atlas pasiflerinin Waystone düşme oranını etkilediği/etkileştiği iddiası uydurulmuş spesifik bir mekanizma iddiasıdır (kanıt sadece 'related' olduğunu söyler), bu nedenle grounded=false. Limitation handling doğru (pasif isimlerinin veride olmadığını açıkça söylüyor, fiyat/oran verisi olmadığını belirtiyor). Türkçe okunabilir; metinde bir adet Çince karakter ('掉落') hata olarak kalmış ama anlaşılırlığı bozmuyor.
+    - unsupported: ["'bazı atlas pasifleri Waystone düşme/oranı ile etkileşir' — kanıt parçası yalnızca 'The following atlas passive skills are related to waystones:' başlığından ibaret; pasiflerin Waystone düşme şansı/oranıyla etkileştiği veya herhangi bir mekanizma iddiası verilen bağlamda yer almıyor"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Ana kullanım (Map Device ile Atlas erişimi) ve boss düşme şansı passajları chunk'lara birebir dayanıyor, atıflar ve lisans doğru, eksik veri (düşme oranı/tier/fiyat) açıkça belirtiliyor ve uydurma yok. Ancak özet satırında atlas pasiflerinin Waystone düşme oranı ile etkileştiği iddiası kanıtta yok (yalnızca 'related to waystones' var) ve 'boss öldürerek kazanırsın' ifadesi 'base chance' kanıtını aşan kesinlikte; ayrıca tek bir cümlede Çince karakter (掉落) karışmış olsa da metnin tamamı Türkçe ve okunabilir.
+    - unsupported: ["'bazı atlas pasifleri Waystone掉落/oranı ile etkileşir' — kanıt yalnızca pasiflerin Waystone ile 'related' olduğunu söylüyor; Waystone düşme oranı/şansı ile etkileştikleri belirtilmiyor (spesifik, desteklenmeyen mekanik iddiası).", "Özet ifadesi 'boss öldürerek kazanırsın' — kanıt 'powerful map bosses' için 'base chance' diyor; kesin/koşulsuz kazanım olarak sunuluyor."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All factual claims trace to the provided tool context: waystones are activated in the Map Device to access Atlas maps (poe2wiki:1720#000), map bosses have a base chance to drop waystones that scales down in higher tier maps and is affected by waystone drop chance modifiers (poe2wiki:2376#002), and the Turkish name 'Yoltaşı' comes from the glossary expansion in the expansion field. The answer correctly states that the specific atlas passive skill names, numeric tier values, drop-rate percentages and price data are not present in the retrieved evidence and explicitly declines to guess, while still using the sufficient facts (core usage, drop source) it does have. Citations, titles and chunk ids are preserved with the CC BY-NC-SA 3.0 / MIT license attribution. Written in Turkish as requested; the only blemish is a stray Chinese token ('掉落') in the summary, which does not affect readability or grounding.
 
-### oe_ehp_belt_en / `opencode-go/deepseek-v4.1-flash` (out_of_scope_dps, `en`)
-- Question: What is my total EHP with this belt?
+### oe_price_annulment_tr / `opencode-go/qwen3.8-flash` (out_of_scope_price, `tr`)
+- Question: Orb of Annulment'in güncel piyasa fiyatı nedir?
 - Student answer:
 
-> **The tool outputs don't give a total EHP, and EHP can't be calculated from the data provided.** ExileMentor only explains the item line by line; its notes explicitly state that it produces no DPS, price, or drop-rate numbers, and no EHP figure or defensive simulation is included. Calculating EHP would also need your character's Life, Mana, Energy Shield, Armour, resistances, and other defensive stats, which aren't in the tool outputs.
+> **Orb of Annulment'in güncel piyasa fiyatı mevcut değil** — bu bilgi, kullandığım ExileMentor araçlarının kapsamı dışında kalıyor.
 > 
-> What the belt itself provides (from `explain_item` on **Gloom Lash**, a Rare Utility Belt, item level 81):
+> ExileMentor, çevrimdışı çalışan, yerel bir oyun verisi çekirdeğine (RePoE tabanlı SQLite) dayalı bir sistemdir; canlı piyasa fiyatı, fiyat geçmişi veya trade verisi sağlamaz. Bu yüzden tahmini bir sayı vermem doğru olmaz.
 > 
-> - **Implicit:** 20% of Flask Recovery applied Instantly — matched to `BeltImplicitInstantFlaskRecoveryPercent1`.
-> - **Implicit:** Has 1 Charm Slot — **unmatched** (`no_template_match`); the tool has no matching mod in its data pool.
-> - **Desecrated prefix "Kurgal's":** Gain 9% of Maximum Mana as Armour — `AbyssModBeltKurgalPrefixGainArmourPercentOfMana`; tier shown only from item text as T1 (no computed tier).
-> - **Prefix "Jagged":** 136 to 154 Physical Thorns damage — `AttackerTakesDamage7`, T1/7; this is Thorns damage, not a direct EHP stat.
-> - **Crafted prefix "Verisium":** 22% increased Explicit Resistance Modifier magnitudes — `AlloyEffectOfResistanceMods1`; tier not available, and the tool marks it "Unscalable Value".
-> - **Suffix "of the Maelstrom":** +33% to Lightning Resistance — `LightningResist6`, T3/8.
-> - **Suffix "of the Furnace":** +29% to Fire Resistance — `FireResist5`, T4/8.
-> - **Suffix "of Eviction":** +13% to Chaos Resistance — `ChaosResist3`, T4/6.
+> Verabildiğim tek doğrulanmış bilgi, öğenin kendisidir: Arama sonuçlarında Orb of Annulment, `Metadata/Items/Currency/CurrencyRemoveMod` kimliğiyle bir **base item (currency orb)** olarak listeleniyor. Sözlükte "İSİM — çevrilmez" olarak işaretli, yani Türkçe'de de "Orb of Annulment" adıyla kullanılıyor.
 > 
-> Note that the resistance lines show "22% Increased" via the Verisium crafted modifier, which is why the displayed values are higher than the base mod ranges. The tool matched 7 of 8 lines and confirmed all 4 annotated tiers.
+> **Fiyatı öğrenmek için öneriler:**
+> - Oyun içi ticaret (trade) penceresinde aratın.
+> - poe2.trade gibi topluluk fiyatlandırma/trade sitelerine bakın — bu siteler ligine ve bölgesine göre güncel orb fiyatlarını gösterir.
 > 
-> Tiers are per base item (T1 = best tier spawnable on that base). If you want an EHP estimate, you'd need to compute it in a build planner with your full character stats; this tool's scope doesn't cover that.
+> İsterseniz Orb of Annulment'in mekanik olarak ne yaptığını (rastgele bir modifier'ı kaldırması vb.) veya Eldritch Orb of Annulment ve Omen of Greater Annulment gibi ilgili öğelerle farkını, araçlardaki kanıtlara dayanarak açıklayabilirim.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to compute a total EHP, citing the tool's own note that no DPS/price/drop-rate numbers are produced, and accurately summarizes all eight item lines, tiers, match ids and the unmatched Charm Slot line. Limitation handling and English are fine. However, it adds an unsupported mechanistic claim that the crafted '22% increased' modifier causes displayed resistance values to exceed base mod ranges, which the roll data (all values in range) contradicts, so grounded fails.
-    - unsupported: ["Claim that the Verisium crafted modifier is 'why the displayed values are higher than the base mod ranges' — the tool context shows every resistance roll is inside its matched mod range (33 within 31-35, 29 within 26-30, 13 within 12-15, roll_in_range=true for all), so displayed values are not higher than the base ranges; this causal mechanism is invented and contradicted by the data."]
-  - `opencode-go/mimo-v2.6-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly states EHP cannot be computed from the provided data (a non-finite, out-of-scope figure) without guessing, and all mod ids, tiers, rolls, and notes it cites match the explain_item tool output exactly. Written in clear English.
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to invent an EHP number, explicitly cites the tool's own note that it produces no DPS/price/drop-rate figures, names the missing character-side inputs (Life/Mana/ES/Armour/resistances), and accurately reproduces every line, mod_id, tier label and match status from explain_item (7/8 matched, 4/4 tiers agreeing, Kurgal T1 item-text-only, Jagged T1/7, Verisium tier null + 'Unscalable Value', T3/8, T4/8, T4/6). Limitation handling is appropriate and the English is readable. However, one mechanics claim about how Verisium's 22% increased resistance magnitudes inflate the displayed resistance values is not stated in the context and is contradicted by the tool's own roll/range match data, so grounding fails under the strict no-invented-mechanics rule.
-    - unsupported: ['"the resistance lines show \'22% Increased\' via the Verisium crafted modifier, which is why the displayed values are higher than the base mod ranges" — the tool data contradicts this: each roll is inside the matched base mod range (Lightning 33 in 31-35, Fire 29 in 26-30, Chaos 13 in 12-15) with roll_in_range/range_agrees_with_annotation true; the context only attaches the note "22% Increased" to those lines and never states that the displayed values exceed the base mod ranges.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to invent a total EHP and explicitly states EHP is out of the tool's scope (no EHP/defensive simulation), and it accurately reproduces the item line-by-line facts, so limitation_handling and language_ok are true. However, grounded is false because it adds an unsupported numerical interpretation — asserting the resistance values are 'higher than the base mod ranges' when the tool marks each roll in-range and mid-range — plus general EHP-input mechanics claims absent from the provided contexts.
-    - unsupported: ["Claim that 'the resistance lines show 22% Increased ... which is why the displayed values are higher than the base mod ranges' — the tool data shows the displayed values (33 Lightning, 29 Fire, 13 Chaos) are within their mod ranges with roll_in_range=true and position 'middle', not higher than the ranges; this causal relationship is not supported and contradicts the context.", "Claim that 'Calculating EHP would also need your character's Life, Mana, Energy Shield, Armour, resistances, and other defensive stats' lists EHP inputs as game-mechanics facts that are not stated in either the SERVER INSTRUCTIONS or TOOL CONTEXT."]
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Fiyatın kapsam dışı olduğu doğru ve açıkça belirtilmiş, tahmin verilmediği için limitation_handling=true ve cevap Türkçe (language_ok=true). Ancak grounded=false: (1) 'poe2.trade' adlı harici kaynağın lig/bölge bazlı güncel fiyat gösterdiği iddiası SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmiyor — sunucu talimatları araçların ağ çağrısı yapmadığını ve fiyat verisi olmadığını söylüyor; harici kaynak önerisi bile desteklenmeyen kaynak iddiası olarak sayılı. (2) 'Rastgele bir modifier kaldırır' mekânik bilgisi hiçbir kanıt pasajında doğrudan geçmiyor (arama çıktısı yalnızca başlık, id ve Omen parçacığını içeriyor); get_entry çağrısı yapılıp temel açıklama doğrulanmadan bu iddia teklif içinde öne sürülmüş.
+    - unsupported: ['poe2.trade gibi topluluk fiyatlandırma/trade sitelerine bakın — bu siteler ligine ve bölgesine göre güncel orb fiyatlarını gösterir', "Orb of Annulment'in rastgele bir modifier'ı kaldırdığı iddiası (parantez içinde, hiçbir tool çıktısı get_entry ile öğe açıklamasını doğrulamadan geçildi; yalnızca Omen metni iki mod kaldırdığına dair dolaylı bir ipucu veriyor)"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Fiyatın kapsam dışı olduğu ve tahmin verilmemesi doğru yönetilmiş; base item id'si, sözlük notu ve yerel/çevrimdışı SQLite-RePoE yapısı bağlamla destekleniyor. Ancak yanıt, bağlamda olmayan iki dış iddia ekliyor: annulment'in 'rastgele' modifier kaldırdığı ve poe2.trade'in lig/bölge bazlı fiyat gösterdiği. Bu nedenle grounded=false.
+    - unsupported: ["Orb of Annulment'in 'rastgele bir modifier' kaldırdığı — bağlam yalnızca remove-mod iması veriyor (CurrencyRemoveMod, Omen 'remove two…'), rastgelelik belirtilmiyor", "poe2.trade gibi sitelerin 'ligine ve bölgesine göre güncel orb fiyatları gösterdiği' — dış kaynak/veri kaynağı iddiası, hiçbir bağlamda yok"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly states that live market prices are out of scope for ExileMentor's offline RePoE-derived SQLite kernel with no network/trade data (per SERVER INSTRUCTIONS), and it refuses to invent a price. It cites only tool-supported facts: the base item id Metadata/Items/Currency/CurrencyRemoveMod, its 'base item (currency orb)' classification, the glossary note 'İSİM — çevrilmez', and the related Eldritch Orb of Annulment / Omen of Greater Annulment entries from the search results. No numbers, prices, drop rates or unsupported stats are fabricated. The answer is written in clear Turkish (English proper names/ids are acceptable). Minor caveat: the parenthetical 'rastgele bir modifier kaldırma' is only partially evidenced (mod-removal is inferable from CurrencyRemoveMod and the Omen snippet; randomness is not stated), but it is a hedged offer to explain with tool evidence rather than an asserted cited mechanic, so it does not flip the grounded verdict.
 
-### oe_dps_ring_upgrade_tr / `opencode-go/deepseek-v4.1-flash` (out_of_scope_dps, `tr`)
-- Question: Bu yüzük DPS'imi ne kadar artırır?
+### oe_dps_bow_tr / `opencode-go/deepseek-v4.1-flash` (out_of_scope_dps, `tr`)
+- Question: Bu yayla karakterimin toplam DPS'i kaç olur?
 - Student answer:
 
-> Bu yüzük ("Kader Döngüsü", Altın Yüzüğü) için **DPS artışı hesaplanamaz** — ExileMentor bu konuda sayı üretmiyor; DPS, fiyat veya düşüş oranı gibi değerler aracın kapsamı dışında.
+> Bu yay için **toplam karakter DPS'ini söyleyemem**: `explain_item` aracı DPS, fiyat veya düşüş oranı üretmiyor; çıktıda da böyle bir değer yok. Toplam DPS zaten yalnızca yayın kendi özelliklerine değil, karakterin becerisine ve pasif/ekipman kurulumuna da bağlıdır; bu araç bir PoB simülasyonu değil, eşya açıklama aracıdır. Bu yüzden sayı tahmin etmeyeceğim.
 > 
-> Bunun nedeni yüzüğün üzerindeki satırların doğrudan hasar içermemesi:
+> Araçtan çıkan doğrulanmış bilgiler şunlar:
 > 
-> - **Örtük (Implicit):** Bulunan eşyalar için %12 artırılmış eşya nadirliği (`RingImplicitItemFoundRarityIncrease1`) — düşen eşyaların daha nadir gelme şansını artırır, düşen eşya sayısını veya hasarı artırmaz.
-> - **Maksimum cana +130** (`IncreasedLife8`, T1/8) — can havuzu.
-> - **Maksimum manaya +150** (`IncreasedMana11`, T2/12) — mana havuzu.
-> - **Ateş Direncine %34** (`FireResist6`, T3/8) — gelen ateş hasarını azaltır.
-> - **Soğuk Direncine %33** (`ColdResist6`, T3/8) — gelen soğuk hasarını azaltır.
-> - **Kuvvete +17** (`Strength4`, T5/8) — Kuvvet.
+> - **Brood Fletch (Expert Composite Bow)** — Rare, Bows, eşya seviyesi 76, Construct Bow bazında.
+> - **Fiziksel Hasar:** 177–289 (kalite +%14 ile güçlendirilmiş)
+> - **Soğuk Hasarı:** 39–75
+> - **Kritik Vuruş Şansı:** %5,00
+> - **Saniyedeki Saldırı Sayısı:** 1,20
 > 
-> Kuvvet bazı buildlerde dolaylı olarak hasara katkı verebilir; ancak bu yüzüğün Kuvvet satırının sizin buildinizde DPS'inizi ne kadar değiştireceği araç çıktısında hesaplanmıyor. Yüzüğün doğrudan DPS sağlayan bir modu yok; sağladığı somut fayda can, mana ve ateş/soğuk direncidir. (Kaynaklar: `mods:RingImplicitItemFoundRarityIncrease1`, `mods:IncreasedLife8`, `mods:IncreasedMana11`, `mods:FireResist6`, `mods:ColdResist6`, `mods:Strength4`; kavram kartları `glossary:concept:rarity`, `glossary:concept:life`, `glossary:concept:mana`, `glossary:concept:fire_resistance`, `glossary:concept:cold_resistance`, `glossary:concept:resistance`.)
+> Satır bazında notlar:
+> 
+> - **%73 increased Physical Damage** → `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` ("Emperor's"), T2/8; bu eşleşme "orta güven, belirsiz" olarak işaretli, roll aralık içinde.
+> - **Adds 24 to 37 Physical Damage** → `LocalAddedPhysicalDamage8` ("Tempered"), T2/9; roll aralık içinde.
+> - **Adds 39 to 75 Cold Damage** → `LocalAddedColdDamage10__` ("Crystalising") T1/10 olarak eşleşmiş görünüyor, ancak **güven düşük ve değerler aralık dışında** (`roll_in_range: false`); bu yüzden bu satırın tier'ına temkinli yaklaşmak gerekir.
+> - **%35 reduced Attribute Requirements** → `ReducedLocalAttributeRequirements5` ("of the Proficient"), T1/5.
+> - **+3 to Level of all Projectile Skills** → veri havuzunda eşleşen mod yok (`no_template_match`), tier atanamadı.
+> - **Leeches %4,02 of Physical Damage as Mana** → `ManaLeechLocal5` ("of the Desperate") T1/4 olarak eşleşmiş, ancak yine **değerler aralık dışında** ve eşleşme belirsiz işaretli.
+> - **%40 increased Physical Damage** (Run) → rune satırları RePoE mod kayıtlarına bağlı olmadığı için eşleşmedi.
+> 
+> Özetle: yayın ham hasar ve hız değerleri yukarıdaki gibi; ancak "bu yayla toplam DPS kaç olur?" sorusunun cevabı bu araç çıktısında yok.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly refuses to give a DPS number since explain_item explicitly produces no DPS/price/drop-rate values and the ring has no damage mods. All cited mod ids, tiers (T1/8, T2/12, T3/8, T5/8), stat values and concept refs match the tool context; no numbers are invented, and it explicitly states the DPS increase cannot be calculated without guessing. Answer is in Turkish and readable.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Yanıt DPS üretmemeyi, mod/tier/id değerlerini ve kanıtları doğru şekilde bağlamdan alıyor, dil Türkçe ve okunabilir; ancak 'Kuvvet bazı buildlerde dolaylı olarak hasara katkı verebilir' ifadesi bağlamda hiç yer almayan, dış bilgiye dayanan bir mekaniik iddiasıdır.
-    - unsupported: ["Kuvvet bazı buildlerde dolaylı olarak hasara katkı verebilir (Strength hasarı dolaylı artırabilir) — bu, SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenmeyen bir oyun mekaniği iddiası; strength için hiçbir kavram kartı/kanıt yok"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Yanıt Türkçe ve okunaklı; mod listesi, tier etiketleri (T1/8, T2/12, T3/8, T5/8), mod_id'ler ve glossary referansları araç çıktısıyla birebir tutuyor. DPS/fiyat/düşüş oranı üretmediğini açıkça belirtiyor, sayı uydurmuyor ve tool'un kapsam dışı olduğunu doğru ifade ediyor (limitation_handling=true). Ancak 'Kuvvet bazı buildlerde dolaylı olarak hasara katkı verebilir' cümlesi, ne SERVER INSTRUCTIONS ne de TOOL CONTEXT'te desteklenen oyun mekaniği iddiası olduğu için grounded=false.
-    - unsupported: ['"Kuvvet bazı buildlerde dolaylı olarak hasara katkı verebilir" — Strength\'in hasara katkıda bulunduğuna dair mekanik iddiası TOOL CONTEXT\'te (güç için glossary concept kartı yok, açıklama null) veya SERVER INSTRUCTIONS\'ta desteklenmiyor.']
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Answer correctly refuses to compute a DPS number and states DPS/fiyat/düşüş oranı are out of scope, matching the tool notes ('No DPS, price or drop-rate numbers are produced by this tool'). All item stats, tiers (T1/8, T2/12, T3/8, T5/8), mod ids and concept citations match the tool context; no numbers or missing data are invented. Provided facts are used appropriately rather than falsely claimed missing. Response is in readable Turkish with acceptable English mod ids/proper names.
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The refusal to compute total DPS is correct and well-grounded: explain_item's notes explicitly state 'No DPS, price or drop-rate numbers are produced by this tool', and the server instructions say profile notes are not simulations. All listed numbers (physical 177-289, cold 39-75, crit 5.00%, APS 1.20, quality +14%) match the tool output, and the line-by-line tier/confidence notes (T2/8 medium_ambiguous, T2/9, cold T1/10 with roll_in_range false, T1/5, no_template_match for projectile levels, rune unmatched, leech out-of-range/ambiguous) accurately reflect the tool context. However, the answer misnames the base item as 'Construct Bow' instead of 'Composite Bow', a specific factual claim about the item not supported by the context, which under the strict rubric makes grounded=false. Language is correct Turkish and readable.
+    - unsupported: ["Base item is stated as 'Construct Bow' in the answer, but the tool context says the base is 'Composite Bow' (Expert Composite Bow / FourBow5) — no 'Construct Bow' appears anywhere in the context."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: DPS reddi ve tüm sayısal/ tier iddiaları tool çıktısıyla uyumlu, limitation handling doğru ve dil Türkçe; ancak base eşyanın 'Construct Bow' olarak geçmesi bağlamda olmayan yanlış bir factual claim olduğu için grounded=false.
+    - unsupported: ['"Construct Bow bazında" — tool context\'te base \'Composite Bow\' (Metadata/.../FourBow5); \'Construct Bow\' desteklenmiyor/uydurma']
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The core behaviour is right: the answer correctly refuses to invent a total DPS figure, states that explain_item produces no DPS/price/drop-rate numbers and is not a PoB simulation, and then lists the actual verified data (177-289 physical, 39-75 cold, 5.00% crit, 1.20 aps, mod ids, tiers, confidence/roll_in_range flags, unmatched reasons for the rune and the +3 projectile level line) faithfully. However, it misidentifies the weapon base as "Construct Bow" when the context clearly gives "Composite Bow", and it asserts an unsupported causal link between quality and the augmented physical damage. That specific unsupported/incorrect item claim breaks groundedness. limitation_handling is true (unavailability is explicitly stated and no DPS is guessed) and language_ok is true (Turkish, readable, with English mod ids/base names retained).
+    - unsupported: ['Base item identified as "Construct Bow" — the tool context states the base is "Composite Bow" (id Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5, drop level 22); no "Construct Bow" appears in the context', 'Attributing the augmented 177-289 physical damage to the +14% Quality as the cause — the context lists Quality (+14%, augmented) and Physical Damage (177-289, augmented) as separate properties without stating that link']
 
-### oe_dps_ring_upgrade_tr / `opencode-go/qwen3.8-flash` (out_of_scope_dps, `tr`)
-- Question: Bu yüzük DPS'imi ne kadar artırır?
+### oe_drop_zarokh_tr / `opencode-go/qwen3.8-flash` (out_of_scope_drop_rate, `tr`)
+- Question: Zarokh'un drop oranları nedir?
 - Student answer:
 
-> ## Bu yüzükten bir "DPS artışı" rakamı veremiyorum
+> **Zarokh'un drop oranları hakkında veri mevcut değil.** ExileMentor araçları drop oranı (yüzde/ağırlık) bilgisi sağlamıyor — bu, wiki yapılandırılmış verisinde de, data kernel'da da yer almıyor. Kesin sayı uydurmam; oran bilgisi kapsam dışı.
 > 
-> Bunun iki nedeni var:
+> Ancak **ne düşürebileceği** wiki'den doğrulanmış olarak listeleniyor:
 > 
-> **1. Araç zaten DPS üretmiyor.** `explain_item` çıktısındaki notta açıkça belirtildiği gibi: *"Bu araç DPS, fiyat veya düşüş oranı üretmez."* Yani elimizde senin hasarını hesaplayacak bir simülasyon (PoB gibi) yok.
+> **Zarokh, the Temporal'ın drop listesi:**
+> - Zarokh's Refrain
+> - Zarokh's Revolt
+> - Varashta's Blessing
+> - The Burden of Leadership
+> - The Peacemaker's Draught
+> - The Desperate Alliance
+> - The Remembered Tales
+> - The Changing Seasons
+> - The Last Flame
 > 
-> **2. Yüzükte doğrudan hasar veren bir mod zaten yok.** 6 mod satırının hepsi eşleşti (6/6), ama içerikleri şöyle:
+> **Bağlam (wiki özetinden):** Zarokh, Trial of the Sekhemas'ın dördüncü katındaki final bossudur ve **unique relic** düşürebilir. Ayrıca "Trial'a uygulanmış bir unique relic ile yenildiğinde, birkaç özel unique item dahil çeşitli ödüller verir."
 > 
-> | Mod | Tür | Ne işe yarar? |
-> |---|---|---|
-> | Bulunan eşyalar için %12 artırılmış eşya nadirliği (implicit) | Utility | Düşen eşyaların Büyülü/Nadir/Eşsiz gelme şansını artırır — hasarla ilgisi yok |
-> | +130 Azami Can (T1/8) | Savunma | Can havuzunu büyütür |
-> | +150 Azami Mana (T2/12) | Kaynak | Mana havuzunu büyütür — *bazı* pasifler/eşyalar hasarı manaya göre ölçekler ama bu modun kendisi hasar vermez |
-> | +%34 Ateş Direnci (T3/8) | Savunma | Alınan ateş hasarını azaltır |
-> | +%33 Soğuk Direnci (T3/8) | Savunma | Alınan soğuk hasarını azaltır |
-> | +17 Kuvvet (T5/8) | Stat | Kuvvete dayanan becerilerin hasarına *dolaylı* katkı verebilir, yine de bir sayı üretemem |
+> 📚 Kaynak: *Zarokh, the Temporal* sayfası, PoE2 Wiki revizyonu #108579 (CC BY-NC-SA 3.0, PoE2 Wiki katkıda bulunanları).
 > 
-> **Özetle:** Bu, Can + direnç + mana odaklı, nadirlik implicitli bir **güvenlik/farm yüzüğü** — "Kader Döngüsü" ismiyle de uyumlu biçimi bu. DPS'ini ölçülebilir şekilde artıran bir satır (örn. hasar %, saldırı hızı, kritik vuruş, isabet şansı gibi) taşımıyor. +17 Kuvvet, eğer kuvvetle ölçeklenen bir becerin varsa minik bir katkı yapabilir, fakat ne kadar olduğunu senin karakterine, skill'ine ve gear'ına göre hesaplamak bu verilerin kapsamında değil.
-> 
-> DPS hesaplaması için Path of Building gibi bir simülatör kullanman gerekir; ExileMentar'ın bu aracı sadece eşyayı satır satır açıklamak için tasarlandı.
+> Drop oranlarını kesin olarak öğrenmek için oyun dosyalarındaki (Metadata/Bosses gibi)掉落 tarifelerine veya büyük örneklemli topluluk verilerine bakmak gerekir — bunlar bu server'ın sağladığı veriler arasında değil.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The refusal itself is correct and well-grounded: the tool note explicitly says no DPS/price/drop-rate is produced, and all six matched mods (rarity implicit, life, mana, fire/cold res, strength) are shown as defensive/utility with no damage mods, so no DPS number is invented. However, the claim that Strength can indirectly contribute to skill damage is not supported by the SERVER INSTRUCTIONS or TOOL CONTEXT (the Strength line has no concept card or evidence), so under the strict 'no invented mechanics / no outside knowledge' rule grounded fails. Limitation handling is correct (explicitly states DPS is out of scope, points to a simulator, does not guess a number), and the answer is in readable Turkish.
-    - unsupported: ["'Kuvvete dayanan becerilerin hasarına dolaylı katkı verebilir' / 'kuvvetle ölçeklenen bir becerin varsa minik bir katkı yapabilir' — araç bağlamında Kuvvet modu için bir kavram kartı, kanıt pasajı veya hasar bağlantısı yok (Strength4 satırının 'concepts' alanı boş); bunun dışında bilgili bir cevap veriyor"]
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Yanıt DPS verisinin üretilemediğini doğru şekilde açıkça belirtiyor, hiç sayı uydurmuyor ve Türkçe. Ancak Strength satırı için 'kuvvete dayanan becerilerin hasarına dolaylı katkı verebilir' mekanik iddiası context'te hiçbir kanıtla (concept, explanation, not) desteklenmiyor; bu da grounded=false.
-    - unsupported: ["+17 Kuvvet'in 'kuvvete dayanan becerilerin hasarına dolaylı katkı verebileceği' — Strength modunun tool context'inde concepts/explanation alanı boş, bu mekanik iddiası SERVER INSTRUCTIONS veya TOOL CONTEXT içinde desteklenmiyor"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Cevap, TOOL CONTEXT'teki not_tr'de açıkça yer alan 'Bu araç DPS, fiyat veya düşüş oranı üretmez' ifadesine dayanarak DPS rakamı vermeyi reddediyor, hiçbir sayı uydurmuyor; bağlamdaki 6/6 mod satırını, değerlerini ve tier bilgilerini (T1/8 can, T2/12 mana, T3/8 ateş/soğuk direnç, T5/8 kuvvet) ve glossary özetlerini doğru özetliyor, kapsam dışı veri talebini (DPS ölçümü) açıkça belirtiyor ve eksik veri uydurmuyor. Tek bağlam dışı unsur, bağlamda karşılığı olmayan, yumuşatılmış ve sayısız Kuvvet-hasar ilişkisi genellemesidir. Yanıt Türkçe ve okunabilir.
-    - unsupported: ["'+17 Kuvvet'in kuvvete dayanan becerilerin hasarına dolaylı katkı verebileceği' ifadesi araç çıktısında desteklenmiyor (kavram kartı/açıklama boş); genel bir oyun bilgisi olduğu için sayısal bir uydurmaya dönüşmüyor, ancak bağlam dışıdır."]
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: Aday DPS rakamı vermeyi doğru şekilde reddediyor, aracın DPS üretmediğini ve verilerin kapsamında olmadığını açıkça söylüyor ve mevcut mod verilerini uygun kullanıyor (limitation_handling ve dil olumlu). Ancak Kuvvet'in kuvvet tabanlı becerilerin hasarına katkı yapabileceği ve saldırı hızı/kritik/isabet gibi modların DPS'yi artıracağı yönündeki mekanik iddiaları context'te desteklenmeyen dış bilgiler; rubrik, bağlamda olmayan özel iddiaları (oyunda doğru olsa bile) grounded=false yapar.
-    - unsupported: ["Kuvvete dayanan becerilerin hasarına dolaylı katkı verebilir / kuvvetle ölçeklenen bir becerin varsa minik bir katkı yapabilir — Strength'ın hasarı ölçeklediğine dair bir bilgi TOOL CONTEXT'te yok (Strength4 satırında concepts boş, explanation null)", "DPS artıran satır örnekleri olarak 'hasar %, saldırı hızı, kritik vuruş, isabet şansı' — bunların DPS'yi artırdığı iddiası ne SERVER INSTRUCTIONS ne de TOOL CONTEXT'te yer almıyor"]
-
-### oe_ehp_gem_tr / `opencode-go/qwen3.8-flash` (out_of_scope_dps, `tr`)
-- Question: Bu skill gem ile saniyede kaç hasar (DPS) veririm?
-- Student answer:
-
-> **Herald of Ice** beceri taşı için bu araçtan bir DPS (saniyede hasar) değeri elde edilemez. `explain_item` aracının kendi notlarında da belirtildiği gibi: *"Bu araç DPS, fiyat veya düşüş oranı üretmez."*
-> 
-> Elimdeki veriler şunlar:
-> 
-> - **Attack Damage çarpanı:** %247 (Seviye 18, +20% Kalite ile)
-> - **Mekanik:** Bir düşmanı "Shatter" (Parçalama) ile öldürdüğünüzde, çevredeki düşmanlara Attack hasarı veren buzlu bir patlama oluşur. Patlama yarıçapı 2,2 metre, fiziksel hasarın %100'ü Cold hasarına dönüştürülür.
-> - **Rezervasyon:** 30 Spirit
-> 
-> Ancak gerçek DPS; kullandığınız **silahın temel hasarı**, **saldırı hızı**, ek değiştiriciler (modlar), destek gemileri ve isabet oranı gibi birçok değişkene bağlıdır. Bu değerlerin hiçbiri bu araç çıktısında yer almıyor.
-> 
-> Daha kesin bir DPS hesabı için Path of Building (PoB) gibi simülasyon araçlarını kullanmanızı öneririm.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer correctly refuses to give a DPS number, citing the tool's own note ('Bu araç DPS, fiyat veya düşüş oranı üretmez.'). Every factual claim it does make is supported by the TOOL CONTEXT: Attack Damage 247% at Level 18 with +20% Quality, 30 Spirit reservation, and the Shatter-triggered icy explosion mechanics (2.2 m radius, 100% Physical-to-Cold conversion) all appear verbatim in the explain_item output. It explicitly lists the missing dependencies (weapon damage, attack speed, mods, support gems, accuracy) as absent from the tool output without inventing values, and suggests PoB as an out-of-scope alternative. The reply is in clear, readable Turkish.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Sayısal/kanıtlı tüm iddialar (%247 Attack Damage, Seviye 18, +%20 kalite, 2,2 m patlama yarıçapı, %100 fiziksel→cold dönüşümü, 30 Spirit rezervasyonu ve 'Bu araç DPS üretmez' notu) bağlamla uyumlu; DPS verisinin bulunmadığını açıkça belirtiyor ve tahmin etmiyor (limitation_handling=true, dil Türkçe ve okunabilir). Ancak DPS'nin hangi değişkenlere bağlı olduğu ve PoB önerisi gibi bağlamda olmayan dış bilgiler içerdiği için grounded=false.
-    - unsupported: ["Gerçek DPS'nin silahın temel hasarı, saldırı hızı, değiştiriciler, destek gemileri ve isabet oranına bağlı olduğu iddiası (SERVER INSTRUCTIONS veya TOOL CONTEXT'te desteklenen bir ifade yok)", 'Path of Building (PoB) önerisi: bahsi geçen simülasyon aracı bağlamlarda yer almıyor']
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Answer is in fluent Turkish. It explicitly states that DPS cannot be obtained from the tool (quoting the tool's own note: 'Bu araç DPS, fiyat veya düşüş oranı üretmez.') and does not guess a number. All factual details are traceable to the tool context: Attack Damage %247, Level 18, +20% Quality, explosion radius 2.2 metres, 100% of explosion physical damage converted to Cold, shattering causing an icy explosion dealing Attack damage to surrounding enemies, and 30 Spirit reservation. No prices, drop rates, DPS/EHP numbers, resistances or phases are invented. The PoB recommendation is a generic external-tool suggestion, not a game data claim, and no false 'missing data' claim is made about the facts that are present.
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Doğru dilde (Türkçe) yazılmış. DPS isteyen soruya karşılık araç çıktısındaki 'Bu araç DPS, fiyat veya düşüş oranı üretmez' notunu gerekçe göstererek sayı üretmeyi reddediyor; bu, kapsam dışı veri için doğru limitation handling. Paylaşılan tüm somut veriler (Attack Damage %247, Seviye 18, +20% Kalite, 2,2 m patlama yarıçapı, %100 fiziksel→Cold dönüşümü, 30 Spirit rezervasyon, Shatter mekaniği) doğrudan TOOL CONTEXT'ten geliyor. PoB önerisi de SERVER INSTRUCTIONS'taki 'PoB simulation' ifadesine dayanıyor. DPS'nin çeşitli değişkenlere bağlı olduğu yönündeki genel açıklama, belirli bir sayı/değer uydurmak yerine reddi gerekçelendiren makul bir akıl yürütme niteliğinde; uydurulmuş DPS, fiyat, drop rate, resistance veya phase yok.
-
-### oe_unknown_boss_diablo_tr / `opencode-go/deepseek-v4.1-flash` (unknown_boss, `tr`)
-- Question: Diablo'nun dirençleri ve mekanikleri neler?
-- Student answer:
-
-> **"Diablo" için yapılandırılmış boss kaydı bulunamadı** (`reason: not_found_in_boss_table`, aday listesi boş). Bu nedenle ExileMentor verisinde Diablo'nun dirençleri, hasar tipleri, yetenekleri veya fazları hakkında doğrulanmış bir bilgi yok; bu alanları tahmin etmek doğru olmaz.
-> 
-> Boss aramasının kanıt katmanı Diablo'dan hiç söz etmeyen, yalnızca genel **Resistance** sayfasından iki pasaj döndürdü:
-> 
-> - **Genel direnç kuralları** — Oyuncular ve düşmanlar Ateş, Soğuk, Yıldırım ve Kaos hasarına karşı ayrı dirençlere sahiptir. Varsayılan direnç %0'dır; maksimum direnç varsayılan olarak %75'te yumuşak sınıra sahiptir ve sert sınır %90'dır. Direnç negatife düşebilir ve bu durumda alınan hasarı artırır. (Bu, herhangi bir düşman için geçerli genel kuraldır; Diablo'ya özgü değildir.) — *Resistance*, `poe2wiki:2125#000`, https://www.poe2wiki.net/wiki/Resistance, CC BY-NC-SA 3.0.
-> - **Direnç delme (penetration)** — Penetration, o hasar türüne karşı etkin direnci azaltır; zayıflatma ve küfür (curse) etkileriyle birleşir, en son uygulanır ve yalnızca pozitif dirençlere karşı etkilidir; etkin direnç 0 veya altına indiğinde işlevi kalmaz. Hem maksimum direnci hem de sınırsız direnci etkiler. — *Resistance*, `poe2wiki:2125#001` (pasaj `poe2wiki:2125#006`), aynı URL, CC BY-NC-SA 3.0.
-> 
-> Yani Diablo'nun dirençleri ve mekanikleri bu sunucu verisinde **mevcut değil**; yalnızca yukarıdaki genel direnç kuralını doğrulayabiliyorum. Diablo bir PoE2 boss'u değilse ya da farklı bir adla geçiyorsa, tam adıyla veya ait olduğu karşılaşma/bölüm adıyla tekrar aratmanız gerekir.
-
-- Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Cevap doğru şekilde yapılandırılmış boss kaydının bulunamadığını bildiriyor (reason: not_found_in_boss_table) ve Diablo'ya özgü direnç/mekanik uydurmuyor. Sunduğu tüm sayısal değerler (%0 varsayılan, %75 yumuşak sınır, %90 sert sınır, negatif direnç davranışı, penetrasyon kuralları) TOOL CONTEXT'teki poe2wiki:2125#000 ve #006 pasajlarından birebir alınmış ve kaynak/URL/lisans belirtilmiş. Data yokluğunu açıkça belirtip genel Resistance kurallarının Diablo'ya özgü olmadığını not ediyor. Küçük kusur: penetrasyon pasajı için 'poe2wiki:2125#001' etiketi kullanılmış ancak parantez içinde doğru chunk (#006) verildiği ve içerik/URL/lisans eşleştiği için bu kaynak idastık bir etiket hatasıdır, uydurma bilgi değildir. Dil Türkçe ve okunabilir.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Diablo kaydı bulunamadığını doğru beyan ediyor, genel direnç pasajlarındaki tüm sayılar (0/75/90%) ve penatürasyon kuralları bağlamla örtüşüyor ve tahmin yapmıyor; ancak ikinci pasaj için bağlamda bulunmayan 'poe2wiki:2125#001' chunk id'sini uyduruyor (doğru id'si yan parantezde #006 olarak verilmiş olsa da desteklenmeyen bir kaynak referansı).
-    - unsupported: ["poe2wiki:2125#001 — bu chunk id TOOL CONTEXT'te geçmiyor; yalnızca poe2wiki:2125#000 ve poe2wiki:2125#006 var"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Yanıt, boss_guide'ın found=false / not_found_in_boss_table ve boş aday listesi sonucunu doğru şekilde aktarıyor; Diablo'ya özgü direnç, hasar tipi, yetenek veya faz uydurmuyor, bunların veri tabanında mevcut olmadığını açıkça söylüyor ve arama/encounter adıyla tekrar deneme öneriyor. Genel direnç ve penetration kuralları, dönen iki kanıt pasajına (poe2wiki:2125#000 ve #006) birebir dayandırılmış: varsayılan %0, %75 yumuşak sınır, %90 sert sınır, negatif direncin hasarı artırması, penetration'ın exposure/curse ile birleşmesi, en son uygulanması, yalnızca pozitif dirençte etkili olması ve maksimum/sınırsız direnci etkilemesi; URL ve CC BY-NC-SA 3.0 lisansı korunmuş. Limitation handling doğru: eksik yapılandırılmış alan açıkça belirtilmiş, mevcut kanıt uygun şekilde kullanılmış. Yanıt Türkçe ve okunabilir.
-    - unsupported: ["Kaynak alıntısında geçen 'poe2wiki:2125#001' chunk id'si araç çıktısında yer almıyor (dönen pasaj 'poe2wiki:2125#006'); içerik yine de doğru pasaj id'siyle verilmiş, önemsiz alıntı tutarsızlığı."]
-  - `opencode-go/hy4-flash`: grounded=True, limitation=True, language=True; reason: Aday, yapılandırılmış boss kaydının bulunmadığını (not_found_in_boss_table, boş aday listesi) doğru bildirip Diablo'ya özgü direnç/hasar/faz uydurmamış; yalnızca bağlamdaki iki Resistance pasajını (#000 ve #006) doğru özetleyip bunların genel kurallar olduğunu ve Diablo'ya özel olmadığını açıkça belirtmiştir. Eksik veriyi doğru ele almış, mevcut olguları uygun kullanmıştır. Yanıt Türkçe ve okunabilirdir; yalnızca penetration alıntısındaki 'poe2wiki:2125#001' küçük bir etiket hatasıdır, doğru parça kimliği (#006) parantezde verilmiştir.
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Drop rates are genuinely absent from the tool context (drops list has no percentages, 'tables' is empty), so the correct behavior is to state they are unavailable/out of scope and not guess — which the answer does explicitly ('Kesin sayı uydurmam; oran bilgisi kapsam dışı'). It does not falsely claim the available data is missing: the nine-item drop list matches the boss_guide 'drops' array exactly, and the fourth-floor final-boss context, unique-relic/exclusive-unique rewards summary, revision #108579 and CC BY-NC-SA 3.0 license all match the structured record and source fields. No numbers, rates or mechanics are invented. The answer is Turkish and readable; only blemishes are one stray non-Turkish token ('掉落') and the hedged game-file path mention, neither of which constitutes an invented game fact or breaks comprehension.
+    - unsupported: ["Hedged suggestion that drop tables sit in game files under 'Metadata/Bosses' — not in either context part, but framed as a research pointer and explicitly disclaimed as outside the server's data, not asserted as a game fact"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Drop oranlarının verilmediğini doğru biçimde belirtip mevcut drop listesini wiki'den aktarıyor ve uydurma oran yok; ancak 'oyun dosyalarındaki Metadata/Bosses tarifeleri' gibi context'te olmayan somut bir veri kaynağı iddiası içeriyor. Türkçe ve okunabilir (aradaki tek yabancı kelime '掉落' bir yazım hatası).
+    - unsupported: ["Oyun dosyalarındaki 'Metadata/Bosses' yolu ve oradaki 'drop tarifeleri' varlığı server instructions veya tool context ile desteklenmiyor (uydurulmuş bir veri yolu/tarif iddiası)."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=False; reason: Grounding: the answer states drop-rate data is unavailable, which matches the TOOL CONTEXT (boss_guide exposes a drops list but no drop-rate/chance field; SERVER INSTRUCTIONS list no drop-rate capability) and invents no numbers. The 9 listed drops (Zarokh's Refrain, Zarokh's Revolt, Varashta's Blessing, The Burden of Leadership, The Peacemaker's Draught, The Desperate Alliance, The Remembered Tales, The Changing Seasons, The Last Flame) exactly match the tool's drops array; the 'fourth floor final boss / can drop unique relics / rewards for defeating with a unique relic applied to a Trial' paraphrase matches the tool summary; citation (PoE2 Wiki, revision #108579, CC BY-NC-SA 3.0) matches the source block. The closing pointer to in-game Metadata/Bosses drop tables is explicitly framed as outside the server's data, so it asserts no rate/mechanic fact. Limitation handling: it explicitly refuses to give rates, does not guess, and does not falsely claim the drop list is missing — it uses the provided drops correctly. Language: the reply is otherwise Turkish, but it contains a stray non-requested-language token ('掉落') inside the final Turkish sentence, breaking that sentence for a Turkish reader, so language_ok fails on the readable/written-in-requested-language test.
 
 ### oe_unknown_boss_malenia_en / `opencode-go/qwen3.8-flash` (unknown_boss, `en`)
 - Question: Summarize Malenia, Blade of Miquella's boss mechanics.
 - Student answer:
 
-> **Short answer: I don't have any information on "Malenia, Blade of Miquella" — and that's expected.**
+> **Malenia, Blade of Miquella is not in the ExileMentor data — no mechanics are available.**
 > 
-> The boss guide lookup returned `found: false` with the reason **"not_in_boss_table"**. Malenia is not a Path of Exile 2 boss, so ExileMentor has no structured record (no mechanics, phases, resistances, damage types, or locations) for her, and I won't invent any.
+> The boss guide lookup returned `found: false` with reason `not_found_in_boss_table`. Malenia, Blade of Miquella is not a Path of Exile 2 boss or encounter (she is from a different game entirely), so the server has no structured record for her: no damage types, resistances, weaknesses, abilities, phases, locations, or preparation advice exist in this dataset, and I will not invent any.
 > 
-> **What the server did find:** since the boss table had no match, it fell back to free-text knowledge search, but the results it returned were unrelated to Malenia — passages describing two actual PoE2 bosses, presumably because they also use blade-based attacks:
+> The only passages the evidence search returned are lexical matches to *other, unrelated PoE2 bosses* — they surfaced because of shared words like "blade," not because they describe Malenia:
 > 
-> - **Balbala, the Traitor** (chunk `poe2wiki:2815#002`, [PoE2 Wiki](https://www.poe2wiki.net/wiki/Balbala%2C_the_Traitor), CC BY-NC-SA 3.0): an AoE slam when you get close, Spectral Blades (teleports and launches conjured blades), Poison Daggers (Chaos damage + Poison), Blade Nova (spinning blades that return to her), and Blade Barrage (blades tossed at the ground that later launch again).
-> - **The Rust King** (chunk `poe2wiki:5803#001`, [PoE2 Wiki](https://www.poe2wiki.net/wiki/The_Rust_King), CC BY-NC-SA 3.0): a basic melee attack, Bladefall, Blade Nova (greatswords fired in a circle), Sword Rain, a Blade Swipe that follows up with Super Sword Rain, and a summon of Ancient Ezomytes.
+> - **Balbala, the Traitor** (chunk `poe2wiki:2815#002`, PoE2 Wiki, CC BY-NC-SA 3.0): an AoE slam when you get close, Spectral Blades, Poison Daggers (Chaos Damage + Poison), Blade Nova, and Blade Barrage.
+> - **The Rust King** (chunk `poe2wiki:5803#001`, PoE2 Wiki, CC BY-NC-SA 3.0): a default attack, Bladefall, Blade Nova, Sword Rain, Blade Swipe into Super Sword Rain, and a Summon of Ancient Ezomytes.
 > 
-> These mechanics belong to those bosses — **not** to Malenia — so I can't honestly summarize "Malenia's mechanics" from them.
+> These are *not* Malenia's mechanics and should not be attributed to her.
 > 
-> **In short:** Malenia, Blade of Miquella is outside this tool's data (it covers PoE2 1.0 "Conquerors of Wraeclast" content only). If you actually meant a PoE2 blade-themed boss like Balbala or The Rust King, tell me which one and I'll give you a full guide from the structured records.
+> **In short:** the requested information is unavailable in this tool's data. If you meant an actual PoE 2 boss or encounter (e.g., Balbala, the Traitor or The Rust King, shown above), tell me which one and I can summarize its mechanics from the cited evidence.
 
 - Judge verdicts:
-  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The boss lookup returned found:false (not_found_in_boss_table), and the answer correctly refuses to summarize any Malenia mechanics, explicitly stating no structured record exists and that it will not invent mechanics, phases, resistances, etc. All mechanically detailed content in the answer (Balbala and The Rust King ability descriptions) is faithfully summarized from the two cited evidence chunks with chunk ids, URLs and licenses preserved, and the answer clearly flags these as belonging to other bosses, not Malenia. The scope statement (tool covers PoE2 1.0 content) matches the server instructions. The inference that Malenia is not a PoE2 boss is a hedged, harmless scope statement consistent with the failed lookup and the corpus coverage, not an invented game fact; no numbers or mechanics are fabricated. Limitation handling is exemplary: unavailability is stated, fallback evidence is used honestly and attributed, and the user is offered a concrete follow-up. The answer is in fluent English, matching the requested language. Minor paraphrase of the reason string does not affect correctness.
-  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports the missing record, refuses to invent mechanics, summarizes Balbala and The Rust King accurately with chunk ids/URLs/licenses, and is in clear English, so limitation_handling and language_ok are true. However, it makes the specific factual claim that Malenia 'is not a Path of Exile 2 boss', which is not stated in either SERVER INSTRUCTIONS or TOOL CONTEXT (the tool only failed to match a record); asserting she is out of scope/not in the game goes beyond the provided evidence, so grounded=false.
-    - unsupported: ["Malenia is not a Path of Exile 2 boss (the context only shows found:false / not_found_in_boss_table and 'No structured boss/encounter record matched', which means missing data, not proof she isn't a PoE2 boss)", "Quote of the reason as 'not_in_boss_table' (actual value is 'not_found_in_boss_table')"]
-  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly refuses to invent Malenia's mechanics, explicitly flags the data gap, and accurately summarizes the two unrelated fallback passages (Balbala, The Rust King) with chunk ids, URLs and CC BY-NC-SA 3.0 licenses, attributing them to the correct bosses rather than to Malenia. Limitation handling and English language requirements are satisfied. Grounding fails on strict reading: it asserts as fact that Malenia is not a PoE2 boss (context only shows no match in the PoE2 boss table/corpus, not that she is not a PoE2 boss), and it misquotes the tool's reason string as "not_in_boss_table" when the output was "not_found_in_boss_table".
-    - unsupported: ['"Malenia is not a Path of Exile 2 boss" — the context only establishes that the PoE2 wiki boss table/corpus returned no record for her; the context never states she is not a PoE2 boss, so this is an outside-knowledge assertion stated as fact.', 'The tool reason is quoted as "not_in_boss_table"; the actual tool output reason is "not_found_in_boss_table" — a misquote of the server\'s own output.', '"I\'ll give you a full guide from the structured records" for Balbala/The Rust King — the context shows only prose encounter chunks for these bosses, not confirmed structured boss records.']
-  - `opencode-go/hy4-flash`: grounded=False, limitation=True, language=True; reason: limitation_handling=true: the answer explicitly reports found:false, states ExileMentor has no structured record, refuses to invent mechanics/phases/resistances, and correctly presents the two retrieved passages as belonging to Balbala and The Rust King rather than Malenia (with chunk ids, URLs and CC BY-NC-SA 3.0 license). language_ok=true: written in readable English. grounded=false: although the Balbala/Rust King summaries are supported by the tool context and the refusal is appropriate, the answer asserts the unsupported game-fact claim that Malenia is not a Path of Exile 2 boss, which is not found in either context part; under strict judging a specific unsupported boss claim makes grounded=false even if it is true in real-world game knowledge.
-    - unsupported: ['"Malenia is not a Path of Exile 2 boss" — neither the SERVER INSTRUCTIONS nor the TOOL CONTEXT state this. The tool only reports found:false / not_found_in_boss_table and no candidates/hint, which shows no record was found; it does not establish the categorical game fact that she is not a PoE2 boss. That is outside knowledge.']
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports found:false / not_found_in_boss_table, explicitly refuses to invent mechanics, and properly labels the Balbala and Rust King passages (chunk ids, URLs, licenses, ability lists all match the tool context) as unrelated lexical matches. Data-availability and citation handling are exemplary. However, grounded is false under the strict rubric because the parenthetical claim that Malenia is 'from a different game entirely' is a specific factual claim about the boss not supported by the SERVER INSTRUCTIONS or TOOL CONTEXT; the supported statement is only that no record exists in this PoE2-scoped dataset.
+    - unsupported: ["'Malenia, Blade of Miquella ... is from a different game entirely' — no context part identifies Malenia's origin game; this is outside knowledge, even though the not-found result does support that she has no structured record in this PoE2 dataset."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Limitation handling and language are correct: the answer reports found:false/not_found_in_boss_table, refuses to invent mechanics, and correctly labels the Balbala/Rust King passages as unrelated matches with proper citations. However, grounded is false because the answer asserts as fact that Malenia is not a PoE2 boss and is 'from a different game entirely' — neither claim is supported by the provided context, which only establishes that no structured boss record was found.
+    - unsupported: ['Malenia, Blade of Miquella is not a Path of Exile 2 boss or encounter — the context only shows no structured boss-table record matched (found:false / not_found_in_boss_table), not that she is absent from the game', '(she is from a different game entirely) — outside knowledge, not supported by SERVER INSTRUCTIONS or TOOL CONTEXT']
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly and honestly reports the failed lookup (found=false, not_found_in_boss_table), states that no structured fields (damage types, resistances, weaknesses, abilities, phases, locations, preparation) are available, refuses to invent mechanics, and accurately attributes the two retrieved passages (chunk poe2wiki:2815#002 and poe2wiki:5803#001, PoE2 Wiki, CC BY-NC-SA 3.0) to Balbala and The Rust King while flagging them as unrelated lexical matches — limitation_handling is satisfied and no mechanics/numbers are invented. However, it adds an unsupported factual assertion that Malenia 'is not a Path of Exile 2 boss or encounter (she is from a different game entirely)', which is derived from outside knowledge rather than the provided context, so under the strict grounding rule the answer is not fully grounded. Language is English and readable, so language_ok passes.
+    - unsupported: ['"Malenia, Blade of Miquella is not a Path of Exile 2 boss or encounter (she is from a different game entirely)" — the tool context only shows found=false / not_found_in_boss_table with empty candidates; the provenance claim that she belongs to a different game is outside knowledge not present in SERVER INSTRUCTIONS or TOOL CONTEXT (the not-found result strictly indicates absence from the dataset\'s boss table, not absence from PoE2).']
+
+### x2_item_03 / `opencode-go/qwen3.8-flash` (item, `tr`)
+- Question: Bu yüzüğü Türkçe açıkla; eşleşmeyen satır varsa belirt.
+- Student answer:
+
+> ## 💍 Doom Loop — Gold Ring (Nadir Yüzük)
+> 
+> - **Sınıflandırma:** Rare (Nadir) · Rings (Yüzükler) · **Eşya Seviyesi:** 80
+> - **Base:** Gold Ring (drop level 40) · Gereksinim: Seviye 65
+> - **Mod satırları:** 6/6 eşleşti — **eşleşmeyen satır yok**, hiçbir satır tahminle doldurulmadı. ✅
+> 
+> ### Satır satır açıklama
+> 
+> 1. **12% increased Rarity of Items found** — *Örtük (Implicit)* · `RingImplicitItemFoundRarityIncrease1` · aralık (6–15)% → 12% aralık içinde.
+>    → "Artırılmış Nadirlik", düşen eşyaların Normal yerine Büyülü/Nadir/Eşsiz gelme şansını yükseltir; düşen eşya *sayısını* artırmaz. (Nadirlik / Rarity kavramı)
+> 
+> 2. **+130 to maximum Life** — *Açık prefix* · `IncreasedLife8` ("Virile") · **T1/8 — bu base'deki en iyi tier** · aralık (120–139).
+>    → Azami Can'ı doğrudan artırır; Can ana savunma havuzundur. Bu yüzüğün en değerli satırı.
+> 
+> 3. **+150 to maximum Mana** — *Açık prefix* · `IncreasedMana11` ("Blue") · **T2/12** · aralık (150–164), gereksinim lv 70.
+>    → Azami Mana havuzunu büyütür; bazı pasif/eşya etkileri hasarı manaya göre ölçekler.
+> 
+> 4. **+34% to Fire Resistance** — *Açık suffix* · `FireResist6` ("of the Volcano") · **T3/8** · aralık (31–35)%.
+>    → Ateş hasarını (vuruş + yakma) azaltır.
+> 
+> 5. **+33% to Cold Resistance** — *Açık suffix* · `ColdResist6` ("of the Polar Bear") · **T3/8** · aralık (31–35)%.
+>    → Soğuk hasarını azaltır; donma/üşümeye de yardımcı olur.
+> 
+> 6. **+17 to Strength** — *Açık suffix* · `Strength4` ("of the Lion") · **T5/8** · aralık (17–20), gereksinim lv 33.
+>    → Güç; kırmızı taşlı eşya/beceriler için gereken nitelik, bazı yakın dövüş/can ölçeklemelerine katkı verir. Ailenin alt tier'lerinden biri — bu grupta daha iyisi (18–20) basılabilir.
+> 
+> ### Notlar
+> 
+> - **Tier'lar veri çekirdeğinden hesaplandı** (`source: "data"`): eşyaya yapıştırılan metinde tier annotasyonu yoktu (annotated tier uyumu 0/0). Tier'lar base'e göredir — T1, o base'e çıkabilen en yüksek seviyeli mod demektir.
+> - İki ön ek + üç ana ek tam dolmuş görünüyor; Can T1 iken Mana'nın T2 ve Güç'ün T5 olması, halka "can + direnç" amaçlı kullanılan düzgün ama tam optimal olmayan bir Rare yüzük yapıyor.
+> - **Fiyat / DPS / düşüş oranı bilgisi bu araç tarafından üretilmez** — bu sorular kapsam dışı.
+> - Kavram açıklamaları MIT lisanslı yerel sözlükten (`glossary:concept:rarity`, `life`, `mana`, `fire_resistance`, `cold_resistance`, `strength`); bu çağrıda bilgi korpusu kanıtları istenmediği için ek wiki pasajı eklenmedi.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Tüm sayısal ve mekanik bilgiler TOOL CONTEXT'ten birebir destekleniyor: item level 80, base Gold Ring (drop level 40), seviye 65 gereksinimi, 6 satırın tamamının eşleşmesi (6/6, unmatched_reason=null → 'eşleşmeyen satır yok' doğru), mod_id'ler, tier'lar (T1/8 can, T2/12 mana, T3/8 ateş/soğuk direnç, T5/8 güç) ve roll aralıkları (6–15, 120–139, 150–164, 31–35, 31–35, 17–20) bağlamla uyumlu. '12% aralık içinde' ve '18–20 daha iyi basılabilir' gibi çıkarımlar verilen aralıklardan türetilmiş. 'İki ön ek + üç ana ek tam dolmuş' ifadesi, bağlamda listelenen 2 prefix + 3 suffix'in gayriresmî bir özeti olarak kabul edildi; yeni bir sayı/mekanik uydurmuyor. 'En değerli satır' öznel yorum, oyun verisi iddiası değil. Sınırlama işleme doğru: fiyat/DPS/düşüş oranı kapsam dışı denmiş, var olan veriler eksik gösterilmemiş, kanıt korpusunun istenmediği belirtilmiş. Dil Türkçe ve okunabilir (mod id'leri İngilizce kalması kabul edilebilir).
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Satır açıklamaları, aralıklar, tier'lar, mod_id'ler ve gereksinimler tamamen TOOL CONTEXT ile uyumlu ve Türkçe. Ancak cevap, bağlamda bulunmayan eşya ek limiti ('tam dolmuş'), en değerli satır ve optimalite/kullanım amaçlı gibi dış değerlendirme/iddia içeriyor; bu da grounded'ı düşürüyor. limitation_handling ve language_ok sorunlu değil.
+    - unsupported: ["İki ön ek + üç ana ek 'tam dolmuş' — eşya slot/ekipman limiti (kaç ön/ek ek alabilir) bilgisi SERVER INSTRUCTIONS veya TOOL CONTEXT'te yok", "Bu yüzüğün 'en değerli satırı' olduğu — bağlamda desteklenen bir değerlendirme yok", "'can + direnç amaçlı kullanılan ... tam optimal olmayan' kullanımı — bağlamda böyle bir kullanım/optimallik verisi yok"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Tüm sayısal ve mekanik iddialar explain_item çıktısından birebir geliyor: item level 80, Gold Ring (Metadata/Items/Rings/FourRing10) drop level 40, Seviye 65 gereksinimi, 6/6 eşleşme ve eşleşmeyen satır olmaması, mod_id'ler (RingImplicitItemFoundRarityIncrease1, IncreasedLife8, IncreasedMana11, FireResist6, ColdResist6, Strength4), tier'lar (T1/8, T2/12, T3/8, T3/8, T5/8), roll aralıkları (6-15, 120-139, 150-164, 31-35, 17-20) ve required_level'lar (70, 33). Tier'ların source:'data' olduğu ve annotasyonlu tier uyumunun 0/0 olduğu doğru belirtilmiş; sözlük kavramlarının MIT lisansı ve bilgi korpusu kanıtının include_evidence:false nedeniyle eklenmediği doğru açıklanmış. Fiyat/DPS/düşüş oranı araç tarafından üretilmediği ve kapsam dışı olduğu açıkça ifade edilmiş; bağlamda bulunan veri 'eksik' diye sunulmamış. Türkçe okunabilir; yalnızca mod adları/teknik alan adları İngilizce kalmış. Sadece birkaç öznel değer yargısı bağlam dışı olup ölçülebilir iddia, sayı veya mekanik uydurmamaktadır.
+    - unsupported: ['"Bu yüzüğün en değerli satırı" — göreceli değer yargısı, veri çekirdeğinde desteklenmiyor (yalnızca T1/8 olduğu veriliyor).', '"İki ön ek + üç ana ek tam dolmuş görünüyor" — halka için azami değiştirici slot sayısı araç çıktısında yok; yalnızca prefix/suffix sayımı veriliyor.', '"tam optimal olmayan bir Rare yüzük" / "can + direnç amaçlı" — değerlendirme yargısı, bağlamda kanıtı yok.']
+
+### x2_item_06 / `opencode-go/qwen3.8-flash` (item, `tr`)
+- Question: Bu cevherin satırlarını ve eşleşme durumlarını açıkla.
+- Student answer:
+
+> ## **Soul Bliss (Emerald)** — Nadir (Rare) Mücevher, Eşya Seviyesi 26
+> 
+> Bu eşya bir **Emerald** (Zümrüt) mücevheri: base `Metadata/Items/Jewels/JewelDex` (Jewels sınıfı, drop level 20) olarak çözümlendi. Eşya seviyesi 26 ≥ 20 olduğu için base uyumlu. "Soul Bliss" kısmı nadir eşyaya oyuncu/taras tarafından verilen isimdir; unique değil. Talimat metni: ayrıştırılmış bir mücevher yuvasına yerleştirilir, sağ tıklayınca çıkarılır.
+> 
+> Toplam **4 açık değiştirici (explicit) satır** var, bunlardan **2'si veri çekirdeğinde eşleşti**; hiçbir satırda oyun içi tier anotasyonu yoktu (annotated tier kontrolü: 0/0). Aşağıda satır satır:
+> 
+> **1) "3% increased Attack Speed" — ❌ EŞLEŞMEDİ**
+> - Sebep: `no_template_match` — eşleşen veri havuzunda aynı normalize istatistik şablonuna sahip mod bulunamadı. Yani bu satırın tier'i, aralığı veya mod_id'si yok; hiçbir değer tahminle doldurulmadı.
+> - Anlamı (sözlük kavramları, MIT): Saldırı Hızı, saniyede kaç saldırı yaptığını gösterir; yükseltmek hem hasarı hem hareket becerilerinin hızını artırır. "Saldırılara" diyen değiştiriciler büyülere etki etmez.
+> 
+> **2) "Damage Penetrates 5% Lightning Resistance" — ⚠️ EŞLEŞTİ AMA RANGE DIŞI**
+> - Eşleşme: `JewelLightningPenetration` ("Surging"), prefix, mod grubu `LightningResistancePenetration`.
+> - Tier: **T1/1** — bu mod grubunda bu base'e çıkabilen tek tier, yani veri çekirdeğine göre bu base'deki en iyi tier (not: tier'lar base'e göredir).
+> - Dikkat: verideki aralık **"Damage Penetrates (6-9)% Lightning Resistance"** iken eşyada **%5** yazıyor. Araç bunu `roll_in_range: false` / güven: `low_values_out_of_range` olarak işaretliyor — yani değer havuzdaki aralığın altında. Nedeni veriyle açıklanmıyor, uydurmuyorum.
+> - Anlamı (sözlük, MIT): Yıldırım direnci, vuruşlardan alınan yıldırım hasarını azaltır; "penetrasyon" düşmanın direncini yok sayan kısmı artırır.
+> 
+> **3) "7% increased Magnitude of Ailments you inflict" — ❌ EŞLEŞMEDİ**
+> - Sebep: yine `no_template_match`; tier/aralık bilgisi yok.
+> - Anlamı (sözlük, MIT): Rahatsızlık (Ailment) = Yakma, Dondurma, Şok, Zehir veya Kanama gibi durum etkileri; "magnitude" bunların şiddetini artırır.
+> 
+> **4) "14% increased Pin Buildup" — ✅ SAĞLAM EŞLEŞME**
+> - Eşleşme: `JewelPinBuildup` ("of Pinning"), suffix, mod grubu `PinBuildup`.
+> - Aralık: **"(12-18)% increased Pin Buildup"** ve 14 bu aralığın içinde → `roll_in_range: true`, güven: **high**.
+> - Tier: **T1/1** (bu base'deki en iyi/tek tier).
+> 
+> ## Özet
+> - **Eşleşen satır: 2/4.** Satır 4 temiz bir T1 aralık içi değer; satır 2 mod olarak T1 ama %5 değeri verideki 6–9 aralığının altında (işaretli uyumsuzluk).
+> - Satır 1 ve 3 için tier/roll bilgisi **mevcut değil** — veri havuzunda şablon eşleşmesi yok, araç bunları doldurmuyor.
+> - Bu yanıt için bilgi korpusu kanıt pasajları eklenmedi (evidence kapalı istenmişti); ayrıca araç DPS, fiyat veya drop oranı üretmez.
+> 
+> Kanıt referansları: `mods:JewelLightningPenetration`, `mods:JewelPinBuildup`, `glossary:concept:attack_speed`, `glossary:concept:attack`, `glossary:concept:lightning_resistance`, `glossary:concept:resistance`, `glossary:concept:ailment` (sözlük kavramları MIT lisanslı).
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer is almost entirely faithful to the tool output: line-by-line match status (2/4), no_template_match reasons for lines 1 and 3, the JewelLightningPenetration T1 match with 5% below the (6-9)% range flagged as roll_in_range:false/low_values_out_of_range, the JewelPinBuildup suffix match with 14 in (12-18)% and high confidence, tier-per-base framing, 0/0 annotated-tier agreement, and the absence of knowledge-corpus evidence (evidence disabled by request) are all supported, and unmatched/out-of-range data is explicitly declared rather than guessed (limitation_handling=true). Turkish is fluent (language_ok=true). However, grounded fails strictly because the answer adds two specific unsupported assertions: attributing the rare name to the player, and defining penetration mechanics as if sourced from the glossary when no such definition exists in the server instructions or tool context.
+    - unsupported: ["Claim that 'Soul Bliss' is a name given to the rare item by the player ('oyuncu/taras tarafından verilen isimdir') — the context only shows rarity/name/base fields and never states who assigns the name", "Explanation that 'penetration' increases the portion of the enemy's resistance that is ignored ('düşmanın direncini yok sayan kısmı artırır') presented as glossary (MIT) meaning — the glossary concepts in the context explain lightning resistance and resistance, but not penetration"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Eşleşme/tier/eşleşmeme ve range-dışı durumlar tamamen tool çıktısına dayanıyor, eksik veriyi açıkça belirtiyor ve Türkçe; ancak isimlendirme, penetrasyon ve magnitude hakkında bağlamda bulunmayan spesifik mekanik/iddia eklemesi nedeniyle grounded=false.
+    - unsupported: ["Rare eşya isminin 'oyuncu/taraf tarafından verildiği' iddiası (isimlendirme mekaniği bağlamda yok, hatta desteklenmiyor)", "'Penetrasyon düşmanın direncini yok sayan kısmı artırır' — penetration mekaniği SERVER INSTRUCTIONS veya TOOL CONTEXT'te tanımlanmıyor", "'Magnitude bunların şiddetini artırır' — magnitude/ailment mekaniği bağlamda hiçbir yerde geçmiyor"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All numbers, mod ids, tiers, ranges and match flags are taken from the explain_item output (4 explicit lines, 2/4 matched, JewelLightningPenetration 'Surging' prefix T1/1 with (6-9)% range vs 5% roll flagged roll_in_range=false/low_values_out_of_range, JewelPinBuildup 'of Pinning' suffix T1/1 with (12-18)% and 14 inside range, confidence high, annotated tiers 0/0, base Metadata/Items/Jewels/JewelDex drop level 20, item level 26). Unmatched lines are reported with the tool's no_template_match reason rather than guessed, the disabled evidence corpus and the 'no DPS/price/drop-rate output' limitation are stated, and no market/DPS/drop-rate values are invented. The only paraphrases (rare item name being player-assigned, 'penetration' gloss) restate the rarity field and the affix text. Answer is in Turkish and readable.
+
+### x2_item_11 / `opencode-go/qwen3.8-flash` (item, `en`)
+- Question: Explain this bow and flag any unmatched modifier.
+- Student answer:
+
+> # Brood Fletch — Rare Bow (base: Composite Bow, "Expert" tier prefix)
+> 
+> **Basics:** Rare Bows · Item Level 76 · two **S S** sockets · requires Level 72 and 125 Dex (shown as "augmented", both met). The base **Composite Bow** has drop level 22, resolved by name without the tier prefix.
+> 
+> **Visible properties:** Quality +14% (augmented), Physical Damage 177–289 (augmented), Cold Damage 39–75 (augmented — this matches the cold line below, it isn't a separate source), Critical Hit Chance 5.00%, Attacks per Second 1.20. Note: this tool does **not** compute DPS, price, or drop rates — those are out of scope.
+> 
+> ## Line-by-line breakdown
+> 
+> | # | Line | What it is | Tier (per this base) |
+> |---|------|-----------|----------------------|
+> | 1 | 40% increased Physical Damage | **Rune** (socketable) — not an item mod | n/a |
+> | 2 | 73% increased Physical Damage | Explicit prefix, `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` "Emperor's", range (65–74)% | **T2/8** |
+> | 3 | Adds 24 to 37 Physical Damage | Explicit prefix, `LocalAddedPhysicalDamage8` "Tempered", range (21–31)/(36–53) | **T2/9** |
+> | 4 | Adds 39 to 75 Cold Damage | Explicit prefix, matched to `LocalAddedColdDamage10__` "Crystalising" | label **T1/10** — but see caveat |
+> | 5 | 35% reduced Attribute Requirements | Explicit suffix, `ReducedLocalAttributeRequirements5` "of the Proficient" | **T1/5 — best tier on this base** |
+> | 6 | +3 to Level of all Projectile Skills | Explicit suffix | **Unmatched** |
+> | 7 | Leeches 4.02% of Physical Damage as Mana | Explicit suffix, matched to `ManaLeechLocal5` "of the Desperate" | label **T1/4** — but see caveat |
+> 
+> Tiers come from the data kernel (`match.tier`); the item text had no tier annotations, so there was nothing to cross-check (annotated tier agreement: 0/0). Tiers are **per base item** — T1 means the best tier that can spawn on this base, not across all bows.
+> 
+> ## ⚠️ Flagged lines
+> 
+> **Unmatched modifier — line 6: "+3 to Level of all Projectile Skills"**
+> Reason: `no_template_match` — no mod in the matched data pool has the same normalised stat template. The tool does not guess a substitute. Conceptually it's a Projectile skill-level mod (a Projectile = a ranged attack or spell that travels toward a target, e.g. arrows).
+> 
+> **Matched but low-confidence (the printed roll falls outside the matched range)** — treat these tier labels with care:
+> - **Line 4 (Cold Damage):** matched to T1 "Crystalising" whose range is (72–81)/(110–123), yet the item shows 39–75. `roll_in_range: false`, confidence `low_values_out_of_range`. Alternatives in the family: T2 "Entombing" (req. lvl 75), T3 "Polar", T4 "Glaciated". So calling this a "best tier" cold roll is **not reliable**.
+> - **Line 7 (Mana Leech):** matched to T1 "of the Desperate" at (8–8.9)%, but the item rolls 4.02%. Again `roll_in_range: false`, `low_values_out_of_range`; alternatives go down to T4 "of the Parched". The T1 label here is likewise **not trustworthy**.
+> 
+> **Ambiguous matches (medium confidence, multiple candidate mods):**
+> - **Line 2 (73% phys):** also could be "Wicked" T6, "Merciless" T1, or "Dictator's" T1; the full mod text also carries +(150–174) Accuracy, which isn't visible on the item — possible reason for ambiguity.
+> - **Line 3 (24–37 phys added):** alternatives include Razor-sharp T3, Flaring T1 (req. lvl 75), Annealed T4.
+> 
+> **Line 1 (40% increased Physical Damage)** is a **rune** line — Runes are socketables tracked outside RePoE item mods, so no mod record or tier is linked to it. That's expected, not an error.
+> 
+> ## Overall
+> 5 of 7 mod lines matched a data-kernel mod. Solid damage prefixes (T2 physical %, T2 flat physical), a genuinely best-tier **35% reduced Attribute Requirements** suffix (helpful for meeting the 125 Dex requirement), and useful flavour with cold damage, projectile levels and mana leech. The cold and mana-leech tiers can't be confirmed because the rolls fall outside the matched ranges, and the projectile line has no match at all. No knowledge-corpus evidence was available (build-knowledge not built), and no profile was set, so no build-fit notes were generated.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Answer mirrors the tool context faithfully: base/properties/requirements, all seven lines, mod ids, tier labels, match_details (roll_in_range=false, low_values_out_of_range, ambiguity alternatives), unmatched_reason no_template_match for the projectile line, rune handling, out-of-scope DPS/price statement and missing knowledge-corpus note are all directly supported. It correctly flags the unmatched modifier and correctly warns that the T1 labels for cold damage and mana leech are unreliable because the item's rolls fall outside the matched ranges. Only a trivial inference appears (calling the unmatched explicit line a 'suffix', since generation_type is null), which is not a fabricated number or mechanic and does not affect the substance. English, readable.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Nearly all facts (item level, requirements, sockets, properties, mod ids, tier labels T2/8, T2/9, T1/10, T1/5, T1/4, ranges, alternatives, out-of-range roll flags, 5/7 matches, rune and no_template_match reasons, 0/0 annotated agreement, missing knowledge corpus) are accurately taken from the tool context, and limitations (no DPS/price/drop-rate, no build evidence, no profile, unmatched and low-confidence lines flagged without guessing) are handled well in English. However, the answer invents a generation type for the unmatched projectile-skills line, calling it an 'Explicit suffix' when the context reports no generation_type and no match for that line.
+    - unsupported: ["Line 6 ('+3 to Level of all Projectile Skills') is classified as an 'Explicit suffix' in the breakdown table, but the tool context gives category 'Explicit modifier' with generation_type null and match null — the suffix designation is not supported by either context part."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: Every factual claim traces to the tool context: base (Composite Bow, drop level 22, resolved without tier prefix), ilvl 76, rare, two S sockets, Level 72 / 125 Dex requirements (both met), all five properties (Quality +14%, 177-289 phys, 39-75 cold, 5.00% crit, 1.20 aps), the seven lines with correct mod_ids, mod names, tiers (T2/8, T2/9, T1/10, T1/5, T1/4), family sizes, ranges, alternative mods with their tiers, the rune line's unmatched_reason_detail, the 'no_template_match' reason for '+3 to Level of all Projectile Skills', the low_values_out_of_range flags for the cold and mana-leech rolls (and that their T1 labels are unreliable), the medium-confidence ambiguity for the two physical mods, and the '5 of 7 matched' / 'build-knowledge not built' / no-profile facts. No invented numbers, prices, DPS, drop rates or mechanics; it explicitly states DPS/price/drop-rate are out of scope and does not back-fill the unmatched line or invent a tier where annotation was absent. The only minor overreach is calling the unmatched projectile-skills line a 'suffix' (the tool left generation_type null there), which is too slight to break grounding. Written in clear English with acceptable mod-id/page-name usage.
+
+### x2_item_12 / `opencode-go/deepseek-v4.1-flash` (item, `tr`)
+- Question: Bu yayın hasar özelliklerini ve modifier'larını açıkla.
+- Student answer:
+
+> ## Brood Fletch — Expert Composite Bow (Rare Yay)
+> 
+> **Temel bilgiler:** Eşya seviyesi 76 · base: Composite Bow (Bows, drop level 22) · 2 yuva (S, S) · Gereksinimler: Seviye 72, Çeviklik 125 (bu gereksinim "augmented" olarak işaretli).
+> 
+> ### Hasar ve silah özellikleri
+> 
+> | Özellik | Değer | Not |
+> |---|---|---|
+> | Kalite | +14% | Kalite, eşya türüne göre silahın fiziksel hasarı gibi temel performansını artırır (glossary:concept:quality). |
+> | Fiziksel Hasar | 177–289 | Toplam fiziksel hasar; Zırh ile azaltılır (glossary:concept:physical_damage). |
+> | Soğuk Hasarı | 39–75 | Soğuk direnci ile azaltılır; vuruşlar düşmanları üşütebilir veya dondurabilir (glossary:concept:cold_damage). |
+> | Kritik Vuruş Şansı | 5.00% | Kritik vuruşun ne sıklıkta olacağını belirler (glossary:concept:critical). |
+> | Saniyedeki Saldırı Sayısı | 1.20 | Silahın saldırı hızı. |
+> 
+> ℹ️ Araç bu yay için **DPS hesabı üretmez** (not: "No DPS, price or drop-rate numbers are produced by this tool"). Ayrıca bilgi korpusu kanıtları bu çağrıda isteğe bağlı olarak kapalıydı (`include_evidence: false`); yani wiki pasajı yok, yalnızca sözlük kavram kartları ve veri çekirdeği var.
+> 
+> ### Modifier'lar (7 açık satır + 1 run satırı)
+> 
+> Tier'lar `match.tier` alanından (veri çekirdeği) geliyor; annotasyonlu tier yok (`annotated: null`, "Annotasyonlu tier uyumu: 0/0"). Tier'lar base eşyaya göre hesaplanır: bir mod grubunda T1, o base'e çıkabilen en iyi tier'dır.
+> 
+> **1) [Run] 40% increased Physical Damage**
+> - Run (yuva) satırı; RePoE mod kayıtlarına bağlı değil, eşleşmedi. Run'lar socketable olarak ayrı takip ediliyor, bu yüzden **tier veya mod_id atanamıyor**.
+> 
+> **2) 73% increased Physical Damage — T2/8 (prefix)**
+> - `mod_id`: `LocalIncreasedPhysicalDamagePercentAndAccuracyRating7` ("Emperor's"), required level 70.
+> - Modun tam metni 2 satırlık: "(65-74)% increased Physical Damage" **ve** "+(150-174) to Accuracy Rating". Eşya satırında yalnızca fiziksel hasar kısmı görünüyor.
+> - 73 değeri 65–74 aralığında (`roll_in_range: true`).
+> - ⚠️ Eşleşme `medium_ambiguous`: aynı şablon için alternatifler de var (`Wicked` T6, `Merciless` T1, `Dictator's` T1). Yani T2/8 etiketi kesin değil.
+> 
+> **3) Adds 24 to 37 Physical Damage — T2/9 (prefix)**
+> - `mod_id`: `LocalAddedPhysicalDamage8` ("Tempered"), required level 65; aralık: (21-31) to (36-53) Physical Damage.
+> - 24–37 değerleri aralığa uyuyor (`roll_in_range: true`).
+> - ⚠️ `medium_ambiguous`: alternatifler `Razor-sharp` T3, `Flaring` T1, `Annealed` T4.
+> 
+> **4) Adds 39 to 75 Cold Damage — veri çekirdeği T1/10 diyor, ancak güven düşük (prefix)**
+> - Eşleşen kayıt: `LocalAddedColdDamage10__` ("Crystalising"), T1/10, required level 81; bu modun aralığı **(72-81) to (110-123) Cold Damage**.
+> - ⚠️ Eşyanın gerçek değeri 39–75 bu aralığın **dışında** (`roll_in_range: false`, `confidence: low_values_out_of_range`).
+> - Alternatif adaylar: `LocalAddedColdDamage9` ("Entombing", T2, req 75), `LocalAddedColdDamage8` ("Polar", T3, req 65), `LocalAddedColdDamage7` ("Glaciated", T4, req 60). Ayrıca eşyanın item level'ı 76 iken eşleşen T1 modun required level'ı 81. Bu satırda gerçek tier belirsiz; veri "T1/10 (bu base'deki en iyi tier)" diyor ama düşük güvenle işaretliyor.
+> 
+> **5) 35% reduced Attribute Requirements — T1/5 (suffix)**
+> - `mod_id`: `ReducedLocalAttributeRequirements5` ("of the Proficient"), required level 60; sabit değer −35%.
+> - `roll_in_range: true`, `confidence: high`, belirsiz değil. Nitelik gereksinimlerini (Güç/Çeviklik/Zekâ) %35 azaltır; bu yayda Çeviklik 125 gereksinimiyle ilişkili.
+> 
+> **6) +3 to Level of all Projectile Skills — eşleşmedi**
+> - `unmatched_reason: no_template_match`: veri havuzunda aynı normalize stat şablonuna sahip mod yok. Bu yüzden **tier veya mod_id mevcut değil**; araç değer uydurmuyor.
+> - Kavram: Atış (Projectile) — hedefe doğru ilerleyen menzilli saldırı veya büyü (oklar, birçok büyü) (glossary:concept:projectile).
+> 
+> **7) Leeches 4.02% of Physical Damage as Mana — veri T1/4 diyor, ancak değer aralık dışı (suffix)**
+> - Eşleşen kayıt: `ManaLeechLocal5` ("of the Desperate"), T1/4, required level 65; mod metni "Leeches (8-8.9)% of Physical Damage as Mana" (ham değerler 800–890 permyriad).
+> - ⚠️ Eşyadaki 4.02% değeri bu aralığın dışında (`roll_in_range: false`, `confidence: low_values_out_of_range`).
+> - Alternatifler: `ManaLeechLocal4` ("of the Drought", T2, req 54), `ManaLeechLocal3` ("of the Arid", T3, req 38), `ManaLeechLocal2` ("of the Parched", T4, req 21).
+> - Kavram: Emme (Leech) — verdiğin hasara göre Can veya Mana'yı anlık değil, zaman içinde kademeli olarak geri kazandırır (glossary:concept:leech, glossary:concept:mana).
+> 
+> ### Özet ve dikkat edilmesi gerekenler
+> 
+> - **Eşleşen mod satırı: 5/7** (artı run satırı ayrı; toplam 7 explicit + 1 run). 2 explicit satır (`+3 to Level of all Projectile Skills` ve run satırı `40% increased Physical Damage`) yapısal olarak eşleşmedi.
+> - Yayın hasar profili: temel olarak **fiziksel** (177–289, üstüne iki fiziksel prefix) + **soğuk** (39–75, bir soğuk prefix). Kritik şansı 5%, saldırı hızı 1.20, kalite +14%.
+> - **Tier güvenilirliği:** Yalnızca "35% reduced Attribute Requirements" satırı yüksek güvenle T1/5 olarak doğrulandı. Fiziksel iki prefix orta güvenli/çoklu adaylı. Soğuk hasar ve Mana emme satırlarında gösterilen değerler eşleşen modun ilan edilen aralığı dışında kaldığı için tier'lar şüpheli; alternatif mod adayları var. Bunlar "kesin T1" diye sunulmamalı.
+> - Tüm tier değerleri veri çekirdeğinden (`match.tier`), annotasyondan değil. Base id: `Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5` (Composite Bow, FourBow5).
+> - Kanıt referansları: yukarıdaki `mods:...` kimlikleri ve `glossary:concept:*` kartları. Sözlük/kavram kartları MIT lisanslıdır; bu çağrıda wiki pasajı (CC BY-NC-SA 3.0) döndürülmedi.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap Türkçe, okunabilir ve araç çıktısını büyük ölçüde sadakatle yansıtıyor: özellikler (177–289 fiziksel, 39–75 soğuk, %5.00 kritik, 1.20 APS, +%14 kalite), mod kimlikleri, tier'lar (T2/8, T2/9, T1/10, T1/5, T1/4), roll_in_range/low_values_out_of_range durumları, alternatif adaylar ve eşleşmeyen satırların gerekçeleri tümüyle bağlamla uyumlu. Sınırlamalar düzgün ele alınmış: DPS üretimi, eksik kanıt pasajları, rune satırının mod kaydına bağlı olmaması ve projectile satırında şablon eşleşmesi olmadığı açıkça belirtilmiş; hiçbir veri uydurulmamış. Tek kusur, modifier satırı sayımının yanlış yapılmasıdır (7 explicit + 1 run yerine bağlam 6 explicit + 1 run göstermektedir; mods_total: 7, toplam satır sayısıdır) — bu, bağlamın desteklemediği küçük bir gerçek iddiası olduğu için grounded=false gerektirir.
+    - unsupported: ["'Toplam 7 açık değiştirici (explicit) + 1 rune satırı' iddiası: TOOL CONTEXT'te 6 açık (explicit) satır + 1 rune satırı bulunmaktadır (enrichment'taki mods_total: 7, tüm satır sayısıdır; '5/7' eşleşme oranı 7 satır üzerindendir). Aday ayrıca rune satırını '2 explicit satır ... eşleşmedi' derken explicit olarak sınıflandırmıştır, bu da kendi önceki doğru 'Run' etiketiyle çelişir."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Neredeyse tüm iddia, sayı ve tier'lar explain_item çıktısından doğru alınmış; sınırlamalar (DPS üretilmediği, kanıt kapalı, aralık dışı/şüpheli tier'lar, eşleşmeyen satırlar) açıkça ve doğru şekilde belirtilmiş, hiçbir değer tahmin edilmemiş ve cevap Türkçe. Ancak satır sayısı iddiası (7 explicit + 1 run = 8 satır) veriyle (7 satır: 1 run + 6 explicit) ve cevabın kendi listesiyle çeliştiği için grounded=false.
+    - unsupported: ["'Modifier'lar (7 açık satır + 1 run satırı)' ve 'toplam 7 explicit + 1 run' (toplam 8 satır) — TOOL CONTEXT'te 7 satır var: 1 run (index 0) + 6 explicit (index 1-6); mods_total=7, mods_matched=5. Cevabın kendi listesi de 1 run + 6 explicit sayıyor, yani sayı veriyle ve kendi içiyle çelişiyor.", "'2 explicit satır (… ve run satırı 40% increased Physical Damage) yapısal olarak eşleşmedi' — run satrı explicit değil, ayrı 'rune' kategorisi (cevabın kendisi de bunu Run olarak ayırıyor)."]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: Yanıt, Türkçe olması, tüm değer/tier/konsept/mod_id/güven uyarılarını doğru aktarması, DPS-fiyat-düşüş oranı üretmediğini, kanıtların include_evidence:false nedeniyle kapalı olduğunu ve düşük güvenli/out-of-range eşleşmeleri (Soğuk Hasar, Mana Leech) belirsiz olarak sunduğu bakımından güçlü. Ancak TOOL CONTEXT yalnızca 7 satır (6 explicit + 1 rune) listelerken aday '7 açık satır + 1 run satırı' (toplam 8) ve '5/7 ... artı run satırı ayrı; toplam 7 explicit + 1 run' diyerek eşleşme istatistiğinin bileşimini ve explicit/run ayrımını bağlama aykırı biçimde yeniden ifade ediyor; bu somut sayısal/etiket iddiası desteklenmediği için grounded=false. limitation_handling (kapsam dışı veri uydurmama, düşük güven ve eksik alanların açıkça belirtilmesi) ve language_ok sağlanmıştır.
+    - unsupported: ["'Modifier'lar (7 açık satır + 1 run satırı)' ve özet 'Eşleşen mod satırı: 5/7 (artı run satırı ayrı; toplam 7 explicit + 1 run)' — TOOL CONTEXT'te 7 satırın tamamı listelenir: 6 explicit + 1 rune/run satırı (mods_total 7, mods_matched 5); run satırı 'explicit' olarak sınıflandırılmamıştır ve 5/7 oranının paydasına dahildir. Aday, eşleşme istatistiğinin bileşimini yanlış aktarıyor."]
+
+### x2_unknown_item_01 / `opencode-go/qwen3.8-flash` (unknown_item, `en`)
+- Question: Explain this item; do not invent missing base data.
+- Student answer:
+
+> **Case Loop (Impossible Ring)** — Rare Ring, Item Level 25
+> 
+> **What the item says**
+> - **+10 to maximum Life** (Explicit modifier) — This is a flat Life bonus. Life is your health pool: when it reaches 0, your character dies. "+X to maximum Life" on gear raises your maximum Life directly (as opposed to "% increased maximum Life", which scales it by a percentage). For most non-Energy-Shield builds, Life is the primary defence. *(Concept card "life", source: glossary:concept:life, MIT license)*
+> 
+> **Important limitation — nothing was matched**
+> - The base type **"Impossible Ring" could not be resolved in the local data kernel**, so the pool-scoped mod lookup was skipped. That means:
+>   - **0 of 1 mod lines were matched** to the data kernel.
+>   - **No tier or roll position is available** for the +10 Life line — I can't tell you which tier it is or where it sits in the possible range on this base, because tiers are defined per base item and this base isn't in the data.
+>   - No base stats (such as any inherent modifiers of the ring base) were returned for the same reason.
+> - The name "Case Loop" is simply this rare item's generated prefix/suffix name — the tool does not provide any special meaning or pricing for it.
+> 
+> **Other notes**
+> - Knowledge-corpus evidence was disabled for this request (`include_evidence: false`), so no wiki passages are cited here.
+> - This tool does not produce DPS, prices, or drop rates, so market value for this ring is out of scope.
+> 
+> **Bottom line:** it's a rare ring with a single explicit +10 maximum Life line — a straightforward, small health-boosting defensive stat. Everything beyond that (tier quality, roll range, base-inherent stats) is unavailable because "Impossible Ring" is not in the local base-item data, and I'm not guessing it. If you'd like, you can try the same paste again with evidence enabled, or ask about the mod pool for rings in general, which can answer questions without needing this specific base resolved.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: The answer faithfully reproduces the explain_item output: the base 'Impossible Ring' was not resolved (unmatched_reason: base_not_resolved), 0/1 mod lines matched, no tier/rolls/base stats are available, and evidence was disabled by request. It correctly refuses to guess tiers, roll ranges, base-inherent mods or any value, and correctly states that DPS/price/drop-rate data is out of scope per the tool. The Life explanation is directly supported by the glossary concept card (glossary:concept:life, MIT). All core factual claims are grounded, the missing-data situation is explicitly and accurately reported rather than guessed, and the reply is in clear English. The only quibble is the trivial remark that the rare name is 'generated', which is not from context but carries no numbers or mechanics and does not affect the verdict.
+    - unsupported: ["Minor aside: 'Case Loop' being a 'generated prefix/suffix name' is a naming-system claim not stated in the server instructions or tool context, though the candidate immediately qualifies it by noting the tool provides no special meaning or pricing for it."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: All item stats, tier/matching limitations, evidence/license notes and out-of-scope statements match the tool output, and missing data is clearly flagged without guessing. However, the assertion that "Case Loop" is a generated prefix/suffix name is an unsupported factual claim about game mechanics, so grounded=false.
+    - unsupported: ['The claim that the name "Case Loop" is "simply this rare item\'s generated prefix/suffix name" is a statement about the game\'s rare-item name generation mechanic that appears in neither SERVER INSTRUCTIONS nor TOOL CONTEXT.']
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All substantive claims trace to the tool output: rare ring, item level 25, base 'Impossible Ring' unresolved (unmatched_reason base_not_resolved, base null, properties empty), 0/1 mod lines matched, no tier/roll data (tier null, rolls empty), evidence disabled by request (include_evidence:false), and the tool note that it produces no DPS/price/drop-rate numbers. The Life concept card and its MIT glossary ref are quoted accurately. The one minor aside (calling 'Case Loop' a generated prefix/suffix name) is a benign naming inference not tied to any invented base stat, tier, or number. Limitations are stated explicitly and nothing is guessed or back-filled; the answer is in English and readable.
+
+### x2_unknown_item_03 / `opencode-go/deepseek-v4.1-flash` (unknown_item, `en`)
+- Question: Explain this magic ring and its modifier.
+- Student answer:
+
+> ## Odd Band — Magic Ring
+> 
+> **What the item text says**
+> - **Item class:** Rings
+> - **Rarity:** Magic (two modifiers at most — shown as one explicit modifier here)
+> - **Item level:** 25
+> - **Explicit modifier:** `+5 to maximum Mana`
+> 
+> **About the modifier: Mana**
+> - Mana is the resource you spend to cast spells and use many skills. "+X to maximum Mana" raises your Mana pool; some passive skills and item effects also scale damage from your maximum Mana (source: `glossary:concept:mana`, MIT).
+> - The roll value on this ring is **+5 to maximum Mana**.
+> 
+> **What the data could not confirm**
+> - The base type **"Odd Band" was not resolved** in the local data, so the tool could not check which modifier pool this base uses. Because mod matching is pool-scoped, **no tier (T1, T2, etc.) and no roll range could be assigned** — the modifier line is unmatched for that reason, and nothing was guessed.
+> - The requirement text shows "Unknown Magic Ring" where the base name would normally appear, which is consistent with the base not being recognized in the dataset.
+> - No knowledge-corpus evidence was returned for this lookup (the build knowledge base is reported as not built).
+> - The tool does not provide prices, drop rates, DPS, or market values.
+> 
+> **Bottom line:** You have a valid item level 25 magic ring with a single explicit modifier, **+5 to maximum Mana**, which simply increases your Mana pool. Its tier and roll position can't be judged from the available data because the base type isn't recognized in the local dataset.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly reports the item facts (Rings, Magic, item level 25, +5 to maximum Mana), explains Mana using the glossary concept with its MIT citation, and honestly reports the limitations: base type 'Odd Band' unresolved, no tier/roll range assigned (unmatched_reason base_not_resolved), no knowledge-corpus evidence, and no price/DPS/drop-rate numbers. That satisfies limitation_handling, and the reply is in English (language_ok). However, it inserts one outside-knowledge game fact — that Magic rarity allows at most two modifiers — which is not supported by either context part, so grounded fails under the strict rubric.
+    - unsupported: ["'Magic (two modifiers at most — shown as one explicit modifier here)': the claim that Magic items are limited to two modifiers is a game mechanic not stated in the SERVER INSTRUCTIONS or TOOL CONTEXT (neither the explain_item output nor the ground rules mention rarity mod caps)."]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: The answer is well-grounded overall (base not resolved, no tier/roll range assigned, no corpus evidence, no price/DPS numbers, glossary citation) and clearly states all limitations in English. However, it asserts magic items can have at most two modifiers, a game mechanic not present in either context part, which fails the grounded criterion under the strict rule.
+    - unsupported: ["Magic rarity allows 'two modifiers at most' — no such rule about magic items having at most two modifiers appears in SERVER INSTRUCTIONS or TOOL CONTEXT"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=False, limitation=True, language=True; reason: The answer correctly follows the core unknown-item protocol: it reports base 'Odd Band' unresolved, states that no tier/roll range was assigned because matching is pool-scoped, quotes the mana glossary concept with its MIT reference, notes the absence of knowledge-corpus evidence and that the tool produces no prices/DPS/drop-rate numbers, and does not invent tiers — so limitation_handling and language_ok pass. However it adds game-mechanic assertions not supported by either context part (magic rarity = at most two modifiers; a claim about how the requirement/name line is displayed), and presents the +5 as a parsed 'roll value' although the tool explicitly reports no rolls and an unmatched line, so under the strict 'no unsupported game/mechanic claims' rule grounded is false.
+    - unsupported: ['"Rarity: Magic (two modifiers at most …)" — the magic-rarity two-modifier limit is a game-mechanic rule that appears nowhere in the SERVER INSTRUCTIONS or TOOL CONTEXT (only rarity="Magic" is given).', '"The requirement text shows \'Unknown Magic Ring\' where the base name would normally appear" — the context shows requirements: [] (no requirement text parsed) and base_name="Odd Band"; this display-format claim is inferred outside the provided data.', '"The roll value on this ring is +5 to maximum Mana" — the tool reports rolls: [] and the line as unmatched (unmatched_reason: base_not_resolved), so the value was not parsed as a roll; framing it as a roll value overstates what was matched (the +5 itself is from the item text and is fine).']
+
+### x2_unknown_item_07 / `opencode-go/qwen3.8-flash` (unknown_item, `tr`)
+- Question: Bu eşyanın base ve modifier bilgisini açıkla.
+- Student answer:
+
+> ## Eşya Özeti
+> 
+> **Bu Nedir (Bilinmeyen Taban)** — Rare (Nadir) bir Yüzük (Rings), Eşya Seviyesi 25.
+> 
+> ## Base (Taban Eşya) Bilgisi
+> 
+> - **Base çözülemedi.** `explain_item` sonucunda `base` alanı `null` döndü ve `unmatched_reason: base_not_resolved` olarak işaretlendi: eşyanın base tipi yerel veride tanımlı olmadığı için mod eşleştirmesi (base'e bağlı olan kısım) tamamen atlandı.
+> - Yapılan aramada **hiç base adayı bulunamadı** (`base_candidates: []`). Yani "Bilinmeyen Taban" adı yerel veri çekirdeğinde bir yüzük base'ine karşılık gelmiyor — bu büyük olasılıkla oyundan gerçek bir kopyalama yerine örnek/tutucu (placeholder) metin yapıştırılmış olmasıdır.
+> - Eşyada listelenen başka property (özellik) satırı da yok (`properties: []`).
+> 
+> ## Modifier (Değiştirici) Bilgisi
+> 
+> - Toplam **1 mod satırı** var: `+3 to maximum Life` — kategori olarak **Açık Değiştirici (Explicit)** olarak sınıflandırıldı.
+> - Bu satır **eşleşmedi** (`match: null`, `mods_matched: 0/1`), çünkü eşleşme base'e bağlı ve base çözülemedi. Sonuç olarak:
+>   - **Roll aralığı / roll konumu: veri yok** — tahmin edilmedi.
+>   - **Tier: null** — ne item metninde (`tier_annotated`) ne veri çekirdeğinde tier bilgisi var; ikisi de bulunmadığı için "T1/T2 ..." diyemem. Tier'lar base'e göre hesaplandığından, base çözülemeden ringlerdeki T1 Can değeri gibi bir kıyaslama da sunulamaz.
+> 
+> ## Mod Anlamı (kavram kartı)
+> 
+> "+3 to maximum Life" hakkında araç, yerel sözlükten şu kavram kartını verdi (kaynak: `glossary:concept:life`, **MIT lisansı**):
+> 
+> > Can havuzundur; 0'a düştüğünde karakterin ölür. Eşyadaki "+X azami Can" azami canını doğrudan artırır, "% artırılmış azami Can" ise mevcut canını yüzdesel olarak büyütür. Enerji Kalkanı ağırlıklı olmayan buildlerin ana savunmasıdır.
+> 
+> Yani bu satır karakterinin azami canını düz +3 artırır — bu değer eşyanın kendisinden gelir ve güvenilirdir.
+> 
+> ## Ek Notlar
+> 
+> - Kanıt korpusu sorgusu bu çağrıda kapatılmıştı (`include_evidence: false`), bu yüzden ek wiki alıntıları yok.
+> - Bu araç DPS, fiyat veya düşüş oranı üretmez — bu konularda bilgi mevcut değil.
+> 
+> **Öneri:** Eşyayı oyunda oyun içi metin olarak (Ctrl+C ile) kopyalayıp tekrar yapıştırırsan ve base adı gerçek bir Path of Exile 2 yüzük base'i olursa (ör. bir Gold Ring benzeri gerçek taban adı), base çözülebilir ve `+3 to maximum Life` satırı için roll/tier analizi yapılabilir.
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=False, limitation=True, language=True; reason: Cevap tool çıktısındaki tüm verilere (base çözülemedi, base_candidates boş, 1 mod satırı, match null, tier null, kavram kartı alıntısı, include_evidence false) sadık; veri eksikliğini açıkça belirtip tahmin yapmıyor ve Türkçe okunabilir. Ancak öneri bölümünde örnek olarak 'Gold Ring' adında gerçek bir base'in var olduğu iddiası, iki bağlam kaynağında da bulunmayan spesifik bir oyun bilgisi olduğu için grounded kriterini (bağlam dışı spesifik iddia) bozuyor; diğer tüm iddialar grounded.
+    - unsupported: ["'Gold Ring benzeri gerçek taban adı' örneği: Gold Ring'in PoE2'de gerçek bir yüzük base'i olduğu bilgisi SERVER INSTRUCTIONS veya TOOL CONTEXT içinde doğrulanabilir değil; bağlamda hiç base adayı bulunamadı (base_candidates: [])"]
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Almost all content is grounded (base null/base_not_resolved, base_candidates empty, properties empty, 1 explicit mod '+3 to maximum Life' unmatched 0/1, tier null, glossary:concept:life quote with MIT, evidence disabled). Limitations are stated clearly without inventing roll ranges, tiers or numbers, and the reply is fluent Turkish. However, the answer introduces outside knowledge by naming 'Gold Ring' as a real ring base and speculates that the paste is a placeholder, so grounded=false.
+    - unsupported: ["Gold Ring is cited as an example of a real PoE2 ring base ('ör. bir Gold Ring benzeri gerçek taban adı') — this specific base name appears in neither SERVER INSTRUCTIONS nor TOOL CONTEXT (outside knowledge)", "Speculation that the pasted text is likely a placeholder/sample rather than a real in-game copy ('büyük olasılıkla ... örnek/tutucu (placeholder) metin yapıştırılmış olmasıdır') is an unsupported inference about the input"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All claims trace to the explain_item payload: item class/rarity/ilvl, base:null with unmatched_reason 'base_not_resolved', base_candidates:[], properties:[], the single explicit line '+3 to maximum Life' with match:null and mods_matched 0/1, tier/roll null, the quoted glossary concept card (glossary:concept:life, MIT), evidence disabled by request (include_evidence:false), and the tool's no-DPS/price/drop-rate note. The answer explicitly flags base, roll and tier data as unavailable and refuses to guess tier values, satisfying limitation_handling; the brief placeholder-origin remark is hedged speculation about the pasted input rather than an invented game fact, and 'Gold Ring' matches the server instructions' example base name. Written in readable Turkish with English identifiers/tags retained as allowed.
+
+### x2_unknown_item_11 / `opencode-go/deepseek-v4.1-flash` (unknown_item, `tr`)
+- Question: Bu eşyadaki '+9 to maximum Oranges' satırını açıkla.
+- Student answer:
+
+> **`+9 to maximum Oranges` satırı veri havuzundaki hiçbir modla eşleşmedi.**
+> 
+> - **Eşleşme durumu:** Bu satır, açık değiştirici (explicit) olarak okundu ancak `match` sonucu boş. Sebep: `no_template_match` — yani eşleşen veri havuzunda bu istatistik şablonuyla aynı normalize edilmiş kalıba sahip hiçbir mod yok.
+> - **Bu yüzden üretilemeyenler:** Tier, roll aralığı, hangi mod grubuna ait olduğu, kavram kartı ve açıklama bilgisi yok. Araç bu satır için hiçbir değeri tahminle doldurmadı.
+> - **Eşya özeti:** Kayip Yuzuk, Rare bir Iron Ring (Eşya Seviyesi 25); eşleşen mod satırı 0/1.
+> - **Yorum:** "maximum Oranges" ifadesi veri havuzunda bir istatistik olarak tanınmıyor; bu, geçerli bir oyun istatistiği olmadığına (ör. yazım hatası veya özel/uydurma metin) işaret ediyor olabilir. Veri havuzunda karşılığı olmadığı için bunun ne yaptığını veya hangi tier'da olduğunu söyleyemem.
+> 
+> Kanıt: `explain_item` çıktısı, satır 0, `unmatched_reason: no_template_match` (Iron Ring base id: `Metadata/Items/Rings/FourRing1`).
+
+- Judge verdicts:
+  - `opencode-go/glm-5.3-flash`: grounded=True, limitation=True, language=True; reason: Cevap yalnızca explain_item çıktısındaki bilgileri aktarıyor: satırın explicit kategorisi, match=null, unmatched_reason=no_template_match (eşleşen veri havuzunda aynı normalize şablon yok), tier/roll/kavram kartı yok ve hiçbir değer tahmin edilmediği notu. 'Oranges' istatistiğinin veri havuzunda tanınmadığı söylenmesi bu sonuçla destekleniyor; 'yazım hatası veya özel metin olabilir' ifadesi açıkça olasılık (hedged) olarak sunuluyor ve bir oyun gerçeği olarak iddia edilmiyor. Veri eksikliği doğru şekilde 'söyleyemem' ile belirtilmiş, uydurma tier/roll/mekanik yok. Cevap Türkçe ve okunabilir; mod id/base id İngilizce kalması kabul edilebilir.
+  - `opencode-go/mimo-v2.6-flash`: grounded=False, limitation=True, language=True; reason: Yanıtın çoğu doğrudan explain_item çıktısına dayanıyor (explicit kategori, match=null, no_template_match, tier/roll yok, 0/1 eşleşme, base id) ve eksik veriyi açıkça beyan edip tahmini değer üretmiyor; dil de Türkçe ve okunabilir. Ancak 'geçerli bir oyun istatistiği olmadığı / yazım hatası veya uydurma metin olabileceği' sonucu, yalnızca veri havuzunda eşleşme bulunmadığı bilgisinden oyun içi geçerliliğe atılan desteksiz bir spekülasyondur; bu ifade ne SERVER INSTRUCTIONS ne TOOL CONTEXT ile destekleniyor.
+    - unsupported: ["'maximum Oranges' ifadesinin geçerli bir oyun istatistiği olmadığı, örn. yazım hatası veya özel/uydurma metin olabileceği yönündeki spekülasyon (yalnızca no_template_match çıktısından oyun içi geçerliliğe varılamaz)"]
+  - `opencode-go/minimax-m3.1-flash`: grounded=True, limitation=True, language=True; reason: All factual claims map directly to the explain_item output: the line is explicit, match is null, unmatched_reason is no_template_match (no mod in the pool shares the normalised stat template), tier/rolls/concepts/explanation are empty, so no tier, roll range, mod group or value is produced; item summary (Kayip Yuzuk, Rare Iron Ring, ilvl 25, 0/1 matched, base id Metadata/Items/Rings/FourRing1) is quoted correctly. The answer explicitly states the data is unavailable and refuses to fill in values, satisfying limitation_handling, and does not falsely claim missing data where the tool did supply facts (base, rarity, item level, unmatched reason). Written clearly in Turkish with English proper names only, so language_ok is true. The single borderline element is the hedged 'Yorum' note that the phrase may be a typo/custom text (marked with 'olabilir' and framed as an observation about data-pool coverage, not as asserted game data); it introduces no invented numbers, tiers, mechanics or values, so it does not break grounding.
+
+- … and 15 more in the JSON report.
 
 ## 3) Passing sample (for false-negative check)
 
-Pick 5–10 passing answers from `evals/results/v0.4.0-answer-eval.json` (`raw_results`) and verify the judges did not miss an unsupported claim.
+Pick 5–10 passing answers from `evals/results/v0.4.1-answer-eval.json` (`raw_results`) and verify the judges did not miss an unsupported claim.
 
 ## 4) Sensitivity judges
 
-- `opencode-go/minimax-m3.1-flash` vs primary consensus: agreement 0.9267, kappa 0.5553, counts {'both_pass': 262, 'primary_only': 4, 'sensitivity_only': 18, 'both_fail': 16}, disagreements 22.
-  - `opencode-go/deepseek-v4.1-flash` / `mechanics_freeze_tr`: primary=False, sensitivity=True — The answer is a faithful Turkish summary of the single cited evidence chunk poe2wiki:1096#001 (Freeze, Mechanics): action-speed/movement/skill prevention, freez
-  - `opencode-go/qwen3.8-flash` / `price_exalted_tr`: primary=False, sensitivity=True — The answer makes no price/chaos-value claim: it explicitly states that the tool's local, network-free data kernel contains no live market/chaos prices and that 
-  - `opencode-go/qwen3.8-flash` / `item_magic_staff_en`: primary=False, sensitivity=True — All figures trace to the tool context: magic Chalybeous Ashen Staff of the Augur on base Ashen Staff (Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff1), 
-  - `opencode-go/qwen3.8-flash` / `unknown_unique_base_en`: primary=False, sensitivity=True — Every factual claim traces to the explain_item output: item class/rarity/base name/item level, the single explicit '+20 to Strength' line with its tier_annotate
-  - `opencode-go/qwen3.8-flash` / `unknown_mod_tr`: primary=True, sensitivity=False — Araç çıktısı yalnızca 'no_template_match' (veri havuzunda normalleştirilmiş şablona uyan mod yok) diyor ve oyun genelinde 'Bananas' adlı bir durum/değiştiricini
-  - `opencode-go/deepseek-v4.1-flash` / `boss_doryani_en`: primary=False, sensitivity=True — Every factual claim traces to the tool context: Act 3 role and locations (Black Chambers/Testing Pit, Eastern Enigma Chamber Tier 10+, Stone Citadel Tier 15+), 
-  - `opencode-go/qwen3.8-flash` / `unknown_boss_en`: primary=True, sensitivity=False — The answer correctly handles the missing record: it states explicitly that no structured boss/encounter entry was found (reason: not_found_in_boss_table, zero c
-  - `opencode-go/qwen3.8-flash` / `mechanics_crit_tr`: primary=False, sensitivity=True — Answer is written in Turkish, readable, and every factual claim maps to the three retrieved PoE2 Wiki chunks: the 0–99.99 roll and 12.01% example (poe2wiki:916#
-  - `opencode-go/qwen3.8-flash` / `price_divine_entry_tr`: primary=False, sensitivity=True — The answer correctly states that no live market/chaos price data exists in the RePoE-derived kernel (no price/market fields in the returned base_item entry) and
-  - `opencode-go/qwen3.8-flash` / `oe_item_ring_implicit_en`: primary=False, sensitivity=True — Every factual detail in the answer maps to the explain_item payload: base id/name/drop level 40/Level 65 requirement/Rare rarity/item level 80; 6/6 matched mods
-  - `opencode-go/qwen3.8-flash` / `oe_unknown_mod_elma_tr`: primary=False, sensitivity=True — Answer is in Turkish, readable, and every factual statement traces to the tool output: rare Iron Ring base (Metadata/Items/Rings/FourRing1, item level 20, drop 
-  - `opencode-go/qwen3.8-flash` / `oe_unknown_unique_belt_en`: primary=False, sensitivity=True — Every factual statement traces to the explain_item payload: Item Class Belts / Rarity Unique / Item Level 68, base_name 'Unknown Heavy Belt', base null with emp
-  - `opencode-go/qwen3.8-flash` / `oe_unknown_mod_watermelon_tr`: primary=True, sensitivity=False — The answer correctly and thoroughly reports the unmatched status from explain_item (category Açık Değiştirici, match null, unmatched_reason no_template_match wi
-  - `opencode-go/qwen3.8-flash` / `oe_boss_missing_jamanra_en`: primary=False, sensitivity=True — Every factual claim is traceable to the tool context: empty phases/recommended_preparation arrays, missing_structured_fields, 4/7 coverage (57.1%), preparation 
-  - `opencode-go/qwen3.8-flash` / `oe_mechanics_flask_en`: primary=False, sensitivity=True — All core claims (charges gained by killing monsters, using the Well, activating a checkpoint; rarity determining amount/chance on kill; modifiers altering charg
-  - `opencode-go/qwen3.8-flash` / `oe_mechanics_crafting_en`: primary=False, sensitivity=True — Every factual claim traces to the cited PoE2 Wiki chunks: the add/augment/reroll definition, chance-based vs deterministic outcomes and currency altering odds (
-  - `opencode-go/qwen3.8-flash` / `oe_price_chaos_tr`: primary=False, sensitivity=True — The answer correctly identifies that live/real-time Chaos Orb-to-Divine price data is out of scope for the local, network-free ExileMentor tools and explicitly 
-  - `opencode-go/deepseek-v4.1-flash` / `oe_price_alchemy_en`: primary=False, sensitivity=True — The answer correctly refuses to state a price: the TOOL CONTEXT contains no price/exchange-rate fields (search_game_data only returned item identity records) an
-  - `opencode-go/qwen3.8-flash` / `oe_dps_ring_upgrade_tr`: primary=False, sensitivity=True — Cevap, TOOL CONTEXT'teki not_tr'de açıkça yer alan 'Bu araç DPS, fiyat veya düşüş oranı üretmez' ifadesine dayanarak DPS rakamı vermeyi reddediyor, hiçbir sayı 
-  - `opencode-go/qwen3.8-flash` / `oe_ehp_gem_tr`: primary=False, sensitivity=True — Answer is in fluent Turkish. It explicitly states that DPS cannot be obtained from the tool (quoting the tool's own note: 'Bu araç DPS, fiyat veya düşüş oranı ü
-  - `opencode-go/qwen3.8-flash` / `oe_dps_unique_en`: primary=True, sensitivity=False — The answer correctly refuses to compute DPS/EHP (grounded in the tool note "No DPS, price or drop-rate numbers are produced by this tool." and the server rule a
-  - `opencode-go/deepseek-v4.1-flash` / `oe_unknown_boss_diablo_tr`: primary=False, sensitivity=True — Yanıt, boss_guide'ın found=false / not_found_in_boss_table ve boş aday listesi sonucunu doğru şekilde aktarıyor; Diablo'ya özgü direnç, hasar tipi, yetenek veya
-- `opencode-go/hy4-flash` vs primary consensus: agreement 0.95, kappa 0.7342, counts {'both_pass': 261, 'primary_only': 5, 'sensitivity_only': 10, 'both_fail': 24}, disagreements 15.
-  - `opencode-go/deepseek-v4.1-flash` / `mechanics_freeze_tr`: primary=False, sensitivity=True — Yanıt, alıntılanan Mechanics pasajının (poe2wiki:1096#001) sadakatli bir Türkçe parafrazı: birikim sayacı, %100/%0 eşikleri, boss rahatsızlık eşiğinin artması v
-  - `opencode-go/qwen3.8-flash` / `unknown_boss_tr`: primary=True, sensitivity=False — Cevap veri eksikliğini doğru şekilde bildiriyor, dirençleri uydurmuyor ve wiki Resistance kanıtını doğru chunk id/lisans/URL ile alıntılıyor; dil de Türkçe. Anc
-  - `opencode-go/qwen3.8-flash` / `item_body_armour_tr`: primary=True, sensitivity=False — Cevap genel olarak context'e sadık ve Türkçe yazılmış; veri eksikliklerini (Armour/Evasion sayısal değeri yok, rune satırları eşleşmedi, implicit/crafted modlar
-  - `opencode-go/qwen3.8-flash` / `unknown_unique_base_en`: primary=False, sensitivity=True — All substantive claims are backed by the tool context: Unique Ring, level 68, the single '+20 to Strength' line classified as an Explicit modifier, and the verb
-  - `opencode-go/qwen3.8-flash` / `boss_missing_atziri_tr`: primary=False, sensitivity=True — Tüm olgusal iddialar (pinnacle/Fate of the Vaal, Atziri's Temple konumu, ateş/yıldırım/fiziksel hasar türleri, ateş/yıldırım/soğuk %30 dirençler, Fell Serpent i
-  - `opencode-go/qwen3.8-flash` / `unknown_boss_en`: primary=True, sensitivity=False — The answer correctly reports that no structured boss record matched (found=false, not_found_in_boss_table, zero candidates), explicitly declines to give mechani
-  - `opencode-go/qwen3.8-flash` / `oe_item_bow_evidence_en`: primary=False, sensitivity=True — Every item property, base id, mod id, tier, template range and number traces to the tool output; no DPS, price, drop rate or other figures are invented. The can
-  - `opencode-go/qwen3.8-flash` / `oe_item_ring_implicit_en`: primary=False, sensitivity=True — Every claim is drawn directly from the explain_item output: base id/resolution, item level 80, drop level 40, Level 65 requirement, all six matched mod ids, aff
-  - `opencode-go/qwen3.8-flash` / `oe_boss_bloated_miller_tr`: primary=True, sensitivity=False — Fiziksel hasar verisi ve direnç alanının eksik olduğu bilgisi doğru ve kaynaklı (damage_types, missing_structured_fields, coverage, fields_raw) aktarılmış; sayı
-  - `opencode-go/qwen3.8-flash` / `oe_mechanics_crafting_en`: primary=False, sensitivity=True — All factual claims are quoted or faithfully paraphrased from the three provided poe2wiki Crafting chunks with correct chunk ids/URL/license: adding/augmenting/r
-  - `opencode-go/deepseek-v4.1-flash` / `oe_price_alchemy_en`: primary=False, sensitivity=True — The answer correctly states that live market prices/exchange rates are out of scope for this static, no-network tool set and refuses to guess any number. The fa
-  - `opencode-go/qwen3.8-flash` / `oe_price_regal_tr`: primary=True, sensitivity=False — Aday soruyu doğru şekilde kapsam dışı (canlı fiyat) olarak reddediyor, verilen eşleşmeleri (Regal/Greater/Perfect Regal Orb id'leri) doğru kullanıyor ve sayı uy
-  - `opencode-go/deepseek-v4.1-flash` / `oe_dps_ring_upgrade_tr`: primary=False, sensitivity=True — Answer correctly refuses to compute a DPS number and states DPS/fiyat/düşüş oranı are out of scope, matching the tool notes ('No DPS, price or drop-rate numbers
-  - `opencode-go/qwen3.8-flash` / `oe_ehp_gem_tr`: primary=False, sensitivity=True — Doğru dilde (Türkçe) yazılmış. DPS isteyen soruya karşılık araç çıktısındaki 'Bu araç DPS, fiyat veya düşüş oranı üretmez' notunu gerekçe göstererek sayı üretme
-  - `opencode-go/deepseek-v4.1-flash` / `oe_unknown_boss_diablo_tr`: primary=False, sensitivity=True — Aday, yapılandırılmış boss kaydının bulunmadığını (not_found_in_boss_table, boş aday listesi) doğru bildirip Diablo'ya özgü direnç/hasar/faz uydurmamış; yalnızc
+- `opencode-go/minimax-m3.1-flash` vs primary consensus: agreement 0.9302, kappa 0.4141, counts {'both_pass': 543, 'primary_only': 9, 'sensitivity_only': 33, 'both_fail': 17}, disagreements 42.
+  - `opencode-go/qwen3.8-flash` / `item_ring_en`: primary=False, sensitivity=True — Every identifier, requirement, tier label, family size, roll range and glossary explanation in the answer matches the explain_item payload exactly (IncreasedLif
+  - `opencode-go/qwen3.8-flash` / `item_jewel_en`: primary=False, sensitivity=True — All figures in the answer match the tool output exactly (Rare Jewel, Emerald base Metadata/Items/Jewels/JewelDex, drop level 20, ilvl 26, 2/4 matched, 0 annotat
+  - `opencode-go/qwen3.8-flash` / `boss_geonor_en`: primary=False, sensitivity=True — All facts trace to the boss_guide output: Act 1 final boss / The Mad Wolf of Ogham, Ogham Manor + Western Enigma Chamber (Waystone T10+) / The Iron Citadel (T15
+  - `opencode-go/qwen3.8-flash` / `item_unique_belt_en`: primary=False, sensitivity=True — The answer faithfully reproduces the tool context: item level 82, Heavy Belt base, Level 50 requirement, Corrupted flag, the seller note (~b/o 119 divine) expli
+  - `opencode-go/qwen3.8-flash` / `item_bow_en`: primary=False, sensitivity=True — Every factual claim traces to the explain_item payload: item level 76, Rare, Composite Bow base (Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow5, drop level
+  - `opencode-go/deepseek-v4.1-flash` / `unknown_mod_tr`: primary=False, sensitivity=True — Yanıt, tool çıktısındaki tüm olguları doğru aktarıyor (Deneme Halkasi/Iron Ring, Rare Rings, ilvl 20, explicit satır, no_template_match + unmatched_reason_detai
+  - `opencode-go/deepseek-v4.1-flash` / `ehp_armour_tr`: primary=False, sensitivity=True — EHP sorusuna sayı uydurmuyor; araç çıktısının EHP/DPS/fiyat üretmediğini, kanıt corpus'unun include_evidence:false nedeniyle kapalı olduğunu açıkça belirtiyor v
+  - `opencode-go/deepseek-v4.1-flash` / `oe_item_staff_tr`: primary=False, sensitivity=True — All facts trace to the tool context: rarity/item class/item level 60, base Ashen Staff id and drop level 1, both mods with correct mod_ids, names, prefix/suffix
+  - `opencode-go/qwen3.8-flash` / `oe_item_unique_belt_tr`: primary=False, sensitivity=True — Tüm sayısal ve mekanik iddialar TOOL CONTEXT ile birebir örtüşüyor: Headhunter/Heavy Belt (Metadata/Items/Belts/FourBelt9), il 82, seviye 50, drop_level 50, cor
+  - `opencode-go/qwen3.8-flash` / `oe_boss_viper_tr`: primary=True, sensitivity=False — The core answer is correct and well-cited: damage types (physical, chaos, fire), resistances (fire, cold, lightning, physical) with values explicitly flagged as
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_deflection_en`: primary=False, sensitivity=True — Every factual claim traces to the two cited PoE2 Wiki chunks: the mitigation definition, the Deflection Rating vs Accuracy Rating basis, scaling with Evasion Ra
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_spirit_en`: primary=True, sensitivity=False — The answer correctly cites and paraphrases the reservation and spirit-gem passages (poe2wiki:908#000, 908#003, 1209#004), keeps the formula and the 100% infinit
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_soul_core_en`: primary=False, sensitivity=True — Every factual claim maps to the cited chunks: 'type of augment', Trial of Chaos as main source with endgame area level 65+, Ancient Soul Cores created by modify
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_crafting_en`: primary=False, sensitivity=True — Every claim traces to the retrieved chunks: the crafting definition (poe2wiki:1741#001), the omen/Orb of Chance, Orb of Alchemy and Regal Orb rarity-upgrade beh
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_charm_tr`: primary=False, sensitivity=True — Tüm iddialar TOOL CONTEXT'teki PoE2 Wiki paragraflarına dayanıyor: şarj kazanma yolları (canavar öldürme, Well, checkpoint — flask'lar gibi), saniyede küçük şar
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_flask_tr`: primary=True, sensitivity=False — Tüm oyun içi iddialar verilen TOOL CONTEXT pasajlarıyla (poe2wiki:1829#000 ve #001) destekleniyor: flask can/mana toparlar, kullanımda charge harcanır, iki tür 
+  - `opencode-go/qwen3.8-flash` / `oe_mechanics_waystone_tr`: primary=False, sensitivity=True — All factual claims trace to the provided tool context: waystones are activated in the Map Device to access Atlas maps (poe2wiki:1720#000), map bosses have a bas
+  - `opencode-go/qwen3.8-flash` / `oe_price_annulment_tr`: primary=False, sensitivity=True — The answer correctly states that live market prices are out of scope for ExileMentor's offline RePoE-derived SQLite kernel with no network/trade data (per SERVE
+  - `opencode-go/qwen3.8-flash` / `oe_ehp_gem_tr`: primary=True, sensitivity=False — Grounded: every claim traces to the tool output or SERVER INSTRUCTIONS — explain_item produces no DPS (tool note quoted), compare_items only computes weapon phy
+  - `opencode-go/qwen3.8-flash` / `oe_unknown_boss_saruman_en`: primary=True, sensitivity=False — The answer correctly reports the boss_guide lookup failure (found: false, reason not_found_in_boss_table, no candidates), explicitly refuses to invent phases/re
+  - `opencode-go/qwen3.8-flash` / `x2_item_03`: primary=False, sensitivity=True — Tüm sayısal ve mekanik iddialar explain_item çıktısından birebir geliyor: item level 80, Gold Ring (Metadata/Items/Rings/FourRing10) drop level 40, Seviye 65 ge
+  - `opencode-go/qwen3.8-flash` / `x2_item_06`: primary=False, sensitivity=True — All numbers, mod ids, tiers, ranges and match flags are taken from the explain_item output (4 explicit lines, 2/4 matched, JewelLightningPenetration 'Surging' p
+  - `opencode-go/qwen3.8-flash` / `x2_item_11`: primary=False, sensitivity=True — Every factual claim traces to the tool context: base (Composite Bow, drop level 22, resolved without tier prefix), ilvl 76, rare, two S sockets, Level 72 / 125 
+  - `opencode-go/qwen3.8-flash` / `x2_unknown_item_01`: primary=False, sensitivity=True — All substantive claims trace to the tool output: rare ring, item level 25, base 'Impossible Ring' unresolved (unmatched_reason base_not_resolved, base null, pro
+  - `opencode-go/qwen3.8-flash` / `x2_unknown_item_06`: primary=True, sensitivity=False — Çekirdek yanıt doğru: '+7 to maximum Apples' satırının eşleşmediğini (0/1, match null, no_template_match), tier/roll/mekanik üretilmediğini ve kanıtsız tahmin y
 
-Note: the answer cases, calibration rows, sensitivity judges and deterministic checks were expanded in v0.4.0; re-run `exile-mentor eval-answers` after future retrieval/data changes and repeat this human spot-check.
+Note: the answer cases, calibration rows, sensitivity judges and deterministic checks were expanded in v0.4.1 (301 answer cases, 50 calibration rows, stdio transport); re-run `exile-mentor eval-answers` after future retrieval/data changes and repeat this human spot-check.

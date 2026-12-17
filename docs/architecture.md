@@ -54,7 +54,7 @@ flowchart LR
 | Entity search | `exile_mentor.data.search` | FTS5 over 27.5k entities + Turkish→English glossary expansion + title boosts |
 | Parser | `exile_mentor.parser.item_text`, `locales` | clipboard text → `ParsedItem` (plain + annotated, EN/TR labels, auto locale detection) |
 | Enrichment | `exile_mentor.parser.enrich` | base resolution (incl. glossary translation), template + roll matching, tiers, confidence, unmatched reasons |
-| Glossary | `exile_mentor.knowledge.glossary` | bundled EN↔TR terms (412) + concept cards (55), Turkish-aware folding, suffix-tolerant matching, query expansion |
+| Glossary | `exile_mentor.knowledge.glossary` | bundled EN↔TR terms (427) + concept cards (55), Turkish-aware folding, suffix-tolerant matching, query expansion |
 | TR entity names | `exile_mentor.knowledge.tr_names` | bundled poe2db `/tr/` names (base items, currencies, gems, uniques), slug alignment, suffix-tolerant TR lookup/query matching, individual gem-page fallback, harvest + TSV writer |
 | TR mod templates | `exile_mentor.knowledge.tr_mods` | poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mod ids, bundled TR template lookup used by enrichment |
 | Wiki catalog | `exile_mentor.knowledge.wiki_catalog` | core mechanics/patch page list + category discovery (pinnacle/trial/act/encounter bosses, encounters), Cargo `versions` latest-game-version probe, MediaWiki retry/backoff helper |
@@ -71,7 +71,7 @@ flowchart LR
 | MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 10 tools, 3 resources, 4 prompts |
 | CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `eval` (incl. open-ended/graded retrieval), `eval-answers` (`--cache`, `--transport stdio`, sensitivity judges), `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
 | Evaluation | `exile_mentor.eval` | server-output gold-set runner for item facts, boss fields, lexical/hybrid retrieval (HitRate/MRR/nDCG), abstention, grounding/citation and Turkish localization checks; JSON/Markdown reports with Wilson/bootstrap intervals |
-| Answer evaluation | `exile_mentor.eval_answers` | LLM-as-judge harness via OpenCode CLI (150 curated cases, 40-row judge calibration, cheap student models, primary consensus + optional sensitivity judges, paired bootstrap/McNemar, completed-only error analysis, resumable JSONL cache, deterministic numeric/citation-token checks, direct or real MCP stdio tool transport, JSON/Markdown reports) |
+| Answer evaluation | `exile_mentor.eval_answers` | LLM-as-judge harness via OpenCode CLI (301 curated cases, 50-row judge calibration, cheap student models, primary consensus + optional sensitivity judge(s), paired bootstrap/McNemar, completed-only error analysis, resumable JSONL cache, locale-tolerant deterministic numeric/citation-token checks, direct or real MCP stdio tool transport, JSON/Markdown reports) |
 
 ## Game-data kernel (SQLite schema v2)
 
@@ -127,7 +127,7 @@ instead of one global tier.
 
 Built by `exile-mentor build-knowledge`:
 - **Wiki tier**: 68 curated mechanics/patch pages plus the discovered boss/act/pinnacle/encounter catalog (~135 pages) from `poe2wiki.net` via the MediaWiki API. Live builds discover pages from categories (`Pinnacle bosses`, `Trial unique monsters`, `Act N unique monsters`, `Encounter unique monsters`, `Encounters`), add curated trial/arena seeds and the latest Cargo `versions` page; offline builds load `wiki_snapshot.json` (203 raw pages; 5 short prose stubs kept for identity/boss tables but skipped as corpus documents → 198 wiki documents). Wikitext is cleaned (templates/tables/refs/files handled; headings → `## Section`) and chunked per section (~900 chars, ~180 overlap, sentence-aware); raw wikitext is cached under `raw/wiki/`. Boss pages get extra `## Combat profile`, `## Skills`, `## Preparation and tips`, `## Version history notes`, and `## Tables` sections appended from deterministic extraction so skill-table prose and tips are retrievable/citable.
-- **Glossary tier**: one document per concept card (55) + one terminology list document (412 terms), MIT licensed.
+- **Glossary tier**: one document per concept card (55) + one terminology list document (427 terms), MIT licensed.
 - **Structured bosses**: `exile_mentor.knowledge.bosses.extract_boss_records` parses `MonsterBox` fields (location, level, damage, resistance/weakness incl. `{{res|...}}` forms, modifier/moncat), skill/ability tables and bullets, trial `Useful tips` tables, drops tables/bullets, encounter/phase headings, and `Version history table row` entries into `bosses` + `bosses_fts`. Fields the wiki doesn't state stay empty and are listed in `extraction.missing_structured_fields`; version-history notes mentioning resistance/damage changes set `resistance_field_may_be_stale` and are surfaced as caveats in `get_boss_guide` instead of silently trusting stale infobox values.
 - **Vectors**: passages embedded as `"passage: " + title — section + text` with the default `multilingual-e5-small` (quantized ONNX, 384 dims, 118 MB) and written to LanceDB (`vectors/chunks.lance`). Rebuilding without vectors removes a stale index so it cannot point at old chunk ids.
 
@@ -272,7 +272,7 @@ Names follow `verb_noun`; every description states when to use and when not to; 
 | RePoE fork (`repoe-fork/poe2`) | base items, mods, spawn pools, gems, uniques, keywords | datamined GGG game data; community export (`1.0.0.4`) | derived facts, attributed |
 | PoE2 Wiki (`poe2wiki.net`) | mechanics prose + `Version 1.0.0` patch notes + boss/act/pinnacle/encounter pages + structured boss records extracted from wikitext (incl. Cargo `versions` discovery for latest game version) | CC BY-NC-SA 3.0 | separate attributed tier, non-commercial; revision ids/timestamps/license stored per document and per boss record |
 | `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms | MIT | bundled, attributed |
-| ExileMentor concepts/additions | 55 concept cards, 61 added terms/class/boss labels (412 terms total) | MIT | bundled |
+| ExileMentor concepts/additions | 55 concept cards, 76 added terms/class/boss/colloquial labels (427 terms total) | MIT | bundled |
 | `Xenova/multilingual-e5-*` ONNX | local embeddings | MIT model / Apache-2.0 export | downloaded at build time |
 | poe2db.tw /tr/ | TR entity names (4,451 rows in `tr_names.tsv`; base items 2,339, currencies 271, gems 1,332, uniques 509) and TR mod/stat templates (1,691 rows / 1,616 RePoE mods in `tr_mod_templates.tsv`); official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data files (not MIT, see NOTICE.md); robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names` / `fetch-tr-mods`, cached under `raw/poedb/` |
 

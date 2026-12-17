@@ -61,11 +61,11 @@ The server speaks MCP over stdio; `mcp-proxy` exposes it to Glama's test harness
 5. Verify the Schema tab lists the **10 tools**, 3 resources and 4 prompts; TDQS evaluation is queued after release.
 6. Optionally click **Deploy Server** to host the server on Glama's gateway.
 
-### v0.4.0 release checklist (manual, after GitHub tag + PyPI)
+### v0.4.1 release checklist (manual, after GitHub tag + PyPI)
 
-1. Confirm GitHub release `v0.4.0` has the wheel/sdist on PyPI plus `exile-mentor-data-0.4.0.zip` and `.sha256` assets; confirm Actions CI is green.
-2. Glama Admin → Repository: **Sync Server** (or wait for the push rescan) so `headCommit` points at the `v0.4.0` tag commit.
-3. Admin → Dockerfile: keep the same build spec (Python 3.12, `pip install .`, `fetch-data`, `build-db`, `build-knowledge --no-embeddings --offline`). **Keep Pinned commit SHA cleared** so Auto-Release builds the release commit (the 0.2.0 incident was caused by a stale pin); run **Build** on the new commit to verify it, then **Make Release** → version `0.4.0` (or let Auto-Release publish it) and confirm the release's "View build test" points at the new commit.
+1. Confirm GitHub release `v0.4.1` has the wheel/sdist on PyPI plus `exile-mentor-data-0.4.1.zip` and `.sha256` assets; confirm Actions CI is green.
+2. Glama Admin → Repository: **Sync Server** (or wait for the push rescan) so `headCommit` points at the `v0.4.1` tag commit.
+3. Admin → Dockerfile: keep the same build spec (Python 3.12, `pip install .`, `fetch-data`, `build-db`, `build-knowledge --no-embeddings --offline`). **Keep Pinned commit SHA cleared** so Auto-Release builds the release commit (the 0.2.0 incident was caused by a stale pin); run **Build** on the new commit to verify it, then **Make Release** → version `0.4.1` (or let Auto-Release publish it) and confirm the release's "View build test" points at the new commit.
 4. Verify in **Try in Browser**: Tools (10), Resources (3), Prompts (4); `get_data_status` reports data `1.0.0.4`, knowledge `lexical_only` (254 docs / 1,856 chunks / 135 bosses); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returns the Turkish summary plus `coverage`, `preparation` (`wiki_stated`/`derived_only`/`missing`) and labelled `derived_advice` alongside cited evidence. Note the sandbox is ephemeral and only exposes raw tool JSON.
 5. Update this file and the README status line with the new release id/date; optionally re-run TDQS.
 

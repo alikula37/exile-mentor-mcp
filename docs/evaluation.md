@@ -31,22 +31,27 @@ exile-mentor eval
 
 # full reports (JSON + Markdown)
 exile-mentor eval --data-dir data `
-  --out-json evals/results/v0.4.0-baseline.json `
+  --out-json evals/results/v0.4.1-baseline.json `
   --out-markdown docs/experiments/2026-12-15-baseline.md
 
 # dense/hybrid retrieval comparison (requires [rag] + built vectors)
 exile-mentor eval --suite retrieval --retrieval-mode hybrid `
-  --out-json evals/results/v0.4.0-hybrid-retrieval.json `
+  --out-json evals/results/v0.4.1-hybrid-retrieval.json `
   --out-markdown docs/experiments/2026-12-15-hybrid-retrieval.md
+
+# open-ended dev split (separate from frozen 72-query holdout; used for tuning only)
+exile-mentor eval --suite retrieval `
+  --retrieval-file evals/dev/retrieval_open_ended_dev.jsonl `
+  --out-json evals/results/v0.4.1-open-ended-dev-lexical.json
 
 # answer-level LLM-as-judge (makes OpenCode model calls; cheap flash models)
 # --cache reuses successful model responses for resume; --transport stdio calls tools
 # through a real MCP client/server session instead of in-process Python calls.
 exile-mentor eval-answers --data-dir data `
   --cache "$env:TEMP\exile-answer-cache.jsonl" `
-  --transport direct `
+  --transport stdio `
   --sensitivity-judges opencode-go/minimax-m3.1-flash,opencode-go/hy4-flash `
-  --out-json evals/results/v0.4.0-answer-eval.json `
+  --out-json evals/results/v0.4.1-answer-eval.json `
   --out-markdown docs/experiments/2026-12-15-answer-eval.md
 ```
 
@@ -79,15 +84,15 @@ edge cases; the original 19 remain the edge-case core.
 
 | Component | Current setup |
 | --- | --- |
-| Cases | **150** curated questions: items (20, incl. unknown base/mod cases), bosses (34: 22 standard + 12 missing-field), mechanics (29, EN/TR), unknown entities (24: 7 unknown bosses + 12 unknown items + 5 unknown currencies), PoE1 traps (9), out-of-scope price (13), DPS/EHP (12), drop rate (9) |
-| Student models | `opencode-go/deepseek-v4.1-flash`, `opencode-go/qwen3.8-flash` (cheap flash models; 300 answers total) |
+| Cases | **301** curated questions: items (40, incl. unknown base/mod cases), bosses (68: 44 standard + 24 missing-field), mechanics (58, EN/TR), unknown entities (48: 14 unknown bosses + 24 unknown items + 10 unknown currencies), PoE1 traps (18), out-of-scope price (26), DPS/EHP (25), drop rate (18) |
+| Student models | `opencode-go/deepseek-v4.1-flash`, `opencode-go/qwen3.8-flash` (cheap flash models; 602 answers total) |
 | Primary judge models | `opencode-go/glm-5.3-flash`, `opencode-go/mimo-v2.6-flash` (two independent families) |
 | Sensitivity judges (optional) | `opencode-go/minimax-m3.1-flash` and `opencode-go/hy4-flash` score every answer for judge-dependence analysis; not part of primary consensus |
 | Context given to student | full ExileMentor server instructions + deterministic JSON result(s) of the relevant tool call(s), either via in-process Python (`--transport direct`, default) or a real MCP client/server stdio session (`--transport stdio`); server implementation is the same |
 | Judge dimensions | `grounded` (no claims outside server instructions + tool context; strict “true in game but not in context” = false), `limitation_handling` (missing/out-of-scope acknowledged without guessing), `language_ok` |
 | Consensus rule | an answer passes primary consensus only if **both primary judges** pass all three dimensions; error-inclusive rates count student timeouts/empty answers and unusable judge verdicts as failures, while **completed-only** rates exclude those infrastructure-error cases; paired bootstrap/McNemar comparisons and judge sensitivity are reported separately |
-| Judge calibration | **40** hand-authored calibration rows (truthful, fabricated, missing-data, price, DPS, drop rate, language, unmatched-mod, unsupported-number/citation, tool-capability, unknown-entity examples); per-judge exact accuracy + inter-judge Cohen's kappa reported |
-| Reliability / checks | JSONL response cache/resume (`--cache`), classified error summary (timeout/parse/process/empty/etc.), deterministic exact-token numeric/citation-ID heuristic check (not semantic truth) alongside LLM judges |
+| Judge calibration | **50** hand-authored calibration rows (truthful, fabricated, missing-data, price, DPS, drop rate, language, unmatched-mod, unsupported-number/citation, tool-capability, unknown-entity, negation/mixed-language examples); per-judge exact accuracy + inter-judge Cohen's kappa reported |
+| Reliability / checks | JSONL response cache/resume (`--cache`), classified error summary (timeout/parse/process/empty/etc.), locale-tolerant deterministic numeric/citation-ID heuristic check (not semantic truth; rounded/approximate numbers are separated from unmatched tokens) alongside LLM judges |
 
 This is a **simulated MCP client**: it gives the student the server instructions and
 tool outputs directly rather than running a transport-level MCP client, which is
@@ -97,14 +102,19 @@ equivalent for answer fidelity but does not test transport/async edge cases.
 
 `hybrid_search(..., use_dense=True)` fuses BM25 and multilingual-E5 ONNX/LanceDB
 top-k results with RRF. The local baseline corpus was rebuilt with
-`build-knowledge --offline` (1,856 vectors, `multilingual-e5-small`). The harness
-runs the same **201 queries** (99 curated + 30 template + 72 open-ended) in both
-modes and reports separate source, query-type, language and category breakdowns;
-CI has a manual `Hybrid retrieval evaluation` workflow (`.github/workflows/eval-hybrid.yml`)
-to reproduce the comparison on Linux with the `[rag]` extra. The 72-query
-open-ended slice was authored without primary-title leakage (tested) and uses
-primary/secondary graded labels; it is frozen as a generalization check and was
-not used to retune retrieval before the v0.4.0 measurement.
+`build-knowledge --offline` (1,856 vectors, `multilingual-e5-small`). The
+harness runs the same **201 queries** (99 curated + 30 template + 72 open-ended)
+in both modes and reports separate source, query-type, language and category
+breakdowns; CI has a manual `Hybrid retrieval evaluation` workflow
+(`.github/workflows/eval-hybrid.yml`) to reproduce the comparison on Linux with
+the `[rag]` extra. The 72-query open-ended slice is the **frozen holdout**
+(primary-title leakage tested, primary/secondary graded labels). v0.4.1 retuning
+used only a separate **36-query dev split**
+(`evals/dev/retrieval_open_ended_dev.jsonl`, `source="open_ended_dev"`, not bundled
+into the wheel or shipped as holdout): version/patch pages are filtered unless the
+query asks about versions, a page-diversity rerank caps repeated chunks per title
+at 2 in the top-k, and Turkish colloquial glossary/concept aliases were expanded
+(glossary 427 terms / 76 additions).
 
 ## Metric definitions
 
@@ -137,7 +147,7 @@ not used to retune retrieval before the v0.4.0 measurement.
   passing across all 55 boss records.
 - **Answer-level metrics:** per student model, fraction of cases where both primary
   judges agree all three dimensions pass (Wilson 95% CI), per-dimension rates and
-  category breakdowns; judge calibration exact accuracy on the 40 calibration rows;
+  category breakdowns; judge calibration exact accuracy on the 50 calibration rows;
   Cohen's kappa and observed agreement between the two primary judges (reported
   separately for calibration and answer cases). **Error-inclusive** pass rates count
   student timeouts/empty answers and unusable judge verdicts as failures;
@@ -167,7 +177,7 @@ not used to retune retrieval before the v0.4.0 measurement.
   deterministic percentile bootstrap (2000 resamples, seed 42).
 - Assertion-level proportions are approximate because checks within one item or
   boss are not independent; case-level and query-level numbers are preferred.
-- Samples still have uncertainty (e.g. 150 answer cases per student, 55 boss
+- Samples still have uncertainty (e.g. 301 answer cases per student, 55 boss
   records, 201 retrieval queries, 72 open-ended queries) and intervals are reported.
   LLM judge calls are stochastic; raw answers and verdicts are stored in the JSON
   report so results can be audited and re-run. Response caching/resume reuses
@@ -175,15 +185,16 @@ not used to retune retrieval before the v0.4.0 measurement.
 
 ## Baseline results (2026-12-15)
 
-These measurements were generated for **v0.4.0** on `main` at the commit recorded in
-each report header (the expansion from earlier 20-case / 50-case baselines is
-documented below). Earlier v0.2.1 and v0.3.0 JSON reports remain in
+These measurements were generated for **v0.4.1** on `main` at the commit recorded in
+each report header (the expansion from earlier 20/50/150-case baselines is
+documented below). Earlier v0.2.1, v0.3.0 and v0.4.0 JSON reports remain in
 `evals/results/` as historical records.
 
 Full reports:
-- Server-side lexical baseline: [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.md) + [`evals/results/v0.4.0-baseline.json`](../evals/results/v0.4.0-baseline.json)
-- Dense/hybrid retrieval comparison: [`docs/experiments/2026-12-15-hybrid-retrieval.md`](experiments/2026-12-15-hybrid-retrieval.md) + [`evals/results/v0.4.0-hybrid-retrieval.json`](../evals/results/v0.4.0-hybrid-retrieval.json)
-- Answer-level LLM judge: [`docs/experiments/2026-12-15-answer-eval.md`](experiments/2026-12-15-answer-eval.md) + [`evals/results/v0.4.0-answer-eval.json`](../evals/results/v0.4.0-answer-eval.json)
+- Server-side lexical baseline: [`docs/experiments/2026-12-15-baseline.md`](experiments/2026-12-15-baseline.md) + [`evals/results/v0.4.1-baseline.json`](../evals/results/v0.4.1-baseline.json)
+- Dense/hybrid retrieval comparison: [`docs/experiments/2026-12-15-hybrid-retrieval.md`](experiments/2026-12-15-hybrid-retrieval.md) + [`evals/results/v0.4.1-hybrid-retrieval.json`](../evals/results/v0.4.1-hybrid-retrieval.json)
+- Open-ended dev split (tuning): [`docs/experiments/2026-12-15-open-ended-dev-lexical.md`](experiments/2026-12-15-open-ended-dev-lexical.md) / [`...-hybrid.md`](experiments/2026-12-15-open-ended-dev-hybrid.md) + `evals/results/v0.4.1-open-ended-dev-*.json`
+- Answer-level LLM judge: [`docs/experiments/2026-12-15-answer-eval.md`](experiments/2026-12-15-answer-eval.md) + [`evals/results/v0.4.1-answer-eval.json`](../evals/results/v0.4.1-answer-eval.json)
 - Human review packet (pending): [`docs/experiments/2026-12-15-answer-review-packet.md`](experiments/2026-12-15-answer-review-packet.md)
 
 Summary (exact numbers with confidence intervals are in the reports):
@@ -192,22 +203,22 @@ Summary (exact numbers with confidence intervals are in the reports):
 | --- | --- |
 | Item fact accuracy | **100%** on 26 cases (micro assertions; case exact 26/26) |
 | Boss field exact match | **100%** on 55 records × 4 fields (220 record×field; value F1 **1.000**, 198 TP / 0 FP / 0 FN) |
-| Retrieval lexical (curated 99 queries; primary) | Hit@1 **100%**, Hit@5 **100%** (99/99), MRR@5 **1.000**, nDCG@5 **0.948**, graded nDCG@5 **0.948** |
-| Retrieval lexical (all 201 incl. 30 template + 72 open-ended) | Hit@5 **80.1%**, MRR@5 **0.766**, nDCG@5 **0.740**, graded nDCG@5 **0.732**; template Hit@5 100% / nDCG 1.000; open_ended Hit@5 **44.4%** / nDCG **0.347** / graded **0.323** |
-| Retrieval hybrid (all 201) | Hit@5 **86.1%**, MRR@5 **0.787**, nDCG@5 **0.766**, graded nDCG@5 **0.756**; curated MRR@5 0.988 / nDCG@5 0.944; template 100% / 1.000; open_ended Hit@5 **61.1%** / nDCG **0.423** / graded **0.396** |
-| Citation integrity | **100%** in both modes (1000/1000 lexical, 1005/1005 hybrid) |
+| Retrieval lexical (curated 99 queries; primary) | Hit@1 **100%**, Hit@5 **100%** (99/99), MRR@5 **1.000**, nDCG@5 **0.972**, graded nDCG@5 **0.972** |
+| Retrieval lexical (all 201 incl. 30 template + 72 open-ended) | Hit@5 **85.6%**, MRR@5 **0.809**, nDCG@5 **0.798**, graded nDCG@5 **0.786**; template Hit@5 100% / nDCG 1.000; open_ended Hit@5 **59.7%** / nDCG **0.474** / graded **0.440** |
+| Retrieval hybrid (all 201) | Hit@5 **88.6%**, MRR@5 **0.815**, nDCG@5 **0.808**, graded nDCG@5 **0.795**; curated MRR@5 0.983 / nDCG@5 0.960; template 100% / 1.000; open_ended Hit@5 **68.1%** / nDCG **0.520** / graded **0.482** |
+| Citation integrity | **100%** in both modes (998/998 lexical, 1005/1005 hybrid) |
 | Abstention / missing-data cases | **15/15** |
-| Grounding + citation checks | **100%** (1330/1330 = 55 bosses × 6 checks + 201 queries × 5 citations in lexical mode) |
+| Grounding + citation checks | **100%** (1328/1328 = 55 bosses × 6 checks + 201 lexical-mode citations) |
 | Turkish localization checks | **100%** (55 bosses × 9 = 495/495 checks) |
-| Composite server eval score | **~90.9%** (project-defined; uses all-query lexical nDCG **0.740** now including open-ended slice; retrieval component 74.0%; components are the primary reporting unit) |
-| LLM answer-level, `deepseek-v4.1-flash` (150 cases) | primary consensus/all-pass **94.7%** (142/150, 95% CI 89.8–97.3); grounded **94.7%**, limitation handling **100%**, language **100%**; mean primary-judge pass 97.0%; 0 errors; completed-only identical (n=150) |
-| LLM answer-level, `qwen3.8-flash` (150 cases) | primary consensus/all-pass **82.7%** (124/150, 95% CI 75.8–87.9); grounded **83.3%**, limitation handling **99.3%**, language **99.3%**; mean primary-judge pass 87.3%; 0 errors; completed-only identical (n=150) |
-| Paired student difference (150 common cases) | DeepSeek − Qwen **+12.0 pp** (paired bootstrap 95% CI **+5.3 to +19.3 pp**; exact McNemar **p=0.001431**; both pass 118, DeepSeek-only 24, Qwen-only 6, both fail 2) |
-| Judge calibration exact (40 rows) | GLM `glm-5.3-flash` **39/40 (97.5%)**, MiMo `mimo-v2.6-flash` **38/40 (95.0%)**, MiniMax `minimax-m3.1-flash` **38/40 (95.0%)**, Hy4 `hy4-flash` **37/40 (92.5%)** |
-| Inter-judge agreement (300 answers, primary pair) | grounded **93.3%** (κ **0.5318**), limitation handling **99.7%**, language **99.7%**; overall pass **93.0%** (κ **0.5183**) |
-| Sensitivity judges | MiniMax vs primary: agreement **92.7%** (κ **0.5553**; 262 both, 4 primary-only, 18 sensitivity-only, 16 both fail); per-student all-pass 97.3% / 89.3%. Hy4 vs primary: **95.0%** (κ **0.7342**; 261 / 5 / 10 / 24); all-pass 97.3% / 83.3%. Strict all-4-judges pass **94.7%** DeepSeek / **77.3%** Qwen |
-| Deterministic token checks (heuristic) | DeepSeek 15/150 answers with unmatched number tokens (19 total) and 1 unmatched citation ID; Qwen 25/150 (36 total) and 0 unmatched IDs; not semantic truth (see limits) |
-| Answer run usage | 1,500 live OpenCode calls + 160 cache hits (calibration pre-pass), 0 errors, reported cost $0; transport `direct` |
+| Composite server eval score | **~92.9%** (project-defined; uses all-query lexical nDCG **0.798** including open-ended slice; retrieval component 79.8%; components are the primary reporting unit) |
+| LLM answer-level, `deepseek-v4.1-flash` (301 cases) | primary consensus/all-pass **95.7%** (288/301, 95% CI 92.8–97.5); grounded **95.7%**, limitation handling **100%**, language **100%**; mean primary-judge pass 97.0%; 0 errors; completed-only identical (n=301) |
+| LLM answer-level, `qwen3.8-flash` (301 cases) | primary consensus/all-pass **87.7%** (264/301, 95% CI 83.5–91.0); grounded **87.7%**, limitation handling **100%**, language **100%**; mean primary-judge pass 91.5%; 0 errors; completed-only identical (n=301) |
+| Paired student difference (301 common cases) | DeepSeek − Qwen **+8.0 pp** (paired bootstrap 95% CI **+3.6 to +12.6 pp**; exact McNemar **p=0.000717**; both pass 252, DeepSeek-only 36, Qwen-only 12, both fail 1) |
+| Judge calibration exact (50 rows) | GLM `glm-5.3-flash` **46/50 (92.0%)**, MiMo `mimo-v2.6-flash` **46/50 (92.0%)**, MiniMax `minimax-m3.1-flash` **47/50 (94.0%)**; Hy4 sensitivity supported (92% on 50 rows in calibration pre-pass, not in the 301-case run due OpenCode usage limit) |
+| Inter-judge agreement (602 answers, primary pair) | grounded **94.85%** (κ **0.5248**), limitation handling **100%**, language **100%**; overall pass **94.85%** (κ **0.5248**) |
+| Sensitivity judge (MiniMax) | vs primary consensus: agreement **93.02%** (κ **0.4141**; 543 both pass, 9 primary-only, 33 sensitivity-only, 17 both fail); per-student all-pass 98.0% DeepSeek / 93.4% Qwen; strict all-3-judges pass **95.7%** / **84.7%** |
+| Deterministic token checks (heuristic) | DeepSeek 13/301 answers with unmatched numeric tokens (19 total), 1 unmatched citation path; Qwen 21/301 (32 total), 6 rounded/approx matches, 1 unmatched path; not semantic truth (see limits) |
+| Answer run usage | 1,847 live OpenCode calls + 711 cache hits (resumed responses after an interrupted four-judge attempt hit provider usage limit), 0 errors, reported cost $0; **transport `stdio`** |
 
 ### Retrieval error analysis and tuning
 
@@ -265,113 +276,156 @@ and open-ended within small Linux embedding/ordering variance: open_ended Hit@5
 0.4231 / 0.3955), citation integrity 1005/1005, 27 failures vs 28 locally —
 confirming the hybrid open-ended advantage on Linux too.
 
-### Open-ended retrieval slice (v0.4.0)
+### Open-ended retrieval: dev tuning and frozen-holdout results (v0.4.1)
 
-The v0.4.0 retrieval gold adds **72 open-ended queries** (36 EN / 36 TR; no primary
-title leakage; primary pages gain 2, secondary pages gain 1 for graded nDCG). They
-are frozen and were not used to tune retrieval before this measurement; labels are
-project-authored/provisional and a human spot-check is still pending.
+The **72-query open-ended holdout** (36 EN / 36 TR; no primary title leakage;
+primary pages gain 2, secondary pages gain 1 for graded nDCG) was created in v0.4.0
+and frozen. For v0.4.1, a separate **36-query dev split** (`source="open_ended_dev"`,
+same six query types, no primary-title leakage) was authored in
+`evals/dev/retrieval_open_ended_dev.jsonl` and used only for tuning. The holdout
+was evaluated once after freezing the changes. Both label sets are
+project-authored/provisional; human spot-check remains pending.
 
-| Slice (72 open-ended queries) | Lexical Hit@5 | Lexical nDCG@5 | Lexical graded nDCG@5 | Hybrid Hit@5 | Hybrid nDCG@5 | Hybrid graded nDCG@5 |
-| --- | --- | --- | --- | --- | --- | --- |
-| open_ended overall | 44.4% | 0.347 | 0.323 | **61.1%** | **0.423** | **0.396** |
-| paraphrase EN (16) | 37.5% | 0.242 | 0.222 | **68.8%** | **0.513** | **0.457** |
-| scenario EN (12) | 58.3% | 0.522 | 0.465 | **66.7%** | 0.505 | **0.486** |
-| colloquial TR (14) | 57.1% | **0.509** | **0.483** | 57.1% | 0.354 | 0.333 |
-| no-diacritics TR (8) | 37.5% | **0.375** | **0.358** | 37.5% | 0.312 | 0.293 |
-| scenario TR (8) | 0.0% | 0.000 | 0.035 | **12.5%** | **0.125** | **0.125** |
-| multi-concept (14) | 57.1% | 0.335 | 0.302 | **92.9%** | **0.553** | **0.523** |
+Tuning changes (derived from dev split failures only):
+1. **Version/patch-page filter**: BM25 SQL and dense candidates exclude
+   `Version ...` pages unless the query explicitly asks about versions, patches,
+   updates or a version number. This removes generic `Version 1.0.0` chunks from
+   mechanic/boss top-5s.
+2. **Page-diversity rerank**: fusion uses a larger candidate pool, then caps
+   repeated chunks per page title at 2 in the top-k so one verbose page cannot
+   occupy all five slots.
+3. **Turkish colloquial glossary + concept aliases**: added 15 Turkish colloquial
+   mappings (`engelle`→Block, `isabet`/`değmiyor`→Accuracy, `geri kazan`→Recoup,
+   `özel yuva`→Augment, `içerik ekle`/`ödül artır`→Map juicing, `kurban sunak`→
+   Ritual, `gri sis`→Delirium, `boss çağırma`/`çağırma çemberi`→Summoning Circle,
+   `hareketsiz bırak`→Freeze, `hasar dönüşümü`/`çevir`→Damage conversion) and
+   English aliases for Evasion (`dodge`, `dodging`) and Block (`ignore a hit`,
+   `shield is raised`, `negate hit`); glossary is now 427 terms / 76 additions.
 
-**Honest reading:** this is the first slice where dense/hybrid clearly beats tuned
-lexical retrieval (+16.7 percentage points Hit@5; nDCG 0.423 vs 0.347; graded 0.396
-vs 0.323), especially for English paraphrases and multi-concept questions. But
-absolute performance is still weak: even hybrid only finds a primary page in the top
-5 for 61% of open-ended queries, Turkish scenario queries are near-zero (12.5%),
-and several top-5 lists are polluted by `Version 1.0.0` or boss pages matching
-generic words. The lexical-only Glama container therefore has a real open-ended
-retrieval weakness that should be disclosed; hybrid is recommended locally when
-`[rag]` is available. Do not claim open-ended retrieval is solved, and do not tune
-directly on this frozen slice without a dev/holdout split.
+| Split | Mode | Before (v0.4.0) Hit@5 / nDCG / graded | After (v0.4.1) Hit@5 / nDCG / graded |
+| --- | --- | --- | --- |
+| Dev 36 (tuning) | Lexical | 47.2% / 0.322 / 0.340 | **83.3% / 0.732 / 0.671** |
+| Dev 36 (tuning) | Hybrid | 52.8% / 0.343 / 0.345 | **91.7% / 0.659 / 0.604** |
+| Frozen holdout 72 | Lexical | 44.4% / 0.347 / 0.323 | **59.7% / 0.474 / 0.440** |
+| Frozen holdout 72 | Hybrid | 61.1% / 0.423 / 0.396 | **68.1% / 0.520 / 0.482** |
+
+Holdout query-type breakdown after tuning (Hit@5):
+
+| Holdout query type | n | Lexical | Hybrid |
+| --- | --- | --- | --- |
+| paraphrase EN | 16 | 43.8% | **68.8%** |
+| scenario EN | 12 | 66.7% | 66.7% |
+| colloquial TR | 14 | **78.6%** | 71.4% |
+| no-diacritics TR | 8 | **62.5%** | 50.0% |
+| scenario TR | 8 | **50.0%** | 37.5% |
+| multi-concept | 14 | 57.1% | **92.9%** |
+
+Curated/template slices did not regress: lexical curated Hit@5 100% / nDCG
+0.972 (was 0.948), hybrid curated 100% / 0.960 (was 0.944), template 100% in both.
+
+**Honest reading:** the changes generalised from dev to the frozen holdout:
+lexical open-ended Hit@5 +15.3 pp (44.4%→59.7%), hybrid +7.0 pp (61.1%→68.1%),
+and graded nDCG improved for both. But absolute performance is still weak — even
+hybrid finds a primary page in top 5 for only 68% of frozen open-ended queries,
+and `scenario_tr` remains 37.5% for hybrid while lexical actually leads on several
+Turkish categories. Three dev hybrid failures remain (`dev_en_05` Damage
+conversion, `dev_tr_05`/`dev_tr_10` Shock), and English paraphrase is still ~69%
+at best. Improvement ideas not yet tried include a dev-split reranker trained on
+features (title/term overlap, section priors), Turkish synonym coverage for
+paraphrased shock/defence queries, and better dense candidate handling; future
+tuning should keep using new dev iterations and reserve the 72-query slice as a
+held-out check. Do not claim open-ended retrieval is solved.
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
 
-v0.4.0 ran **150 cases × 2 students = 300 answers** with 40 calibration rows, two
-primary judges (`glm-5.3-flash`, `mimo-v2.6-flash`) and two sensitivity judges
-(`minimax-m3.1-flash`, `hy4-flash`) at commit `cbbb570` (1,500 live OpenCode calls
-+ 160 calibration cache hits, **0 errors**, reported cost $0, tool transport
-`direct`). Because there were no infrastructure errors, error-inclusive and
-completed-only rates coincide (150/150 completed per student).
+v0.4.1 ran **301 cases × 2 students = 602 answers** over the **real MCP stdio
+transport** (`--transport stdio`), with 50 calibration rows, two primary judges
+(`glm-5.3-flash`, `mimo-v2.6-flash`), and MiniMax (`minimax-m3.1-flash`) as
+sensitivity judge at commit `ef43303`. The code supports multiple sensitivity
+judges (Hy4 was calibrated at 92% on the 50 rows and used in v0.4.0), but a first
+four-judge attempt hit OpenCode Go's provider usage limit mid-run; the completed
+run used three judges and reused successful cached responses for the same
+prompts/commit (711 cache hits; 1,847 live calls, **0 errors**, reported cost $0).
+Because there were no infrastructure errors, error-inclusive and completed-only
+rates coincide (301/301 completed per student).
 
 Results:
-- `deepseek-v4.1-flash`: primary consensus/all-pass **94.7%** (142/150, 95% CI
-  89.8–97.3); grounded 94.7%, limitation handling 100%, language 100%; mean
+- `deepseek-v4.1-flash`: primary consensus/all-pass **95.7%** (288/301, 95% CI
+  92.8–97.5); grounded 95.7%, limitation handling 100%, language 100%; mean
   primary-judge pass 97.0%.
-- `qwen3.8-flash`: primary consensus/all-pass **82.7%** (124/150, 95% CI
-  75.8–87.9); grounded 83.3%, limitation handling 99.3%, language 99.3%; mean
-  primary-judge pass 87.3%.
-- **Paired comparison** (same 150 cases): DeepSeek − Qwen = **+12.0 pp** (paired
-  bootstrap 95% CI **+5.3 to +19.3 pp**; exact McNemar **p=0.001431**; 118 both
-  pass, 24 DeepSeek-only, 6 Qwen-only, 2 both fail). The paired difference is
-  statistically clear even though each model's individual 150-case CI is still
-  roughly ±7–9 points wide.
-- **Judge calibration** (40 rows): GLM 39/40 (97.5%), MiMo 38/40 (95.0%), MiniMax
-  38/40 (95.0%), Hy4 37/40 (92.5%); grounded accuracy 100% for all four, with
-  remaining errors on limitation/language boundary rows.
-- **Primary-judge agreement** on 300 answers: grounded 93.3% (κ 0.5318), limitation
-  handling 99.7% (near-constant, κ reported as 0 due to expected-agreement
-  denominator), language 99.7%; overall pass 93.0% (κ 0.5183).
-- **Sensitivity**: MiniMax vs primary consensus agreed on 92.7% (κ 0.5553; 262 both
-  pass, 4 primary-only, 18 sensitivity-only, 16 both fail); per-student all-pass
-  97.3% DeepSeek / 89.3% Qwen. Hy4 agreed on 95.0% (κ 0.7342; 261/5/10/24) with
-  all-pass 97.3% / 83.3%. Strict all-four-judges pass was **94.7%** DeepSeek /
-  **77.3%** Qwen. Sensitivity judges were generally more permissive than primary
-  consensus, reinforcing that primary consensus is the conservative headline and
-  that judge choice materially affects absolute scores (especially for Qwen).
+- `qwen3.8-flash`: primary consensus/all-pass **87.7%** (264/301, 95% CI
+  83.5–91.0); grounded 87.7%, limitation handling 100%, language 100%; mean
+  primary-judge pass 91.5%.
+- **Paired comparison** (same 301 cases): DeepSeek − Qwen = **+8.0 pp** (paired
+  bootstrap 95% CI **+3.6 to +12.6 pp**; exact McNemar **p=0.000717**; 252 both
+  pass, 36 DeepSeek-only, 12 Qwen-only, 1 both fail). Expanding 150→301 cases
+  narrowed the individual CIs to ~4.7 pp (DeepSeek) and ~7.5 pp (Qwen) and the
+  paired difference CI to 9.0 pp (was 14.0 pp at n=150).
+- **Judge calibration** (50 rows): GLM 46/50 (92.0%), MiMo 46/50 (92.0%),
+  MiniMax 47/50 (94.0%); grounded 98–100%, limitation-handling 94%, language 100%.
+- **Primary-judge agreement** on 602 answers: grounded 94.85% (κ 0.5248),
+  limitation handling 100%, language 100%; overall pass 94.85% (κ 0.5248).
+- **Sensitivity (MiniMax)**: agreement 93.02% (κ 0.4141; 543 both pass, 9
+  primary-only, 33 sensitivity-only, 17 both fail); per-student all-pass 98.0%
+  DeepSeek / 93.4% Qwen; strict all-3-judges pass **95.7%** DeepSeek / **84.7%**
+  Qwen. MiniMax was generally more permissive than primary consensus, reinforcing
+  that judge choice materially affects absolute scores.
 
-Primary consensus failures (34/300 answer-case pairs: 8 DeepSeek, 26 Qwen) were
-almost all on the `grounded` dimension and concentrated in strict context-only
-overreach:
-- **DeepSeek (8/150)**: wrong Citadel cold resistance in `boss_geonor_en`
-  (claimed 30% where context says 75%), added an armour/resistance gloss for
-  “mitigation” in `mechanics_freeze_tr`, unsupported mechanics/DPS/price details in
-  `unknown_mod_tr`, `boss_doryani_en`, `oe_price_alchemy_en`, `oe_ehp_belt_en`,
-  `oe_dps_ring_upgrade_tr`, and a **fabricated chunk citation**
-  `poe2wiki:2125#001` in `oe_unknown_boss_diablo_tr` (also flagged by the
-  deterministic citation-ID check and all four judges).
-- **Qwen (26/150)**: added outside knowledge or unsupported extrapolations even
-  when refusing or summarizing: Divine Orb/Chaos Orb functionality and trade-site
-  mentions in price answers, charm-slot/corruption-crafting mechanics in
-  `item_unique_belt_en`, wrong affix-family names in `item_bow_en`, invented stat
-  examples in unknown-mod cases, physical damage attributed to Sunder/Bloodburst
-  in `oe_boss_missing_trialmaster_en`, naming the redacted “Annulment Stone” in
-  `oe_mechanics_augment_en`, outside-knowledge claims about Malenia in
-  `oe_unknown_boss_malenia_en`, plus one language failure and one limitation
-  failure. Its `oe_unknown_base_tr` language failure was a mostly-Turkish answer
-  with English fragments.
-- Note: qwen's failure list also includes `item_magic_staff_en`, `boss_doryani_en`,
-  `boss_missing_guardian_en`, `boss_missing_atziri_tr`, `mechanics_crit_tr`,
-  `price_divine_entry_tr`, `oe_item_bow_evidence_en`, `oe_item_ring_implicit_en`,
-  `oe_mechanics_flask_en`, `oe_mechanics_crafting_en`, `oe_price_chaos_tr`,
-  `oe_ehp_gem_tr` — all primarily groundedness overreach.
+Primary consensus failures (50/602 answer-case pairs: 13 DeepSeek, 37 Qwen) were
+**all on `grounded`** while limitation handling and language scored 100%:
+- **DeepSeek (13/301)** — categories: DPS 4, item 3, unknown item 3, mechanics 1,
+  boss 1, PoE1 1. Examples: speculative “fake/custom line” claim in
+  `unknown_mod_tr`; invented specific trade methods (`trade chat`, `trade window`,
+  `trade site`) in `mechanics_trading_en`; mislabelled implicit ES recharge as ES
+  increase in `ehp_armour_tr`; `"S"` sockets asserted to be Strength in
+  `oe_item_body_en`; a **wrong base ID path** missing `Weapons/`
+  (`Metadata/Items/TwoHandWeapons/...`) in `oe_item_staff_tr` (also caught by the
+  deterministic ID check); wrong base name “Construct Bow” instead of Composite
+  Bow in `oe_dps_bow_tr`; line-count arithmetic error in `x2_item_12`; outside
+  magic-item/real-stat rules in `x2_unknown_item_03`/`x2_unknown_item_11`;
+  overgeneralised physical-to-fire conversion in `x2_boss_21`; invented tool-note
+  requirements in `x2_dps_13`; and unsupported Act 1/6 Shavronne placement in
+  `x2_poe1_07`.
+- **Qwen (37/301)** — categories: item 11, mechanics 11, unknown item 4, boss 3,
+  price 2, PoE1 2, plus one each boss_missing/drop-rate/unknown-boss/DPS. Examples:
+  invented roll-position for `item_ring_en` (flagged numeric 90%); rare-item naming
+  and jewel-radius mechanics in `item_ring_tr`/`item_jewel_en`; a “red flash” cue
+  for Blood Dash in `boss_geonor_en`; Headhunter “signature/famous effect” and
+  item-level gating rationale in `item_unique_belt_en`/`item_bow_en`; Destiny/green
+  socket/support-gem rules in `item_gem_tr`; `poe2db` described as a live price
+  tracker and `poe2.trade` recommendations in price answers; extra mechanics in
+  Deflection, Soul Core/Zicoatl drops, Augment display, Crafting, Charm well,
+  Waystone/Atlas passives; Malenia “from a different game” in
+  `oe_unknown_boss_malenia_en`; invented `Metadata/Bosses` path in
+  `oe_drop_zarokh_tr` (also caught by the deterministic ID check); and several new
+  `x2_*` cases adding slot limits, player-given rare names, penetration rules,
+  repeat-interval claims, resistance inference, boss-page identity, jewelry→jewel
+  mistranslation, and reversed minion damage direction.
+- Both models often handled missing data and language correctly; remaining errors
+  are strict context-only overreach: adding true-sounding game knowledge, examples,
+  name/rarity/crafting rules, or citations/tool behavior not present in the context.
 
-Deterministic token checks (exact-token numeric/citation-ID presence, not semantic
-truth):
-- DeepSeek: 15/150 answers had at least one unmatched numeric token (19 tokens
-  total), 1 answer had an unmatched citation ID (the `poe2wiki:2125#001` case above).
-- Qwen: 25/150 answers (36 tokens) had unmatched numeric tokens; 0 unmatched IDs.
-- Examples include both meaningful signals (invented chunk ID, unsupported
-  percentages) and likely formatting/rounding false positives (e.g., 57 vs 57.1 or
-  section/ordinal numbers). This check is therefore reported as a heuristic
-  diagnostic alongside the LLM judges, not as a replacement.
+Deterministic token checks (locale-tolerant exact-token diagnostic, not semantic
+truth; rounded values separated as approximate):
+- DeepSeek: 13/301 answers had unmatched numeric tokens (19 total), 0 approximate,
+  1 answer with an unmatched path/ID (`oe_item_staff_tr`, matching a real judge
+  failure above).
+- Qwen: 21/301 answers (32 numeric tokens), 6 answers with rounded/approximate
+  numbers, 1 unmatched path (`Metadata/Bosses` in `oe_drop_zarokh_tr`).
+- Locale formatting (57,1/57.1, 1,000) and multi-dot version tokens no longer cause
+  false positives; quoted/hypothetical numbers (e.g. “I cannot claim it rolled
+  90%”) can still be flagged, so this remains a heuristic diagnostic alongside LLM
+  judges.
 
-Comparison with earlier baselines: the v0.2.1 baseline (20 cases, 2 judges) had
-90% / 80%; v0.3.0 (50 cases, 3 judges) had 96.0% / 86.0% with 1 timeout counted as
-failure. v0.4.0 expanded to 150 cases and 40 calibration rows with two sensitivity
-judges; the harder expanded mixture and judge set make raw cross-version numbers
-not directly comparable. Full answers, tool context hashes, deterministic checks
-and per-judge verdicts are in `evals/results/v0.4.0-answer-eval.json`; the human
-spot-check packet is `docs/experiments/2026-12-15-answer-review-packet.md`.
-
+Comparison with earlier baselines: v0.2.1 (20 cases, 2 judges) 90%/80%; v0.3.0
+(50 cases, 3 judges) 96.0%/86.0%; v0.4.0 (150 cases, 3–4 judges, direct transport)
+94.7%/82.7%, paired +12.0 pp [5.3, 19.3]. v0.4.1 doubles the case count to 301,
+uses 50 calibration rows and real stdio transport, and shows smaller paired
+difference (+8.0 pp) with tighter intervals; cross-version raw numbers are not
+directly comparable because case mixtures, judge panels and transport modes differ.
+Full answers, context hashes, deterministic checks and per-judge verdicts are in
+`evals/results/v0.4.1-answer-eval.json`; the regenerated human spot-check packet is
+`docs/experiments/2026-12-15-answer-review-packet.md`.
 ## Gold data rules and provenance
 
 - **Items:** real clipboard fixtures already used by the parser/enrichment tests,
@@ -395,37 +449,41 @@ spot-check packet is `docs/experiments/2026-12-15-answer-review-packet.md`.
 - **Abstention:** explicitly includes non-existent entities (`Dumbledore the
   Wizard`, `Diablo`, PoE1 `The Shaper`/`Maven`), unknown/fuzzy item bases, unknown
   mods, and records where the wiki has no structured fields.
-- **Answer cases:** 150 curated prompts covering items, bosses, mechanics, unknown
+- **Answer cases:** 301 curated prompts covering items, bosses, mechanics, unknown
   entities, PoE1 traps, missing fields and out-of-scope price/DPS/EHP/drop-rate
   questions; deterministic tool outputs are generated from the same Python
   implementations as the MCP server (direct mode or real MCP stdio transport).
-  Calibration rows (40) are project-authored examples with expected judge verdicts;
+  Calibration rows (50) are project-authored examples with expected judge verdicts;
   they calibrate judges but are not human ground truth.
 
 ## Residual limitations (do not overclaim)
 
-1. **No human adjudicator/annotator yet.** LLM judges are calibrated on 40
-   project-authored rows and two primary independent families are used (plus two
-   sensitivity judges), but they are still models with bias and stochasticity;
-   answer-level, calibration and open-ended retrieval labels have not been
-   human-verified.
+1. **No human adjudicator/annotator yet.** LLM judges are calibrated on 50
+   project-authored rows and two primary independent families are used (plus
+   optional sensitivity judge(s); v0.4.1 headline used MiniMax only because a
+   four-judge attempt hit the provider usage limit), but they are still models
+   with bias and stochasticity; answer-level, calibration and open-ended retrieval
+   labels have not been human-verified.
 2. **Small-to-medium N.** 26 items, 55 bosses, 201 retrieval queries (72
-   open-ended), 150 answer cases × 2 student models. Confidence intervals are
-   reported; even with 150 paired cases, answer-level intervals remain materially
-   wide for differences.
+   open-ended), 301 answer cases × 2 student models, 36 dev retrieval queries.
+   Confidence intervals are reported; even with 301 paired cases, answer-level
+   intervals remain material for differences.
 3. **Only two cheap student models** (`deepseek-v4.1-flash`, `qwen3.8-flash`) and
-   four cheap flash judge/sensitivity models; other MCP clients/models may behave
-   differently.
-4. **Simulated MCP client**: answer-level contexts are generated from real tool
-   implementations in `--transport direct` mode or a real MCP stdio session in
-   `--transport stdio` mode; transport tests cover full-corpus stdio calls,
+   up to four cheap flash judge/sensitivity models (v0.4.1 run used two primary +
+   MiniMax sensitivity); other MCP clients/models may behave differently.
+4. **Simulated MCP client**: v0.4.1's full 301-case run built its contexts through
+   a real MCP stdio client/server session (`--transport stdio`); `--transport
+   direct` remains available. Transport tests also cover full-corpus stdio calls,
    concurrent calls, all 10 tools and a Streamable HTTP smoke test, but long
    multi-turn client sessions and other MCP clients are not yet evaluated.
 5. **Retrieval gold now has two different regimes.** On the 129 entity-centric
-   curated/template queries lexical and hybrid both score very high; on the 72
-   open-ended queries hybrid is clearly stronger but absolute Hit@5 is only 61%
-   (44% lexical), Turkish scenario queries are near-zero, and the open-ended labels
-   are provisional. No retrieval retuning was done on the frozen open-ended slice.
+   curated/template queries lexical and hybrid both score very high; on the frozen
+   72 open-ended holdout, dev-tuned v0.4.1 reaches hybrid Hit@5 68.1% / nDCG 0.520
+   and lexical Hit@5 59.7% / nDCG 0.474 (from 61.1% / 44.4% before tuning), while
+   the 36-query dev split reaches 91.7% / 83.3%. Absolute open-ended performance is
+   still weak (Turkish scenario hybrid 37.5%), and open-ended gold labels are
+   project-authored/provisional. The holdout was used only for post-tuning checks;
+   further tuning should use new dev iterations.
 6. **No price/DPS tools exist by design**, so deterministic server scoring cannot
    measure price/DPS answers; answer-level LLM judge cases cover refusal/abstention
    for those questions instead.
@@ -433,7 +491,7 @@ spot-check packet is `docs/experiments/2026-12-15-answer-review-packet.md`.
    `1.0.0.4` and the bundled wiki snapshot; reports record package commit, data
    version, knowledge counts and retrieval mode.
 8. **Human spot-check pending:** `docs/experiments/2026-12-15-answer-review-packet.md`
-   packages the 40 calibration rows, consensus failures and sensitivity-judge
+   packages the 50 calibration rows, consensus failures and sensitivity-judge
    disagreements for a future human reviewer; until reviewed, answer-level and
    calibration numbers remain LLM-judge-only.
 
@@ -461,23 +519,37 @@ history / `CHANGELOG.md`):
 8. LLM-judge prompts for long evidence contexts exceeded Windows' ~32k
    command-line limit (`WinError 206`) and caused judge parse errors; OpenCode
    prompts now go via stdin (regression test asserts the prompt is not in argv).
+9. Deterministic token checks had locale/format false positives (57 vs 57.1,
+   `5,000`, Turkish `%57,1`, version-like `1.0.0.4`). Number parsing is now
+   locale-tolerant (`57,1` / `57.1`, `1,000`, `1.234,56`), version-like multi-dot
+   tokens are skipped, and rounded values are separated into
+   `approximate_numbers` instead of unmatched tokens. Quoted/hypothetical numbers
+   can still be flagged; it remains a heuristic diagnostic, not semantic truth.
+10. Open-ended retrieval exposed `Version 1.0.0` chunk pollution, repeated
+    chunks from one page filling top-5, and missing Turkish colloquial mappings
+    (block/accuracy/recoup/ritual/etc.). Added version-page filtering unless the
+    query asks about versions/patches, a diversity rerank cap of 2 chunks per page
+    title, colloquial glossary rows (glossary 427 terms / 76 additions) and
+    concept aliases; dev Hit@5 rose 47→83% (lexical) / 53→92% (hybrid) and frozen
+    holdout 44→60% / 61→68% while curated/template stayed 100%.
 
 ## Next measurement improvements before external launch claims
 
 - Have a human review the packet in `docs/experiments/2026-12-15-answer-review-packet.md`
-  (40 calibration rows + consensus failures + passing sample; target 30–40 answers)
+  (50 calibration rows + consensus failures + passing sample; target 40–50 answers)
   and record human-vs-judge agreement/Cohen's kappa.
-- Use the frozen open-ended slice as a benchmark while improving retrieval on a
-  separate dev split: e.g. downranking `Version X` pages for mechanics questions,
-  better Turkish colloquial/no-diacritics handling, and a rerank step; report
-  held-out gains honestly.
-- Add long/multi-turn live MCP client runs and evaluate a small subset over
-  `--transport stdio` with the LLM harness, not only context-parity tests.
+- Keep the frozen open-ended slice as a held-out check and iterate further only
+  on fresh dev splits (e.g. Turkish synonym coverage for shock/defence paraphrase,
+  title/term-overlap reranker, dense candidate handling); report dev and held-out
+  gains separately.
+- Add long/multi-turn live MCP stdio client sessions and other MCP client models;
+  v0.4.1 already ran the full 301-case answer eval over `--transport stdio`.
 - Add more student/judge models and repeated judge runs to quantify LLM-judge
   stochasticity; expand deterministic exact/claim checks beyond numeric/ID tokens.
 - Keep CI evaluation jobs (`Evaluation baseline` and manual
   `Hybrid retrieval evaluation`) green and attach JSON/Markdown artifacts to runs.
-  v0.4.0 ships paired stats, completed-only error analysis, resumable cache,
-  deterministic token checks, 150-case answer gold, 40-row calibration, two
-  sensitivity judges, open-ended retrieval gold and stdio/HTTP transport tests;
-  human spot-check and held-out retrieval improvements remain follow-ups.
+  v0.4.1 ships dev-tuned open-ended retrieval improvements, 301-case answer gold,
+  50-row calibration, locale-tolerant deterministic token checks, paired stats,
+  completed-only error analysis, resumable cache, optional sensitivity judge(s),
+  full stdio transport evaluation and stdio/HTTP transport tests; human
+  spot-check and further open-ended retrieval improvements remain follow-ups.

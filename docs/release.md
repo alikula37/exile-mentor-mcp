@@ -74,8 +74,8 @@ recreated or transferred:
 ## Create the release
 
 ```bash
-git tag -a v0.4.0 -m "v0.4.0 public beta"
-git push origin v0.4.0
+git tag -a v0.4.1 -m "v0.4.1 public beta"
+git push origin v0.4.1
 ```
 
 The tag triggers three independent jobs (after `verify`):
@@ -143,7 +143,7 @@ Then commit the refreshed `src/exile_mentor/knowledge/data/` files.
 
 - The `verify` job rejects tags that do not match `pyproject.toml` version.
 - PyPI does not allow re-uploading an existing filename/version; if a release
-  is broken before being used, prefer a new version (e.g. `0.4.1`) over
+  is broken before being used, prefer a new version (e.g. `0.4.2`) over
   force-moving tags.
 - Data-pack assets are attached to the GitHub release created from the tag;
   `exile-mentor setup` selects the newest non-draft, non-prerelease release

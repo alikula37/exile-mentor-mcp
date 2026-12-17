@@ -1,7 +1,7 @@
 # ExileMentor Evaluation Report
 
-- Generated: `2026-12-15T17:40:21Z`
-- Package: `0.4.0` (git `cbbb570`)
+- Generated: `2026-12-15T18:25:50Z`
+- Package: `0.4.1` (git `ef43303`)
 - Data: game `1.0.0.4`, knowledge 254 docs / 1856 chunks / 135 structured records, mode `hybrid`
 - Retrieval mode measured: `hybrid`
 
@@ -10,65 +10,60 @@
 | Metric | Score | 95% interval | N | Notes |
 | --- | --- | --- | --- | --- |
 | Retrieval HitRate@5 (curated) | 100.0% | 96.3–100.0 | 99 queries | at least one expected page in top 5; all/template slice in breakdown |
-| Retrieval MRR@5 (curated) | 0.988 | 0.970–1.000 | 99 queries | bootstrap CI |
-| Retrieval nDCG@5 (curated) | 0.944 | 0.915–0.972 | 99 queries | binary relevance; all/template slice in breakdown |
+| Retrieval MRR@5 (curated) | 0.983 | 0.961–1.000 | 99 queries | bootstrap CI |
+| Retrieval nDCG@5 (curated) | 0.960 | 0.936–0.981 | 99 queries | binary relevance; all/template slice in breakdown |
 
 ## Retrieval breakdown
 
 | Slice | Queries | Hit@1 | Hit@5 | MRR@5 | nDCG@5 | Graded nDCG@5 |
 | --- | --- | --- | --- | --- | --- | --- |
-| lang=en | 117 | 79.5% | 91.5% | 0.841 | 0.805 | 0.795 |
-| lang=tr | 84 | 66.7% | 78.6% | 0.712 | 0.711 | 0.702 |
-| category=boss | 49 | 98.0% | 100.0% | 0.986 | 0.979 | 0.979 |
-| category=damage | 19 | 31.6% | 79.0% | 0.477 | 0.554 | 0.492 |
-| category=defence | 18 | 22.2% | 44.4% | 0.306 | 0.340 | 0.340 |
-| category=endgame | 13 | 23.1% | 38.5% | 0.282 | 0.308 | 0.305 |
-| category=items | 8 | 12.5% | 37.5% | 0.219 | 0.258 | 0.214 |
-| category=mechanics | 75 | 98.7% | 100.0% | 0.993 | 0.971 | 0.971 |
-| category=multi | 19 | 68.4% | 94.7% | 0.807 | 0.548 | 0.526 |
-| query_type=colloquial_tr | 14 | 14.3% | 57.1% | 0.282 | 0.353 | 0.333 |
-| query_type=general | 129 | 98.5% | 100.0% | 0.991 | 0.957 | 0.957 |
-| query_type=multi_concept | 14 | 57.1% | 92.9% | 0.738 | 0.553 | 0.523 |
-| query_type=no_diacritics_tr | 8 | 25.0% | 37.5% | 0.292 | 0.312 | 0.293 |
-| query_type=paraphrase | 16 | 31.2% | 68.8% | 0.455 | 0.513 | 0.457 |
-| query_type=scenario | 12 | 33.3% | 66.7% | 0.451 | 0.505 | 0.486 |
-| query_type=scenario_tr | 8 | 12.5% | 12.5% | 0.125 | 0.125 | 0.125 |
-| source=curated | 99 | 98.0% | 100.0% | 0.988 | 0.944 | 0.944 |
-| source=open_ended | 72 | 30.6% | 61.1% | 0.421 | 0.423 | 0.396 |
+| lang=en | 117 | 79.5% | 91.5% | 0.841 | 0.826 | 0.818 |
+| lang=tr | 84 | 72.6% | 84.5% | 0.779 | 0.783 | 0.763 |
+| category=boss | 49 | 98.0% | 100.0% | 0.986 | 0.987 | 0.987 |
+| category=damage | 19 | 36.8% | 79.0% | 0.524 | 0.590 | 0.523 |
+| category=defence | 18 | 38.9% | 61.1% | 0.472 | 0.507 | 0.486 |
+| category=endgame | 13 | 30.8% | 53.8% | 0.397 | 0.433 | 0.426 |
+| category=items | 8 | 25.0% | 37.5% | 0.312 | 0.329 | 0.266 |
+| category=mechanics | 75 | 97.3% | 100.0% | 0.987 | 0.974 | 0.974 |
+| category=multi | 19 | 68.4% | 94.7% | 0.807 | 0.656 | 0.633 |
+| query_type=colloquial_tr | 14 | 42.9% | 71.4% | 0.542 | 0.585 | 0.522 |
+| query_type=general | 129 | 97.7% | 100.0% | 0.987 | 0.969 | 0.969 |
+| query_type=multi_concept | 14 | 57.1% | 92.9% | 0.738 | 0.630 | 0.599 |
+| query_type=no_diacritics_tr | 8 | 37.5% | 50.0% | 0.417 | 0.438 | 0.396 |
+| query_type=paraphrase | 16 | 31.2% | 68.8% | 0.455 | 0.513 | 0.467 |
+| query_type=scenario | 12 | 33.3% | 66.7% | 0.451 | 0.505 | 0.495 |
+| query_type=scenario_tr | 8 | 25.0% | 37.5% | 0.312 | 0.329 | 0.307 |
+| source=curated | 99 | 97.0% | 100.0% | 0.983 | 0.960 | 0.960 |
+| source=open_ended | 72 | 38.9% | 68.1% | 0.506 | 0.520 | 0.482 |
 | source=template | 30 | 100.0% | 100.0% | 1.000 | 1.000 | 1.000 |
 
 ## Failures / error analysis
 
-28 check(s) failed:
+23 check(s) failed:
 
-- `retrieval/oe_en_01` `hit_at_5`: expected `['Energy Shield']`, actual `['Breach', 'The King in the Mists', 'Encounter', 'Kabala, Constrictor Queen', 'Version 1.0.0']`
-- `retrieval/oe_en_02` `hit_at_5`: expected `['Armour']`, actual `['Shock', 'The Crowbell', 'Bleeding', 'The Crowbell', 'Version 1.0.0']`
-- `retrieval/oe_en_05` `hit_at_5`: expected `['Deflection']`, actual `['Armour', 'Krutog, Lord of Kin', 'Version 1.0.0', 'Block', 'Resistance']`
-- `retrieval/oe_en_14` `hit_at_5`: expected `['Projectile']`, actual `['Iktab, the Deathlord', 'Benedictus, First Herald of Utopia', 'Rattlecage, the Earthbreaker', 'Lachlann of Endless Lament', 'Lachlann of Endless Lament']`
-- `retrieval/oe_en_16` `hit_at_5`: expected `['Rune']`, actual `['Version 1.0.0', 'Version 1.0.0', 'Version 1.0.0', 'Version 1.0.0', 'Benedictus, First Herald of Utopia']`
-- `retrieval/oe_en_18` `hit_at_5`: expected `['Energy Shield']`, actual `['Bleeding', 'Benedictus, First Herald of Utopia', 'Benedictus, First Herald of Utopia', 'Life', 'Benedictus, First Herald of Utopia']`
-- `retrieval/oe_en_22` `hit_at_5`: expected `['Gem']`, actual `['Relic', 'Count Geonor', 'Version 1.0.0', 'Life', 'Version 1.0.0']`
-- `retrieval/oe_en_23` `hit_at_5`: expected `['Modifier']`, actual `['Rarity', 'Crafting', 'Waystone', 'Rarity', 'Version 1.0.0']`
-- `retrieval/oe_en_27` `hit_at_5`: expected `['Trial of the Sekhemas']`, actual `['Rune', 'Rune', 'Verisium Remnant', 'Rune', 'Difficulty']`
-- `retrieval/oe_en_33` `hit_at_5`: expected `['Attribute']`, actual `['Evasion', 'Intelligence', 'Poison', 'Accuracy', 'Version 1.0.0']`
-- `retrieval/oe_tr_01` `hit_at_5`: expected `['Energy Shield']`, actual `['Poison', 'Bleeding', 'Bleeding', 'Bleeding', 'Version 1.0.0']`
-- `retrieval/oe_tr_03` `hit_at_5`: expected `['Block']`, actual `['Lachlann of Endless Lament', 'The Arbiter of Ash', 'Zicoatl, Warden of the Core', 'Energy Shield', 'Version 1.0.0']`
+- `retrieval/oe_en_01` `hit_at_5`: expected `['Energy Shield']`, actual `['Breach', 'The King in the Mists', 'Encounter', 'The Rotten Druid', 'Kabala, Constrictor Queen']`
+- `retrieval/oe_en_02` `hit_at_5`: expected `['Armour']`, actual `['Shock', 'The Crowbell', 'Bleeding', 'The Crowbell', 'Verisium Remnant']`
+- `retrieval/oe_en_05` `hit_at_5`: expected `['Deflection']`, actual `['Armour', 'Evasion', 'Resistance', 'Evasion', 'Mighty Silverfist']`
+- `retrieval/oe_en_14` `hit_at_5`: expected `['Projectile']`, actual `['Iktab, the Deathlord', 'Benedictus, First Herald of Utopia', 'The King in the Mists (Freythorn)', 'Ekbab, Ancient Steed', 'Rattlecage, the Earthbreaker']`
+- `retrieval/oe_en_16` `hit_at_5`: expected `['Rune']`, actual `['Version 1.0.0', 'Version 1.0.0', 'Benedictus, First Herald of Utopia', 'Verisium Remnant', 'Crafting']`
+- `retrieval/oe_en_18` `hit_at_5`: expected `['Energy Shield']`, actual `['Bleeding', 'Benedictus, First Herald of Utopia', 'Benedictus, First Herald of Utopia', 'Life', 'Trial of the Sekhemas']`
+- `retrieval/oe_en_22` `hit_at_5`: expected `['Gem']`, actual `['Relic', 'Count Geonor', 'Life', 'Totem', 'Benedictus, First Herald of Utopia']`
+- `retrieval/oe_en_23` `hit_at_5`: expected `['Modifier']`, actual `['Rarity', 'Crafting', 'Waystone', 'Rarity', 'Strongbox']`
+- `retrieval/oe_en_27` `hit_at_5`: expected `['Trial of the Sekhemas']`, actual `['Rune', 'Rune', 'Verisium Remnant', 'Difficulty', 'Zarokh, the Temporal']`
+- `retrieval/oe_en_33` `hit_at_5`: expected `['Attribute']`, actual `['Evasion', 'Accuracy', 'Soul core', 'Intelligence', 'Poison']`
+- `retrieval/oe_tr_01` `hit_at_5`: expected `['Energy Shield']`, actual `['Poison', 'Bleeding', 'Bleeding', 'Viper Napuatzi', 'Poison']`
 - `retrieval/oe_tr_04` `hit_at_5`: expected `['Deflection']`, actual `['Shock', 'Evasion', 'Ailment', 'Critical hit', 'Evasion']`
-- `retrieval/oe_tr_05` `hit_at_5`: expected `['Recoup']`, actual `['Version 1.0.0', 'Damage conversion', 'Ekbab, Ancient Steed', 'Zicoatl, Warden of the Core', 'Minion']`
-- `retrieval/oe_tr_10` `hit_at_5`: expected `['Shock']`, actual `['Version 1.0.0', 'Benedictus, First Herald of Utopia', 'Version 1.0.0', 'Benedictus, First Herald of Utopia', 'Version 1.0.0']`
-- `retrieval/oe_tr_14` `hit_at_5`: expected `['Rune']`, actual `['Version 1.0.0', 'Shapeshift', 'Version 1.0.0', 'Version 1.0.0', 'Version 1.0.0']`
-- `retrieval/oe_tr_16` `hit_at_5`: expected `['Energy Shield']`, actual `['Poison', 'Captain Hartlin', 'Poison', 'Poison', 'Freeze']`
-- `retrieval/oe_tr_17` `hit_at_5`: expected `['Block']`, actual `['Mektul, the Forgemaster', 'Path of Exile 2', 'Mektul, the Forgemaster', 'Scourge of the Skies', 'Thorns']`
-- `retrieval/oe_tr_19` `hit_at_5`: expected `['Shock']`, actual `['Benedictus, First Herald of Utopia', 'Attribute', 'Benedictus, First Herald of Utopia', 'Poison', 'Benedictus, First Herald of Utopia']`
-- `retrieval/oe_tr_20` `hit_at_5`: expected `['Freeze']`, actual `['Xesht, We That Are One', 'Twisted Domain', 'Shock', 'Damage', 'Count Geonor']`
-- `retrieval/oe_tr_22` `hit_at_5`: expected `['Rune']`, actual `['Strength', 'The Trial of Chaos', 'Strength', 'Distance', 'Strength']`
-- `retrieval/oe_tr_23` `hit_at_5`: expected `['Map juicing']`, actual `["Atziri's Temple", 'Encounter', "Atziri's Temple", 'Encounter', 'Vessel of Kulemak']`
-- `retrieval/oe_tr_24` `hit_at_5`: expected `['Endgame']`, actual `['Map boss', 'Path of Exile 2', 'Trial of the Sekhemas', 'Cleansed map', 'Version 1.0.0']`
-- `retrieval/oe_tr_25` `hit_at_5`: expected `['Waystone']`, actual `['Gem', "Atziri's Temple", 'Gem', 'Trading', 'Gem']`
-- `retrieval/oe_tr_28` `hit_at_5`: expected `['Delirium']`, actual `['Twisted Domain', 'The Brambleghast', 'Freeze', 'Version 1.0.0', 'Version 1.0.0']`
+- `retrieval/oe_tr_10` `hit_at_5`: expected `['Shock']`, actual `['Benedictus, First Herald of Utopia', 'The Trial of Chaos', 'Benedictus, First Herald of Utopia', 'Trial of the Sekhemas', 'The Trial of Chaos']`
+- `retrieval/oe_tr_14` `hit_at_5`: expected `['Rune']`, actual `['Shapeshift', 'Crafting', 'Mighty Silverfist', 'Verisium Remnant', 'Tasgul, Swallower of Light']`
+- `retrieval/oe_tr_16` `hit_at_5`: expected `['Energy Shield']`, actual `['Poison', 'Captain Hartlin', 'Poison', 'Freeze', 'Rootdredge']`
+- `retrieval/oe_tr_19` `hit_at_5`: expected `['Shock']`, actual `['Verisium Remnant', 'Benedictus, First Herald of Utopia', 'Attribute', 'Benedictus, First Herald of Utopia', 'Poison']`
+- `retrieval/oe_tr_20` `hit_at_5`: expected `['Freeze']`, actual `['Xesht, We That Are One', 'Twisted Domain', 'Shock', 'Damage', 'Benedictus, First Herald of Utopia']`
+- `retrieval/oe_tr_22` `hit_at_5`: expected `['Rune']`, actual `['Strength', 'The Trial of Chaos', 'Strength', 'Distance', 'Crux of Nothingness']`
+- `retrieval/oe_tr_23` `hit_at_5`: expected `['Map juicing']`, actual `['Encounter', "Atziri's Temple", 'Encounter', "Atziri's Temple", 'Vessel of Kulemak']`
+- `retrieval/oe_tr_24` `hit_at_5`: expected `['Endgame']`, actual `['Map boss', 'Path of Exile 2', 'Trial of the Sekhemas', 'Cleansed map', 'Vessel of Kulemak']`
+- `retrieval/oe_tr_25` `hit_at_5`: expected `['Waystone']`, actual `['Gem', "Atziri's Temple", 'Gem', 'Trading', 'The Trial of Chaos']`
 - `retrieval/oe_tr_29` `hit_at_5`: expected `['Expedition']`, actual `['Verisium Remnant', 'Encounter', 'Difficulty', 'Pinnacle encounter', 'Verisium Remnant']`
-- `retrieval/oe_tr_30` `hit_at_5`: expected `['Essence (encounter)']`, actual `['Freeze', 'Twisted Domain', 'Freeze', 'Version 1.0.0', 'Freeze']`
-- `retrieval/oe_tr_27` `hit_at_5`: expected `['Ritual']`, actual `['Vessel of Kulemak', "Atziri's Temple", 'The Trial of Chaos', 'Zicoatl, Warden of the Core', 'Version 1.0.0']`
+- `retrieval/oe_tr_30` `hit_at_5`: expected `['Essence (encounter)']`, actual `['Freeze', 'Twisted Domain', 'Freeze', "Atziri's Temple", 'Expedition']`
 
 ## Method and limitations
 

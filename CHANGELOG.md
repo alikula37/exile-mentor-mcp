@@ -3,6 +3,41 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.4.1 — 2026-12-17 (public beta patch)
+
+- **Open-ended retrieval tuning on separate dev split (frozen holdout preserved)**:
+  added 36-query dev split (`evals/dev/retrieval_open_ended_dev.jsonl`,
+  `--retrieval-file` CLI option), filtered `Version X` pages unless query asks
+  about versions/patches, added page-diversity rerank cap (2 chunks/page title in
+  top-k), 15 Turkish colloquial glossary mappings (glossary now **427 terms / 76
+  additions**) and English concept aliases (Evasion dodge/dodging; Block
+  ignore-a-hit/shield-is-raised/negate-hit). Dev Hit@5: lexical 47.2%→83.3%,
+  hybrid 52.8%→91.7%. Frozen 72-query holdout evaluated after tuning: lexical
+  Hit@5 44.4%→**59.7%** (nDCG 0.347→0.474, graded 0.323→0.440), hybrid
+  61.1%→**68.1%** (nDCG 0.423→0.520, graded 0.396→0.482); curated lexical nDCG
+  0.948→0.972, hybrid 0.944→0.960, template 100%; citation integrity 100%.
+  Composite server eval 90.9%→**92.9%** (open-ended still weak; 6 lexical/3 hybrid
+  dev failures remain).
+- **Answer-level eval expanded to 301 cases / 50 calibration rows over real MCP
+  stdio**: doubled gold cases (602 answers across two students), added 10 more
+  calibration rows, fixed locale/format numeric false positives (57,1/57.1,
+  1,000, 1.234,56, version-like tokens skipped; rounded values separated as
+  approximate). Full run at commit `ef43303`: `deepseek-v4.1-flash` **95.7%**
+  (288/301, 95% CI 92.8–97.5), `qwen3.8-flash` **87.7%** (264/301, 83.5–91.0),
+  paired diff **+8.0 pp** (+3.6 to +12.6, McNemar p=0.000717); calibration
+  46/50 / 46/50 / 47/50 (GLM/MiMo/MiniMax); primary grounded agreement 94.85%
+  (κ 0.525); MiniMax sensitivity agreement 93.02% (κ 0.414), strict all-3 pass
+  95.7% / 84.7%; all 50 primary failures were groundedness overreach with
+  limitation/language 100%. Full run used `--transport stdio`, 1,847 live calls +
+  711 cache hits, 0 errors, reported cost $0; a first four-judge attempt hit
+  OpenCode Go's provider usage limit (Hy4 remains supported/calibrated). All 50
+  failures and calibration rows regenerated in
+  `docs/experiments/2026-12-15-answer-review-packet.md`; human spot-check pending.
+- **Reports/docs**: `docs/experiments/2026-12-15-{baseline,hybrid-retrieval,answer-eval}.md`,
+  `...-open-ended-dev-{lexical,hybrid}.md`, `evals/results/v0.4.1-*.json`,
+  `docs/evaluation.md`, `README.md`, `docs/architecture.md`, `docs/roadmap.md`.
+  Total tests **159** (all passing; ruff clean).
+
 ## 0.4.0 — 2026-12-15 (public beta)
 
 - **Answer-level evaluation reliability/hardening**: expanded gold from 50 to **150
