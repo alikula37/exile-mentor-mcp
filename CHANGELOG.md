@@ -36,7 +36,10 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 - **RAG dependency compatibility**: pinned `tokenizers>=0.19,<1.0` after the
   tokenizers 1.0 release removed the legacy `Tokenizer` truncation/padding/encode
   API and broke fresh `[rag]` dense builds (`build-knowledge`); lock specifier
-  updated. Hybrid retrieval workflow re-verified on Linux after the pin.
+  updated. Hybrid retrieval workflow re-verified on Linux after the pin (CI run
+  `50108072702`, commit `94703aa`, artifact `eval-hybrid-report`: curated/template
+  exact, open-ended Hit@5 70.8% / nDCG 0.5366 / graded 0.4957, citation
+  1005/1005, 0 errors).
 - **Reports/docs**: `docs/experiments/2026-12-15-{baseline,hybrid-retrieval,answer-eval}.md`,
   `...-open-ended-dev-{lexical,hybrid}.md`, `evals/results/v0.4.1-*.json`,
   `docs/evaluation.md`, `README.md`, `docs/architecture.md`, `docs/roadmap.md`.

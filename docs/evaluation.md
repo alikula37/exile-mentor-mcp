@@ -274,7 +274,12 @@ commit `732e154` (artifact `eval-hybrid-report`) matched curated/template exactl
 and open-ended within small Linux embedding/ordering variance: open_ended Hit@5
 **62.5%** / MRR 0.431 / nDCG **0.4345** / graded **0.4034** (local 61.1% / 0.421 /
 0.4231 / 0.3955), citation integrity 1005/1005, 27 failures vs 28 locally —
-confirming the hybrid open-ended advantage on Linux too.
+confirming the hybrid open-ended advantage on Linux too. After pinning
+`tokenizers<1.0` (see error analysis #11), v0.4.1 verification run `50108072702`
+on commit `94703aa` matched curated/template exactly and open-ended within small
+Linux variance: open_ended Hit@5 **70.8%** / MRR 0.519 / nDCG **0.5366** /
+graded **0.4957** (local 68.1% / 0.506 / 0.5197 / 0.4824), citation integrity
+1005/1005, 21 failures vs 23 locally.
 
 ### Open-ended retrieval: dev tuning and frozen-holdout results (v0.4.1)
 
@@ -532,6 +537,11 @@ history / `CHANGELOG.md`):
     title, colloquial glossary rows (glossary 427 terms / 76 additions) and
     concept aliases; dev Hit@5 rose 47→83% (lexical) / 53→92% (hybrid) and frozen
     holdout 44→60% / 61→68% while curated/template stayed 100%.
+11. Fresh Linux `[rag]` installs pulled `tokenizers` 1.0.0, which removed the
+    legacy `Tokenizer.enable_truncation`/`enable_padding`/`encode_batch` API, so
+    `build-knowledge` dense builds failed in the hybrid workflow. Pinned
+    `tokenizers>=0.19,<1.0` (and lock specifier); CI hybrid run `50108072702`
+    succeeded and reported 0.4.1 open-ended hybrid Hit@5 70.8% / nDCG 0.5366.
 
 ## Next measurement improvements before external launch claims
 
