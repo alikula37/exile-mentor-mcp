@@ -40,7 +40,7 @@ concepts:
   - id: energy_shield
     en: Energy Shield
     tr: Enerji Kalkanı
-    aliases: [energy shield, enerji kalkani, es]
+    aliases: [energy shield, enerji kalkani, es, takes the first hit, absorbs punishment, absorbs damage before, protects health first, recharges after, blue barrier, yeniden dolan, mavi koruma, kalkan doluyken]
     keyword_ids: [EnergyShield, "Energy Shield"]
     tags: [energy_shield, defence]
     summary_en: >-
@@ -66,7 +66,7 @@ concepts:
   - id: evasion
     en: Evasion
     tr: Kaçınma
-    aliases: [evasion, evasion rating, dodge, dodging, kacinma, kacinma degeri]
+    aliases: [evasion, evasion rating, dodge, dodging, kacinma, kacinma degeri, avoid incoming attacks, avoid attacks, avoid hits, avoid]
     keyword_ids: [Evasion]
     tags: [evasion, defence]
     summary_en: >-
@@ -79,7 +79,7 @@ concepts:
   - id: runic_ward
     en: Runic Ward
     tr: Runik Koruma
-    aliases: [runic ward, ward, runik koruma, koruma]
+    aliases: [runic ward, ward, runik koruma, koruma, below one, killing blow, separate barrier, expedition barrier, ikinci katman, son anda kurtar, sifira dusmeden, sefer sonrasi esya]
     keyword_ids: [Ward, Runic Ward]
     tags: [runic_ward, defence]
     summary_en: >-
@@ -105,7 +105,7 @@ concepts:
   - id: resistance
     en: Resistance
     tr: Direnç
-    aliases: [resistance, resistances, direnc, direncler]
+    aliases: [resistance, resistances, direnc, direncler, fire frost and lightning, fire cold and lightning, elemental resistance, elemental mitigation]
     keyword_ids: [Resistance, Resistances]
     tags: [resistance, defence]
     summary_en: >-
@@ -197,7 +197,7 @@ concepts:
   - id: attribute
     en: Attribute
     tr: Nitelik
-    aliases: [attribute, attributes, nitelik, nitelikler, tum nitelikler]
+    aliases: [attribute, attributes, nitelik, nitelikler, tum nitelikler, uc ana puan, uc temel, temel nitelik, temel puan, dogustan gelen, ana puan]
     keyword_ids: [Attribute]
     tags: [attribute]
     summary_en: Strength, Dexterity and Intelligence together; "to all Attributes" raises all three.
@@ -290,7 +290,7 @@ concepts:
   - id: spell
     en: Spell
     tr: Büyü
-    aliases: [spell, spells, buyu, buyuler]
+    aliases: [spell, spells, buyu, buyuler, cast, casting, casted]
     keyword_ids: [Spell, Spells]
     tags: [spell]
     summary_en: >-
@@ -316,7 +316,7 @@ concepts:
   - id: totem
     en: Totem
     tr: Totem
-    aliases: [totem, totems]
+    aliases: [totem, totems, wooden construct, summoned construct, construct, turret, casts spell]
     keyword_ids: [Totem]
     tags: [totem]
     summary_en: A summoned construct that uses the skill socketed or linked to it.
@@ -387,7 +387,7 @@ concepts:
   - id: leech
     en: Leech
     tr: Emme
-    aliases: [leech, leeches, emme]
+    aliases: [leech, leeches, emme, emerek, canini em, can em, can doldur]
     keyword_ids: [Leech]
     tags: [recovery, leech]
     summary_en: >-
@@ -472,7 +472,7 @@ concepts:
   - id: charm
     en: Charm
     tr: Muska
-    aliases: [charm, charms, charm slot, muska, tusim]
+    aliases: [charm, charms, charm slot, muska, tusim, tilsim, tilsimlar, trinket, trinkets, charges automatically, kendiliginden devreye]
     keyword_ids: []
     tags: [item, charm]
     summary_en: A belt slot item that grants a conditional passive effect; Charm Slots limit how many you can equip.
@@ -483,7 +483,7 @@ concepts:
   - id: flask
     en: Flask
     tr: Şişe
-    aliases: [flask, flasks, sise, siseler]
+    aliases: [flask, flasks, sise, siseler, drinkable, recovery items, recovery flask]
     keyword_ids: [Flask]
     tags: [flask, recovery]
     summary_en: A consumable that restores Life or Mana and grants a temporary effect when used.
@@ -493,7 +493,7 @@ concepts:
   - id: ailment
     en: Ailment
     tr: Rahatsızlık
-    aliases: [ailment, ailments, rahatsizlik, rahatsizliklar]
+    aliases: [ailment, ailments, rahatsizlik, rahatsizliklar, spreads out over time, spreads out, over time damage, zamana yayili, zamanla hasar]
     keyword_ids: [Ailment]
     tags: [ailment]
     summary_en: >-
@@ -506,7 +506,7 @@ concepts:
   - id: ignite
     en: Ignite
     tr: Yakma
-    aliases: [ignite, ignited, burning, yakma, yanma]
+    aliases: [ignite, ignited, burning, yakma, yanma, yavas yakan, yavas yakan etki, fire over time]
     keyword_ids: [Ignite, Burning]
     tags: [ailment, fire]
     summary_en: A fire damage over time ailment applied by fire hits; the strongest ignite on a target replaces weaker ones.
@@ -517,7 +517,7 @@ concepts:
   - id: freeze
     en: Freeze
     tr: Dondurma
-    aliases: [freeze, frozen, dondurma, donmus]
+    aliases: [freeze, frozen, dondurma, donmus, buz, buz etkisi, donma, donmasi, donduran, hareketsiz birak]
     keyword_ids: [Freeze]
     tags: [ailment, cold]
     summary_en: A cold ailment that stops the target from acting for a short time.
@@ -528,7 +528,7 @@ concepts:
   - id: shock
     en: Shock
     tr: Şok
-    aliases: [shock, shocked, sok]
+    aliases: [shock, shocked, sok, kirilgan, daha fazla hasar, ekstra hasar, take more harm, takes more damage, more harm, increased damage taken]
     keyword_ids: [Shock]
     tags: [ailment, lightning]
     summary_en: A lightning ailment that makes the target take increased damage for its duration.
@@ -539,7 +539,7 @@ concepts:
   - id: poison
     en: Poison
     tr: Zehir
-    aliases: [poison, poisoned, zehir, zehirlenmis]
+    aliases: [poison, poisoned, zehir, zehirlenmis, zehr, zehrin, toxic buildup, toxic]
     keyword_ids: [Poison]
     tags: [ailment, chaos]
     summary_en: A chaos damage over time ailment; multiple poisons can stack on one target.
@@ -561,7 +561,7 @@ concepts:
   - id: stun
     en: Stun
     tr: Sersemletme
-    aliases: [stun, stun threshold, sersemletme, sersemletme esigi]
+    aliases: [stun, stun threshold, sersemletme, sersemletme esigi, hareket edemiyorum, hareket edememe, sersemle, interrupted, lose control]
     keyword_ids: [Stun, StunThreshold]
     tags: [stun, defence]
     summary_en: >-
@@ -574,7 +574,7 @@ concepts:
   - id: block
     en: Block
     tr: Blok
-    aliases: [block, block chance, ignore a hit, shield is raised, negate hit, blok, blok sansi]
+    aliases: [block, block chance, ignore a hit, shield is raised, negate hit, blok, blok sansi, negates a blow, fully negates]
     keyword_ids: [Block]
     tags: [block, defence]
     summary_en: A chance to avoid a hit entirely with a shield or applicable weapon; blocked hits may still have other effects.
@@ -596,7 +596,7 @@ concepts:
   - id: reservation
     en: Reservation
     tr: Rezervasyon
-    aliases: [reservation, reserve, rezervasyon, rezerve]
+    aliases: [reservation, reserve, rezervasyon, rezerve, surekli acik, kaynak kilit, kilitliyor, persistent effect, persistent buff, drains a resource, keeps draining]
     keyword_ids: [Reservation]
     tags: [resource, reservation]
     summary_en: A portion of Mana or Spirit locked while a persistent skill is active.
@@ -626,7 +626,7 @@ concepts:
   - id: waystone
     en: Waystone
     tr: Yoltaşı
-    aliases: [waystone, waystones, yoltasi, yoltaslari]
+    aliases: [waystone, waystones, yoltasi, yoltaslari, haritayi baslat, harita baslat, harita cihazi, map device item, map item in device]
     keyword_ids: [Waystone, Waystones]
     tags: [endgame, waystone]
     summary_en: Endgame map item that opens an area with modifiers and a tier.
@@ -645,6 +645,193 @@ concepts:
     summary_tr: >-
       Bozulma ile değiştirilmiş eşyadır. Bozulmuş eşyalar normal üretim para
       birimleriyle tekrar değiştirilemez.
+
+  - id: accuracy
+    en: Accuracy
+    tr: İsabet
+    aliases: [accuracy, accuracy rating, chance to hit, hit chance, connect, connects,
+              connecting, land hits, attacks connect, isabet, isabet orani, hedefe degme,
+              hedefe degmiyor, carpmadan, iskalama, iskalar, isabet etmiyor]
+    keyword_ids: [Accuracy]
+    tags: [accuracy, attack, offence]
+    summary_en: >-
+      Determines how often attacks connect with a target, checked against the
+      target's evasion (and relevant deflection values).
+    summary_tr: >-
+      Saldırıların hedefe ne sıklıkla isabet ettiğini belirler; hedefin kaçınma
+      değeriyle karşılaştırılır.
+
+  - id: deflection
+    en: Deflection
+    tr: Saptırma
+    aliases: [deflection, deflect, deflects, deflection rating, reduce part of a hit,
+              part of a hit, still lands, reduced damage from hits, hurt less after dodge,
+              saptirma, saptirilan, kirp, kirpiyorsam, kismini kirp, hasarin bir kismini azalt]
+    keyword_ids: [Deflection]
+    tags: [deflection, defence]
+    summary_en: >-
+      Gives a chance to take reduced damage from a hit that is not evaded.
+    summary_tr: >-
+      Kaçınılamayan bir vuruştan alınan hasarı azaltma şansı verir.
+
+  - id: recoup
+    en: Recoup
+    tr: Telafi
+    aliases: [recoup, recoups, delayed recovery, recover damage taken, recover over time,
+              regain health, regain, recover part, telafi, geri kazan, geri kazanim,
+              hasari geri kazan, hasarin bir kismini geri kazan, sonradan geri kazan,
+              gecikmeli geri kazan, recover a share, over several seconds, damage i take over,
+              recover health over time]
+    keyword_ids: [Recoup]
+    tags: [recoup, defence, recovery]
+    summary_en: >-
+      Recovers part of the damage you took as life, mana or energy shield over time.
+    summary_tr: >-
+      Aldığın hasarın bir kısmını zamanla can, mana veya enerji kalkanı olarak geri kazandırır.
+
+  - id: modifier
+    en: Modifier
+    tr: Değiştirici
+    aliases: [modifier, modifiers, explicit modifier, explicit modifiers,
+              explicit bonuses, explicit properties, prefixes, suffixes, prefix, suffix,
+              affix, affixes, item properties, rastgele ozellik, rastgele ozellikler,
+              degistirici, degistiriciler, ek ozellik, onek, sonek]
+    keyword_ids: [Modifier]
+    tags: [modifier, item, crafting]
+    summary_en: >-
+      Properties added to items that grant stats or effects; explicit modifiers
+      are grouped into prefixes, suffixes and tiers.
+    summary_tr: >-
+      Eşyalara eklenen ve istatistik veya etki veren özelliklerdir; önek, sonek ve
+      kademelere ayrılır.
+
+  - id: jewel
+    en: Jewel
+    tr: Mücevher
+    aliases: [jewel, jewels, jewel socket, jewel sockets, passive tree jewel,
+              passive tree socket, pasif agac yuvasi, pasif agac yuvalari,
+              pasif agactaki, yuvalara takilan esyalar, mucevher, mucevherler]
+    keyword_ids: [Jewel]
+    tags: [jewel, item, passive]
+    summary_en: >-
+      Items placed into jewel sockets on the passive tree or equipment to grant
+      additional modifiers.
+    summary_tr: >-
+      Pasif ağaçtaki veya ekipmandaki mücevher yuvalarına takılarak ek özellik veren eşyalardır.
+
+  - id: soul_core
+    en: Soul core
+    tr: Ruh Çekirdeği
+    aliases: [soul core, soul cores, ruh cekirdegi, ruh cekirdekleri, ozel cekirdek,
+              ozel cekirdekler, kaos sinavi odulu, trial of chaos reward]
+    keyword_ids: [SoulCore]
+    tags: [soul_core, item, augment, trial]
+    summary_en: >-
+      A type of augment socketed into gear, mainly earned as a reward from the
+      Trial of Chaos.
+    summary_tr: >-
+      Ekipmana takılan bir güçlendirme türüdür; çoğunlukla Kaos Sınavı ödülü olarak kazanılır.
+
+  - id: summoning_circle
+    en: Summoning Circle
+    tr: Çağırma Çemberi
+    aliases: [summoning circle, summoning circles, boss summoning, boss cagirma,
+              cagirma cemberi, tas sutun, tas sutunlari, stone pillars, stone monoliths,
+              three stone pillars, random map boss]
+    keyword_ids: [SummoningCircle]
+    tags: [encounter, endgame, map]
+    summary_en: >-
+      A map encounter with three stone monoliths that summons a random map boss.
+    summary_tr: >-
+      Üç taş sütununa dokunarak rastgele bir harita patronu çağıran karşılaşmadır.
+
+  - id: shrine
+    en: Shrine
+    tr: Dikilitaş
+    aliases: [shrine, shrines, precursor artifact, precursor artifacts,
+              kutsal dikilitas, dikilitas, dikilitaslar, kutsal tas, tapinak]
+    keyword_ids: [Shrine]
+    tags: [encounter, endgame]
+    summary_en: >-
+      An encounter object that empowers nearby monsters; defeating them and
+      interacting with it grants a temporary shrine buff.
+    summary_tr: >-
+      Çevredeki düşmanları güçlendiren karşılaşma yapısıdır; düşmanları yenip
+      etkileşime girince geçici bir güçlendirme verir.
+
+  - id: strongbox
+    en: Strongbox
+    tr: Güçlü Sandık
+    aliases: [strongbox, strongboxes, modifiable chest, currency chest, sandik, sandigi, sandiklar,
+              para birimi bas, para birimi uygula, odul sandigi, explodes with monsters, chest,
+              monster chest]
+    keyword_ids: [Strongbox]
+    tags: [encounter, endgame, item]
+    summary_en: >-
+      A modifiable chest encounter; currency can be applied to improve its rewards
+      before opening it.
+    summary_tr: >-
+      Para birimiyle özellikleri değiştirilebilen sandık karşılaşmasıdır; açmadan
+      önce ödüllerini artırmak için para birimi uygulanabilir.
+
+  - id: abyss
+    en: Abyss
+    tr: Uçurum
+    aliases: [abyss, abyssal, fissure, fissures, catlak, catlaklar, catlagi,
+              yer catlagi, fissure close, catlak kapat]
+    keyword_ids: [Abyss]
+    tags: [encounter, endgame, abyss]
+    summary_en: >-
+      An encounter that spawns Abyssal monsters from fissures; defeating monsters
+      nearby closes fissures and can open a pit.
+    summary_tr: >-
+      Çatlaklardan Abyss yaratıkları çıkaran karşılaşmadır; yakındaki düşmanları
+      yenmek çatlakları kapatır ve çukur açabilir.
+
+  - id: currency_item
+    en: Currency item
+    tr: Para Birimi
+    aliases: [currency item, currency items, currency, para birimi, para birimleri,
+              para birimlerine, crafting currency, crafting currencies, para bas]
+    keyword_ids: [Currency]
+    tags: [currency, item, crafting]
+    summary_en: >-
+      An item used for a specific effect, usually crafting on equipment or paying
+      a vendor.
+    summary_tr: >-
+      Genellikle ekipman üretiminde veya satıcıya ödeme yapmakta kullanılan,
+      belirli bir etki sağlayan eşyadır.
+
+  - id: augment
+    en: Augment
+    tr: Güçlendirme
+    aliases: [augment, augments, socketable, socketables, augment socket,
+              special slot, bonus property, add a bonus property, add extra stats,
+              ozel yuva, guc veren tas, esyaya guc veren tas, enchantment modifier]
+    keyword_ids: [Augment]
+    tags: [augment, item, socket]
+    summary_en: >-
+      A socketable item category that adds an enchantment-style modifier in an
+      augment socket on equipment.
+    summary_tr: >-
+      Eşyadaki güçlendirme yuvasına takılarak ek özellik veren socketable eşya kategorisidir.
+
+  - id: damage_conversion
+    en: Damage conversion
+    tr: Hasar D?n???m?
+    aliases: [damage conversion, convert damage, conversion, changing the element,
+              changing element, change the element, change element, element change,
+              convert element, damage type change, hasar donusumu, hasar turu degistir,
+              cevir, element degistir, hasari cevir]
+    keyword_ids: [DamageConversion]
+    tags: [damage, conversion]
+    summary_en: >-
+      Converts a portion of one damage type into another before applicable
+      modifiers are evaluated.
+    summary_tr: >-
+      Bir hasar t?r?n?n bir k?sm?n?, ilgili de?i?tiriciler uygulanmadan ?nce ba?ka
+      bir hasar t?r?ne d?n??t?r?r.
+
 
 tr_item_classes:
   - en: Rings

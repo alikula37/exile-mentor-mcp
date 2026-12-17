@@ -478,6 +478,71 @@ def test_colloquial_turkish_glossary_expansions() -> None:
     assert "Map juicing" in english_terms("Haritada ödülleri artırmak istiyorum")
     assert "Delirium" in english_terms("Gri sis yayan aynayı geçince ne oluyor?")
     assert "Freeze" in english_terms("Buz hasarı düşmanı hareketsiz bırakıyor")
+    assert "Deflection" in english_terms("Hasarın bir kısmını kırpıyorsam bu hangi savunma?")
+    assert "Shock" in english_terms("Kıvılcım gibi çakan vuruş düşmanı neden daha kırılgan yapıyor?")
+    assert "Runic Ward" in english_terms("Beni son anda kurtaran ikinci katman nedir?")
+    assert "Charm" in english_terms("Tehlike anında kendiliğinden devreye giren tılsım hangisi?")
+    assert "Jewel" in english_terms("Pasif ağaçtaki yuvalara takılan eşyalar ne işe yarar?")
+    assert "Soul core" in english_terms("Kaostaki sınavdan kazanılan özel çekirdekler ne işe yarar?")
+    assert "Shrine" in english_terms("Haritadaki kutsal dikilitaş çevredeki düşmanları güçlendiriyor")
+    assert "Strongbox" in english_terms("Bir sandık açmadan önce üzerine para birimi basıyorum")
+    assert "Abyss" in english_terms("Haritadaki çatlağı kapatmak için düşmanları temizliyorum")
+    assert "Currency item" in english_terms("Harcanan para birimlerine ne denir?")
+    assert "Stun" in english_terms("Ağır bir darbe yiyince neden hareket edemiyorum?")
+    # English queries must not get Turkish reverse-translation terms injected.
+    english_heavy = english_terms("Why does a heavy blow get past my armor?")
+    assert "Armour" in english_heavy
+    assert "daha fazla" not in english_heavy
+
+
+def test_open_ended_phase2_splits_are_well_formed_and_separate() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    paths = {
+        "dev1": root / "evals" / "dev" / "retrieval_open_ended_dev.jsonl",
+        "dev2": root / "evals" / "dev" / "retrieval_open_ended_dev_v2.jsonl",
+        "holdout2": root / "evals" / "holdout" / "retrieval_open_ended_holdout_v2.jsonl",
+    }
+    rows_by_split = {
+        name: [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        for name, path in paths.items()
+    }
+    assert len(rows_by_split["dev2"]) >= 50
+    assert len(rows_by_split["holdout2"]) >= 40
+    snapshot = json.loads(
+        (root / "src" / "exile_mentor" / "knowledge" / "data" / "wiki_snapshot.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    snapshot_titles = {page["title"] for page in snapshot["pages"]}
+    gold = load_gold(resolve_gold_dir())
+    old_ids = {row["id"] for row in gold["retrieval"] if row.get("source") == "open_ended"}
+    all_ids = set(old_ids)
+    all_queries: set[str] = set()
+    for split, expected_source in (
+        ("dev1", "open_ended_dev"),
+        ("dev2", "open_ended_dev_v2"),
+        ("holdout2", "open_ended_holdout_v2"),
+    ):
+        rows = rows_by_split[split]
+        for row in rows:
+            assert row["source"] == expected_source
+            assert row["query_type"]
+            assert row["query"].strip()
+            assert row["expected_titles"]
+            assert not set(row["expected_titles"]) & set(row.get("secondary_titles") or [])
+            for title in row["expected_titles"] + list(row.get("secondary_titles") or []):
+                assert title in snapshot_titles, f"{split}/{row['id']} unknown title {title!r}"
+            query_cf = row["query"].casefold()
+            for title in row["expected_titles"]:
+                assert title.casefold() not in query_cf, f"{split}/{row['id']} leaks {title!r}"
+            assert row["id"] not in all_ids, f"duplicate id {row['id']}"
+            all_ids.add(row["id"])
+            assert query_cf not in all_queries, f"duplicate query {row['id']}"
+            all_queries.add(query_cf)
+        assert len({row["query_type"] for row in rows}) == 6
 
 
 def test_answer_sensitivity_summary_keeps_primary_consensus() -> None:

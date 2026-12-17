@@ -166,6 +166,36 @@ def test_hybrid_search_empty_query_raises(kb_lexical) -> None:
         conn.close()
 
 
+def test_dense_query_text_appends_glossary_expansion_terms() -> None:
+    from exile_mentor.knowledge.glossary import expand_query
+    from exile_mentor.knowledge.retrieval import dense_query_text
+
+    query = "Vuruşlarım hedefe değmiyor; bunu ne belirliyor?"
+    expansion = expand_query(query)
+    dense_query = dense_query_text(expansion, query)
+    assert dense_query.startswith(query)
+    assert "Accuracy" in dense_query
+    # Single-term expansion is left untouched when there is nothing to add.
+    assert dense_query_text({"matches": []}, query) == query
+
+
+def test_hybrid_search_embeds_expanded_dense_query(kb_lexical, monkeypatch) -> None:
+    captured: dict[str, str] = {}
+
+    def fake_dense(paths, query, **kwargs):
+        captured["query"] = query
+        return []
+
+    monkeypatch.setattr(retrieval, "dense_search", fake_dense)
+    conn = connect_kb(kb_lexical)
+    try:
+        result = hybrid_search(conn, kb_lexical, "Vuruşlarım hedefe değmiyor", k=3)
+    finally:
+        conn.close()
+    assert "Accuracy" in captured["query"]
+    assert result["retrieval"]["dense_query_expanded"] is True
+
+
 def test_rrf_fuse_orders_by_fused_score_and_keeps_provenance() -> None:
     bm25 = [
         {"chunk_id": "a", "text": "A", "title": "T1", "source": "poe2wiki", "bm25_score": -5.0},
@@ -193,7 +223,14 @@ def test_version_topic_detection_and_diversity_cap() -> None:
     assert _mentions_version_topic("What changed in version 1.0.0?")
     assert _mentions_version_topic("1.0.0 patch notes")
     assert _mentions_version_topic("Sürüm notları neler?")
+    assert _mentions_version_topic("Son sürümde ne değişti?")
+    assert _mentions_version_topic("What changed in the latest patch?")
     assert not _mentions_version_topic("How does Energy Shield recharge work?")
+    assert not _mentions_version_topic(
+        "How can I combine three lesser socketable stones into a stronger version?"
+    )
+    assert not _mentions_version_topic("This update makes my build stronger")
+    assert not _mentions_version_topic("Bu güncelleme buildimi güçlendiriyor")
 
     candidates = [
         {"chunk_id": "a1", "title": "A"},

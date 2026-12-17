@@ -52,10 +52,22 @@ _GAME_TITLE_RE = re.compile(
 )
 _VERSION_TITLE_RE = re.compile(r"^\s*version\s+\d", re.IGNORECASE)
 _VERSION_QUERY_RE = re.compile(
-    r"\b(?:version|versions|patch|patches|update|updates)\b|\b\d+\.\d+(?:\.\d+)*\b",
+    r"\bchangelog\b"
+    r"|\b(?:patch|update|release|version)\s+notes?\b"
+    r"|\bversion\s+history\b"
+    r"|\b(?:latest|current|recent|new)\s+(?:patch|update|version)\b"
+    r"|\bwhat(?:'s|\s+is|\s+are)?\s+(?:changed|changes|new)\b[^?]*\b(?:patch|update|version|league)\b"
+    r"|\b(?:changed|changes)\s+in\b[^?]*\b(?:patch|update|version)\b",
     re.IGNORECASE,
 )
-_VERSION_TR_TOKENS = frozenset({"sürüm", "sürümler", "surum", "surumler", "güncelleme", "guncelleme"})
+_VERSION_NUMBER_RE = re.compile(r"\b\d+\.\d+(?:\.\d+)*\b")
+# Turkish context phrases (folded) that ask for patch/version notes rather than a
+# generic "better version" of an item.
+_VERSION_TR_CONTEXT_RE = re.compile(
+    r"\b(?:surum|guncelleme)\s+(?:not|notu|notlar|notlari|gecmis|gecmisi|degisiklik|degisiklikleri|detay|bilgi)"
+    r"|\b(?:not|notu|notlar|notlari|gecmis|gecmisi|degisiklik|degisiklikleri)\s+(?:surum|guncelleme)"
+    r"|\b(?:son|yeni|guncel)\s+(?:surum|guncelleme)"
+)
 
 
 def _is_version_page_title(title: str | None) -> bool:
@@ -63,12 +75,17 @@ def _is_version_page_title(title: str | None) -> bool:
 
 
 def _mentions_version_topic(query: str | None) -> bool:
-    """True when the user explicitly asks about versions, patches or update notes."""
+    """True when the query asks about game versions, patches or update notes.
+
+    Ordinary uses of "version" (e.g. "a stronger version of this item") must not
+    disable the version-page filter, so generic words alone are not enough.
+    """
+    from exile_mentor.knowledge.glossary import fold
+
     text = str(query or "")
-    if _VERSION_QUERY_RE.search(text):
+    if _VERSION_NUMBER_RE.search(text) or _VERSION_QUERY_RE.search(text):
         return True
-    tokens = {token.casefold() for token in _TOKEN_RE.findall(text)}
-    return bool(tokens & _VERSION_TR_TOKENS)
+    return bool(_VERSION_TR_CONTEXT_RE.search(fold(text)))
 
 
 def normalize_search_query(query: str) -> str:
@@ -447,6 +464,30 @@ def _diversify_fused(
     return (selected + overflow)[:k]
 
 
+def dense_query_text(expansion: dict[str, Any], search_query: str, *, max_terms: int = 8) -> str:
+    """Build the text embedded by the dense leg.
+
+    The raw query alone misses Turkish/English glossary and concept links on
+    paraphrased questions. Append a small, deduplicated set of English canonical
+    terms while keeping the original wording first. Terms are capped to avoid
+    diluting the E5 query embedding with long expansions.
+    """
+    terms: list[str] = []
+    seen: set[str] = set()
+    for match in expansion.get("matches") or []:
+        term = str(match.get("en") or "").strip()
+        key = term.casefold()
+        if not term or key in seen:
+            continue
+        seen.add(key)
+        terms.append(term)
+        if len(terms) >= max_terms:
+            break
+    if not terms:
+        return search_query
+    return f"{search_query} {' '.join(terms)}".strip()
+
+
 def hybrid_search(
     conn: sqlite3.Connection,
     paths: Paths,
@@ -468,6 +509,7 @@ def hybrid_search(
     meta = _kb_meta(conn)
     expansion = expand_query(search_query)
     bm25_rows = fts_search(conn, search_query, limit=candidate_limit, source=source)
+    dense_query = dense_query_text(expansion, search_query)
 
     dense_rows: list[dict[str, Any]] = []
     dense_error: str | None = None
@@ -477,7 +519,7 @@ def hybrid_search(
         try:
             dense_limit = candidate_limit if include_version_docs else candidate_limit * 2
             dense_rows = dense_search(
-                paths, search_query, limit=dense_limit, source=source, embedder=embedder, model_name=model
+                paths, dense_query, limit=dense_limit, source=source, embedder=embedder, model_name=model
             )
             if not include_version_docs:
                 dense_rows = [
@@ -550,6 +592,7 @@ def hybrid_search(
             "dense_error": dense_error,
             "bm25_candidates": len(bm25_rows),
             "dense_candidates": len(dense_rows),
+            "dense_query_expanded": dense_query != search_query,
             "candidate_limit": candidate_limit,
             "rrf_k": rrf_k,
             "diversity_cap_per_title": diversity_cap,

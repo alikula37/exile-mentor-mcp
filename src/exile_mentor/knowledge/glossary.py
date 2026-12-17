@@ -263,12 +263,6 @@ def _glossary_hits(query: str) -> list[Term]:
         hits = _alias_matches(tokens, tr_tokens)
         if hits:
             scored.append((len(tr_tokens), len(term.tr), term))
-        # Also match aliases by concept-like Turkish tokens from the EN side if the user typed English.
-        en_tokens = _tokens(term.en)
-        if en_tokens and en_tokens != tr_tokens:
-            en_hits = _alias_matches(tokens, en_tokens)
-            if en_hits:
-                scored.append((-1, len(term.en), Term(en=term.tr, tr=term.en, category=term.category, note=term.note)))
     scored.sort(key=lambda item: (-item[0], -item[1]))
     return [term for _, _, term in scored]
 
