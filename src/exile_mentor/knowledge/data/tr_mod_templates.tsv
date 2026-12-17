@@ -220,6 +220,11 @@ AdditionalArrowChance4	0	1	suffix	82	item	Çokluk	yay saldırıları fazladan bi
 AdditionalArrowChanceQuiver1	0	1	suffix	46	item	Fazlalık	yay saldırıları fazladan bir atış fırlatmak için %# aşma şansına sahiptir	Yay saldırıları fazladan bir atış fırlatmak için %# aşma şansına sahiptir	Quivers
 AdditionalArrowChanceQuiver2	0	1	suffix	80	item	Parçalanma	yay saldırıları fazladan bir atış fırlatmak için %# aşma şansına sahiptir	Yay saldırıları fazladan bir atış fırlatmak için %# aşma şansına sahiptir	Quivers
 AdditionalFissure1	0	1	suffix	55	item	Yerkıran	çatlak oluşturan yeteneklerin fazladan bir çatlak oluşturma şansı %#	Çatlak oluşturan yeteneklerin fazladan bir çatlak oluşturma şansı %#	One_Hand_Maces
+AdditionalPhysicalDamageReduction1	0	1	suffix	32	item	Nöbetçi	%# fazladan fiziksel hasar azaltımı	%# fazladan Fiziksel Hasar azaltımı	Tower_Shields
+AdditionalPhysicalDamageReduction2	0	1	suffix	41	item	Kollayıcı	%# fazladan fiziksel hasar azaltımı	%# fazladan Fiziksel Hasar azaltımı	Tower_Shields
+AdditionalPhysicalDamageReduction3	0	1	suffix	53	item	Gözcü	%# fazladan fiziksel hasar azaltımı	%# fazladan Fiziksel Hasar azaltımı	Tower_Shields
+AdditionalPhysicalDamageReduction4	0	1	suffix	66	item	Koruyucu	%# fazladan fiziksel hasar azaltımı	%# fazladan Fiziksel Hasar azaltımı	Tower_Shields
+AdditionalPhysicalDamageReduction5_	0	1	suffix	77	item	Korumacı	%# fazladan fiziksel hasar azaltımı	%# fazladan Fiziksel Hasar azaltımı	Tower_Shields
 AftershockChance1	0	1	suffix	50	item	Sarsıntılar	#% surpassing chance for slam skills you use yourself to cause an aftershock	#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock	One_Hand_Maces
 AftershockChance2	0	1	suffix	70	item	Deprem	#% surpassing chance for slam skills you use yourself to cause an aftershock	#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock	One_Hand_Maces
 AgnarVerisiumImplicitLocalColdConvert1	0	1	unique	1	item		local weapon implicit hidden % base damage is cold [#]	local weapon implicit hidden % base damage is cold [100]	Two_Hand_Swords
@@ -1544,6 +1549,11 @@ QuiverImplicitLifeGainPerTarget1	0	1	unique	21	item		saldırılarla vurulan dü�
 QuiverImplicitPhysicalDamage1	0	1	unique	1	item		adds # to # physical damage to attacks	Adds # to # Physical Damage to Attacks	Quivers
 QuiverImplicitPoisonMagnitude1	0	1	unique	49	item		uyguladığın zehir için %# artırılmış etki gücü	Uyguladığın zehir için %# artırılmış etki gücü	Quivers
 QuiverImplicitStunThresholdReduction1	0	1	unique	40	item		#% increased stun buildup	#% increased Stun Buildup	Quivers
+ReducedExtraDamageFromCrits1___	0	1	suffix	33	item	Köreltme	sana karşı yapılan vuruşlar %# azaltılmış kritik hasar bonusuna sahiptir	Sana karşı yapılan Vuruşlar %# azaltılmış Kritik Hasar Bonusuna sahiptir	Targes
+ReducedExtraDamageFromCrits2__	0	1	suffix	45	item	Etkisiz Kılma	sana karşı yapılan vuruşlar %# azaltılmış kritik hasar bonusuna sahiptir	Sana karşı yapılan Vuruşlar %# azaltılmış Kritik Hasar Bonusuna sahiptir	Targes
+ReducedExtraDamageFromCrits3	0	1	suffix	58	item	Araya Girme	sana karşı yapılan vuruşlar %# azaltılmış kritik hasar bonusuna sahiptir	Sana karşı yapılan Vuruşlar %# azaltılmış Kritik Hasar Bonusuna sahiptir	Targes
+ReducedExtraDamageFromCrits4__	0	1	suffix	69	item	Set Çekme	sana karşı yapılan vuruşlar %# azaltılmış kritik hasar bonusuna sahiptir	Sana karşı yapılan Vuruşlar %# azaltılmış Kritik Hasar Bonusuna sahiptir	Targes
+ReducedExtraDamageFromCrits5	0	1	suffix	81	item	Tabya	sana karşı yapılan vuruşlar %# azaltılmış kritik hasar bonusuna sahiptir	Sana karşı yapılan Vuruşlar %# azaltılmış Kritik Hasar Bonusuna sahiptir	Targes
 ReducedMovementSpeedPenalty1	0	1	suffix	55	item	Yükten Kurtulma	#% reduced movement speed penalty from using skills while moving	#% reduced Movement Speed Penalty from using Skills while moving	Spears
 RingImplicitAdditionalSkillSlots1	0	1	unique	56	item		grants # additional skill slots	Grants # additional Skill Slots	Rings
 RingImplicitAllResistances1	0	1	unique	44	item		tüm elemental dirençlere %#	Tüm Elemental Dirençlere %#	Rings

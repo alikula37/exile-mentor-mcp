@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T13:32:56Z",
-  "repoe_data_version_alignment": "1.0.0.4",
+  "generated_at": "2026-12-17T10:59:46Z",
+  "repoe_data_version_alignment": "1.0.0.5",
   "poedb": {
-    "version": "1.0.0B",
+    "version": "1.0.0C",
     "league": "Conquerors of Wraeclast",
     "league_slug": "Conquerors_of_Wraeclast",
     "homepage_url": "https://poe2db.tw/tr/",
-    "checked_at": "2026-12-15T09:50:32Z"
+    "checked_at": "2026-12-17T10:59:20Z"
   },
   "files": {
     "tr_names.tsv": {
@@ -19,13 +19,13 @@
         "gem": 1332,
         "unique": 509
       },
-      "repoe_data_version_alignment": "1.0.0.4",
+      "repoe_data_version_alignment": "1.0.0.5",
       "source_url": "https://poe2db.tw/tr/"
     },
     "tr_mod_templates.tsv": {
-      "sha256": "267a9f391ef95031b8e07e0ca07971942b03d3c72251f3ffae0a843e83b76011",
-      "rows": 1691,
-      "mod_ids": 1616,
+      "sha256": "5cd50de4294d16431eb61deb93b230c7ce0f83511409d64ffd0762a88ad17e76",
+      "rows": 1701,
+      "mod_ids": 1626,
       "mapped_by_domain_gen": {
         "desecrated:prefix": 68,
         "desecrated:suffix": 101,
@@ -34,14 +34,14 @@
         "flask:unique": 13,
         "item:corrupted": 74,
         "item:prefix": 537,
-        "item:suffix": 389,
+        "item:suffix": 399,
         "item:unique": 264,
         "misc:corrupted": 10,
         "misc:prefix": 84,
         "misc:suffix": 111,
         "misc:unique": 1
       },
-      "repoe_data_version_alignment": "1.0.0.4",
+      "repoe_data_version_alignment": "1.0.0.5",
       "source_url": "https://poe2db.tw/tr/"
     },
     "tr_en_glossary.tsv": {
@@ -57,14 +57,14 @@
       "concepts": 55
     },
     "wiki_snapshot.json": {
-      "sha256": "b1dcfed66cc5e484156308227c1a8223ce47d8156376acdf23e65b35d48e071b",
-      "pages": 203,
-      "captured_at": "2026-12-15T09:34:55Z",
+      "sha256": "2bb371ef442f415f558dc2853d4adb7d7df2abf8765ee80247cf5671c6784ff7",
+      "pages": 204,
+      "captured_at": "2026-12-17T10:59:45Z",
       "revisions": {
         "Abyss": {
           "pageid": 9509,
-          "revid": 138325,
-          "timestamp": "2026-12-11T12:59:24Z"
+          "revid": 141208,
+          "timestamp": "2026-12-17T10:18:51Z"
         },
         "Accuracy": {
           "pageid": 3408,
@@ -158,8 +158,8 @@
         },
         "Atziri's Temple": {
           "pageid": 12955,
-          "revid": 137856,
-          "timestamp": "2026-12-10T02:19:36Z"
+          "revid": 140358,
+          "timestamp": "2026-12-15T14:03:29Z"
         },
         "Atziri, the Red Queen": {
           "pageid": 12989,
@@ -263,8 +263,8 @@
         },
         "Conquerors of Wraeclast": {
           "pageid": 42172,
-          "revid": 140185,
-          "timestamp": "2026-12-15T03:45:42Z"
+          "revid": 141224,
+          "timestamp": "2026-12-17T10:47:29Z"
         },
         "Corrupted Abomination": {
           "pageid": 36038,
@@ -373,8 +373,8 @@
         },
         "Equipment": {
           "pageid": 751,
-          "revid": 129550,
-          "timestamp": "2026-06-10T13:30:40Z"
+          "revid": 140399,
+          "timestamp": "2026-12-15T18:23:00Z"
         },
         "Essence (encounter)": {
           "pageid": 1719,
@@ -408,8 +408,8 @@
         },
         "Gem": {
           "pageid": 1209,
-          "revid": 138347,
-          "timestamp": "2026-12-11T13:13:35Z"
+          "revid": 140299,
+          "timestamp": "2026-12-15T11:28:36Z"
         },
         "Gold": {
           "pageid": 941,
@@ -448,8 +448,8 @@
         },
         "Ignite": {
           "pageid": 1462,
-          "revid": 136474,
-          "timestamp": "2026-12-08T16:25:16Z"
+          "revid": 141184,
+          "timestamp": "2026-12-17T09:04:05Z"
         },
         "Igrulog, the Incubator Queen": {
           "pageid": 36811,
@@ -538,8 +538,8 @@
         },
         "Lumerius, the Saviour": {
           "pageid": 42867,
-          "revid": 140226,
-          "timestamp": "2026-12-15T04:34:02Z"
+          "revid": 141062,
+          "timestamp": "2026-12-16T16:01:22Z"
         },
         "Mana": {
           "pageid": 1088,
@@ -633,8 +633,8 @@
         },
         "Queen in the Mists": {
           "pageid": 41608,
-          "revid": 140166,
-          "timestamp": "2026-12-15T03:08:42Z"
+          "revid": 140371,
+          "timestamp": "2026-12-15T16:15:09Z"
         },
         "Rafiq of the Frozen Spring": {
           "pageid": 5812,
@@ -743,13 +743,13 @@
         },
         "Sevira, Sovereign of Silas": {
           "pageid": 42770,
-          "revid": 140187,
-          "timestamp": "2026-12-15T03:47:19Z"
+          "revid": 140980,
+          "timestamp": "2026-12-16T09:06:54Z"
         },
         "Shapeshift": {
           "pageid": 1882,
-          "revid": 139859,
-          "timestamp": "2026-12-13T22:53:28Z"
+          "revid": 140412,
+          "timestamp": "2026-12-15T21:24:19Z"
         },
         "Shock": {
           "pageid": 1886,
@@ -778,8 +778,8 @@
         },
         "Spirit": {
           "pageid": 1087,
-          "revid": 128000,
-          "timestamp": "2026-06-01T20:20:15Z"
+          "revid": 140397,
+          "timestamp": "2026-12-15T18:04:12Z"
         },
         "Strength": {
           "pageid": 1106,
@@ -958,8 +958,8 @@
         },
         "Thrax, Cyclops of Trarthus": {
           "pageid": 41605,
-          "revid": 137520,
-          "timestamp": "2026-12-09T17:29:50Z"
+          "revid": 140356,
+          "timestamp": "2026-12-15T13:58:26Z"
         },
         "Tor Gul, the Defiler": {
           "pageid": 5352,
@@ -1018,8 +1018,13 @@
         },
         "Version 1.0.0": {
           "pageid": 42047,
-          "revid": 140273,
-          "timestamp": "2026-12-15T06:10:24Z"
+          "revid": 141089,
+          "timestamp": "2026-12-16T20:25:36Z"
+        },
+        "Version 1.0.0c": {
+          "pageid": 42958,
+          "revid": 141110,
+          "timestamp": "2026-12-17T01:23:22Z"
         },
         "Vessel of Kulemak": {
           "pageid": 10531,
@@ -1228,8 +1233,8 @@
           "Category:Encounter unique monsters": "encounter_boss",
           "Category:Encounters": "encounter"
         },
-        "game_version": "1.0.0",
-        "game_version_page": "Version 1.0.0"
+        "game_version": "1.0.0c",
+        "game_version_page": "Version 1.0.0c"
       }
     }
   }
