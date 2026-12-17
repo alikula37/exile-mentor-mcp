@@ -44,6 +44,16 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   `...-open-ended-dev-{lexical,hybrid}.md`, `evals/results/v0.4.1-*.json`,
   `docs/evaluation.md`, `README.md`, `docs/architecture.md`, `docs/roadmap.md`.
   Total tests **159** (all passing; ruff clean).
+- **Release verification (v0.4.1)**: PyPI `0.4.1` wheel/sdist, GitHub release
+  `v0.4.1` with checksum-verified `exile-mentor-data-0.4.1.zip`/`.sha256`
+  (Release run `50109081586` success); clean PyPI venv install + data-pack
+  `setup` + `doctor` exit 0 (data pack built from live RePoE `1.0.0.5.2`,
+  254 docs / 1,858 chunks / 135 bosses). CI run `50108752565` success; Linux
+  `Hybrid retrieval evaluation` run `50108072702` on commit `94703aa` success
+  (curated/template exact, open_ended hybrid Hit@5 70.8% / nDCG 0.5366 / graded
+  0.4957, citation 1005/1005). Public Glama listing showed Auto-Release `0.4.0`
+  and v0.4.0 README at the v0.4.1 check; 0.4.1 sync/verification pending in
+  Glama Admin (`docs/glama.md`).
 
 ## 0.4.0 — 2026-12-15 (public beta)
 
