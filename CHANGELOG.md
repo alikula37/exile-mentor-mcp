@@ -33,6 +33,10 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   OpenCode Go's provider usage limit (Hy4 remains supported/calibrated). All 50
   failures and calibration rows regenerated in
   `docs/experiments/2026-12-15-answer-review-packet.md`; human spot-check pending.
+- **RAG dependency compatibility**: pinned `tokenizers>=0.19,<1.0` after the
+  tokenizers 1.0 release removed the legacy `Tokenizer` truncation/padding/encode
+  API and broke fresh `[rag]` dense builds (`build-knowledge`); lock specifier
+  updated. Hybrid retrieval workflow re-verified on Linux after the pin.
 - **Reports/docs**: `docs/experiments/2026-12-15-{baseline,hybrid-retrieval,answer-eval}.md`,
   `...-open-ended-dev-{lexical,hybrid}.md`, `evals/results/v0.4.1-*.json`,
   `docs/evaluation.md`, `README.md`, `docs/architecture.md`, `docs/roadmap.md`.
