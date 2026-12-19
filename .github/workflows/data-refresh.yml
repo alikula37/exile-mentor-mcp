@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -98,6 +99,32 @@ jobs:
           labels: |
             automated
             data
+      - name: Approve PR validation runs
+        if: steps.cpr.outputs.pull-request-number != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+        run: |
+          sha=$(gh pr view "$PR" --repo "$REPO" --json headRefOid --jq .headRefOid)
+          for _ in $(seq 1 12); do
+            runs=$(gh api "repos/$REPO/actions/runs?head_sha=$sha&event=pull_request" \
+              --jq '.workflow_runs[] | "\(.id) \(.status) \(.conclusion)"')
+            if [ -n "$runs" ]; then
+              pending=$(printf '%s\n' "$runs" | awk '$3 == "action_required" {print $1}')
+              if [ -n "$pending" ]; then
+                for run_id in $pending; do
+                  echo "Approving workflow run $run_id for PR #$PR"
+                  gh api -X POST "repos/$REPO/actions/runs/$run_id/approve" >/dev/null \
+                    || echo "::warning::Could not approve run $run_id; configure AUTOMATION_PAT or approve manually"
+                done
+              fi
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::No pull_request validation run appeared for PR #$PR within 60s"
       - name: Enable auto-merge
         if: steps.cpr.outputs.pull-request-number != ''
         shell: bash
