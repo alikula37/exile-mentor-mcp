@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import pytest
 
@@ -8,6 +9,7 @@ from exile_mentor.config import resolve_paths
 from exile_mentor.data.build import build_database
 from exile_mentor.data.fetch import DEFAULT_FILES, FileRecord, Manifest
 from exile_mentor.data.queries import connect
+from exile_mentor.knowledge.corpus import KnowledgeSummary
 
 SYNTHETIC = {
     "item_classes.json": {
@@ -159,15 +161,25 @@ def synthetic_db_paths(synthetic_paths):
 
 
 @pytest.fixture(scope="module")
-def full_corpus_paths(tmp_path_factory):
+def full_corpus_bundle(tmp_path_factory) -> tuple[Any, KnowledgeSummary]:
     """Synthetic game kernel + bundled full offline wiki/glossary corpus (lexical only)."""
     from exile_mentor.knowledge.corpus import build_knowledge
 
     paths = resolve_paths(tmp_path_factory.mktemp("full-corpus"))
     write_synthetic_raw(paths)
     build_database(paths)
-    build_knowledge(paths, embed=False, offline=True)
-    return paths
+    summary = build_knowledge(paths, embed=False, offline=True)
+    return paths, summary
+
+
+@pytest.fixture(scope="module")
+def full_corpus_paths(full_corpus_bundle):
+    return full_corpus_bundle[0]
+
+
+@pytest.fixture(scope="module")
+def full_corpus_summary(full_corpus_bundle) -> KnowledgeSummary:
+    return full_corpus_bundle[1]
 
 
 @pytest.fixture

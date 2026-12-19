@@ -44,7 +44,9 @@ EXPECTED_TOOLS = {
 }
 
 
-def test_full_corpus_stdio_all_tools_concurrency_and_context_parity(full_corpus_paths) -> None:
+def test_full_corpus_stdio_all_tools_concurrency_and_context_parity(
+    full_corpus_paths, full_corpus_summary
+) -> None:
     async def run() -> None:
         async with open_stdio_tool_client(full_corpus_paths) as client:
             init = client.init_result
@@ -62,7 +64,12 @@ def test_full_corpus_stdio_all_tools_concurrency_and_context_parity(full_corpus_
             assert status["data_version"] == "9.9.9"
             assert status["knowledge"]["ready"] is True
             assert status["knowledge"]["mode"] == "lexical_only"
-            assert status["knowledge"]["bosses"]["count"] == 135
+            # Compare against the freshly built corpus rather than a hard-coded count:
+            # the bundled wiki snapshot grows with every game patch/data refresh.
+            assert full_corpus_summary.bosses > 0
+            assert status["knowledge"]["bosses"]["count"] == full_corpus_summary.bosses
+            assert status["knowledge"]["documents"] == full_corpus_summary.documents
+            assert status["knowledge"]["chunks"] == full_corpus_summary.chunks
 
             parsed = await client.call_tool("parse_item", {"item_text": SYNTHETIC_ITEM})
             assert parsed["enrichment"]["available"] is True
