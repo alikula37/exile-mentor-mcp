@@ -19,7 +19,7 @@ def test_build_database_from_synthetic_raw(synthetic_paths) -> None:
         "base_items": 1,
         "mods": 3,
         "mod_stats": 3,
-        "mod_spawn_weights": 2,
+        "mod_spawn_weights": 4,
         "base_pool_groups": 1,
         "mod_pools": 2,
         "uniques": 1,

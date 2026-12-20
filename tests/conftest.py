@@ -60,7 +60,7 @@ SYNTHETIC = {
             "is_essence_only": None,
             "name": "of the Bear",
             "required_level": 1,
-            "spawn_weights": [],
+            "spawn_weights": [{"tag": "ring", "weight": 1}, {"tag": "default", "weight": 0}],
             "stats": [{"id": "additional_strength", "min": 5, "max": 8}],
             "text": "+(5-8) to [Strength|Strength]",
             "type": "Strength",

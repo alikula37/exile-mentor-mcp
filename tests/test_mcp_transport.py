@@ -33,6 +33,9 @@ SYNTHETIC_ITEM = (
 EXPECTED_TOOLS = {
     "parse_item",
     "explain_item",
+    "generate_trade_query",
+    "evaluate_merchant_value",
+    "suggest_crafting_path",
     "compare_items",
     "search_game_data",
     "search_knowledge",

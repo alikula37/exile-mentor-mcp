@@ -26,12 +26,12 @@ flowchart LR
     P --> N[enrich_item]
     I --> Q[queries / entity search]
     Q --> N
-    N --> X[explain_item / compare_items]
+    N --> X[explain_item / generate_trade_query / evaluate_merchant_value / suggest_crafting_path / compare_items]
     G --> X
     K --> H[hybrid retrieval<br/>BM25 + dense + RRF]
     L --> H
     H --> X
-    I --> M[MCP server<br/>10 tools · 3 resources · 4 prompts]
+    I --> M[MCP server<br/>13 tools · 3 resources · 4 prompts]
     Q --> M
     H --> M
     X --> M
@@ -67,8 +67,9 @@ flowchart LR
 | Retrieval | `exile_mentor.knowledge.retrieval` | BM25 (section-aware boost/penalty) + dense (raw query + capped glossary/concept expansion) + RRF hybrid search; strict version-page filter, page-diversity rerank and explicit lexical-only degradation |
 | Explanations | `exile_mentor.explain` | deterministic TR/EN line-by-line explanations, tier/roll/category labels, concept cards, profiles, focused evidence |
 | Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
+| Trade & crafting | `exile_mentor.trade`, `exile_mentor.craft` | deterministic offline trade query filters, Merchant-tab value score, and crafting-path/target odds from parsed item rolls + spawn pool/weights |
 | Profiles | `exile_mentor.profiles` | local JSON build profiles, TR/EN priority normalisation |
-| MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 10 tools, 3 resources, 4 prompts |
+| MCP | `exile_mentor.mcp_server.server` | `MCPServer` (MCP Python SDK v2): 13 tools, 3 resources, 4 prompts |
 | CLI | `exile_mentor.cli` | `setup`, `doctor`, `ui`, `mcp-config`, `eval` (incl. open-ended/graded retrieval), `eval-answers` (`--cache`, `--transport stdio`, sensitivity judges), `data-pack`, `info`, `fetch-data`, `build-db`, `build-knowledge`, `refresh`, `fetch-tr-names`, `fetch-tr-mods`, `parse-item`, `explain-item`, `mcp` |
 | Evaluation | `exile_mentor.eval` | server-output gold-set runner for item facts, boss fields, lexical/hybrid retrieval (HitRate/MRR/nDCG), abstention, grounding/citation and Turkish localization checks; JSON/Markdown reports with Wilson/bootstrap intervals |
 | Answer evaluation | `exile_mentor.eval_answers` | LLM-as-judge harness via OpenCode CLI (301 curated cases, 50-row judge calibration, cheap student models, primary consensus + optional sensitivity judge(s), paired bootstrap/McNemar, completed-only error analysis, resumable JSONL cache, locale-tolerant deterministic numeric/citation-token checks, direct or real MCP stdio tool transport, JSON/Markdown reports) |
@@ -246,14 +247,20 @@ Statuses: `fresh`, `stale`, `missing`, `needs_review`, `unknown` (upstream not c
 
 - **`explain_item`**: parse (auto locale) → enrich → per line: localized category label, tier info (annotated vs computed, agreement, T#/N), roll positions (min/middle/max/fixed), RePoE match/detail, concept cards ranked by alias specificity, profile fit, evidence refs; properties with localized labels + concepts; focused per-concept evidence retrieval (one short query per primary concept, deduplicated to `evidence_k`); deterministic `summary_text`.
 - **`compare_items`**: mod lines keyed by `(mod_group, template)` when matched, else `(template, category)`; shared lines get paired values, deltas, tier comparison (`tier_better`), profile fits; unique lines listed separately; property deltas from explicit numeric properties; weapon physical DPS = `avg(physical min, max) * attacks per second` only when both properties exist. Explicitly not a PoB simulation.
+- **`generate_trade_query`**: deterministic, offline Trade/Merchant filter suggestions from the same parse+enrich output. `exact` uses 90% of each current roll as `min_value`; `upgrade` uses 110% and reports one tier higher (`max(1, tier - 1)`); `similar` keeps T1–T3 mods (and tierless implicit mods) while dropping T4+ filler with reasons. Outputs base/class/ilvl, `filters` (`stat_id`, `label`, `tier`, `min_value`) and `dropped_mods`; `stat_id` is the local RePoE identifier, not an official Trade hash, and no prices/DPS/drop rates are produced.
+- **`evaluate_merchant_value`**: deterministic, offline Merchant-tab score from the same parse+enrich output. Matched non-implicit prefix/suffix mods score by per-base tier (T1=25, T2=18, T3=12, T4=5, T5+=0); item-class synergy rules add at most +30 (boots, rings/amulets, body armour/helmets/gloves, weapons/focus/quiver, or two T1–T2 mods for other classes). Rare items report open prefixes/suffixes out of 3+3; the capped 0–100 score maps to `high_value_item`, `merchant_tab_list`, `niche_craft_base` or `vendor_or_salvage`, with `matched_synergies`, an evidence-based `craft_hint` (Essence/Exalted Orb/Omen options, no odds/cost claims) and bilingual summary. No live prices or Divine/Exalted estimates.
+- **`suggest_crafting_path`**: parse + enrich → Rare open prefixes/suffixes (3+3 model) → base and item-level prefix/suffix pool from `mod_pools`/`mods` minus explicit mod groups already present (implicit groups do not block explicit groups) → resolve `target_stat` in TR/EN through glossary expansions + RePoE stat ids/text + bundled Turkish mod templates. Effective spawn weight uses the first matching tag in `base_items.tags` order; normal Exalted chance = target weight / open prefix+suffix weight, Omen chances use only the relevant side's open pool, expected attempts = 1/p. Without `target_stat`, lists capped top T1–T2 families available in open slots. Missing base/item level/weights/target sets `probability_available=false` with an explicit reason, empty `probabilities`, and notes that stored RePoE affix weights are uniform 0/1. Full items report no open slots and mention Omen of Whittling / Chaos Orb / Annulment risks; no prices, costs or guarantees.
 - **Profiles**: stored in `<data>/profiles.json`; priorities normalised to concept ids with TR/EN matching; main-skill gem tags (from `gems.tags`) join profile tags for keyword notes.
 
-## MCP tool surface (10 tools)
+## MCP tool surface (13 tools)
 
 | Tool | Read-only | Purpose |
 | --- | --- | --- |
 | `parse_item` | yes | structured parse + enrichment |
 | `explain_item` | yes | bilingual line-by-line explanation + evidence |
+| `generate_trade_query` | yes | deterministic offline Trade/Merchant filter suggestions |
+| `evaluate_merchant_value` | yes | deterministic offline Merchant-tab value score/verdict |
+| `suggest_crafting_path` | yes | deterministic offline crafting path, open-slot families and target odds |
 | `get_boss_guide` | yes | structured boss/encounter facts + cited passages + preparation checklist |
 | `compare_items` | yes | deterministic comparison |
 | `search_game_data` | yes | entity FTS search with TR expansion |
@@ -292,5 +299,5 @@ Rules:
 - **Data packs for onboarding.** PyPI wheels stay small; first-run setup downloads a checksum-verified kernel+KB pack (or builds locally from bundled provenance sources). Release automation attaches the pack to GitHub Releases.
 - **Own ONNX E5 embedder.** Avoids `fastembed`'s `mmh3` DLL which Windows Application Control blocked on the dev machine, and keeps the model registry explicit (small/base/large).
 - **MCP Python SDK v2 (`MCPServer`).** `mcp>=2.0`; `ToolAnnotations` and `ToolError` used for accurate hints and actionable errors.
-- **Tool surface stays small (10 tools, within Glama's 3–15 TDQS sweet spot).** Each tool has one clear job; boss guidance was added as `get_boss_guide` instead of overloading item tools.
+- **Tool surface stays small (13 tools, within Glama's 3–15 TDQS sweet spot).** Each tool has one clear job; boss guidance was added as `get_boss_guide` instead of overloading item tools, trade filters/value scoring as `generate_trade_query`/`evaluate_merchant_value`, and crafting-path advice as `suggest_crafting_path` instead of overloading `explain_item`.
 - **Data freshness is visible and refreshable.** Provenance manifest + knowledge meta + `get_data_status.freshness` + `exile-mentor refresh --check` / `refresh` with per-layer statuses; mesh/wiki calls retry with backoff for rate limits.

@@ -16,6 +16,9 @@ FIXTURES = Path(__file__).parent / "fixtures" / "items"
 EXPECTED_TOOLS = {
     "parse_item",
     "explain_item",
+    "generate_trade_query",
+    "evaluate_merchant_value",
+    "suggest_crafting_path",
     "compare_items",
     "search_game_data",
     "search_knowledge",
@@ -76,6 +79,23 @@ def test_server_exposes_week2_tools_annotations_and_schemas(synthetic_db_paths) 
     }
     assert by_name["get_mod_pool"].input_schema["required"] == ["base"]
     assert by_name["explain_item"].input_schema["required"] == ["item_text"]
+    assert set(by_name["generate_trade_query"].input_schema["properties"]) == {
+        "item_text",
+        "mode",
+        "locale",
+    }
+    assert by_name["generate_trade_query"].input_schema["required"] == ["item_text"]
+    assert set(by_name["evaluate_merchant_value"].input_schema["properties"]) == {
+        "item_text",
+        "locale",
+    }
+    assert by_name["evaluate_merchant_value"].input_schema["required"] == ["item_text"]
+    assert set(by_name["suggest_crafting_path"].input_schema["properties"]) == {
+        "item_text",
+        "target_stat",
+        "locale",
+    }
+    assert by_name["suggest_crafting_path"].input_schema["required"] == ["item_text"]
     assert set(by_name["get_boss_guide"].input_schema["properties"]) == {
         "boss",
         "locale",
@@ -147,6 +167,76 @@ def test_explain_compare_and_profile_tools(synthetic_db_paths) -> None:
 
     with pytest.raises(ToolError, match="Invalid explain_item argument"):
         asyncio.run(server.call_tool("explain_item", {"item_text": SYNTHETIC_ITEM, "locale": "de"}))
+
+    trade = asyncio.run(
+        server.call_tool(
+            "generate_trade_query",
+            {"item_text": SYNTHETIC_ITEM, "mode": "exact", "locale": "en"},
+        )
+    )
+    assert trade.is_error is False
+    trade_data = trade.structured_content
+    assert trade_data["mode"] == "exact"
+    assert trade_data["base_type"] == "Iron Ring"
+    life = next(item for item in trade_data["filters"] if item["stat_id"] == "base_maximum_life")
+    assert life["min_value"] == 13
+
+    with pytest.raises(ToolError, match="Invalid generate_trade_query argument"):
+        asyncio.run(
+            server.call_tool(
+                "generate_trade_query",
+                {"item_text": SYNTHETIC_ITEM, "mode": "cheap"},
+            )
+        )
+
+    merchant = asyncio.run(
+        server.call_tool(
+            "evaluate_merchant_value",
+            {"item_text": SYNTHETIC_ITEM, "locale": "en"},
+        )
+    )
+    assert merchant.is_error is False
+    merchant_data = merchant.structured_content
+    assert merchant_data["verdict"] == "niche_craft_base"
+    assert merchant_data["open_affixes"] == {"open_prefixes": 2, "open_suffixes": 3}
+    assert "Essence" in merchant_data["craft_hint"]
+
+    with pytest.raises(ToolError, match="Invalid evaluate_merchant_value argument"):
+        asyncio.run(
+            server.call_tool(
+                "evaluate_merchant_value",
+                {"item_text": SYNTHETIC_ITEM, "locale": "de"},
+            )
+        )
+
+    craft = asyncio.run(
+        server.call_tool(
+            "suggest_crafting_path",
+            {"item_text": SYNTHETIC_ITEM, "target_stat": "strength", "locale": "en"},
+        )
+    )
+    assert craft.is_error is False
+    craft_data = craft.structured_content
+    assert craft_data["base_type"] == "Iron Ring"
+    assert craft_data["open_affixes"] == {"open_prefixes": 2, "open_suffixes": 3}
+    assert craft_data["target_resolved"] is True
+    assert craft_data["probability_available"] is True
+    assert craft_data["probabilities"]["normal_exalted"]["chance_percent"] == pytest.approx(
+        100.0
+    )
+    assert craft_data["probabilities"]["suffix_omen"]["chance_percent"] == pytest.approx(
+        100.0
+    )
+    assert craft_data["probabilities"]["prefix_omen"]["available"] is False
+    assert "Normal Exalted Orb" in craft_data["summary_text"]
+
+    with pytest.raises(ToolError, match="Invalid suggest_crafting_path argument"):
+        asyncio.run(
+            server.call_tool(
+                "suggest_crafting_path",
+                {"item_text": SYNTHETIC_ITEM, "locale": "de"},
+            )
+        )
 
     profile = asyncio.run(
         server.call_tool(

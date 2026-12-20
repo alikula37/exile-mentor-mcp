@@ -34,7 +34,37 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   (latest remains v0.4.1 301-case stdio run). Remaining limits: fresh open-ended
   is still 73–77% Hit@5, hybrid is not consistently better than lexical on fresh
   queries, and dev→fresh gap is large. Holdout2 must not be reused for tuning.
-- **Tests/docs**: 162 tests pass, ruff clean; new tests cover version false positives,
+- **New `generate_trade_query` MCP tool (offline, deterministic)**: reuses
+  parse+enrich output to turn matched item rolls into Trade/Merchant filter
+  suggestions in `exact` (90% lower bounds), `upgrade` (one tier higher, min 1,
+  110% lower bounds) or `similar` (keeps T1–T3 and tierless implicit mods, drops
+  T4+ filler with reasons) modes, TR/EN summaries; reports dropped/unmatched
+  lines explicitly and never invents prices/DPS/drop rates. Tool surface went to
+  13 tools; plain clipboard lines without annotated rolls fall back to numbers
+  in the line text.
+- **New `evaluate_merchant_value` MCP tool (offline, deterministic)**: scores
+  matched explicit mods by per-base tier (T1=25, T2=18, T3=12, T4=5, T5+=0),
+  adds item-class synergy bonuses (max +30), reports open prefix/suffix slots
+  for Rare items, maps a capped 0–100 score to `high_value_item` /
+  `merchant_tab_list` / `niche_craft_base` / `vendor_or_salvage`, and returns
+  `matched_synergies`, `open_affixes`, an evidence-based `craft_hint` and
+  bilingual summaries without live prices or Divine/Exalted estimates. Also
+  fixed the Turkish "Elened modlar" typo to "Elenen modlar".
+- **New `suggest_crafting_path` MCP tool (offline, deterministic)**: parses and
+  enriches the item, counts Rare open prefix/suffix slots out of 3+3, loads the
+  base + item-level spawn pool minus current explicit mod groups (implicit
+  groups do not block explicit ones), and resolves Turkish/English target stats
+  through glossary expansions, stat ids and bundled TR mod templates. With
+  stored `mod_spawn_weights` it computes normal Exalted Orb chance (target
+  weight / open prefix+suffix weight), prefix-only and suffix-only Omen chances
+  against that side's open pool, and expected attempts (1/p); omitted target
+  lists capped top T1–T2 families available in open slots. Full items report no
+  open slots and mention Omen of Whittling / Chaos Orb / Annulment risks;
+  unresolved base/item level/target/weights set `probability_available=false`
+  with a reason and no guessed odds. Notes state RePoE affix weights are 0/1,
+  not exact hidden game weights; no prices/costs/guarantees. Tool surface is
+  now 13 tools.
+- **Tests/docs**: 185 tests pass (+2 optional RAG skips), ruff clean; new tests cover version false positives,
   no reverse expansion, dense query expansion, new split schema/title existence/
   leakage and colloquial aliases. Reports:
   `docs/experiments/2026-12-17-open-ended-phase2.md`,

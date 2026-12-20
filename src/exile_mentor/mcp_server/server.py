@@ -1,9 +1,12 @@
 """ExileMentor MCP server (MCP Python SDK v2, ``MCPServer``).
 
-Tool surface (10 tools):
+Tool surface (13 tools):
 
 * ``parse_item`` — clipboard item text -> structured, DB-enriched facts
 * ``explain_item`` — bilingual, evidence-first line-by-line explanation
+* ``generate_trade_query`` — deterministic Trade/Merchant filters from item rolls
+* ``evaluate_merchant_value`` — deterministic, offline Merchant-tab value/verdict score
+* ``suggest_crafting_path`` — deterministic, offline craft-target odds and next steps
 * ``compare_items`` — deterministic two-item value/tier comparison
 * ``search_game_data`` — TR/EN search over structured game-data entities
 * ``search_knowledge`` — hybrid (BM25 + dense + RRF) mechanics evidence search
@@ -28,6 +31,7 @@ from mcp.types import ToolAnnotations
 from exile_mentor import __version__
 from exile_mentor.compare import compare_items as build_item_comparison
 from exile_mentor.config import Paths, resolve_paths
+from exile_mentor.craft import suggest_crafting_path as build_crafting_path
 from exile_mentor.data.queries import (
     DataNotReadyError,
     connect,
@@ -50,6 +54,8 @@ from exile_mentor.parser import parse_item_text
 from exile_mentor.parser.enrich import enrich_item
 from exile_mentor.profiles import manage_profile
 from exile_mentor.refresh import freshness_for_status
+from exile_mentor.trade import evaluate_merchant_value as build_merchant_value
+from exile_mentor.trade import generate_trade_query as build_trade_query
 
 SERVER_NAME = "exile-mentor"
 
@@ -89,6 +95,29 @@ profile-aware notes.
 9. Freshness: `get_data_status` reports dataset version, counts, knowledge-corpus status and a \
 `freshness` summary of static layers. Static data can drift after a new league/patch: run \
 `exile-mentor refresh --check` to detect it and `exile-mentor refresh` to refresh/rebuild.
+10. Trade/Merchant search filters from a pasted item: call `generate_trade_query` with mode \
+"exact", "upgrade" or "similar" (default similar). It reports base type, item class, minimum \
+item level, numeric filters with stat_id/label/tier/min_value, and dropped mods with reasons. \
+stat_id is the local RePoE stat identifier; say that the official Trade UI may use different \
+hashes and that no prices/DPS/drop rates are produced.
+11. Merchant-tab value question ("is this worth listing?"): call `evaluate_merchant_value`. \
+It scores matched explicit mods by per-base tier (T1=25, T2=18, T3=12, T4=5, T5+=0), adds \
+deterministic item-class synergy bonuses (max +30), counts open prefix/suffix slots on Rare \
+items (max 3+3) and returns score (0-100), verdict (high_value_item / merchant_tab_list / \
+niche_craft_base / vendor_or_salvage), matched_synergies, open_affixes, craft_hint and \
+summary_text. It is offline and never estimates live prices or Divine/Exalted values.
+12. Crafting path / "what should I slam?" / "what are the odds of hitting X?": call \
+`suggest_crafting_path` with optional target_stat (EN or TR, e.g. "life", "can", \
+"ateş direnci", "fire resistance", "hareket hızı"). It parses the item, counts Rare open \
+prefix/suffix slots, loads the base+item-level spawn pool minus existing explicit mod groups, \
+and when stored spawn weights exist computes normal Exalted Orb, prefix-only Omen of Sinistral \
+Exaltation and suffix-only Omen of Dextral Exaltation chances plus expected attempts (1/p). \
+If target_stat is omitted it lists top T1-T2 families available in open slots. If the item has \
+no open slots it says no new mod can be added and mentions Omen of Whittling / Chaos Orb / \
+Annulment risks. If base, item level, weights or target cannot be resolved it sets \
+probability_available=false with a reason instead of guessing. Current RePoE affix weights are \
+uniform 0/1, so say the numbers come from stored weights and are not exact hidden game odds; \
+never invent prices, costs, drop rates or success guarantees.
 
 Ground rules for answers:
 - Report tiers only from `tier_annotated` (item text) or `match.tier` (data kernel). If they \
@@ -455,6 +484,138 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             )
         except ValueError as exc:
             raise ToolError(f"Invalid explain_item argument: {exc}") from exc
+        finally:
+            conn.close()
+
+    @server.tool(annotations=_READ_ONLY)
+    def generate_trade_query(
+        item_text: str,
+        mode: str = "similar",
+        locale: str = "tr",
+    ) -> dict[str, Any]:
+        """Generate deterministic Trade/Merchant search filters from pasted item text (TR/EN).
+
+        Use this when the user pastes an item and asks which stats to filter on a Trade or
+        Merchant search, how to look for an exact copy, or how to search for an upgrade/similar
+        item. It reuses the deterministic parser and data-kernel enrichment: matched mods are
+        turned into numeric filters with the RePoE stat_id, displayed label, per-base tier and a
+        minimum value. Modes: exact uses 90% of current rolls as lower bounds; upgrade uses 110%
+        of current rolls and reports one tier higher (tier-1, minimum 1); similar keeps T1-T3
+        mods and drops T4+ filler (implicit mods with no tier are preserved). Unmatched lines and
+        excluded mods are listed with reasons. Never invents prices, DPS or drop rates, and
+        stat_id is the local RePoE identifier (the official Trade UI may use different hashes).
+
+        Args:
+            item_text: Raw clipboard text (Ctrl+C) in English or Turkish; locale auto-detected.
+            mode: "similar" (default), "exact" or "upgrade".
+            locale: Output language, "tr" (default) or "en".
+
+        Returns:
+            locale, input_locale, mode, base_type, base_resolved, item_class, min_item_level,
+            filters[] (stat_id, label, tier, min_value, mod_id, category, generation_type,
+            current_value, source_tier), dropped_mods[] (text, category, reason, reason_text,
+            detail), summary_text and notes.
+        """
+        conn = _require_conn(data_paths)
+        try:
+            return build_trade_query(
+                conn,
+                item_text,
+                mode=mode,
+                locale=locale,
+            )
+        except ValueError as exc:
+            raise ToolError(f"Invalid generate_trade_query argument: {exc}") from exc
+        finally:
+            conn.close()
+
+    @server.tool(annotations=_READ_ONLY)
+    def evaluate_merchant_value(
+        item_text: str,
+        locale: str = "tr",
+    ) -> dict[str, Any]:
+        """Score whether a pasted item is worth listing on the Merchant tab (TR/EN).
+
+        Use this when the user asks "is this worth selling / listing on the Merchant tab?",
+        whether an item has a valuable mod combination, or if it is a craft base. Reuses the
+        deterministic parser and data-kernel enrichment only: matched explicit mods score by
+        per-base tier (T1=25, T2=18, T3=12, T4=5, T5+=0), item-class synergy rules add at most
+        +30 (boots, rings/amulets, body armour/helmets/gloves, weapons/focus/quiver, or two
+        T1-T2 mods for other classes), and Rare items report open prefix/suffix slots out of
+        3+3. Total score is capped at 0-100 and mapped to a verdict: high_value_item,
+        merchant_tab_list, niche_craft_base or vendor_or_salvage. Returns matched_synergies,
+        open_affixes, an evidence-based craft_hint (Essence/Exalted Orb/Omen options without
+        success rates or cost claims) and bilingual summary_text. It is fully offline and
+        never produces live market prices, Divine/Exalted values, DPS or drop rates.
+
+        Args:
+            item_text: Raw clipboard text (Ctrl+C) in English or Turkish; locale auto-detected.
+            locale: Output language, "tr" (default) or "en".
+
+        Returns:
+            locale, input_locale, base_type, base_resolved, item_class, item_level, rarity,
+            score, verdict, score_breakdown, matched_synergies[], open_affixes, craft_hint,
+            summary_text and notes.
+        """
+        conn = _require_conn(data_paths)
+        try:
+            return build_merchant_value(
+                conn,
+                item_text,
+                locale=locale,
+            )
+        except ValueError as exc:
+            raise ToolError(f"Invalid evaluate_merchant_value argument: {exc}") from exc
+        finally:
+            conn.close()
+
+    @server.tool(annotations=_READ_ONLY)
+    def suggest_crafting_path(
+        item_text: str,
+        target_stat: str | None = None,
+        locale: str = "tr",
+    ) -> dict[str, Any]:
+        """Suggest a deterministic, offline crafting path and target odds for pasted item text.
+
+        Use this when the user asks what to craft/slam next on an item, how many open affix
+        slots it has, or the odds of hitting a target stat (Turkish or English target such as
+        "can", "ateş direnci", "hareket hızı", "life", "fire resistance", "movement speed").
+        The tool parses and enriches the item, counts Rare open prefix/suffix slots out of
+        3+3, loads the spawnable mod pool for the base and item level, removes mod groups
+        already on the item, and resolves the target through bundled glossary/concept and
+        Turkish mod/stat templates. When stored spawn weights exist it computes the normal
+        Exalted Orb chance (target weight / all open prefix+suffix weight * 100), the
+        prefix-only Omen and suffix-only Omen chances against that side's open pool, and
+        expected attempts (1/p). With no target_stat it lists the top T1-T2 mod families
+        available in open slots. On a full item it reports that no new mod can be added and
+        mentions Omen of Whittling or Chaos Orb / Annulment risks. If the base, item level,
+        target or spawn weights are unavailable it sets probability_available=false and
+        explains why instead of guessing. Current RePoE affix weights are uniform 0/1, noted
+        explicitly in the output; no live prices, costs, drop rates or guarantees are produced.
+
+        Args:
+            item_text: Raw clipboard text (Ctrl+C) in English or Turkish; locale auto-detected.
+            target_stat: Optional target stat in Turkish or English (e.g. "can",
+                "ateş direnci", "hareket hızı", "life", "fire resistance"). Omit to list
+                high-tier T1-T2 families that can roll in open slots.
+            locale: Output language, "tr" (default) or "en".
+
+        Returns:
+            locale, input_locale, base_type, base_resolved, base_id, item_class, item_level,
+            rarity, open_affixes, probability_available, probability_unavailable_reason,
+            probability_unavailable_detail, target_stat, target_resolved, target_resolution,
+            pool_summary, probabilities, recommended_actions, summary_text and notes.
+        """
+        conn = _require_conn(data_paths)
+        try:
+            return build_crafting_path(
+                conn,
+                item_text,
+                target_stat=target_stat,
+                locale=locale,
+            )
+        except ValueError as exc:
+            raise ToolError(f"Invalid suggest_crafting_path argument: {exc}") from exc
         finally:
             conn.close()
 
