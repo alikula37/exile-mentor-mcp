@@ -501,6 +501,13 @@ def build_knowledge_command(
         str | None,
         typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
     ] = None,
+    with_reranker: Annotated[
+        bool,
+        typer.Option(
+            "--with-reranker",
+            help="Also download/cache the optional offline ONNX cross-encoder reranker model.",
+        ),
+    ] = False,
 ) -> None:
     """Build the knowledge corpus: PoE2 Wiki pages + glossary -> chunks, FTS5 and vectors."""
     from exile_mentor.knowledge.corpus import build_knowledge
@@ -530,6 +537,19 @@ def build_knowledge_command(
         f"built in     : {summary.duration_s}s  size: {summary.kb_bytes / (1024 * 1024):.1f} MB",
         soft_wrap=True,
     )
+    if with_reranker:
+        from exile_mentor.knowledge.reranker import ensure_model_files, resolve_reranker_name
+
+        try:
+            reranker_name = resolve_reranker_name()
+            reranker_dir = ensure_model_files(
+                paths, reranker_name, progress=lambda msg: console.print(f"  {msg}", soft_wrap=True)
+            )
+            console.print(
+                f"reranker     : {reranker_name} cached at {reranker_dir}", soft_wrap=True
+            )
+        except Exception as exc:  # noqa: BLE001 - model download is optional, build still succeeded
+            console.print(f"reranker     : not cached ({type(exc).__name__}: {exc})", soft_wrap=True)
 
 
 @app.command("refresh")

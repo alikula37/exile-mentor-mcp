@@ -196,6 +196,26 @@ def test_hybrid_search_embeds_expanded_dense_query(kb_lexical, monkeypatch) -> N
     assert result["retrieval"]["dense_query_expanded"] is True
 
 
+def test_hybrid_search_runs_dual_query_bridge(kb_lexical) -> None:
+    conn = connect_kb(kb_lexical)
+    try:
+        result = hybrid_search(
+            conn, kb_lexical, "bossun tek atan buz saldırısından nasıl kurtulurum", k=4
+        )
+    finally:
+        conn.close()
+    dual = result["retrieval"]["dual_query"]
+    assert dual["enabled"] is True
+    assert {"Freeze", "Cold Damage", "Cold Resistance"} <= set(dual["bridge_terms"])
+    assert dual["original_weight"] > dual["bridge_weight"]
+    assert dual["bridge_query"]
+    assert dual["bm25_bridge_candidates"] > 0
+    assert result["bridge"]["bridge_terms"] == dual["bridge_terms"]
+    assert result["results"]
+    # The public leg names stay stable for lexical-only degradation.
+    assert all(set(item["ranks"]) <= {"bm25"} for item in result["results"])
+
+
 def test_rrf_fuse_orders_by_fused_score_and_keeps_provenance() -> None:
     bm25 = [
         {"chunk_id": "a", "text": "A", "title": "T1", "source": "poe2wiki", "bm25_score": -5.0},
