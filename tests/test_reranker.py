@@ -199,6 +199,68 @@ def test_reranker_model_specs_and_env_override(monkeypatch) -> None:
         resolve_reranker_name("no-such-model")
 
 
+def test_jina_reranker_model_spec_license_and_env_override(monkeypatch) -> None:
+    spec = _spec("jina-reranker-v2-base-multilingual")
+    assert spec.name == "jina-reranker-v2-base-multilingual"
+    assert spec.repo == "jinaai/jina-reranker-v2-base-multilingual"
+    assert "CC BY-NC 4.0" in spec.license
+    assert "non-commercial" in spec.license.lower()
+    assert ("onnx/model_quantized.onnx", "model_quantized.onnx") in spec.files
+    assert ("tokenizer.json", "tokenizer.json") in spec.files
+    assert ("config.json", "config.json") in spec.files
+    assert _spec("jinaai/jina-reranker-v2-base-multilingual").name == spec.name
+    assert _spec("jina").name == spec.name
+    monkeypatch.setenv(
+        "EXILE_MENTOR_RERANKER_MODEL", "jina-reranker-v2-base-multilingual"
+    )
+    assert resolve_reranker_name() == "jina-reranker-v2-base-multilingual"
+
+
+@pytest.mark.parametrize("shape", ["batch", "batch_1"])
+def test_mock_onnx_session_without_token_type_ids_accepts_jina_logit_shapes(shape) -> None:
+    import numpy as np
+
+    class _NoTypeIdsSession:
+        """Mimics the Jina XLM-RoBERTa export: no token_type_ids input."""
+
+        def __init__(self) -> None:
+            self.calls: list[dict[str, object]] = []
+
+        def get_inputs(self) -> list[SimpleNamespace]:
+            return [
+                SimpleNamespace(name="input_ids"),
+                SimpleNamespace(name="attention_mask"),
+            ]
+
+        def run(self, _output_names, feeds):
+            self.calls.append(feeds)
+            batch = len(feeds["input_ids"])
+            values = np.array([0.0, 1.0986122886681098][:batch], dtype=np.float32)
+            if shape == "batch_1":
+                return [values.reshape(-1, 1)]
+            return [values]
+
+    tokenizer = _FakeTokenizer()
+    session = _NoTypeIdsSession()
+    reranker = Reranker(
+        Path("mock-jina"),
+        tokenizer=tokenizer,
+        session=session,
+        model_name="jina-reranker-v2-base-multilingual",
+        batch_size=2,
+    )
+    docs = [
+        format_passage_for_reranker("Page A", "Mechanics", "Alpha passage"),
+        format_passage_for_reranker("Page B", "Mechanics", "Beta passage"),
+    ]
+    scores = reranker.score("buz saldırısı", docs)
+
+    assert scores == [pytest.approx(0.5, abs=1e-6), pytest.approx(0.75, abs=1e-6)]
+    assert len(session.calls) == 1
+    assert set(session.calls[0]) == {"input_ids", "attention_mask"}
+    assert reranker.input_names == {"input_ids", "attention_mask"}
+
+
 def test_hybrid_search_uses_reranker_on_wide_candidate_pool(full_corpus_paths) -> None:
     captured: dict[str, list[str]] = {}
 

@@ -14,7 +14,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 
 ## Status
 
-**v0.4.2 retrieval phase-2 (unreleased; latest public release v0.4.1)** — **13 MCP tools**, bilingual EN↔TR glossary (430 terms) + 68 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 267 total documents / 1,871 chunks after the 13 new concept cards), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF; strict version-page filtering, dense query expansion and page-diversity rerank). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, reproducible server eval + LLM-as-judge answer eval (`eval`, `eval-answers`; 301 answer cases / 50 calibration rows / paired stats / resumable cache / locale-tolerant deterministic token checks / optional sensitivity judges / full MCP stdio transport), open-ended retrieval gold (72 legacy holdout + 36 dev1 + 60 dev2 + 48 fresh holdout2 queries), CI matrix and release workflows. 185 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
+**v0.5.0 (2026-12-21)** - **13 MCP tools**, bilingual EN↔TR glossary (430 terms) + 68 concept cards, **4,451 Turkish entity names** and **1,691 Turkish mod/stat templates aligned to 1,616 RePoE mods** (aligned to RePoE `1.0.0.4`). The PoE2 Wiki corpus includes **boss/act/pinnacle/encounter pages** (203 raw pages in the bundled snapshot → 198 wiki documents, **135 structured boss/encounter/act records** with damage types, resistances/weaknesses, enemy types, abilities, phases, preparation tips, drops, version-history caveats and page revision citations; 267 total documents / 1,871 chunks after the 13 new concept cards), with field-level coverage/missing-data reporting, clearly-labelled derived advice and hybrid retrieval (BM25 with section-aware ranking + multilingual-E5 ONNX embeddings + LanceDB + RRF, canonical query bridge, contextual chunk headers, optional offline ONNX cross-encoder reranker, and optional Snowflake Arctic Embed v2.0 / Jina Reranker v2 models; strict version-page filtering, dense query expansion and page-diversity rerank). **One-command setup** (`exile-mentor setup` with checksum-verified data packs or local fallback), a dependency-free **local web UI** (`exile-mentor ui`), `doctor`, MCP config generation, a provenance manifest + `refresh --check`/`refresh` for new leagues, scheduled data-refresh PR automation, reproducible server eval + LLM-as-judge answer eval (`eval`, `eval-answers`; 301 answer cases / 50 calibration rows / paired stats / resumable cache / locale-tolerant deterministic token checks / optional sensitivity judges / full MCP stdio transport), open-ended retrieval gold (72 legacy holdout + 36 dev1 + 60 dev2 + 48 fresh holdout2 queries), CI matrix and release workflows. 217 tests (optional RAG tests may skip on restricted environments), all core features run offline without any API key; the stdio container runs on Glama with the data kernel and lexical corpus prebuilt (no runtime network).
 
 | Week | Scope | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Paste an item copied from the game (`Ctrl+C`), and ExileMentor explains it line 
 | 2 | Bilingual glossary/concepts, TR clipboard labels, PoE2 Wiki corpus, hybrid retrieval, `search_game_data`, `search_knowledge`, `explain_item`, `compare_items`, `manage_build_profile`, MCP resources + prompts | done |
 | 2.5 | Turkish entity names (`fetch-tr-names`): base items, currencies, gems (incl. 129 individual gem pages), uniques harvested from poe2db `/tr/` pages, bundled and wired into search, lookup, base resolution and profiles | done |
 | 2.6 | Turkish mod/stat templates (`fetch-tr-mods`): poe2db ModsView + implicit-card harvest, roll-range-validated alignment to RePoE mods, bundled `tr_mod_templates.tsv`, integrated into enrichment for TR clipboard lines | done |
-| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, local UI, PyPI release, CI/CD + auto-refresh automation | in progress (container + Glama + refresh + boss data + local UI + CI + PyPI releases + eval harness/answer judge + retrieval tuning + open-ended dev/holdout tuning + 301-case stdio eval + v0.4.2 retrieval phase-2 done; v0.4.1 PyPI/GitHub release verified; v0.4.2 release pending; Glama auto-release verified through 0.4.0, 0.4.1 sync pending) |
+| 3 | Evaluation harness + gold set, Docker + Streamable HTTP packaging, Glama listing + release, refresh/staleness system, boss/encounter corpus + structured data, retrieval tuning, local UI, PyPI release, CI/CD + auto-refresh automation | in progress (container + Glama + refresh + boss data + local UI + CI + PyPI releases + eval harness/answer judge + retrieval tuning + open-ended dev/holdout tuning + 301-case stdio eval + v0.5.0 release ready (13 MCP tools including Trade/Merchant/Craft + canonical query bridge + ONNX reranker + contextual chunking + Snowflake Arctic v2 / Jina v2 model options); v0.4.1 PyPI/GitHub release verified; v0.5.0 release pending; Glama auto-release verified through 0.4.0, 0.4.1 sync pending) |
 
 See [docs/roadmap.md](docs/roadmap.md) and [docs/architecture.md](docs/architecture.md).
 
@@ -63,7 +63,7 @@ Base: Gold Ring (Rings) · drop level 40
 Eşleşen mod satırı: 6/6. Bilgi korpusu kanıtları eklendi.
 ```
 
-## Quick start (v0.4.1 beta)
+## Quick start (v0.5.0)
 
 Requirements: **Python 3.11+** (3.10 is EOL) and network access only for the first data setup.
 
@@ -101,7 +101,7 @@ ruff check src tests
 pytest -q
 ```
 
-The optional `rag` extra installs the dense-retrieval stack (`lancedb`, `onnxruntime`, `tokenizers`, `numpy`, `pyarrow`) and the offline ONNX cross-encoder reranker. Core/UI work without it in explicitly-degraded `lexical_only` mode. On Windows machines with Application Control policies that block a native DLL, tests skip the optional hybrid cases and `doctor` reports the missing module. Wiki chunks are indexed in FTS5 and embedded with a contextual `[Page: {title} / {Türkçe kavram} | Section: {section}]` header while the raw quoted `text` stays unchanged; final ranking keeps at most one glossary document (`glossary_cap=1`) and applies a `0.80` multiplier to the broad EN-TR terminology list so detailed Wiki mechanics passages keep their slots. The reranker re-scores the top 25 RRF candidates with a weighted final score (`0.75 * rerank_score + 0.25 * min-max normalized RRF score`) and appends canonical bridge terms to Turkish/mixed reranker queries. It defaults to quantized `bge-reranker-v2-m3` (override with `EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base` or `bge-reranker-v2-m3`) and is cached under `<data-dir>/models/` via `build-knowledge --with-reranker` (or automatically on the first explicit `load_reranker` call). If the model or dependencies are missing, search keeps the RRF order and reports a degraded rerank note.
+The optional `rag` extra installs the dense-retrieval stack (`lancedb`, `onnxruntime`, `tokenizers`, `numpy`, `pyarrow`) and the offline ONNX cross-encoder reranker. Core/UI work without it in explicitly-degraded `lexical_only` mode. On Windows machines with Application Control policies that block a native DLL, tests skip the optional hybrid cases and `doctor` reports the missing module. Wiki chunks are indexed in FTS5 and embedded with a contextual `[Page: {title} / {Türkçe kavram} | Section: {section}]` header while the raw quoted `text` stays unchanged; final ranking keeps at most one glossary document (`glossary_cap=1`) and applies a `0.80` multiplier to the broad EN-TR terminology list so detailed Wiki mechanics passages keep their slots. The reranker re-scores the top 25 RRF candidates with a weighted final score (`0.75 * rerank_score + 0.25 * min-max normalized RRF score`) and appends canonical bridge terms to Turkish/mixed reranker queries. It defaults to quantized `bge-reranker-v2-m3` (override with `EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base`, `jina-reranker-v2-base-multilingual` or `bge-reranker-v2-m3`; note that Jina Reranker v2 is CC BY-NC 4.0, non-commercial only) and is cached under `<data-dir>/models/` via `build-knowledge --with-reranker` (or automatically on the first explicit `load_reranker` call). If the model or dependencies are missing, search keeps the RRF order and reports a degraded rerank note.
 
 Local data (raw downloads, SQLite databases, vectors, embedding model, profiles) stays in the local data directory:
 
@@ -120,7 +120,7 @@ Wilson/bootstrap confidence intervals. The harness measures server outputs
 (facts, citations, retrieval), not an arbitrary MCP client's final prose; the
 limitations and expansion plan are documented in `docs/evaluation.md`.
 
-**Current baseline** (v0.4.2 retrieval phase-2, 2026-12-17; answer eval remains
+**Current baseline** (v0.5.0, 2026-12-21; answer eval remains
 the v0.4.1 301-case run):
 
 - **Server facts/abstention:** item fact accuracy **100%** (26 cases), boss field
@@ -138,7 +138,15 @@ the v0.4.1 301-case run):
   curated nDCG 0.970, template 100% / 1.000; citation integrity 100% in both
   modes (998/998 and 1005/1005). Dev splits reach 100% Hit@5 after tuning, so
   they are overfit references, not production accuracy.
-- **Answer-level LLM-as-judge (v0.4.1; not re-run in v0.4.2; 301 cases × 2 cheap
+- **v0.5.0 reranker/model measurements (temporary offline build, 1,923 chunks):**
+  Holdout2 (48 queries) Hit@5 / MRR / nDCG: lexical-only **0.7292 / 0.5215 /
+  0.5427**; E5-small + GTE reranker **0.7917 / 0.6222 / 0.6393**; Snowflake
+  Arctic v2 + Jina v2 **0.8542 / 0.6517 / 0.6815**. Gold Retrieval (201 queries):
+  lexical-only **0.8955 / 0.8558 / 0.8429**; E5-small + GTE **0.9502 / 0.8727 /
+  0.8690**; Arctic v2 + Jina v2 **0.9453 / 0.8784 / 0.8766**. Reranker is
+  optional; when unavailable, search keeps RRF ordering with a degraded note.
+  Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only).
+- **Answer-level LLM-as-judge (v0.4.1; not re-run in v0.5.0; 301 cases × 2 cheap
   student models = 602 answers, real MCP stdio transport, 2 primary judges +
   MiniMax sensitivity judge, 50 calibration rows, 0 errors, reported cost $0):**
   primary consensus pass **95.7%** (288/301) for `deepseek-v4.1-flash` and
@@ -238,7 +246,7 @@ docker build -t exile-mentor-mcp .
 docker run --rm -i exile-mentor-mcp          # stdio MCP server; Glama adds the HTTP gateway
 ```
 
-The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus from the bundled PoE2 Wiki snapshot (`--offline`) at build time, so all 10 tools, 3 resources and 4 prompts work inside the container without network access or API keys. The v0.2.1 container release was built and introspected successfully from commit `43b67db` (254 documents / 1,855 chunks / 135 structured boss records, RePoE `1.0.0.4`); in Glama's sandbox (Try in Browser) the earlier v0.1.3 container was verified with 10 tools, 3 resources, 4 prompts; `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` (252 documents, 1,841 chunks, 133 structured boss records); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returned the Turkish-localized summary (akt bossu, 2. Perde, yıldırım/fiziksel, soğuk -%30 zayıflık, eksik alanlar) plus cited wiki evidence with revision ids. PyPI/GitHub **v0.4.1** was published on 2026-12-17 with dev-tuned open-ended retrieval, 301-case stdio answer eval, 50 calibration rows and the `tokenizers<1.0` RAG pin; the release data pack was rebuilt from live RePoE `1.0.0.5.2` (254 docs / 1,858 chunks / 135 bosses). Glama Auto-Release is enabled with the pinned commit cleared; the public listing showed Auto-Release `0.4.0` at the time of the v0.4.1 check, so run Admin → Sync Server and verify v0.4.1's build test/Try in Browser (steps in [docs/glama.md](docs/glama.md)). The working tree also contains **unreleased v0.4.2 retrieval phase-2** (not yet on PyPI/GitHub/Glama). Structured API keys and source-language wiki passages stay English for citation; client LLMs translate them using the server instructions/prompts.
+The image prebuilds the RePoE data kernel and a lexical (FTS5) knowledge corpus from the bundled PoE2 Wiki snapshot (`--offline`) at build time, so all 10 tools, 3 resources and 4 prompts work inside the container without network access or API keys. The v0.2.1 container release was built and introspected successfully from commit `43b67db` (254 documents / 1,855 chunks / 135 structured boss records, RePoE `1.0.0.4`); in Glama's sandbox (Try in Browser) the earlier v0.1.3 container was verified with 10 tools, 3 resources, 4 prompts; `get_data_status` returned `ready=true`, data `1.0.0.3.3`, knowledge `lexical_only` (252 documents, 1,841 chunks, 133 structured boss records); `get_boss_guide("Jamanra, the Abomination", locale="tr")` returned the Turkish-localized summary (akt bossu, 2. Perde, yıldırım/fiziksel, soğuk -%30 zayıflık, eksik alanlar) plus cited wiki evidence with revision ids. PyPI/GitHub **v0.4.1** was published on 2026-12-17 with dev-tuned open-ended retrieval, 301-case stdio answer eval, 50 calibration rows and the `tokenizers<1.0` RAG pin; the release data pack was rebuilt from live RePoE `1.0.0.5.2` (254 docs / 1,858 chunks / 135 bosses). Glama Auto-Release is enabled with the pinned commit cleared; the public listing showed Auto-Release `0.4.0` at the time of the v0.4.1 check, so run Admin → Sync Server and verify v0.4.1's build test/Try in Browser (steps in [docs/glama.md](docs/glama.md)). The working tree also prepares **v0.5.0** (release pending on PyPI/GitHub/Glama). Structured API keys and source-language wiki passages stay English for citation; client LLMs translate them using the server instructions/prompts.
 
 Hosted deployment ("Deploy" on the public page) links to Glama's workspace subscription settings; publishing the Glama release and the sandbox inspector do not require a paid plan.
 
@@ -302,6 +310,8 @@ CONTRIBUTING.md          development/data/licensing rules
 | [poe2-turkce-yama](https://github.com/EsintisiYeter/poe2-turkce-yama) `sozluk.tsv` | base EN→TR terminology (351 base terms) | MIT |
 | ExileMentor concept cards & additions | 55 bilingual concept cards + 76 added terms/class/boss-vocabulary/colloquial labels (**427 terms total**) | MIT |
 | [Xenova/multilingual-e5-*](https://huggingface.co/Xenova/multilingual-e5-small) | local ONNX embeddings downloaded at build time | MIT (model) / Apache-2.0 (ONNX export) |
+| [Snowflake/snowflake-arctic-embed-m-v2.0](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) | optional 768-dim quantized ONNX embedding model (`EXILE_MENTOR_EMBEDDING_MODEL=snowflake-arctic-embed-m-v2.0`) | Apache-2.0 |
+| [jinaai/jina-reranker-v2-base-multilingual](https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual) | optional quantized ONNX cross-encoder reranker (`EXILE_MENTOR_RERANKER_MODEL=jina-reranker-v2-base-multilingual`) | **CC BY-NC 4.0 (non-commercial use only)** |
 
 Game data and item names remain the intellectual property of Grinding Gear Games. This project is free and non-commercial and never reads game memory, automates input or asks for login tokens.
 
@@ -316,7 +326,7 @@ Game data and item names remain the intellectual property of Grinding Gear Games
 - **First-run data**: PyPI wheels intentionally do not contain the ~182 MB game-data kernel. `exile-mentor setup` downloads a checksum-verified data pack or builds locally; first run therefore needs network and may take a little while. The local UI binds to `127.0.0.1` only and has no authentication — do not expose it to the internet without an auth/reverse proxy.
 - **Boss guide scope**: 135 structured records with field-level coverage; missing damage/resistance/preparation fields are explicit. Derived advice is labelled and is not wiki copy. It is not a complete strategy guide and does not simulate your character.
 - Profile notes are keyword/concept matches, not DPS/EHP simulation. Use Path of Building for full calculations.
-- Default embedding model is the small quantized E5 (fast, 118 MB); switch via `EXILE_MENTOR_EMBEDDING_MODEL` for higher retrieval quality.
+- Default embedding model is the small quantized E5 (fast, 118 MB); switch via `EXILE_MENTOR_EMBEDDING_MODEL` (e.g. `multilingual-e5-base`/`-large` or `snowflake-arctic-embed-m-v2.0`) for higher retrieval quality.
 
 ## License
 

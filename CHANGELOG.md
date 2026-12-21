@@ -3,7 +3,70 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
-## 0.4.2 — 2026-12-17 (retrieval phase-2, unreleased in this tree)
+## 0.5.0 - 2026-12-21
+
+Release consolidating the unreleased 0.4.2 retrieval phase-2 work and the new
+v0.5.0 RAG/reranker architecture. Tool surface: **13 MCP tools**.
+
+- **Three new offline, deterministic MCP tools** (bringing the server to 13 tools):
+  - `generate_trade_query`: turns pasted item rolls into Trade/Merchant filter
+    suggestions in `exact` (90% lower bounds), `upgrade` (one tier higher, min 1,
+    110% lower bounds) or `similar` (keeps T1-T3 and tierless implicits, drops T4+
+    filler with reasons) modes, with TR/EN summaries and explicit dropped/unmatched
+    lines; never invents prices, DPS or drop rates.
+  - `evaluate_merchant_value`: per-base tier scoring (T1=25, T2=18, T3=12, T4=5,
+    T5+=0), item-class synergy bonuses (max +30), Rare open prefix/suffix slots,
+    a capped 0-100 score mapped to `high_value_item` / `merchant_tab_list` /
+    `niche_craft_base` / `vendor_or_salvage`, evidence-based `craft_hint` and
+    bilingual summaries; no live Divine/Exalted estimates.
+  - `suggest_crafting_path`: counts Rare open prefix/suffix slots, loads the base +
+    item-level spawn pool minus current explicit mod groups, resolves TR/EN target
+    stats, and computes normal Exalted Orb and prefix/suffix Omen chances plus
+    expected attempts when `mod_spawn_weights` exist (`probability_available=false`
+    with a reason otherwise). Reports Omen of Whittling / Chaos Orb / Annulment
+    risks on full items and never guesses hidden game weights or costs.
+- **Canonical Query Bridge + calibrated retrieval**: Turkish/mixed queries get a
+  generic canonical English term bridge (original query weight 1.0, bridge weight
+  0.35, `CANDIDATE_K=25`, `TOP_CANDIDATES=25`); canonical bridge terms are appended
+  to reranker queries (`"Zırh Kırma (Armour)"`) while pure English queries stay raw.
+  No per-eval or question-specific aliases were added to `evals/gold/`.
+- **Optional offline ONNX reranker**: CPU cross-encoder over the existing `[rag]`
+  dependencies (`onnxruntime`, `tokenizers`, `numpy`; no PyTorch/transformers).
+  Default quantized `bge-reranker-v2-m3`, with `gte-multilingual-reranker-base`
+  and `jina-reranker-v2-base-multilingual` selectable via
+  `EXILE_MENTOR_RERANKER_MODEL`; model files are cached under `<data-dir>/models`
+  via `build-knowledge --with-reranker`. Reranks the top 25 RRF candidates with
+  `0.75 * rerank_score + 0.25 * min-max normalized RRF score`, `max_length=512`,
+  `batch_size=8`, sigmoid-normalized logits, page-diversity cap 2, and graceful
+  RRF fallback when the model/dependencies are unavailable. Jina XLM-RoBERTa is
+  fed `token_type_ids` only when the exported ONNX session declares that input;
+  `(batch,)` and `(batch, 1)` logits are handled. **License note:** Jina Reranker
+  v2 is CC BY-NC 4.0 (non-commercial use only); this is recorded in the model
+  spec metadata and docs.
+- **Contextual chunking + ranking policy**: Wiki chunks are indexed in FTS5 and
+  embedded with the contextual header
+  `[Page: {title} / {tr} | Section: {section}]\n{text}` while the raw stored
+  `text` stays unchanged. Final ranking keeps at most one glossary document
+  (`GLOSSARY_CAP=1`) and applies a `0.80` multiplier to the broad EN-TR terminology
+  list so detailed Wiki mechanics passages keep their slots.
+- **Embedding model option**: added `snowflake-arctic-embed-m-v2.0` (768 dims,
+  Apache-2.0, quantized ONNX from `Snowflake/snowflake-arctic-embed-m-v2.0`,
+  selectable via `EXILE_MENTOR_EMBEDDING_MODEL`). Prefix/pooling are model-specific:
+  E5 keeps `"query: "`/`"passage: "` + mean pooling; Arctic v2 uses `"query: "`
+  only for queries, no passage prefix, and L2-normalized CLS pooling. Existing
+  defaults (`multilingual-e5-small` and `bge-reranker-v2-m3`) are unchanged.
+- **Retrieval measurements** (temporary offline data build, 1,923 chunks):
+  Holdout2 (48 queries) lexical-only Hit@5 0.7292 / MRR 0.5215 / nDCG 0.5427;
+  E5-small + GTE reranker 0.7917 / 0.6222 / 0.6393; Arctic v2 + Jina v2
+  0.8542 / 0.6517 / 0.6815. Gold Retrieval (201 queries) lexical-only
+  0.8955 / 0.8558 / 0.8429; E5-small + GTE 0.9502 / 0.8727 / 0.8690; Arctic v2 +
+  Jina v2 0.9453 / 0.8784 / 0.8766.
+- **Tests/docs**: 217 tests pass and ruff is clean; new tests cover the canonical
+  bridge, ONNX reranker fallback/fusion/Jina logits, contextual chunk headers,
+  glossary cap/terminology weighting, and Snowflake Arctic prefix/CLS pooling.
+  README and CLI help document the new embedding/reranker options and licenses.
+
+## 0.4.2 - 2026-12-17 (retrieval phase-2, unreleased in this tree)
 
 - **Open-ended retrieval phase-2 (model-free; no new dependency)**: strict
   version-topic detection (generic "version"/"update" wording no longer disables the

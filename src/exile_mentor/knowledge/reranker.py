@@ -9,9 +9,15 @@ It uses the optional ``[rag]`` dependencies only (``onnxruntime``, ``tokenizers`
 ``<data_dir>/models/<model>/``. Nothing here imports PyTorch/transformers.
 
 Model selection: ``EXILE_MENTOR_RERANKER_MODEL`` (default
-``bge-reranker-v2-m3``; the lighter ``gte-multilingual-reranker-base`` is also
-supported). If dependencies or model files are missing the retrieval layer
-catches :class:`RerankerUnavailable` and gracefully keeps the RRF ordering.
+``bge-reranker-v2-m3``; the lighter ``gte-multilingual-reranker-base`` and
+``jina-reranker-v2-base-multilingual`` are also supported). If dependencies or
+model files are missing the retrieval layer catches :class:`RerankerUnavailable`
+and gracefully keeps the RRF ordering.
+
+License note: ``jinaai/jina-reranker-v2-base-multilingual`` is published under
+CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International) and is therefore
+suitable for non-commercial use only. The default ``bge-reranker-v2-m3`` and
+``gte-multilingual-reranker-base`` models are Apache-2.0.
 """
 
 from __future__ import annotations
@@ -58,6 +64,10 @@ def _spec(name: str) -> RerankerSpec:
         "gte-multilingual-reranker-base": "gte-multilingual-reranker-base",
         "alibaba-nlp/gte-multilingual-reranker-base": "gte-multilingual-reranker-base",
         "onnx-community/gte-multilingual-reranker-base": "gte-multilingual-reranker-base",
+        "jina": "jina-reranker-v2-base-multilingual",
+        "jina-reranker-v2": "jina-reranker-v2-base-multilingual",
+        "jina-reranker-v2-base-multilingual": "jina-reranker-v2-base-multilingual",
+        "jinaai/jina-reranker-v2-base-multilingual": "jina-reranker-v2-base-multilingual",
     }
     canonical = aliases.get(key, key)
     specs = {
@@ -80,6 +90,20 @@ def _spec(name: str) -> RerankerSpec:
                 ("onnx/model_quantized.onnx", MODEL_FILENAME),
             ),
             license="Apache-2.0 (Alibaba-NLP/gte-multilingual-reranker-base; onnx-community ONNX conversion)",
+        ),
+        "jina-reranker-v2-base-multilingual": RerankerSpec(
+            name="jina-reranker-v2-base-multilingual",
+            repo="jinaai/jina-reranker-v2-base-multilingual",
+            files=(
+                ("tokenizer.json", "tokenizer.json"),
+                ("config.json", "config.json"),
+                ("onnx/model_quantized.onnx", MODEL_FILENAME),
+            ),
+            # Non-commercial only: CC BY-NC 4.0.
+            license=(
+                "CC BY-NC 4.0 (jinaai/jina-reranker-v2-base-multilingual) "
+                "- non-commercial use only"
+            ),
         ),
     }
     if canonical not in specs:

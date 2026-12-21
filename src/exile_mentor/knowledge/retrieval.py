@@ -198,10 +198,22 @@ def _kb_meta(conn: sqlite3.Connection) -> dict[str, str]:
 
 
 @lru_cache(maxsize=4)
-def _cached_embedder(model_dir: str, dim: int) -> Any:
+def _cached_embedder(
+    model_dir: str,
+    dim: int,
+    query_prefix: str = "query: ",
+    passage_prefix: str = "passage: ",
+    pooling: str = "mean",
+) -> Any:
     from exile_mentor.knowledge.embedder import E5OnnxEmbedder
 
-    return E5OnnxEmbedder(Path(model_dir), dim)
+    return E5OnnxEmbedder(
+        Path(model_dir),
+        dim,
+        query_prefix=query_prefix,
+        passage_prefix=passage_prefix,
+        pooling=pooling,
+    )
 
 
 def _get_embedder(paths: Paths, model_name: str) -> Any:
@@ -214,7 +226,13 @@ def _get_embedder(paths: Paths, model_name: str) -> Any:
             f"Embedding model files for {spec.name} are missing. Run `exile-mentor build-knowledge` once "
             "with model downloads enabled (needs network access to huggingface.co)."
         )
-    return _cached_embedder(str(directory), spec.dim)
+    return _cached_embedder(
+        str(directory),
+        spec.dim,
+        spec.query_prefix,
+        spec.passage_prefix,
+        spec.pooling,
+    )
 
 
 @lru_cache(maxsize=4)

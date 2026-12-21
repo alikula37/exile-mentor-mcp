@@ -499,7 +499,13 @@ def build_knowledge_command(
     ] = False,
     model: Annotated[
         str | None,
-        typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
+        typer.Option(
+            "--model",
+            help=(
+                "Embedding model: multilingual-e5-small (default), -base, -large, or "
+                "snowflake-arctic-embed-m-v2.0."
+            ),
+        ),
     ] = None,
     with_reranker: Annotated[
         bool,
@@ -584,7 +590,13 @@ def refresh_command(
     ] = False,
     model: Annotated[
         str | None,
-        typer.Option("--model", help="Embedding model: multilingual-e5-small (default), -base or -large."),
+        typer.Option(
+            "--model",
+            help=(
+                "Embedding model: multilingual-e5-small (default), -base, -large, or "
+                "snowflake-arctic-embed-m-v2.0."
+            ),
+        ),
     ] = None,
     fail_on_stale: Annotated[
         bool,
