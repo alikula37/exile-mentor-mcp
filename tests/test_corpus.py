@@ -11,9 +11,12 @@ from exile_mentor.config import resolve_paths
 from exile_mentor.knowledge import corpus
 from exile_mentor.knowledge.corpus import (
     WIKI_API_URL,
+    Document,
     build_knowledge,
+    chunk_documents,
     chunk_text,
     clean_wikitext,
+    contextual_chunk_text,
     glossary_documents,
     load_wiki_snapshot,
 )
@@ -74,6 +77,33 @@ def test_chunk_text_splits_overlong_paragraph() -> None:
     chunks = chunk_text(text.strip(), max_chars=200, overlap_chars=50)
     assert len(chunks) >= 2
     assert all(len(body) <= 220 for _, body in chunks)
+
+
+def test_contextual_chunk_text_format_and_turkish_concept_suffix() -> None:
+    assert contextual_chunk_text("Unknown Boss", "Phase 2", "Boss body") == (
+        "[Page: Unknown Boss | Section: Phase 2]\nBoss body"
+    )
+    doc = Document(
+        doc_id="poe2wiki:test",
+        source="poe2wiki",
+        title="Energy Shield",
+        url=None,
+        license="CC BY-NC-SA 3.0",
+        attribution="test",
+        revision_id="1",
+        revision_timestamp="",
+        fetched_at="",
+        content_sha256="",
+        text="## Recharge\nRecharge begins after 2 seconds without taking damage.",
+    )
+    chunks = chunk_documents([doc])
+    assert len(chunks) == 1
+    # Raw quote stays intact; the search/index text gets page + Turkish title + section.
+    assert chunks[0].text == "Recharge begins after 2 seconds without taking damage."
+    assert chunks[0].search_text == (
+        "[Page: Energy Shield / Enerji Kalkanı | Section: Recharge]\n"
+        "Recharge begins after 2 seconds without taking damage."
+    )
 
 
 def test_glossary_documents_are_bilingual_and_attributed() -> None:
@@ -170,6 +200,22 @@ def test_build_knowledge_lexical_only(tmp_path) -> None:
         "SELECT chunk_id FROM chunks_fts WHERE chunks_fts MATCH 'Ruh OR Enerji' LIMIT 5"
     ).fetchall()
     assert tr_hits
+    raw_wiki_chunks = conn.execute(
+        "SELECT text FROM chunks WHERE doc_id = 'poe2wiki:123'"
+    ).fetchall()
+    assert raw_wiki_chunks
+    assert all(not row["text"].startswith("[Page:") for row in raw_wiki_chunks)
+    fts_wiki_chunks = conn.execute(
+        "SELECT text FROM chunks_fts WHERE chunk_id LIKE 'poe2wiki:123#%'"
+    ).fetchall()
+    assert fts_wiki_chunks
+    assert all(
+        row["text"].startswith("[Page: Energy Shield / Enerji Kalkanı | Section: ")
+        for row in fts_wiki_chunks
+    )
+    assert conn.execute(
+        "SELECT 1 FROM chunks_fts WHERE chunks_fts MATCH '\"Enerji Kalkanı\"' LIMIT 1"
+    ).fetchone()
     conn.close()
     # raw wikitext cache was written
     assert list(paths.raw_wiki.glob("*.json"))
@@ -196,15 +242,29 @@ def test_build_knowledge_hybrid_with_fake_embedder(tmp_path, monkeypatch) -> Non
         import lancedb  # noqa: F401
     except Exception as exc:  # noqa: BLE001 - native DLL can be blocked by OS policy
         pytest.skip(f"LanceDB native library unavailable: {exc}")
+    captured: dict[str, list[str]] = {}
+
+    class _CapturingEmbedder(_FakeEmbedder):
+        def embed(self, texts: list[str], *, kind: str = "passage", batch_size: int = 16):
+            if kind == "passage":
+                captured["texts"] = list(texts)
+            return super().embed(texts, kind=kind, batch_size=batch_size)
+
     monkeypatch.setattr(corpus, "missing_rag_dependencies", lambda: [])
     monkeypatch.setattr(corpus, "vector_dependencies_available", lambda: True)
-    monkeypatch.setattr(corpus, "load_embedder", lambda paths, model, progress=None: _FakeEmbedder())
+    monkeypatch.setattr(
+        corpus, "load_embedder", lambda paths, model, progress=None: _CapturingEmbedder()
+    )
     paths = resolve_paths(tmp_path)
     summary = build_knowledge(paths, embed=True, fetch_wiki=False, model_name="multilingual-e5-small")
     assert summary.mode == "hybrid"
     assert summary.vectors == summary.chunks
     assert summary.embedding_model == "multilingual-e5-small"
     assert summary.embedding_error is None
+    # Vector embedding input uses the contextual header, not the raw quote text.
+    assert captured["texts"] and len(captured["texts"]) == summary.chunks
+    assert all(text.startswith("[Page: ") and " | Section: " in text for text in captured["texts"])
+    assert any(text.startswith("[Page: Spirit / Ruh | Section: ") for text in captured["texts"])
 
     store = VectorStore(paths.vectors_dir)
     assert store.exists()

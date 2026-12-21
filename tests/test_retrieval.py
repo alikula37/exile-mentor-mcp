@@ -216,6 +216,99 @@ def test_hybrid_search_runs_dual_query_bridge(kb_lexical) -> None:
     assert all(set(item["ranks"]) <= {"bm25"} for item in result["results"])
 
 
+def test_glossary_policy_caps_glossary_and_downweights_terminology() -> None:
+    candidates = [
+        {
+            "chunk_id": "wiki1",
+            "source": "poe2wiki",
+            "title": "Energy Shield",
+            "final_score": 0.90,
+        },
+        {
+            "chunk_id": "concept",
+            "source": "glossary",
+            "doc_id": "glossary:concept:energy_shield",
+            "title": "Energy Shield / Enerji Kalkanı",
+            "final_score": 0.88,
+        },
+        {
+            "chunk_id": "terms",
+            "source": "glossary",
+            "doc_id": "glossary:terms",
+            "title": "Path of Exile 2 EN-TR terminology",
+            "final_score": 0.92,
+        },
+        {
+            "chunk_id": "glossary2",
+            "source": "glossary",
+            "doc_id": "glossary:concept:spirit",
+            "title": "Spirit / Ruh",
+            "final_score": 0.80,
+        },
+        {
+            "chunk_id": "wiki2",
+            "source": "poe2wiki",
+            "title": "Mechanics",
+            "final_score": 0.50,
+        },
+    ]
+    kept = retrieval._apply_glossary_policy(candidates, glossary_cap=1)
+    # Terminology .92 * 0.80 = .736, below the focused concept card (.88), so
+    # the concept card wins the single glossary slot; the other glossary entries
+    # are dropped and both Wiki passages stay.
+    assert [row["chunk_id"] for row in kept] == ["wiki1", "concept", "wiki2"]
+    terms = next(row for row in candidates if row["chunk_id"] == "terms")
+    assert terms["final_score"] == pytest.approx(0.736)
+    assert terms["terminology_weight"] == pytest.approx(0.80)
+
+    # RRF-only fallback applies the same multiplier to rrf_score before capping.
+    fallback = [
+        {
+            "chunk_id": "terms",
+            "source": "glossary",
+            "doc_id": "glossary:terms",
+            "title": "Path of Exile 2 EN-TR terminology",
+            "rrf_score": 0.020,
+        },
+        {
+            "chunk_id": "concept",
+            "source": "glossary",
+            "doc_id": "glossary:concept:energy_shield",
+            "title": "Energy Shield / Enerji Kalkanı",
+            "rrf_score": 0.019,
+        },
+        {
+            "chunk_id": "wiki",
+            "source": "poe2wiki",
+            "title": "Energy Shield",
+            "rrf_score": 0.018,
+        },
+    ]
+    kept_fallback = retrieval._apply_glossary_policy(fallback, glossary_cap=1)
+    assert [row["chunk_id"] for row in kept_fallback] == ["concept", "wiki"]
+    terms_fallback = next(row for row in fallback if row["chunk_id"] == "terms")
+    assert terms_fallback["rrf_score"] == pytest.approx(0.016)
+
+
+def test_hybrid_search_keeps_wiki_passages_with_glossary_cap_one(full_corpus_paths) -> None:
+    conn = connect_kb(full_corpus_paths)
+    try:
+        result = hybrid_search(
+            conn,
+            full_corpus_paths,
+            "energy shield absorbs damage",
+            k=5,
+            use_reranker=False,
+        )
+    finally:
+        conn.close()
+    results = result["results"]
+    assert result["retrieval"]["glossary_cap"] == 1
+    assert result["retrieval"]["terminology_weight"] == pytest.approx(0.80)
+    assert len([item for item in results if item["source"] == "glossary"]) <= 1
+    assert any(item["source"] == "poe2wiki" for item in results)
+
+
 def test_rrf_fuse_orders_by_fused_score_and_keeps_provenance() -> None:
     bm25 = [
         {"chunk_id": "a", "text": "A", "title": "T1", "source": "poe2wiki", "bm25_score": -5.0},

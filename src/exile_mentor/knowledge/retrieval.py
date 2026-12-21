@@ -89,6 +89,13 @@ TOP_CANDIDATES = 25
 #: down on short/direct term queries.
 RERANK_SCORE_WEIGHT = 0.75
 RRF_NORM_WEIGHT = 0.25
+#: Final result policy: keep at most one glossary/concept document so detailed
+#: Wiki mechanics passages are not crowded out, and down-weight the broad
+#: EN-TR terminology list relative to focused concept cards/Wiki passages.
+GLOSSARY_CAP = 1
+TERMINOLOGY_DOC_ID = "glossary:terms"
+TERMINOLOGY_TITLE = "Path of Exile 2 EN-TR terminology"
+TERMINOLOGY_WEIGHT = 0.80
 
 
 def _is_version_page_title(title: str | None) -> bool:
@@ -663,6 +670,56 @@ def _fuse_reranker_scores(
     return [entry for _, entry in indexed]
 
 
+def _is_terminology_entry(entry: dict[str, Any]) -> bool:
+    if str(entry.get("source") or "") != "glossary":
+        return False
+    doc_id = str(entry.get("doc_id") or "").strip()
+    title = str(entry.get("title") or "").strip().casefold()
+    return doc_id == TERMINOLOGY_DOC_ID or title == TERMINOLOGY_TITLE.casefold()
+
+
+def _apply_glossary_policy(
+    candidates: Sequence[dict[str, Any]],
+    *,
+    glossary_cap: int = GLOSSARY_CAP,
+    terminology_weight: float = TERMINOLOGY_WEIGHT,
+) -> list[dict[str, Any]]:
+    """Down-weight the broad terminology list and cap glossary documents.
+
+    Orders by the active ranking score (``final_score`` after reranking,
+    otherwise ``rrf_score``), applies ``terminology_weight`` to the general
+    EN-TR terminology document, then keeps at most ``glossary_cap`` entries with
+    ``source == "glossary"`` so Wiki mechanics passages keep their slots.
+    """
+    scored: list[tuple[float, int, dict[str, Any]]] = []
+    for index, entry in enumerate(candidates):
+        final_score = entry.get("final_score")
+        rrf_score = entry.get("rrf_score")
+        if final_score is not None:
+            score = float(final_score)
+        else:
+            score = float(rrf_score or 0.0)
+        if _is_terminology_entry(entry):
+            score *= float(terminology_weight)
+            entry["terminology_weight"] = float(terminology_weight)
+            if final_score is not None:
+                entry["final_score"] = round(score, 6)
+            elif rrf_score is not None:
+                entry["rrf_score"] = round(score, 6)
+        scored.append((score, index, entry))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    cap = max(0, int(glossary_cap))
+    kept: list[dict[str, Any]] = []
+    glossary_seen = 0
+    for _score, _index, entry in scored:
+        if str(entry.get("source") or "") == "glossary":
+            if glossary_seen >= cap:
+                continue
+            glossary_seen += 1
+        kept.append(entry)
+    return kept
+
+
 def _diversify_fused(
     candidates: list[dict[str, Any]], *, k: int, cap: int = 2
 ) -> list[dict[str, Any]]:
@@ -721,6 +778,7 @@ def hybrid_search(
     top_candidates: int = TOP_CANDIDATES,
     reranker: Any | None = None,
     use_reranker: bool = True,
+    glossary_cap: int = GLOSSARY_CAP,
 ) -> dict[str, Any]:
     """Run dual-query BM25 + dense retrieval, RRF fusion and optional reranking.
 
@@ -909,6 +967,10 @@ def hybrid_search(
         for entry in candidates:
             entry["rerank_score"] = None
 
+    # Glossary/concept documents are useful terminology anchors, but only one may
+    # survive into the final list; the broad EN-TR terminology page is also
+    # down-weighted so detailed Wiki mechanics passages keep their slots.
+    candidates = _apply_glossary_policy(candidates, glossary_cap=glossary_cap)
     fused = _diversify_fused(candidates, k=k, cap=diversity_cap)
     mode = "hybrid" if dense_rows else "lexical_only"
     notes = [
@@ -954,6 +1016,8 @@ def hybrid_search(
             "rerank_candidates": rerank_candidates,
             "rerank_score_weight": RERANK_SCORE_WEIGHT,
             "rrf_norm_weight": RRF_NORM_WEIGHT,
+            "glossary_cap": max(0, int(glossary_cap)),
+            "terminology_weight": TERMINOLOGY_WEIGHT,
             "diversity_cap_per_title": diversity_cap,
             "source_filter": source,
         },

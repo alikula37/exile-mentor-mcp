@@ -36,7 +36,7 @@ from exile_mentor.knowledge.embedder import (
     missing_rag_dependencies,
     resolve_model_name,
 )
-from exile_mentor.knowledge.glossary import get_glossary
+from exile_mentor.knowledge.glossary import fold, get_glossary
 from exile_mentor.knowledge.vector_store import VectorStore, vector_dependencies_available
 from exile_mentor.knowledge.wiki_catalog import CORE_WIKI_PAGES
 
@@ -156,6 +156,7 @@ class Chunk:
     ord: int
     section: str
     text: str
+    search_text: str = ""
 
 
 @dataclass(frozen=True)
@@ -622,9 +623,39 @@ def glossary_documents() -> list[Document]:
     return docs
 
 
+def contextual_chunk_text(
+    title: str,
+    section: str,
+    text: str,
+    *,
+    tr_title: str | None = None,
+) -> str:
+    """Build the searchable/indexed text for a chunk without touching raw quotes.
+
+    The raw ``chunks.text`` stays exactly as extracted; FTS5 and dense embeddings
+    receive this context header so child paragraphs carry their page, optional
+    Turkish concept title and section into lexical/vector matching.
+    """
+    clean_title = str(title or "").strip()
+    clean_section = str(section or "").strip()
+    tr_suffix = f" / {tr_title.strip()}" if tr_title and tr_title.strip() else ""
+    return f"[Page: {clean_title}{tr_suffix} | Section: {clean_section}]\n{text}"
+
+
+def _concept_turkish_titles() -> dict[str, str]:
+    """Map folded concept-card English titles to their Turkish display names."""
+    return {
+        fold(concept.en).strip(): concept.tr
+        for concept in get_glossary().concepts
+        if concept.en and concept.tr
+    }
+
+
 def chunk_documents(documents: Sequence[Document]) -> list[Chunk]:
+    concept_titles = _concept_turkish_titles()
     chunks: list[Chunk] = []
     for doc in documents:
+        tr_title = concept_titles.get(fold(doc.title).strip())
         pieces = chunk_text(doc.text)
         if not pieces and doc.text.strip():
             pieces = [("", doc.text.strip())]
@@ -636,6 +667,9 @@ def chunk_documents(documents: Sequence[Document]) -> list[Chunk]:
                     ord=ord_,
                     section=section,
                     text=text,
+                    search_text=contextual_chunk_text(
+                        doc.title, section, text, tr_title=tr_title
+                    ),
                 )
             )
     return chunks
@@ -761,7 +795,12 @@ def build_knowledge(
         cur.executemany(
             "INSERT INTO chunks_fts (chunk_id, title, section, text) VALUES (?,?,?,?)",
             [
-                (chunk.chunk_id, docs_by_id[chunk.doc_id].title, chunk.section, chunk.text)
+                (
+                    chunk.chunk_id,
+                    docs_by_id[chunk.doc_id].title,
+                    chunk.section,
+                    chunk.search_text or chunk.text,
+                )
                 for chunk in chunks
             ],
         )
@@ -843,11 +882,10 @@ def build_knowledge(
                     notify(f"loading embedding model {model}")
                     embedder = load_embedder(paths, model, progress=notify)
                     notify(f"embedding {len(chunks)} chunks (this can take a while on CPU)")
-                    passage_texts = []
-                    for chunk in chunks:
-                        doc = docs_by_id[chunk.doc_id]
-                        header = f"{doc.title} — {chunk.section}" if chunk.section else doc.title
-                        passage_texts.append(f"{header}\n{chunk.text}")
+                    passage_texts = [
+                        chunk.search_text or chunk.text
+                        for chunk in chunks
+                    ]
                     vectors = embedder.embed(passage_texts, kind="passage", batch_size=16)
                     rows = [
                         {
