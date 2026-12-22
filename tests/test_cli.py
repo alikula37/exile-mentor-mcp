@@ -167,3 +167,58 @@ def test_parse_item_json_without_kernel_marks_unavailable(tmp_path) -> None:
     doc = json.loads(result.stdout)
     assert doc["base"] is None
     assert doc["enrichment"] == {"available": False}
+
+
+def test_setup_with_embeddings_error_exits_nonzero(monkeypatch, tmp_path) -> None:
+    import exile_mentor.install as install
+
+    def fail(*_args, **_kwargs):
+        raise RuntimeError("Dense RAG icin eksik bagimliliklar: lancedb. Kurun: pip install 'exile-mentor-mcp[rag]'")
+
+    monkeypatch.setattr(install, "setup_data", fail)
+    result = CliRunner().invoke(
+        app,
+        ["setup", "--with-embeddings", "--data-dir", str(tmp_path)],
+    )
+    assert result.exit_code == 1
+    assert "exile-mentor-mcp[rag]" in result.output
+
+
+def test_setup_reports_knowledge_rebuild_and_forwards_flags(monkeypatch, tmp_path) -> None:
+    import exile_mentor.install as install
+
+    captured: dict = {}
+
+    def fake_setup(paths, **kwargs):
+        captured["paths"] = paths
+        captured.update(kwargs)
+        return {
+            "source": "knowledge_rebuild",
+            "data_dir": str(paths.root),
+            "ready": True,
+            "knowledge": {
+                "documents": 271,
+                "chunks": 1923,
+                "bosses": {"count": 138},
+                "mode": "hybrid",
+            },
+        }
+
+    monkeypatch.setattr(install, "setup_data", fake_setup)
+    result = CliRunner().invoke(
+        app,
+        [
+            "setup",
+            "--with-embeddings",
+            "--model",
+            "multilingual-e5-base",
+            "--data-dir",
+            str(tmp_path),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert captured["no_embeddings"] is False
+    assert captured["model_name"] == "multilingual-e5-base"
+    assert "knowledge korpusu embeddinglerle" in result.output
+    assert "271" in result.output and "1923" in result.output and "138" in result.output
+    assert "mode hybrid" in result.output

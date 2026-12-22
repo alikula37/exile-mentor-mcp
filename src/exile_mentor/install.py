@@ -16,18 +16,33 @@ from typing import Any
 
 import httpx
 
+from exile_mentor import __version__
 from exile_mentor.config import Paths
 from exile_mentor.data.build import build_database
 from exile_mentor.data.fetch import fetch_repoe
 from exile_mentor.data.queries import DataNotReadyError, connect
 from exile_mentor.knowledge.corpus import WIKI_SNAPSHOT_PATH, build_knowledge
+from exile_mentor.knowledge.retrieval import get_knowledge_status
 
-USER_AGENT = "exile-mentor-mcp/0.2 (+https://github.com/alikula37/exile-mentor-mcp)"
+USER_AGENT = f"exile-mentor-mcp/{__version__} (+https://github.com/alikula37/exile-mentor-mcp)"
+RAG_EXTRA_MODULES = ("lancedb", "numpy", "onnxruntime", "pyarrow", "tokenizers")
+RAG_INSTALL_HINT = "pip install 'exile-mentor-mcp[rag]'"
 REPO_API = "https://api.github.com/repos/alikula37/exile-mentor-mcp"
 DATA_PACK_PREFIX = "exile-mentor-data-"
 DATA_PACK_SUFFIX = ".zip"
 PACK_URL_ENV = "EXILE_MENTOR_DATA_PACK_URL"
 PACK_SHA256_URL_ENV = "EXILE_MENTOR_DATA_PACK_SHA256_URL"
+
+
+def missing_rag_extra_dependencies() -> list[str]:
+    """Return optional ``[rag]`` modules that cannot be imported in this environment."""
+    missing: list[str] = []
+    for module in RAG_EXTRA_MODULES:
+        try:
+            __import__(module)
+        except Exception:  # noqa: BLE001 - native DLL/policy failures matter here
+            missing.append(module)
+    return missing
 
 
 @dataclass(frozen=True)
@@ -203,6 +218,7 @@ def build_data_locally(
     progress: Callable[[str], None] | None = None,
     no_embeddings: bool = True,
     model_name: str | None = None,
+    embedder: Any | None = None,
 ) -> dict[str, Any]:
     """Fetch RePoE data and build the kernel + knowledge corpus from bundled sources."""
     notify = progress or (lambda _msg: None)
@@ -218,6 +234,7 @@ def build_data_locally(
         model_name=model_name,
         offline=True,
         snapshot_path=WIKI_SNAPSHOT_PATH,
+        embedder=embedder,
     )
     return {
         "source": "local_build",
@@ -225,6 +242,47 @@ def build_data_locally(
         "db_bytes": db.db_bytes,
         "knowledge": kb.to_dict(),
     }
+
+
+def _build_hybrid_knowledge(
+    paths: Paths,
+    *,
+    model_name: str | None,
+    progress: Callable[[str], None],
+    embedder: Any | None = None,
+) -> dict[str, Any]:
+    """Load the embedding model first, then rebuild the KB offline with dense vectors.
+
+    Loading the model before touching ``knowledge.sqlite`` keeps an existing hybrid
+    index intact when the optional dependencies or model download are unavailable.
+    """
+    from exile_mentor.knowledge.embedder import load_embedder, resolve_model_name
+
+    model = resolve_model_name(model_name)
+    try:
+        embedder_obj = embedder or load_embedder(paths, model, progress=progress)
+    except Exception as exc:  # noqa: BLE001 - surface a clear setup failure
+        raise RuntimeError(
+            f"Dense embedding modeli hazırlanamadı ({model}): {type(exc).__name__}: {exc}. "
+            f"Gerekli bağımlılıklar için: {RAG_INSTALL_HINT}; model indirmesi için ağ erişimi gerekir."
+        ) from exc
+    kb = build_knowledge(
+        paths,
+        progress=progress,
+        embed=True,
+        model_name=model,
+        offline=True,
+        snapshot_path=WIKI_SNAPSHOT_PATH,
+        embedder=embedder_obj,
+    )
+    payload = kb.to_dict()
+    if kb.mode != "hybrid" or kb.vectors <= 0:
+        raise RuntimeError(
+            "Dense embedding üretilemedi"
+            + (f": {kb.embedding_error}" if kb.embedding_error else ".")
+            + f" Gerekli bağımlılıklar için: {RAG_INSTALL_HINT}"
+        )
+    return payload
 
 
 def setup_data(
@@ -236,25 +294,92 @@ def setup_data(
     model_name: str | None = None,
     client: httpx.Client | None = None,
     progress: Callable[[str], None] | None = None,
+    embedder: Any | None = None,
 ) -> dict[str, Any]:
-    """One-stop data setup used by ``exile-mentor setup``."""
+    """One-stop data setup used by ``exile-mentor setup``.
+
+    The published data packs are lexical-only. With ``no_embeddings=False`` the
+    setup verifies the ``[rag]`` extra first, keeps existing game data when it is
+    already present, and (re)builds the knowledge corpus with dense vectors from
+    the bundled snapshot. A downloaded data pack is still reused for the game
+    kernel, then its knowledge corpus is upgraded in place.
+    """
+    from exile_mentor.knowledge.embedder import resolve_model_name
+
     notify = progress or (lambda _msg: None)
     paths.root.mkdir(parents=True, exist_ok=True)
+    want_embeddings = not no_embeddings
+    if want_embeddings:
+        missing = missing_rag_extra_dependencies()
+        if missing:
+            raise RuntimeError(
+                "Dense RAG için eksik bağımlılıklar: "
+                + ", ".join(missing)
+                + f". Kurun: {RAG_INSTALL_HINT}"
+            )
     if not force and paths.db.exists() and paths.kb_db.exists():
-        notify("veri zaten hazır")
-        return {"source": "existing", "data_dir": str(paths.root), "ready": True}
+        if not want_embeddings:
+            notify("veri zaten hazır")
+            return {"source": "existing", "data_dir": str(paths.root), "ready": True}
+        status = get_knowledge_status(paths)
+        model = resolve_model_name(model_name)
+        satisfied = (
+            bool(status.get("ready"))
+            and status.get("mode") == "hybrid"
+            and int(status.get("vectors") or 0) > 0
+            and bool(status.get("vector_index_present"))
+            and status.get("embedding_model") == model
+        )
+        if satisfied:
+            notify(f"veri zaten hazır (hybrid, {model})")
+            return {
+                "source": "existing",
+                "data_dir": str(paths.root),
+                "ready": True,
+                "knowledge": status,
+            }
+        notify("mevcut oyun verisi korunuyor; knowledge korpusu embeddinglerle yeniden kuruluyor")
+        knowledge = _build_hybrid_knowledge(
+            paths, model_name=model_name, progress=notify, embedder=embedder
+        )
+        return {
+            "source": "knowledge_rebuild",
+            "data_dir": str(paths.root),
+            "ready": True,
+            "knowledge": knowledge,
+        }
     errors: list[str] = []
+    packed: dict[str, Any] | None = None
     if download:
         try:
             packed = download_data_pack(paths, client=client, progress=notify)
-            if packed is not None:
-                return {**packed, "data_dir": str(paths.root), "ready": True}
         except Exception as exc:  # noqa: BLE001 - fall back to local build
             errors.append(f"{type(exc).__name__}: {exc}")
             notify(f"veri paketi kurulamadı ({type(exc).__name__}); yerel build'e geçiliyor")
+    if packed is not None:
+        if want_embeddings:
+            notify("veri paketi lexical-only; knowledge korpusu embeddinglerle yeniden kuruluyor")
+            packed = {
+                **packed,
+                "knowledge": _build_hybrid_knowledge(
+                    paths, model_name=model_name, progress=notify, embedder=embedder
+                ),
+            }
+        return {**packed, "data_dir": str(paths.root), "ready": True}
     built = build_data_locally(
-        paths, progress=notify, no_embeddings=no_embeddings, model_name=model_name
+        paths,
+        progress=notify,
+        no_embeddings=no_embeddings,
+        model_name=model_name,
+        embedder=embedder,
     )
+    if want_embeddings:
+        knowledge = built.get("knowledge") or {}
+        if knowledge.get("mode") != "hybrid" or int(knowledge.get("vectors") or 0) <= 0:
+            detail = knowledge.get("embedding_error") or "bilinmeyen hata"
+            raise RuntimeError(
+                f"Dense embedding üretilemedi: {detail}. Gerekli bağımlılıklar için: {RAG_INSTALL_HINT}"
+            )
     return {
         **built,
         "data_dir": str(paths.root),

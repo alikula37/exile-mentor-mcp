@@ -689,6 +689,7 @@ def build_knowledge(
     fetch_wiki: bool = True,
     offline: bool = False,
     snapshot_path: Path | None = None,
+    embedder: Any | None = None,
 ) -> KnowledgeSummary:
     """Fetch wiki prose (or load the bundled snapshot), build ``knowledge.sqlite`` and vectors."""
     from exile_mentor.knowledge.bosses import enrich_boss_documents, extract_boss_records
@@ -880,13 +881,15 @@ def build_knowledge(
                 try:
                     model = model_name or resolve_model_name()
                     notify(f"loading embedding model {model}")
-                    embedder = load_embedder(paths, model, progress=notify)
+                    embedder_obj = embedder or load_embedder(paths, model, progress=notify)
                     notify(f"embedding {len(chunks)} chunks (this can take a while on CPU)")
                     passage_texts = [
                         chunk.search_text or chunk.text
                         for chunk in chunks
                     ]
-                    vectors = embedder.embed(passage_texts, kind="passage", batch_size=16)
+                    vectors = embedder_obj.embed(
+                        passage_texts, kind="passage", batch_size=16
+                    )
                     rows = [
                         {
                             "chunk_id": chunk.chunk_id,

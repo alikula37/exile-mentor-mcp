@@ -12,7 +12,9 @@ from typing import Any
 
 import httpx
 
-USER_AGENT = "exile-mentor-mcp/0.1 (+https://github.com/alikula37/exile-mentor-mcp)"
+from exile_mentor import __version__
+
+USER_AGENT = f"exile-mentor-mcp/{__version__} (+https://github.com/alikula37/exile-mentor-mcp)"
 WIKI_API_URL = "https://www.poe2wiki.net/api.php"
 
 
@@ -49,7 +51,7 @@ def wiki_api_get(
     response.raise_for_status()
     return response
 
-#: Curated mechanics + patch-notes pages (matched to the RePoE 1.0.0.4 era).
+#: Curated mechanics + patch-notes pages (matched to the RePoE 1.0.0.5.3 era).
 CORE_WIKI_PAGES: tuple[str, ...] = (
     "Path of Exile 2",
     "Damage",

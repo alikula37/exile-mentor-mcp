@@ -9,19 +9,13 @@ from typing import Any
 from exile_mentor.config import Paths, resolve_paths
 from exile_mentor.data.fetch import load_manifest
 from exile_mentor.data.queries import DataNotReadyError, connect, get_data_status
+from exile_mentor.install import RAG_INSTALL_HINT, missing_rag_extra_dependencies
 from exile_mentor.knowledge.retrieval import get_knowledge_status
 from exile_mentor.refresh import local_staleness
 
-RAG_MODULES = ("lancedb", "numpy", "onnxruntime", "pyarrow", "tokenizers")
-
 
 def _rag_dependencies_ok() -> tuple[bool, str]:
-    failures: list[str] = []
-    for name in RAG_MODULES:
-        try:
-            __import__(name)
-        except Exception:  # noqa: BLE001 - native DLL/policy failures matter here
-            failures.append(name)
+    failures = missing_rag_extra_dependencies()
     if failures:
         return False, "lexical-only mod (yüklenemeyen: " + ", ".join(failures) + ")"
     return True, "dense RAG bağımlılıkları kurulu ve yüklendi"
@@ -109,19 +103,32 @@ def run_doctor(paths: Paths | None = None, *, data_dir: str | None = None) -> di
             )
         )
     rag_ok, rag_detail = _rag_dependencies_ok()
-    checks.append(
-        _check(
-            "rag_extra",
-            "ok" if rag_ok else "info",
-            rag_detail,
-            None
-            if rag_ok
-            else (
-                "Dense RAG için: pip install 'exile-mentor-mcp\\[rag]' "
-                "(Windows Application Control native DLL'i engelleyebilir)."
-            ),
-        )
+    kb_ready = bool(kb.get("ready"))
+    kb_hybrid = (
+        kb_ready
+        and kb.get("mode") == "hybrid"
+        and int(kb.get("vectors") or 0) > 0
+        and bool(kb.get("vector_index_present"))
     )
+    if not rag_ok:
+        rag_status = "info"
+        rag_fix: str | None = (
+            f"Dense RAG için: {RAG_INSTALL_HINT} "
+            "(Windows Application Control native DLL'i engelleyebilir); ardından "
+            "`exile-mentor setup --with-embeddings` veya mevcut veriyle "
+            "`exile-mentor build-knowledge --offline`."
+        )
+    elif kb_ready and not kb_hybrid:
+        rag_status = "warn"
+        rag_detail = "dense RAG bağımlılıkları kurulu; knowledge korpusu lexical-only (vektör index yok)"
+        rag_fix = (
+            "Dense retrieval için: exile-mentor setup --with-embeddings "
+            "(veya mevcut veriyle exile-mentor build-knowledge --offline)."
+        )
+    else:
+        rag_status = "ok"
+        rag_fix = None if kb_ready else "Dense retrieval için: exile-mentor setup --with-embeddings"
+    checks.append(_check("rag_extra", rag_status, rag_detail, rag_fix))
     if resolved.db.exists() or resolved.kb_db.exists():
         try:
             local = local_staleness(resolved)

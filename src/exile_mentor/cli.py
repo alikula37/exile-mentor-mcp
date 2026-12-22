@@ -10,6 +10,7 @@ from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from exile_mentor import __version__
@@ -79,25 +80,41 @@ def setup_command(
     from exile_mentor.install import setup_data
 
     paths = resolve_paths(data_dir)
-    result = setup_data(
-        paths,
-        download=not build_only,
-        force=force,
-        no_embeddings=not with_embeddings,
-        model_name=model,
-        progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
-    )
+    try:
+        result = setup_data(
+            paths,
+            download=not build_only,
+            force=force,
+            no_embeddings=not with_embeddings,
+            model_name=model,
+            progress=lambda msg: console.print(f"  {msg}", soft_wrap=True),
+        )
+    except RuntimeError as exc:
+        console.print(f"[red]hata[/red] · {escape(str(exc))}", soft_wrap=True)
+        raise typer.Exit(code=1) from None
     console.print("")
-    console.print(f"[green]hazır[/green] · veri dizini: {result.get('data_dir')}", soft_wrap=True)
+    data_dir_text = escape(str(result.get("data_dir")))
+    console.print(f"[green]hazır[/green] · veri dizini: {data_dir_text}", soft_wrap=True)
     if result.get("source") == "data_pack":
-        console.print(f"kaynak      : veri paketi {result.get('asset')} (sha256 doğrulandı)", soft_wrap=True)
+        console.print(
+            f"kaynak      : veri paketi {escape(str(result.get('asset')))} (sha256 doğrulandı)",
+            soft_wrap=True,
+        )
+    elif result.get("source") == "knowledge_rebuild":
+        console.print(
+            "kaynak      : mevcut oyun verisi + knowledge korpusu embeddinglerle yeniden kuruldu",
+            soft_wrap=True,
+        )
     elif result.get("source") == "existing":
         console.print("kaynak      : mevcut veri (değiştirilmedi)", soft_wrap=True)
     kb = result.get("knowledge") or {}
     if kb:
+        bosses = kb.get("bosses")
+        if isinstance(bosses, dict):
+            bosses = bosses.get("count", 0)
         console.print(
             f"bilgi       : {kb.get('documents')} doküman · {kb.get('chunks')} chunk · "
-            f"{kb.get('bosses')} boss · mode {kb.get('mode')}",
+            f"{bosses} boss · mode {kb.get('mode')}",
             soft_wrap=True,
         )
     console.print("")

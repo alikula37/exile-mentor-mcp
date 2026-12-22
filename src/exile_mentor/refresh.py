@@ -33,6 +33,7 @@ from typing import Any
 
 import httpx
 
+from exile_mentor import __version__
 from exile_mentor.config import Paths
 from exile_mentor.data.fetch import (
     REPOE_VERSION_URL,
@@ -61,7 +62,7 @@ from exile_mentor.knowledge.provenance import (
     write_sources_manifest,
 )
 
-USER_AGENT = "exile-mentor-mcp/0.1 (+https://github.com/alikula37/exile-mentor-mcp)"
+USER_AGENT = f"exile-mentor-mcp/{__version__} (+https://github.com/alikula37/exile-mentor-mcp)"
 WIKI_API_URL = "https://www.poe2wiki.net/api.php"
 
 STALE_STATUSES = ("stale", "missing", "needs_review")
