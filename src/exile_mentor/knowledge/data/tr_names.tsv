@@ -2974,18 +2974,22 @@ gem	discipline	Disiplin		Discipline
 gem	disengage	Geri Çekil		Disengage
 gem	dismember_i	Parçalara Ayırma I		Dismember_I
 gem	dismember_ii	Parçalara Ayırma II		Dismember_II
+gem	dnt_additional_maximum_stage_support	[DNT] Additional Maximum Stage Support		DNT_Additional_Maximum_Stage_Support
 gem	dnt_arbiters_calling	[DNT] Arbiters Calling		DNT_Arbiters_Calling
+gem	dnt_empower_for_blades_support	[DNT] Empower For Blades Support		DNT_Empower_For_Blades_Support
 gem	dnt_greybeards_fuse	[DNT] Greybeard's Fuse		DNT_Greybeards_Fuse
 gem	dnt_imbued_attacks	[DNT] Imbued Attacks		DNT_Imbued_Attacks
 gem	dnt_manaforged_invocation	[DNT] Manaforged Invocation		DNT_Manaforged_Invocation
 gem	dnt_mhachas_guidance	[DNT] Mhacha's Guidance		DNT_Mhachas_Guidance
 gem	dnt_poison_coating	[DNT] Poison Coating		DNT_Poison_Coating
 gem	dnt_spiritrealm_infusions	[DNT] Spiritrealm Infusions		DNT_Spiritrealm_Infusions
+gem	dnt_surprise_attack	[DNT] Surprise Attack		DNT_Surprise_Attack
 gem	dnt_tangmazu_lineage	[DNT] Tangmazu Lineage		DNT_Tangmazu_Lineage
 gem	dnt_tekarus_snare	[DNT] Tekaru's Snare		DNT_Tekarus_Snare
 gem	dnt_unused_from_the_grave	[DNT-UNUSED] From the Grave		DNT-UNUSED_From_the_Grave
 gem	dnt_unused_iron_grip	[DNT-UNUSED] Iron Grip		DNT-UNUSED_Iron_Grip
 gem	dnt_unused_iron_will	[DNT-UNUSED] Iron Will		DNT-UNUSED_Iron_Will
+gem	dnt_unused_maelstrom_of_blades_support	[DNT-UNUSED] Maelstrom Of Blades Support		DNT-UNUSED_Maelstrom_Of_Blades_Support
 gem	dnt_unused_spectral_palm	[DNT-UNUSED] Spectral Palm		DNT-UNUSED_Spectral_Palm
 gem	dnt_unused_spiral_projectiles_i	[DNT-UNUSED] Spiral Projectiles I		DNT-UNUSED_Spiral_Projectiles_I
 gem	dnt_unused_stone_slam_aegis	[DNT-UNUSED] Stone Slam Aegis		DNT-UNUSED_Stone_Slam_Aegis
@@ -2993,6 +2997,7 @@ gem	dnt_unused_timerot	[DNT-UNUSED] Timerot		DNT-UNUSED_Timerot
 gem	dnt_unused_titanic_arrows	[DNT-UNUSED] Titanic Arrows		DNT-UNUSED_Titanic_Arrows
 gem	dnt_unused_totemic_aegis	[DNT-UNUSED] Totemic Aegis		DNT-UNUSED_Totemic_Aegis
 gem	dnt_unused_wendigos_authority	[DNT-UNUSED] Wendigos Authority		DNT-UNUSED_Wendigos_Authority
+gem	dnt_viridis_fang	[DNT] Viridi's Fang		DNT_Viridis_Fang
 gem	dnt_voranas_touch	[DNT] Vorana's Touch		DNT_Voranas_Touch
 gem	dnt_wendigos_pareidolia	[DNT] Wendigo's Pareidolia		DNT_Wendigos_Pareidolia
 gem	doedres_undoing	Doedre'nin Mahvı		Doedres_Undoing
@@ -4083,6 +4088,7 @@ unique	dusk_vigil	Gün Batımı Nöbeti	Kül Asası	Dusk_Vigil
 unique	duskblight	Alacakaranlık İlleti	Heybetli Zırhlı Çizmesi	Duskblight
 unique	dustbloom	Tozçiçek	Çivili Yeleği	Dustbloom
 unique	earthbound	Toprakbağlı	Voltik Asası	Earthbound
+unique	echo_of_kalandra	Kalandra'nın Yankısı	Primordial Blade	Echo_of_Kalandra
 unique	edge_of_confluence	Birleşimin Kıyısı	Kavisli Kılıcı	Edge_of_Confluence
 unique	edyrns_tusks	Edyrn'in Dişleri	Demir Göğüslüğü	Edyrns_Tusks
 unique	effigy_of_cruelty	Zulüm Kuklası	Boynuz Odağı	Effigy_of_Cruelty
@@ -4114,6 +4120,7 @@ unique	forgotten_warden	Unutulmuş Gardiyan	İlkel Dövmeleri	Forgotten_Warden
 unique	forsaken_bangle	Terk Edilmiş Bilezik	Ametist Tılsımı	Forsaken_Bangle
 unique	foxshade	Tilki Kılığı	Kapitone Yeleği	Foxshade
 unique	freedom_of_faith	İnanç Özgürlüğü	Ritüel Tableti	Freedom_of_Faith
+unique	from_nothing	Yokluktan	Elması	From_Nothing
 unique	frostbreath	Kış Nefesi	İnce Topuzu	Frostbreath
 unique	fury_of_the_king	Hükümdarın Öfkesi	Külkabuk Talismanı	Fury_of_the_King
 unique	gamblesprint	Talih Koşusu	Kabartmalı Çizmesi	Gamblesprint
@@ -4199,6 +4206,7 @@ unique	mask_of_the_sanguimancer	Kan Efendisinin Maskesi	Yüz Maskesi	Mask_of_the
 unique	mask_of_the_stitched_demon	Dikişli İblis Maskesi	Tüylü Tacı	Mask_of_the_Stitched_Demon
 unique	mastered_domain	Alanında Uzman	Işın Almış Tablet	Mastered_Domain
 unique	matsya	Matsya	Hilal Dövüş Sopası	Matsya
+unique	megalomaniac	Megaloman	Elması	Megalomaniac
 unique	meginords_girdle	Meginord'un Kuşağı	Hamderi Kemeri	Meginords_Girdle
 unique	melting_maelstrom	Eriyen Girdap	Nihai Mana Şişesi	Melting_Maelstrom
 unique	midnight_braid	Gece Örgüsü	Keten Kemeri	Midnight_Braid
