@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T20:51:02Z",
+  "generated_at": "2026-12-22T11:32:46Z",
   "repoe_data_version_alignment": "1.0.0.5.3",
   "poedb": {
     "version": "1.0.0C",
     "league": "Conquerors of Wraeclast",
     "league_slug": "Conquerors_of_Wraeclast",
     "homepage_url": "https://poe2db.tw/tr/",
-    "checked_at": "2026-12-19T20:50:37Z"
+    "checked_at": "2026-12-22T11:32:20Z"
   },
   "files": {
     "tr_names.tsv": {
-      "sha256": "e2681929407faf30dd7afcfd509ab688664c8245b2ed75643a3c4c1b7b7c9f53",
-      "rows": 4451,
+      "sha256": "85fe1d2821cc9a1f86ffdbb259cffe8a657b899b6f7cffe7d291ea6f2de709c0",
+      "rows": 4459,
       "counts": {
         "base_item": 2339,
         "currency": 271,
-        "gem": 1332,
-        "unique": 509
+        "gem": 1337,
+        "unique": 512
       },
       "repoe_data_version_alignment": "1.0.0.5.3",
       "source_url": "https://poe2db.tw/tr/"
@@ -57,9 +57,9 @@
       "concepts": 68
     },
     "wiki_snapshot.json": {
-      "sha256": "1f5bc54d0fadb0a9322baf4cd25bbf046c650d393e0ba9118038bb238dfbb613",
-      "pages": 207,
-      "captured_at": "2026-12-19T20:51:02Z",
+      "sha256": "0af2d873cc2e35773c6faf75b068ffaabfc94d2fa660b8387ae26f1924f95bfa",
+      "pages": 210,
+      "captured_at": "2026-12-22T11:32:46Z",
       "revisions": {
         "Abyss": {
           "pageid": 9509,
@@ -121,6 +121,11 @@
           "revid": 133693,
           "timestamp": "2026-09-12T15:05:25Z"
         },
+        "Asala, the Divine Sekhema": {
+          "pageid": 45879,
+          "revid": 149342,
+          "timestamp": "2026-12-21T23:33:29Z"
+        },
         "Ascendancy class": {
           "pageid": 4271,
           "revid": 137940,
@@ -158,8 +163,8 @@
         },
         "Atziri's Temple": {
           "pageid": 12955,
-          "revid": 140358,
-          "timestamp": "2026-12-15T14:03:29Z"
+          "revid": 142194,
+          "timestamp": "2026-12-20T04:25:52Z"
         },
         "Atziri, the Red Queen": {
           "pageid": 12989,
@@ -263,8 +268,8 @@
         },
         "Conquerors of Wraeclast": {
           "pageid": 42172,
-          "revid": 141671,
-          "timestamp": "2026-12-19T03:21:27Z"
+          "revid": 148909,
+          "timestamp": "2026-12-21T18:35:50Z"
         },
         "Corrupted Abomination": {
           "pageid": 36038,
@@ -403,8 +408,8 @@
         },
         "Freeze": {
           "pageid": 1096,
-          "revid": 137710,
-          "timestamp": "2026-12-09T22:34:40Z"
+          "revid": 148821,
+          "timestamp": "2026-12-21T09:44:38Z"
         },
         "Gem": {
           "pageid": 1209,
@@ -533,13 +538,18 @@
         },
         "Life": {
           "pageid": 1984,
-          "revid": 134750,
-          "timestamp": "2026-09-25T20:42:17Z"
+          "revid": 148916,
+          "timestamp": "2026-12-21T20:58:36Z"
         },
         "Lumerius, the Saviour": {
           "pageid": 42867,
-          "revid": 141337,
-          "timestamp": "2026-12-17T19:01:40Z"
+          "revid": 148240,
+          "timestamp": "2026-12-21T03:01:12Z"
+        },
+        "Magnus, Gavel of the Saviour": {
+          "pageid": 45529,
+          "revid": 147881,
+          "timestamp": "2026-12-20T14:11:55Z"
         },
         "Mana": {
           "pageid": 1088,
@@ -673,8 +683,8 @@
         },
         "Reservation": {
           "pageid": 908,
-          "revid": 110398,
-          "timestamp": "2025-12-22T15:21:27Z"
+          "revid": 147909,
+          "timestamp": "2026-12-20T16:25:54Z"
         },
         "Resistance": {
           "pageid": 2125,
@@ -783,8 +793,8 @@
         },
         "Spirit": {
           "pageid": 1087,
-          "revid": 140397,
-          "timestamp": "2026-12-15T18:04:12Z"
+          "revid": 147910,
+          "timestamp": "2026-12-20T16:28:39Z"
         },
         "Strength": {
           "pageid": 1106,
@@ -803,8 +813,8 @@
         },
         "Summoning Circle": {
           "pageid": 40760,
-          "revid": 138336,
-          "timestamp": "2026-12-11T13:06:09Z"
+          "revid": 146331,
+          "timestamp": "2026-12-20T07:51:02Z"
         },
         "Tasgul, Swallower of Light": {
           "pageid": 9737,
@@ -816,10 +826,15 @@
           "revid": 140217,
           "timestamp": "2026-12-15T04:20:53Z"
         },
+        "Tavakai, the Ngakuramakoi": {
+          "pageid": 45844,
+          "revid": 148938,
+          "timestamp": "2026-12-21T23:07:45Z"
+        },
         "The Aberration": {
           "pageid": 40887,
-          "revid": 138321,
-          "timestamp": "2026-12-11T12:56:42Z"
+          "revid": 148911,
+          "timestamp": "2026-12-21T20:19:18Z"
         },
         "The Arbiter of Ash": {
           "pageid": 3515,
@@ -988,8 +1003,8 @@
         },
         "Trial of the Sekhemas": {
           "pageid": 1674,
-          "revid": 137685,
-          "timestamp": "2026-12-09T22:10:03Z"
+          "revid": 148243,
+          "timestamp": "2026-12-21T04:39:54Z"
         },
         "Twisted Domain": {
           "pageid": 5867,
@@ -1033,8 +1048,8 @@
         },
         "Version 1.0.0": {
           "pageid": 42047,
-          "revid": 141467,
-          "timestamp": "2026-12-18T20:23:04Z"
+          "revid": 148765,
+          "timestamp": "2026-12-21T08:36:34Z"
         },
         "Version 1.0.0c": {
           "pageid": 42958,
@@ -1186,10 +1201,13 @@
           "Yama The White (boss)",
           "Heart of the Blight",
           "Lumerius, the Saviour",
+          "Magnus, Gavel of the Saviour",
           "Phanos, Last Disciple of Auria",
           "Thrax, Cyclops of Trarthus",
           "Ursea, Matron of the Slumborn",
           "Valen, the Dread Carnifex",
+          "Asala, the Divine Sekhema",
+          "Tavakai, the Ngakuramakoi",
           "The Beast",
           "Corrupted Abomination",
           "Guardian Construct",
@@ -1238,7 +1256,7 @@
           "Summoning Circle",
           "Verisium Remnant"
         ],
-        "boss_page_count": 138,
+        "boss_page_count": 141,
         "categories": {
           "Category:Pinnacle bosses": "pinnacle_boss",
           "Category:Trial unique monsters": "trial_boss",
