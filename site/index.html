@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ExileMentor MCP — Measurable, scored RAG for Path of Exile 2 (MCP server + CLI)</title>
-  <meta name="description" content="ExileMentor MCP: a measurable, scored, bilingual (Turkish / English) RAG system for Path of Exile 2, served as an MCP server and CLI. See real examples, score bars and the step-by-step evaluation history.">
+  <title>ExileMentor MCP — Source-cited Path of Exile 2 answers you can check (MCP + CLI)</title>
+  <meta name="description" content="ExileMentor MCP: tested, source-cited Path of Exile 2 answers — item analysis, boss guides and wiki search via an AI chat add-on (MCP) or terminal (CLI). See real examples, plain-language scores and the honest test history.">
   <meta name="theme-color" content="#0c0e13">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ExileMentor MCP — Measurable, scored RAG for Path of Exile 2">
-  <meta property="og:description" content="Paste an item, ask about a boss, search the wiki. Frozen holdouts, gold sets and reproducible evals behind every answer. Bilingual Turkish / English.">
+  <meta property="og:title" content="ExileMentor MCP — Source-cited Path of Exile 2 answers you can check">
+  <meta property="og:description" content="Paste an item, ask about a boss, search the wiki. A locked 48-question test, a 201-question broad set and repeatable scoring behind every answer. Bilingual Turkish / English.">
   <meta property="og:url" content="https://alikula37.github.io/exile-mentor-mcp/">
   <meta property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/icon.png">
   <link rel="icon" href="assets/icon.png" type="image/png">
@@ -161,7 +161,9 @@
     }
     .btn.primary:hover { box-shadow: 0 10px 30px rgba(224, 170, 74, 0.36); }
 
-    .score-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 44px 0 10px; }
+    .score-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 44px 0 10px; }
+    .chips-note { margin: 10px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); text-align: left; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 15px; }
+    .chips-note b { color: var(--text); }
     .chip {
       position: relative;
       overflow: hidden;
@@ -303,7 +305,7 @@
     .pipe-card .tag-row code { font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--border-soft); color: #c8d2e4; }
 
     /* ---------- scoreboard ---------- */
-    .metric-switch { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 18px; }
+    .metric-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 18px; max-width: 100%; }
     .metric-switch button {
       appearance: none; border: 0; background: transparent; color: var(--muted);
       font: inherit; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
@@ -443,7 +445,7 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="./">
       <img src="assets/icon.png" alt="ExileMentor MCP">
-      <span>ExileMentor MCP<small>Scored RAG · MCP server + CLI</small></span>
+      <span>ExileMentor MCP<small>Path of Exile 2 answers you can check</small></span>
     </a>
     <nav class="nav" id="nav-en" aria-label="Sections">
       <a href="#demo-en">Try it</a>
@@ -475,24 +477,27 @@
 
   <div class="wrap">
     <div class="hero">
-      <span class="eyebrow">v0.5.0 · Measurable RAG · Path of Exile 2 1.0</span>
+      <span class="eyebrow">v0.5.0 · Source-cited answers, tested · Path of Exile 2 1.0</span>
       <h1>ExileMentor MCP</h1>
-      <p class="tagline">A <em>measurable, scored RAG system</em> for Path of Exile 2 — served as an MCP server and CLI.</p>
-      <p class="lead">Paste an item, ask about a boss, search the wiki. Every answer comes from datamined game data and a cited wiki corpus — and frozen holdouts, gold sets and reproducible evals decide what ships.</p>
+      <p class="tagline">Tested, <em>source-cited</em> Path of Exile 2 answers — plug into your AI chat app (MCP) or run in a terminal (CLI).</p>
+      <p class="lead">Paste an item, ask about a boss, or search the wiki. Every answer comes from datamined game data and a cited wiki corpus — and a locked 48-question test (Holdout2), a 201-question broad set (Gold) and repeatable scoring runs decide what ships.</p>
       <div class="cta">
-        <a class="btn primary" href="#demo-en">Try the live demo</a>
+        <a class="btn primary" href="#demo-en">Try the demo</a>
         <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">View on GitHub</a>
         <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">Install from PyPI</a>
       </div>
-      <p class="hero-note">Listed on Glama: <b>tool definitions rated A</b> · 13 tools · maintenance B<span class="dot">•</span><a href="#glama-en">Try in Browser (temporary demo)</a></p>
+      <p class="hero-note">Listed on Glama (an AI-tool directory): <b>tool descriptions graded A</b> · 13 tools · upkeep B<span class="dot">•</span><a href="#glama-en">Try in browser (temporary demo)</a></p>
     </div>
 
     <div class="score-chips reveal">
-      <div class="chip"><strong>85.4%</strong><b>Holdout2 Hit@5</b><span>best config · 48 frozen queries</span></div>
-      <div class="chip"><strong>0.877</strong><b>Gold Retrieval nDCG@5</b><span>best config · 201 queries</span></div>
-      <div class="chip"><strong>95.7%</strong><b>Answer-level judge</b><span>DeepSeek student · 301 cases</span></div>
-      <div class="chip"><strong>95.18%</strong><b>Composite server score</b><span>hybrid · project-defined</span></div>
+      <div class="chip"><strong>85.4%</strong><b>Holdout2 Hit@5 (top-5 hit rate)</b><span>best setup: Arctic v2 + Jina v2 · 48 locked unseen questions</span></div>
+      <div class="chip"><strong>0.682</strong><b>Holdout2 nDCG@5 (ranking quality)</b><span>Arctic v2 + Jina v2 · 0–1 score for top-5 ordering · same 48 questions</span></div>
+      <div class="chip"><strong>95.0%</strong><b>Gold Hit@5 (broad set)</b><span>best: E5-small + GTE re-ranker · 201 questions, many easier</span></div>
+      <div class="chip"><strong>0.877</strong><b>Gold nDCG@5 (broad set)</b><span>best: Arctic v2 + Jina v2 · same 201 questions</span></div>
+      <div class="chip"><strong>95.7%</strong><b>AI-graded answers (LLM-as-judge)</b><span>DeepSeek answers · 301 questions · v0.4.1 run, not re-run for v0.5.0</span></div>
+      <div class="chip"><strong>95.18%</strong><b>Overall project score (our formula)</b><span>hybrid search · v0.4.2 inputs · our own weighting, not an industry standard</span></div>
     </div>
+    <p class="chips-note reveal"><b>How we pick the numbers:</b> every search figure is the best of 5 setups measured on the same 1,923-passage build (v0.5.0, 2026-12-22). Holdout2 is the harder 48-question test locked before tuning, so its scores are lower than the broader 201-question Gold set — both are shown. The winning setup differs by metric: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (all 3 metrics) and Gold nDCG → Arctic v2 + Jina v2. Jina is CC BY-NC 4.0 (non-commercial) and never the default; the default reranker (bge) is not in this table. The AI-graded answer test was last run in v0.4.1 and the project score uses v0.4.2 inputs — neither was re-measured for v0.5.0. All answer keys are written by the project, not an outside panel.</p>
   </div>
 
   <!-- ============ DEMO ============ -->
@@ -500,7 +505,7 @@
     <div class="section-head reveal">
       <div class="kicker">Try it without installing</div>
       <h2>Three real answers, generated from the bundled data</h2>
-      <p class="section-lead">Click a tab. Everything below is rendered from real ExileMentor output and a measured retrieval run — no live server needed.</p>
+      <p class="section-lead">Click a tab. Everything below is rendered from real ExileMentor output and a measured search run — no live server needed.</p>
     </div>
 
     <div class="demo-shell reveal">
@@ -531,7 +536,7 @@ Item Level: 80
 +34% to Fire Resistance
 +33% to Cold Resistance
 +17 to Strength</pre>
-              <p class="paste-hint">English or Turkish clipboard text. No item text ever leaves your machine; the server contains no LLM.</p>
+              <p class="paste-hint">English or Turkish clipboard text. No item text ever leaves your machine; the server has no AI model of its own.</p>
             </div>
             <div class="demo-output">
               <h3>explain_item → line-by-line result</h3>
@@ -579,7 +584,7 @@ Item Level: 80
 
         <div class="demo-panel" id="boss-en" role="tabpanel" hidden>
           <div class="result-card">
-            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">act_boss</span><span class="pill">Act 1 · Ogham</span></div>
+            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">Act boss</span><span class="pill">Act 1 · Ogham</span></div>
             <div class="boss-chips">
               <span class="pill blue">Damage: physical, cold</span>
               <span class="pill">17 recorded abilities</span>
@@ -589,13 +594,13 @@ Item Level: 80
               <div class="boss-cell"><span>Resistances &amp; weaknesses</span><b>Cold 30%</b><small>Campaign context</small><b style="display:block;margin-top:4px">Cold 75% (strong)</b><small>Citadel context</small></div>
               <div class="boss-cell"><span>Phases</span><div class="phase-list"><i>Phase 1A</i><i>Phase 1B: Wolf form</i><i>Phase 2A: Monstrous form</i><i>Phase 2B: Fog circle</i></div></div>
               <div class="boss-cell"><span>Locations</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
-              <div class="boss-cell"><span>Missing structured data</span><b>recommended_preparation</b><small>Reported as missing, never guessed — the answer leans on cited wiki passages.</small></div>
+              <div class="boss-cell"><span>Not in the data</span><b>recommended_preparation</b><small>Reported as missing, never guessed — the answer leans on cited wiki passages.</small></div>
             </div>
             <div class="evidence">
               "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
               <span class="src">— Count Geonor · section <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">source page</a></span>
             </div>
-            <p class="missing-line">Derived advice (if any) is labelled separately from wiki statements, and infobox changes are surfaced as version-history caveats.</p>
+            <p class="missing-line">Advice generated by ExileMentor (if any) is labelled separately from wiki text, and changes to the wiki's summary box are shown as version notes.</p>
           </div>
         </div>
 
@@ -606,12 +611,12 @@ Item Level: 80
             <button type="button" class="query-chip" aria-pressed="false" data-q="en-2">vurusum neden hedefe isabet etmiyor?</button>
           </div>
           <div class="search-result" id="search-result-en"></div>
-          <div class="demo-note">Top-5 pages are taken from the measured Holdout2 run (E5-small + Jina v2, 2026-12-22). Green rows are the labelled relevant page.</div>
+          <div class="demo-note">Top 5 pages come from the measured Holdout2 run using the E5-small + Jina v2 setup (77.1% Hit@5 · 0.647 nDCG; 2026-12-22); the header's 85.4% / 0.682 comes from the optional Arctic v2 + Jina v2 setup. Green rows are the page marked as the right answer.</div>
         </div>
 
       </div>
     </div>
-    <p class="demo-note reveal">Item and boss panels show real tool output from the bundled 2026-12-19 data; the search panel replays stored evaluation results.</p>
+    <p class="demo-note reveal">Item and boss panels show real tool output from the bundled 2026-12-19 data; the search panel replays stored test results.</p>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
@@ -619,7 +624,7 @@ Item Level: 80
     <div class="section-head reveal">
       <div class="kicker">Under the hood</div>
       <h2>From question to cited answer</h2>
-      <p class="section-lead">The server never invents — it either finds deterministic data or says what is missing. Your MCP client's own model writes the conversational reply.</p>
+      <p class="section-lead">The server never invents — it either finds the exact answer in the game data or says what is missing. The AI chat app you connect it to (an "MCP client" such as Claude Desktop or Cursor) writes the conversational reply.</p>
     </div>
     <div class="pipeline">
       <div class="pipe-card reveal">
@@ -629,21 +634,21 @@ Item Level: 80
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">2</span>
-        <h3>MCP picks a tool</h3>
-        <p>13 read-only tools with explicit contracts: missing data is reported, never guessed; every answer returns structured JSON.</p>
+        <h3>Your AI app picks a tool</h3>
+        <p>13 tools it can call: missing data is reported, never guessed; results come back as structured data. (12 only look things up; 1 saves your own build profiles on this machine.)</p>
         <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">3</span>
-        <h3>RAG retrieves evidence</h3>
-        <p>Section-aware BM25 + multilingual-E5 embeddings + LanceDB, fused with RRF and optionally reranked over the top 25 candidates.</p>
-        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>reranker</code></div>
+        <h3>It looks up evidence</h3>
+        <p>Keyword search (BM25) and meaning-based search (E5-small text model + local LanceDB vector store) work side by side; both lists are merged (RRF) and the best 25 candidates can optionally be re-ordered by a second model (re-ranker).</p>
+        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>re-ranker</code></div>
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">4</span>
         <h3>Cited answer</h3>
-        <p>Facts from RePoE + 138 structured boss records, passages with page, section, revision and licence. Every claim is checkable.</p>
-        <div class="tag-row"><code>SQLite</code><code>FTS5</code><code>CC BY-NC-SA</code></div>
+        <p>Facts from RePoE (the community's datamined game data) + 138 boss records, and passages with page, section, revision and licence. Every claim is checkable.</p>
+        <div class="tag-row"><code>SQLite</code><code>FTS5 full-text</code><code>CC BY-NC-SA</code></div>
       </div>
     </div>
   </section>
@@ -653,26 +658,26 @@ Item Level: 80
     <div class="section-head reveal">
       <div class="kicker">MCP directory</div>
       <h2>Also on Glama</h2>
-      <p class="section-lead">Glama lists ExileMentor MCP with a live quality badge and a temporary "Try in Browser" sandbox built from the released container.</p>
+      <p class="section-lead">Glama (a directory of AI-tool servers) lists ExileMentor MCP with a live quality badge and a temporary "Try in browser" test page built from the published package.</p>
     </div>
     <div class="glama-grid">
       <div class="glama-card reveal">
         <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" aria-label="ExileMentor MCP on Glama">
-          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — MCP server rated A on Glama: tool definitions rated A, 13 tools, maintenance rated B" loading="lazy">
+          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — MCP server rated A on Glama: tool descriptions rated A, 13 tools, upkeep rated B" loading="lazy">
         </a>
         <div class="glama-pills">
-          <span class="pill ok">Tool definitions: A</span>
+          <span class="pill ok">Tool descriptions: A (Glama grade)</span>
           <span class="pill">13 tools</span>
-          <span class="pill warn">Maintenance: B</span>
+          <span class="pill warn">Upkeep: B (Glama grade)</span>
         </div>
-        <p>The badge is served live by Glama from the listing, so it always reflects the current rating and tool count.</p>
+        <p>The badge is served live by Glama from the listing, so it always reflects the current grade and tool count.</p>
         <a class="btn primary" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Open the Glama listing</a>
       </div>
       <div class="glama-card reveal">
-        <h3>Try in Browser (temporary demo)</h3>
-        <p>Glama can launch a temporary MCP Inspector sandbox from the released container. It is a debug UI with raw tool JSON, expires automatically, and is not a chatbot or a permanent hosted endpoint. For natural-language answers, connect the server to your own MCP client — that client's model writes the reply.</p>
-        <p>Prefer running it locally? The core install is four commands and works offline after the first setup — no API key, no hosted service.</p>
-        <a class="btn" href="#quickstart-en">See the four commands</a>
+        <h3>Try in browser (temporary developer demo)</h3>
+        <p>Glama can launch a temporary developer test page (MCP Inspector) from the published package. It shows raw tool output, shuts down on its own, and is not a chatbot or a permanently hosted service. For normal question-and-answer use, connect the server to your own AI chat app (Claude Desktop, Cursor, etc.) — that app's AI writes the reply.</p>
+        <p>Prefer running it locally? The basic install is a few commands and works offline after the first setup — no API key, no hosted service.</p>
+        <a class="btn" href="#quickstart-en">See the quick start</a>
       </div>
     </div>
   </section>
@@ -681,41 +686,57 @@ Item Level: 80
   <section class="wrap" id="scoreboard-en">
     <div class="section-head reveal">
       <div class="kicker">Latest scorecard</div>
-      <h2>Retrieval benchmarks (v0.5.0)</h2>
-      <p class="section-lead">Temporary offline build with 1,923 chunks. Pick a metric — bars show that metric's absolute value (×100).</p>
+      <h2>Search-quality test results (v0.5.0)</h2>
+      <p class="section-lead">Current offline data build: 271 source documents / 1,923 text passages ("chunks") / 138 boss records. Pick a metric — the bars show that metric's score (0–1; multiply by 100 for a percentage). The best row is highlighted per metric.</p>
     </div>
 
     <div class="metric-switch" role="group" aria-label="Metric">
-      <button type="button" data-metric="hit" aria-pressed="false">Hit@5</button>
-      <button type="button" data-metric="mrr" aria-pressed="false">MRR</button>
-      <button type="button" data-metric="ndcg" aria-pressed="true">nDCG@5</button>
+      <button type="button" data-metric="hit" aria-pressed="false">Top-5 hit rate (Hit@5)</button>
+      <button type="button" data-metric="mrr" aria-pressed="false">First-hit rank (MRR)</button>
+      <button type="button" data-metric="ndcg" aria-pressed="true">Ranking quality (nDCG@5)</button>
     </div>
 
     <div class="score-grid">
-      <div class="score-panel reveal">
-        <h3>Holdout2</h3>
-        <div class="sub">48 open-ended queries · frozen before changes · evaluated once</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals"><b data-v="hit">0.7292</b> / <b data-v="mrr">0.5215</b> / <b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0.7500</b> / <b data-v="mrr">0.5340</b> / <b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0.7917</b> / <b data-v="mrr">0.6222</b> / <b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0.7708</b> / <b data-v="mrr">0.6285</b> / <b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best</span></span><span class="vals"><b data-v="hit">0.8542</b> / <b data-v="mrr">0.6517</b> / <b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="score-panel reveal" data-set="holdout">
+        <h3>Holdout2 (unseen hard test)</h3>
+        <div class="sub">48 player-style questions · locked before tuning · scored once</div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.7292</b> / <b data-v="mrr">0.5215</b> / <b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7500</b> / <b data-v="mrr">0.5340</b> / <b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7917</b> / <b data-v="mrr">0.6222</b> / <b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b> / <b data-v="mrr">0.6285</b> / <b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best · all 3 metrics</span></span><span class="vals"><b data-v="hit">0.8542</b> / <b data-v="mrr">0.6517</b> / <b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
-      <div class="score-panel reveal">
-        <h3>Gold Retrieval</h3>
-        <div class="sub">201 queries · curated 99 + template 30 + legacy open-ended 72</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals"><b data-v="hit">0.8955</b> / <b data-v="mrr">0.8558</b> / <b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0.9204</b> / <b data-v="mrr">0.8633</b> / <b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0.9502</b> / <b data-v="mrr">0.8727</b> / <b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0.9403</b> / <b data-v="mrr">0.8799</b> / <b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b> / <b data-v="mrr">0.8784</b> / <b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="score-panel reveal" data-set="gold">
+        <h3>Gold set (broad known-answer test)</h3>
+        <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended (many easier, so scores run higher)</div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.8955</b> / <b data-v="mrr">0.8558</b> / <b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9204</b> / <b data-v="mrr">0.8633</b> / <b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9502</b> / <b data-v="mrr">0.8727</b> / <b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9403</b> / <b data-v="mrr">0.8799</b> / <b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b> / <b data-v="mrr">0.8784</b> / <b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
 
     <div class="note reveal">
-      <p><strong>Also measured:</strong> server facts, boss fields, abstention, grounding and localization <strong>100%</strong> · answer-level LLM-as-judge (v0.4.1, 301 cases × 2 student models) <strong>95.7%</strong> DeepSeek / <strong>87.7%</strong> Qwen · composite server score <strong>94.96%</strong> lexical / <strong>95.18%</strong> hybrid. The reranker is optional; when unavailable, search keeps RRF order with a degraded note. Jina Reranker v2 is CC BY-NC 4.0 and never the default.</p>
+      <p><strong>Also measured — automatic checks:</strong> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish localisation (55 bosses × 9 checks): <strong>100%</strong>. <strong>AI-graded answers</strong> (v0.4.1 run, not re-run for v0.5.0; 301 questions answered by two AI models and graded by separate AI judges): <strong>95.7%</strong> DeepSeek answers / <strong>87.7%</strong> Qwen answers. <strong>Overall project score</strong> (v0.4.2 inputs; our own weighting — 45% facts, 35% search quality across all 201 questions, 20% trust checks — not an industry standard): <strong>94.96%</strong> keyword search / <strong>95.18%</strong> keyword + meaning search. The re-ranker is optional; if it is unavailable, search keeps the merged keyword + meaning order (RRF) and shows a notice that re-ranking is off. Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only) and is never the default.</p>
     </div>
+    <div class="note reveal">
+      <p><strong>How to read the bars:</strong> <b>Hit@5</b> = share of questions where a right wiki page makes the top 5. <b>MRR</b> = how close to #1 the first right page lands (1.0 = always first; 0.65 ≈ usually around 2nd). <b>nDCG@5</b> = a 0–1 score for how well the whole top 5 is ordered (right pages nearer the top = closer to 1.0; stricter than Hit@5). <b>Holdout2</b> is the 48-question hard test locked before tuning; <b>Gold</b> is the broader 201-question set with many easier questions, so it scores higher. E5-small, Arctic v2, GTE, Jina v2 and bge are off-the-shelf AI search models; a <b>re-ranker</b> re-orders the top 25 candidates, and <b>RRF</b> merges the keyword and meaning result lists.</p>
+    </div>
+    <details class="faq-item" style="margin-top:12px">
+      <summary>Score glossary — plain-language version (exact terms for the curious)</summary>
+      <div class="faq-body">
+        <p><b>Holdout2 (the hard test):</b> 48 open-ended questions written by the project and locked before any tuning; used only as a final check, never to tune. 85.4% Hit@5 = 41 of 48 questions had the right page in the top 5. <i>Technical:</i> fresh holdout2, 48 queries, page-level primary labels.</p>
+        <p><b>Gold set (the broad test):</b> 201 questions: 99 hand-written, 30 template-generated, 72 older open-ended. It mixes many straightforward questions with hard ones, so scores run higher. "Gold" is just the project's name for this set — it is not a perfect, human-verified gold standard.</p>
+        <p><b>Hit@5 / MRR / nDCG@5:</b> Hit@5 counts questions with a right page in the top 5. MRR rewards putting the first right page at #1. nDCG@5 also rewards putting all right pages near the top and is stricter than Hit@5. <i>Technical:</i> HitRate@5, MRR@5, binary nDCG@5 on primary labels; formulas and confidence intervals in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p>
+        <p><b>Model names (E5-small, Arctic v2, GTE, Jina v2, bge):</b> the embedding model finds pages by meaning; the re-ranker re-orders the top 25 candidates. The shipped default is E5-small + bge (not in this table). Jina v2 is CC BY-NC 4.0 (non-commercial) and never the default.</p>
+        <p><b>AI-graded answers (LLM-as-judge):</b> two small models (DeepSeek, Qwen) answered 301 simulated player questions through the real server; separate AI judges graded them. Last run in v0.4.1: DeepSeek 95.7%, Qwen 87.7%. Not re-run for v0.5.0. <i>Technical:</i> answer-level LLM-as-judge, 301 cases × 2 student models.</p>
+        <p><b>Overall project score:</b> one number using our own weights: 45% fact accuracy + 35% search-quality nDCG over all 201 questions + 20% source and trust checks. It is not an industry benchmark and uses v0.4.2 numbers; v0.5.0 models are not included. <i>Technical:</i> composite server eval score, 0.9496 lexical / 0.9518 hybrid.</p>
+        <p><b>v0.4.1 / v0.4.2 / v0.5.0:</b> project releases in date order (v0.5.0, 2026-12-22, is current). Only search quality was re-measured in v0.5.0; the answer test and project score are older runs.</p>
+        <p><b>1,923 passages ("chunks") / 271 documents:</b> the searchable wiki and glossary text split into 1,923 passage-sized pieces from 271 pages.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ============ PROGRESSION ============ -->
@@ -723,42 +744,42 @@ Item Level: 80
     <div class="section-head reveal">
       <div class="kicker">Step-by-step development</div>
       <h2>How the score moved</h2>
-      <p class="section-lead">Each release is an experiment: baseline, change one thing, re-measure, keep the receipts. Scores are Hit@5 on Holdout2 unless noted.</p>
+      <p class="section-lead">Each release is an experiment: record a starting score, change one thing, re-measure, keep the raw results. Scores are top-5 hit rate (Hit@5) on the 48-question unseen test (Holdout2) unless noted.</p>
     </div>
     <div class="timeline">
       <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.1 · baseline</span>
+        <span class="ver"><i></i>v0.4.1 · starting point</span>
         <h3>Record the starting point</h3>
-        <p>First frozen Holdout2 baseline (48 queries) on the 254-doc / 1,856-chunk corpus; facts, boss fields and grounding already at 100%.</p>
+        <p>First locked Holdout2 baseline (48 questions) on the 254-document / 1,856-passage text collection; item facts, boss fields and source checks were already 100%.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 lexical Hit@5 / nDCG</span><b>66.7% / 0.448</b></li>
-          <li><span>Holdout2 hybrid Hit@5 / nDCG</span><b>58.3% / 0.393</b></li>
-          <li><span>Composite server score</span><b>~92.9%</b></li>
+          <li><span>Holdout2 keyword-only: Hit@5 / ranking quality</span><b>66.7% / 0.448</b></li>
+          <li><span>Holdout2 keyword + meaning: Hit@5 / ranking quality</span><b>58.3% / 0.393</b></li>
+          <li><span>Overall project score</span><b>~92.9%</b></li>
         </ul>
       </div>
       <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.2 · phase 2</span>
-        <h3>Model-free retrieval tuning</h3>
-        <p>Strict version-topic filter, no reverse glossary pollution, dense query expansion (≤ 8 terms), 13 new concept cards (55→68), glossary 430 terms. No new model or dependency.</p>
+        <span class="ver"><i></i>v0.4.2 · second tuning round</span>
+        <h3>Tuning search without AI models</h3>
+        <p>Stricter filtering by game version and topic, no stray glossary matches, up to 8 extra related search terms added to the query, 13 new short explainer cards (55→68) and a 430-term English↔Turkish glossary. No new AI model or dependency.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 lexical Hit@5</span><b class="up">77.1% · +10.4 pp</b></li>
-          <li><span>Holdout2 hybrid Hit@5</span><b class="up">72.9% · +14.6 pp</b></li>
-          <li><span>Composite lexical / hybrid</span><b class="up">94.96% / 95.18%</b></li>
+          <li><span>Holdout2 keyword-only Hit@5</span><b class="up">77.1% · +10.4 points</b></li>
+          <li><span>Holdout2 keyword + meaning Hit@5</span><b class="up">72.9% · +14.6 points</b></li>
+          <li><span>Overall score (keyword / hybrid)</span><b class="up">94.96% / 95.18%</b></li>
         </ul>
       </div>
       <div class="step-card best reveal">
-        <span class="ver"><i></i>v0.5.0 · models + reranker</span>
-        <h3>Same corpus, better ranking</h3>
-        <p>Fresh 1,923-chunk build; optional offline ONNX reranker (<code>bge</code> default, GTE, Jina v2) and the optional Snowflake Arctic v2 embedding. All rows are published, including losses.</p>
+        <span class="ver"><i></i>v0.5.0 · current release: better search models</span>
+        <h3>Same text collection, better ranking</h3>
+        <p>New 1,923-passage build; an optional offline re-ranker (bge by default; GTE and Jina v2 also tested) and the optional Snowflake Arctic v2 meaning-search model. All rows are published, including losses.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 best (Arctic v2 + Jina v2)</span><b class="up">85.4% / nDCG 0.682</b></li>
-          <li><span>Holdout2 default (E5 + GTE)</span><b>79.2% / nDCG 0.639</b></li>
-          <li><span>Gold Retrieval best Hit@5 / nDCG</span><b class="up">95.0% / 0.877</b></li>
+          <li><span>Holdout2 best setup (Arctic v2 + Jina v2) — all 3 metrics</span><b class="up">Hit@5 85.4% · nDCG 0.682</b></li>
+          <li><span>Holdout2 with default embedding (E5-small + GTE re-ranker)</span><b>79.2% · nDCG 0.639</b></li>
+          <li><span>Gold set best — Hit@5 (E5-small + GTE) / nDCG (Arctic v2 + Jina v2)</span><b class="up">95.0% / 0.877</b></li>
         </ul>
       </div>
     </div>
     <div class="note reveal">
-      <p><strong>Honest reading:</strong> Holdout2 Hit@5 is still 73–85%, not solved. Dev splits were tuned and reach 100%, so they are overfit references, not production accuracy; Holdout2 is frozen and was evaluated once per change set. Labels are project-authored and provisional (no human annotator).</p>
+      <p><strong>Honest reading:</strong> on the unseen Holdout2 test the right page lands in the top 5 for 72.9–85.4% of questions across the five v0.5.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; the v0.5.0 rows use a newer, larger text collection, so compare within a version, not across versions. The "correct answers" were written by the project team, not independent human reviewers. Also honest: hybrid search is not always better — without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%).</p>
     </div>
   </section>
 
@@ -772,28 +793,28 @@ Item Level: 80
     <div class="process-grid">
       <div class="process-card reveal">
         <span class="num">01</span>
-        <h3>Author gold &amp; splits</h3>
-        <p>201-query gold set (curated 99 + template 30 + legacy 72), dev1 36 and dev2 60 for tuning, fresh Holdout2 48 frozen before any change.</p>
+        <h3>Write the test sets</h3>
+        <p>The hard test: 48 hard open-ended questions, locked before tuning. The broad set: 201 questions (99 hand-picked, 30 templated, 72 open-ended). Two practice sets (36 + 60) are only for tuning.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">02</span>
-        <h3>Baseline first</h3>
-        <p>Before touching code, record lexical and hybrid metrics on the dev splits and, for model-free changes, an aggregate Holdout2 baseline.</p>
+        <h3>Measure before changing</h3>
+        <p>First record how the current version scores on the practice sets and, when no models change, on the 48-question hard test.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">03</span>
-        <h3>Change one thing, tune on dev</h3>
-        <p>Aliases, concept cards, query bridge, reranker or embedding model — one variable at a time. Tuning sees dev splits only, never Holdout2.</p>
+        <h3>Change one thing, tune on practice</h3>
+        <p>Synonyms, short mechanics explainers, question rewriting, a re-ranker or a new meaning-search model — one at a time. Tuning only ever sees the practice sets, never the locked hard test.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">04</span>
-        <h3>Frozen holdout + regressions</h3>
-        <p>Evaluate Holdout2 once after freezing. Curated/template metrics, citation integrity, item/boss facts, abstention and grounding must not regress.</p>
+        <h3>Check the locked test once, then check nothing broke</h3>
+        <p>Run Holdout2 once after the change. Hand-written and template-question scores, citations, item/boss facts, "not in my data" answers and source checks must not go down.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">05</span>
-        <h3>Publish with receipts</h3>
-        <p>Every run writes JSON to <code>evals/results/</code> and a dated report to <code>docs/experiments/</code>; CI reproduces the baseline on Linux.</p>
+        <h3>Publish every result</h3>
+        <p>Every run saves raw JSON to <code>evals/results/</code> and a dated report to <code>docs/experiments/</code>; the automated build check (CI) re-runs the baseline on Linux.</p>
       </div>
     </div>
   </section>
@@ -802,25 +823,25 @@ Item Level: 80
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">What it does</div>
-      <h2>Scored retrieval, packaged as MCP</h2>
-      <p class="section-lead">13 MCP tools, 271 documents / 1,923 chunks, 138 structured boss records, 4,451 Turkish entity names, 1,701 Turkish mod templates and 229 tests.</p>
+      <h2>Search you can measure, ready for your AI chat app (MCP)</h2>
+      <p class="section-lead">13 tools, 271 source documents / 1,923 passages, 138 boss records, 4,451 Turkish game-term names, 1,701 Turkish mod templates and 229 tests.</p>
     </div>
     <div class="cards">
       <div class="card reveal">
         <h3>Item analysis</h3>
-        <p>Resolves base types, matches every mod to RePoE data, adds per-base tier, family size, roll positions and ranges, and explains stats with 68 curated concept cards.</p>
+        <p>Finds the base type, matches every mod to RePoE game data, adds per-base tier, family size, roll positions and ranges, and explains stats with 68 short mechanics explainers.</p>
       </div>
       <div class="card reveal">
         <h3>Boss &amp; encounter data</h3>
         <p>Structured records with damage types, resistances and weaknesses, abilities, phases, locations, preparation tips and source revision citations.</p>
       </div>
       <div class="card reveal">
-        <h3>Hybrid retrieval (opt-in)</h3>
-        <p>Section-aware BM25 + multilingual-E5 ONNX embeddings + LanceDB + RRF, canonical query bridge, contextual chunk headers and an optional offline reranker.</p>
+        <h3>Hybrid search (optional extra)</h3>
+        <p>Keyword matching (BM25) + meaning-based search vectors (E5 embeddings, run locally via ONNX) stored in LanceDB and merged with RRF; a query-normalising step, heading-enriched passage titles and an optional offline re-ranker.</p>
       </div>
       <div class="card reveal">
         <h3>Bilingual by design</h3>
-        <p>Turkish and English queries, a 430-term glossary and bilingual clipboard-line enrichment for Turkish clients.</p>
+        <p>Turkish and English questions, a 430-term English↔Turkish glossary and extra Turkish explanations for item lines copied from a Turkish game client.</p>
       </div>
     </div>
   </section>
@@ -829,29 +850,29 @@ Item Level: 80
   <section class="wrap" id="quickstart-en">
     <div class="section-head reveal">
       <div class="kicker">Quick start</div>
-      <h2>Run it in four commands</h2>
-      <p class="section-lead">Requires Python 3.11+. The core install is lexical-only, needs no API key and runs offline after the first data setup.</p>
+      <h2>Run it in a few commands</h2>
+      <p class="section-lead">Requires Python 3.11+. The basic install searches by keywords only (no AI model to download), needs no API key and works offline after the first data setup — which is the only part that needs the internet.</p>
     </div>
     <div class="code-grid">
       <div class="code-card reveal">
         <h3>Core install + local web UI</h3>
-        <p>Verified data pack or local build fallback; the local UI binds to localhost only and never sends item text to a network service.</p>
+        <p>Downloads a checked game-data pack (or builds it locally from raw data); the local page only listens on your computer (localhost) and never sends item text over the network.</p>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
 <span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># health check with fix hints</span></code></pre></div>
+<span class="p">exile-mentor</span> doctor  <span class="c"># checks everything works, with fix hints</span></code></pre></div>
       </div>
       <div class="code-card reveal">
-        <h3>Optional hybrid retrieval <code>[rag]</code></h3>
-        <p>Adds LanceDB vectors, dense embeddings and the optional ONNX reranker.</p>
+        <h3>Optional hybrid search (extra install: <code>[rag]</code>)</h3>
+        <p>Adds a local vector database (LanceDB), meaning-based search (embeddings) and the optional re-ranker model (runs offline via ONNX).</p>
         <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
       </div>
     </div>
     <div class="note reveal">
-      <p><strong>Model selection is opt-in.</strong> Defaults are <code>multilingual-e5-small</code> and <code>bge-reranker-v2-m3</code> (Apache-2.0). Set <code>EXILE_MENTOR_EMBEDDING_MODEL</code> or <code>EXILE_MENTOR_RERANKER_MODEL</code> to choose another model. <strong>Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only)</strong> and is never the default; use BGE or GTE (Apache-2.0) for commercial use.</p>
+      <p><strong>Advanced — you can swap the AI search models.</strong> Out of the box it uses <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX export) and <code>bge-reranker-v2-m3</code> (Apache-2.0). Set <code>EXILE_MENTOR_EMBEDDING_MODEL</code> or <code>EXILE_MENTOR_RERANKER_MODEL</code> to choose another model. <strong>Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only)</strong> and is never the default; use BGE or GTE (Apache-2.0) for commercial use.</p>
     </div>
   </section>
 
@@ -864,27 +885,27 @@ Item Level: 80
     <div class="faq reveal">
       <details class="faq-item" open>
         <summary>Do I need to know how to code?</summary>
-        <div class="faq-body"><p>No. <code>exile-mentor ui</code> opens a local web page where you paste an item or ask a question. For MCP clients (Claude Desktop, Cursor, etc.), <code>exile-mentor mcp-config</code> prints a ready-to-paste JSON snippet.</p></div>
+        <div class="faq-body"><p>No. <code>exile-mentor ui</code> opens a local web page where you paste an item or ask a question. For AI chat apps that support MCP (Claude Desktop, Cursor, etc.), <code>exile-mentor mcp-config</code> prints a ready-to-paste settings block.</p></div>
       </details>
       <details class="faq-item">
         <summary>Is it free? Does it need an API key?</summary>
-        <div class="faq-body"><p>The project is free and MIT-licensed. Core features need no API key and run offline after the first setup; the server contains no LLM. The MCP client's own model writes the conversational reply.</p></div>
+        <div class="faq-body"><p>The project is free and open source (MIT licence). Basic features need no API key and work offline after the first setup; no AI model is bundled inside the server — the AI chat app you connect it to writes the conversational reply.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does it work in Turkish?</summary>
-        <div class="faq-body"><p>Yes — questions, answers and Turkish <code>Ctrl+C</code> item text. It ships 4,451 Turkish entity names, 1,701 Turkish mod/stat templates, a 430-term EN↔TR glossary and 68 bilingual concept cards.</p></div>
+        <div class="faq-body"><p>Yes — questions, answers and Turkish <code>Ctrl+C</code> item text. It ships 4,451 Turkish names (base items, currency, gems, uniques), 1,701 Turkish mod/stat templates, a 430-term English↔Turkish glossary and 68 bilingual short explainer cards.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does it give prices, DPS or drop rates?</summary>
-        <div class="faq-body"><p>No. It never invents live prices, DPS/EHP simulations or drop rates. Trade, merchant and crafting helpers are deterministic heuristics from item text and datamined mod pools; use Path of Building for full calculations.</p></div>
+        <div class="faq-body"><p>No. It never invents live prices, DPS/EHP simulations or drop rates. Trade, vendor and crafting helpers follow fixed rules based on the item text and datamined mod pools; use Path of Building for full calculations.</p></div>
       </details>
       <details class="faq-item">
         <summary>Where does my item text go?</summary>
-        <div class="faq-body"><p>Nowhere. The local UI binds to <code>127.0.0.1</code> only, and the MCP server is read-only and offline at query time. Nothing is uploaded or sent to a model by ExileMentor.</p></div>
+        <div class="faq-body"><p>Nowhere. The local page only listens on your own computer (<code>127.0.0.1</code>), and answers come from local data with no internet call. One optional tool saves your own build profiles locally; everything else only reads. ExileMentor never uploads or sends your text to a model.</p></div>
       </details>
       <details class="faq-item">
-        <summary>Why are there two layers in the scorecard?</summary>
-        <div class="faq-body"><p>Because "the answer sounds right" is not evidence. The server eval checks facts, boss fields, retrieval ranking, citations, abstention and Turkish localization; the answer-level eval uses two calibrated LLM judges on 301 simulated MCP client answers. Limits are documented in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p></div>
+        <summary>Why are there two kinds of score: automated checks and AI-graded answers?</summary>
+        <div class="faq-body"><p>Because "the answer sounds right" is not evidence. One set of checks tests the server directly: item facts, boss fields, whether search puts the right page on top, citations, saying "not in my data" when data is missing, and Turkish output. The other lets two small AI models (DeepSeek, Qwen) answer 301 simulated player questions through the real server and has separate AI judges grade them. The AI-graded test was last run in v0.4.1 and has not been repeated for v0.5.0; all limits are listed in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p></div>
       </details>
     </div>
   </section>
@@ -892,7 +913,7 @@ Item Level: 80
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Links</div>
-      <h2>Read the receipts</h2>
+      <h2>Read the raw results</h2>
     </div>
     <div class="links reveal">
       <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub repository</a>
@@ -900,7 +921,7 @@ Item Level: 80
       <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
       <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation methodology</a>
       <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Experiment reports</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw eval JSON</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results (JSON)</a>
       <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
       <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama</a>
     </div>
@@ -908,7 +929,7 @@ Item Level: 80
 
   <footer class="wrap">
     <p>Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games.</p>
-    <p>Code licensed under MIT. PoE2 Wiki passages are CC BY-NC-SA 3.0; Jina Reranker v2 is CC BY-NC 4.0. See <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
+    <p>Code is open source under the MIT licence. PoE2 Wiki text is used under CC BY-NC-SA 3.0 (non-commercial, share-alike, credit required); Jina Reranker v2 is CC BY-NC 4.0 (non-commercial only). See <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
   </footer>
 </div>
 
@@ -917,24 +938,27 @@ Item Level: 80
 
   <div class="wrap">
     <div class="hero">
-      <span class="eyebrow">v0.5.0 · Ölçülebilir RAG · Path of Exile 2 1.0</span>
+      <span class="eyebrow">v0.5.0 · Kaynak gösterilen, test edilmiş yanıtlar · Path of Exile 2 1.0</span>
       <h1>ExileMentor MCP</h1>
-      <p class="tagline">Path of Exile 2 için <em>ölçülebilir, skorlu bir RAG sistemi</em> — MCP sunucusu ve CLI olarak.</p>
-      <p class="lead">Bir eşya yapıştır, boss sor, wiki'de ara. Her yanıt oyun verisinden ve kaynak gösterilen wiki korpusundan gelir — neyin yayımlanacağını dondurulmuş holdout'lar, altın setler ve tekrarlanabilir değerlendirmeler belirler.</p>
+      <p class="tagline">Path of Exile 2 için <em>test edilmiş, kaynak gösterilen yanıtlar</em> — yapay zekâ uygulamana eklenti (MCP sunucusu) ya da terminal aracı (CLI) olarak.</p>
+      <p class="lead">Bir eşya yapıştır, boss sor ya da wiki'de ara. Her yanıt oyun verisinden ve kaynak gösterilen wiki metinlerinden gelir — neyin yayımlanacağını önceden kilitlenen 48 soruluk zor test (Holdout2), 201 soruluk geniş set (Gold) ve tekrarlanabilir ölçümler belirler.</p>
       <div class="cta">
-        <a class="btn primary" href="#demo-tr">Canlı demoyu dene</a>
+        <a class="btn primary" href="#demo-tr">Demoyu dene</a>
         <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">GitHub'da görüntüle</a>
-        <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">PyPI'dan kur</a>
+        <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">PyPI'dan kur (Python paketleri)</a>
       </div>
-      <p class="hero-note">Glama'da listeli: <b>araç tanımları A notu</b> · 13 araç · bakım B<span class="dot">•</span><a href="#glama-tr">Try in Browser (geçici demo)</a></p>
+      <p class="hero-note">Glama'da listeli (yapay zekâ araçları dizini): <b>araç açıklamaları A notu</b> · 13 araç · güncellik B<span class="dot">•</span><a href="#glama-tr">Tarayıcıda dene (geçici demo)</a></p>
     </div>
 
     <div class="score-chips reveal">
-      <div class="chip"><strong>%85,4</strong><b>Holdout2 Hit@5</b><span>en iyi yapılandırma · 48 dondurulmuş sorgu</span></div>
-      <div class="chip"><strong>0,877</strong><b>Gold Retrieval nDCG@5</b><span>en iyi yapılandırma · 201 sorgu</span></div>
-      <div class="chip"><strong>%95,7</strong><b>Cevap düzeyi yargıç</b><span>DeepSeek öğrenci · 301 vaka</span></div>
-      <div class="chip"><strong>%95,18</strong><b>Bileşik sunucu puanı</b><span>hibrit · proje tanımlı</span></div>
+      <div class="chip"><strong>%85,4</strong><b>Holdout2 Hit@5 (ilk 5'te doğru sayfa)</b><span>en iyi kurulum: Arctic v2 + Jina v2 · 48 kilitli görülmemiş soru</span></div>
+      <div class="chip"><strong>0,682</strong><b>Holdout2 nDCG@5 (sıralama kalitesi)</b><span>Arctic v2 + Jina v2 · ilk 5'in sıralaması için 0–1 puan · aynı 48 soru</span></div>
+      <div class="chip"><strong>%95,0</strong><b>Gold Hit@5 (geniş set)</b><span>en iyi: E5-small + GTE yeniden sıralayıcı · 201 soru, çoğu daha kolay</span></div>
+      <div class="chip"><strong>0,877</strong><b>Gold nDCG@5 (geniş set)</b><span>en iyi: Arctic v2 + Jina v2 · aynı 201 soru</span></div>
+      <div class="chip"><strong>%95,7</strong><b>Yapay zekâ hakemli yanıt puanı</b><span>DeepSeek yanıtları · 301 soru · v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi</span></div>
+      <div class="chip"><strong>%95,18</strong><b>Toplam proje puanı (kendi formülümüz)</b><span>hibrit arama · v0.4.2 girdileri · ağırlıklar projeye ait, standart bir kıyas değil</span></div>
     </div>
+    <p class="chips-note reveal"><b>Sayıları nasıl seçiyoruz:</b> Her arama değeri aynı 1.923 parçalı veri setinde (v0.5.0, 2026-12-22) ölçülen 5 kurulumun en iyisidir. Holdout2 ayarlamadan önce kilitlenen daha zor 48 soruluk testtir; bu yüzden puanları daha geniş 201 soruluk Gold setinden düşüktür — ikisini de gösteriyoruz. En iyi kurulum ölçüte göre değişir: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (3 ölçütte de) ve Gold nDCG → Arctic v2 + Jina v2. Jina CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir; varsayılan yeniden sıralayıcı (bge) bu tabloda yok. Yapay zekâ hakemli yanıt testi en son v0.4.1'de, toplam proje puanı ise v0.4.2 girdileriyle hesaplandı — ikisi de v0.5.0 için yeniden ölçülmedi. Tüm cevap anahtarlarını proje yazdı, dış bir panel değil.</p>
   </div>
 
   <!-- ============ DEMO ============ -->
@@ -942,7 +966,7 @@ Item Level: 80
     <div class="section-head reveal">
       <div class="kicker">Kurulum olmadan dene</div>
       <h2>Paketli veriden üretilmiş üç gerçek yanıt</h2>
-      <p class="section-lead">Bir sekmeye tıkla. Aşağıdaki her şey gerçek ExileMentor çıktısından ve ölçülmüş bir erişim koşusundan gelir — canlı sunucu gerekmez.</p>
+      <p class="section-lead">Bir sekmeye tıkla. Aşağıdaki her şey gerçek ExileMentor çıktısından ve ölçülmüş bir arama denemesinden gelir — canlı sunucu gerekmez.</p>
     </div>
 
     <div class="demo-shell reveal">
@@ -973,7 +997,7 @@ Maksimum manaya +150
 Ateş Direncine %34
 Soğuk Direncine %33
 Kuvvete +17</pre>
-              <p class="paste-hint">İngilizce veya Türkçe pano metni. Eşya metniniz makinenizden çıkmaz; sunucu bir LLM içermez.</p>
+              <p class="paste-hint">İngilizce veya Türkçe pano metni. Eşya metnin bilgisayarından çıkmaz; sunucunun kendi yapay zekâ modeli yoktur.</p>
             </div>
             <div class="demo-output">
               <h3>explain_item → satır satır sonuç</h3>
@@ -984,7 +1008,7 @@ Kuvvete +17</pre>
                 </div>
                 <ul class="mod-list">
                   <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Bulunan eşyalar için %12 artırılmış nadirlik</span><span class="mod-cat">Implicit</span></div>
+                    <div class="mod-top"><span class="mod-text">Bulunan eşyalar için %12 artırılmış nadirlik</span><span class="mod-cat">Örtük mod (Implicit)</span></div>
                     <p class="mod-meta"><code>RingImplicitItemFoundRarityIncrease1</code> · gereken seviye 50</p>
                     <p class="mod-explain">"Artırılmış Nadirlik" düşen eşyaların Normal yerine Sihirli, Nadir veya Eşsiz gelme şansını yükseltir; daha fazla eşya düşürmez.</p>
                   </li>
@@ -1021,23 +1045,23 @@ Kuvvete +17</pre>
 
         <div class="demo-panel" id="boss-tr" role="tabpanel" hidden>
           <div class="result-card">
-            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">act_boss</span><span class="pill">Act 1 · Ogham</span></div>
+            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">Bölüm sonu patronu (act_boss)</span><span class="pill">Act 1 · Ogham</span></div>
             <div class="boss-chips">
-              <span class="pill blue">Hasar: physical, cold</span>
+              <span class="pill blue">Hasar: fiziksel, soğuk</span>
               <span class="pill">17 kayıtlı yetenek</span>
               <span class="pill ok">Kanıt pasajı eklendi</span>
             </div>
             <div class="boss-grid">
-              <div class="boss-cell"><span>Dirençler ve zayıflıklar</span><b>Soğuk %30</b><small>Campaign bağlamı</small><b style="display:block;margin-top:4px">Soğuk %75 (güçlü)</b><small>Citadel bağlamı</small></div>
-              <div class="boss-cell"><span>Fazlar</span><div class="phase-list"><i>Phase 1A</i><i>Phase 1B: Wolf form</i><i>Phase 2A: Monstrous form</i><i>Phase 2B: Fog circle</i></div></div>
+              <div class="boss-cell"><span>Dirençler ve zayıflıklar</span><b>Soğuk %30</b><small>Kampanya (hikâye) bağlamı</small><b style="display:block;margin-top:4px">Soğuk %75 (güçlü)</b><small>Citadel bağlamı</small></div>
+              <div class="boss-cell"><span>Fazlar</span><div class="phase-list"><i>Faz 1A</i><i>Faz 1B: Kurt formu</i><i>Faz 2A: Canavar formu</i><i>Faz 2B: Sis çemberi</i></div></div>
               <div class="boss-cell"><span>Konumlar</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
-              <div class="boss-cell"><span>Eksik yapılandırılmış veri</span><b>recommended_preparation</b><small>Eksik olarak bildirilir, asla tahmin edilmez — yanıt kaynaklı wiki pasajlarına dayanır.</small></div>
+              <div class="boss-cell"><span>Veride eksik: önerilen hazırlık</span><b>recommended_preparation</b><small>Eksik olarak bildirilir, asla tahmin edilmez — yanıt kaynaklı wiki pasajlarına dayanır.</small></div>
             </div>
             <div class="evidence">
               "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
               <span class="src">— Count Geonor · bölüm <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">kaynak sayfa</a></span>
             </div>
-            <p class="missing-line">Türetilmiş tavsiyeler (varsa) wiki ifadelerinden ayrı etiketlenir; infobox değişiklikleri sürüm geçmişi uyarısı olarak gösterilir.</p>
+            <p class="missing-line">ExileMentor'un ürettiği tavsiyeler (varsa) wiki metninden ayrı etiketlenir; wiki bilgi kutusundaki değişiklikler sürüm notu olarak gösterilir.</p>
           </div>
         </div>
 
@@ -1048,44 +1072,44 @@ Kuvvete +17</pre>
             <button type="button" class="query-chip" aria-pressed="false" data-q="tr-2">Yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?</button>
           </div>
           <div class="search-result" id="search-result-tr"></div>
-          <div class="demo-note">İlk 5 sayfa, ölçülmüş Holdout2 koşusundan alınmıştır (E5-small + Jina v2, 2026-12-22). Yeşil satırlar etiketli ilgili sayfadır.</div>
+          <div class="demo-note">İlk 5 sayfa, E5-small + Jina v2 kurulumuyla ölçülmüş Holdout2 denemesinden alınmıştır (%77,1 Hit@5 · 0,647 nDCG; 2026-12-22); üstteki %85,4 / 0,682 isteğe bağlı Arctic v2 + Jina v2 kurulumundan gelir. Yeşil satırlar doğru sayfa olarak işaretlenenlerdir.</div>
         </div>
 
       </div>
     </div>
-    <p class="demo-note reveal">Eşya ve boss panelleri paketli 2026-12-19 verisinden gerçek araç çıktısını gösterir; arama paneli kayıtlı değerlendirme sonuçlarını oynatır.</p>
+    <p class="demo-note reveal">Eşya ve boss panelleri paketli 2026-12-19 verisinden gerçek araç çıktısını gösterir; arama paneli kayıtlı test sonuçlarını oynatır.</p>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
   <section class="wrap" id="how-tr">
     <div class="section-head reveal">
       <div class="kicker">Kaputun altında</div>
-      <h2>Sorudan kaynaklı yanıta</h2>
-      <p class="section-lead">Sunucu asla uydurmaz — ya belirlenimci veriyi bulur ya da neyin eksik olduğunu söyler. Konuşma yanıtını MCP istemcinizin kendi modeli yazar.</p>
+      <h2>Sorudan kaynak gösterilen yanıta</h2>
+      <p class="section-lead">Sunucu asla uydurmaz — ya oyun verisindeki kesin bilgiyi bulur ya da neyin eksik olduğunu söyler. Konuşma yanıtını bağlandığın yapay zekâ uygulaması (MCP istemcisi; ör. Claude Desktop, Cursor) yazar.</p>
     </div>
     <div class="pipeline">
       <div class="pipe-card reveal">
         <span class="step-n">1</span>
         <h3>Sen sorarsın</h3>
-        <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, trade filtresi veya craft hakkında Türkçe veya İngilizce sor.</p>
+        <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, trade filtresi veya craft hakkında Türkçe ya da İngilizce sor.</p>
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">2</span>
-        <h3>MCP aracı seçer</h3>
-        <p>13 salt okunur araç, açık sözleşmelerle: eksik veri bildirilir, asla tahmin edilmez; her yanıt yapılandırılmış JSON döndürür.</p>
+        <h3>Yapay zekâ doğru aracı seçer</h3>
+        <p>Çağırabileceği 13 araç net kurallarla çalışır: eksik veri bildirilir, asla tahmin edilmez; sonuçlar düzenli veri (JSON) olarak döner. (12 araç yalnızca bilgi verir; 1'i kendi build profillerini bu bilgisayarda kaydeder.)</p>
         <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">3</span>
-        <h3>RAG kanıt getirir</h3>
-        <p>Bölüm duyarlı BM25 + multilingual-E5 gömmeleri + LanceDB, RRF ile birleştirilir ve isteğe bağlı olarak en iyi 25 aday yeniden puanlanır.</p>
-        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>reranker</code></div>
+        <h3>Arama kanıtı bulur</h3>
+        <p>Kelime araması (BM25) ile anlam araması (E5-small metin modeli + yerel LanceDB vektör deposu) birlikte çalışır; iki liste RRF ile tek listede birleştirilir, istenirse ilk 25 aday ikinci bir modelle (yeniden sıralayıcı) yeniden sıralanır.</p>
+        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>yeniden sıralayıcı</code></div>
       </div>
       <div class="pipe-card reveal">
         <span class="step-n">4</span>
         <h3>Kaynaklı yanıt</h3>
-        <p>RePoE + 138 yapılandırılmış boss kaydından gerçekler; sayfa, bölüm, revizyon ve lisansla pasajlar. Her iddia kontrol edilebilir.</p>
-        <div class="tag-row"><code>SQLite</code><code>FTS5</code><code>CC BY-NC-SA</code></div>
+        <p>RePoE (topluluğun oyundan çıkardığı veri) + 138 boss kaydından kesin bilgiler; sayfa, bölüm, sürüm ve lisansla metin parçaları. Her iddia kontrol edilebilir.</p>
+        <div class="tag-row"><code>SQLite</code><code>FTS5 tam metin</code><code>CC BY-NC-SA</code></div>
       </div>
     </div>
   </section>
@@ -1095,26 +1119,26 @@ Kuvvete +17</pre>
     <div class="section-head reveal">
       <div class="kicker">MCP dizini</div>
       <h2>Glama'da da var</h2>
-      <p class="section-lead">Glama, ExileMentor MCP'yi canlı kalite rozetiyle ve yayımlanan konteynerden oluşturulan geçici bir "Try in Browser" alanıyla listeler.</p>
+      <p class="section-lead">Glama (yapay zekâ araç sunucularını listeleyen dizin), ExileMentor MCP'yi canlı kalite rozetiyle ve yayımlanan sürümden açılan geçici bir "tarayıcıda dene" test sayfasıyla listeler.</p>
     </div>
     <div class="glama-grid">
       <div class="glama-card reveal">
         <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" aria-label="Glama'da ExileMentor MCP">
-          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — Glama'da A notlu MCP sunucusu: araç tanımları A, 13 araç, bakım B" loading="lazy">
+          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — Glama'da A notlu MCP sunucusu: araç açıklamaları A, 13 araç, güncellik B" loading="lazy">
         </a>
         <div class="glama-pills">
-          <span class="pill ok">Araç tanımları: A</span>
+          <span class="pill ok">Araç açıklamaları: A (Glama notu)</span>
           <span class="pill">13 araç</span>
-          <span class="pill warn">Bakım: B</span>
+          <span class="pill warn">Güncellik: B (Glama notu)</span>
         </div>
         <p>Rozet doğrudan Glama tarafından listelemeden sunulur; bu yüzden güncel notu ve araç sayısını her zaman yansıtır.</p>
         <a class="btn primary" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama listelemesini aç</a>
       </div>
       <div class="glama-card reveal">
-        <h3>Try in Browser (geçici demo)</h3>
-        <p>Glama, yayımlanan konteynerden geçici bir MCP Inspector alanı başlatabilir. Ham araç JSON'u gösteren bir hata ayıklama arayüzüdür, otomatik olarak sona erer; sohbet botu veya kalıcı barındırılan uç nokta değildir. Doğal dilde yanıtlar için sunucuyu kendi MCP istemcine bağla — yanıtı istemcinin modeli yazar.</p>
-        <p>Yerelde çalıştırmayı mı tercih ediyorsun? Çekirdek kurulum dört komuttur ve ilk kurulumdan sonra çevrimdışı çalışır — API anahtarı yok, barındırılan servis yok.</p>
-        <a class="btn" href="#quickstart-tr">Dört komutu gör</a>
+        <h3>Tarayıcıda dene (geçici geliştirici demosu)</h3>
+        <p>Glama, yayımlanan sürümü geçici bir geliştirici test sayfasında (MCP Inspector) açabilir. Ham araç çıktısını gösterir, kendiliğinden kapanır; sohbet botu veya kalıcı barındırılan bir hizmet değildir. Normal soru-cevap için sunucuyu kendi yapay zekâ uygulamana (Claude Desktop, Cursor vb.) bağla — yanıtı o uygulamanın yapay zekâsı yazar.</p>
+        <p>Yerelde çalıştırmayı mı tercih ediyorsun? Temel kurulum birkaç komuttan oluşur ve ilk kurulumdan sonra çevrimdışı çalışır — API anahtarı yok, barındırılan hizmet yok.</p>
+        <a class="btn" href="#quickstart-tr">Hızlı başlangıca bak</a>
       </div>
     </div>
   </section>
@@ -1123,41 +1147,57 @@ Kuvvete +17</pre>
   <section class="wrap" id="scoreboard-tr">
     <div class="section-head reveal">
       <div class="kicker">Güncel skor tablosu</div>
-      <h2>Erişim kıyaslamaları (v0.5.0)</h2>
-      <p class="section-lead">1.923 chunk'lık geçici çevrimdışı derleme. Bir ölçüt seç — çubuklar o ölçütün mutlak değerini gösterir (×100).</p>
+      <h2>Arama kalitesi test sonuçları (v0.5.0)</h2>
+      <p class="section-lead">Bu sürümün çevrimdışı veri seti: 271 kaynak belge / 1.923 metin parçası ("chunk") / 138 boss kaydı. Bir ölçüt seç — çubuklar o ölçütteki puanı gösterir (0–1 arası; yüzde için 100 ile çarp). En iyi satır her ölçütte ayrıca vurgulanır.</p>
     </div>
 
     <div class="metric-switch" role="group" aria-label="Ölçüt">
-      <button type="button" data-metric="hit" aria-pressed="false">Hit@5</button>
-      <button type="button" data-metric="mrr" aria-pressed="false">MRR</button>
-      <button type="button" data-metric="ndcg" aria-pressed="true">nDCG@5</button>
+      <button type="button" data-metric="hit" aria-pressed="false">İlk 5'te doğru sayfa (Hit@5)</button>
+      <button type="button" data-metric="mrr" aria-pressed="false">Doğru sayfanın sıra puanı (MRR)</button>
+      <button type="button" data-metric="ndcg" aria-pressed="true">Sıralama kalitesi (nDCG@5)</button>
     </div>
 
     <div class="score-grid">
-      <div class="score-panel reveal">
-        <h3>Holdout2</h3>
-        <div class="sub">48 açık uçlu sorgu · değişikliklerden önce donduruldu · bir kez değerlendirildi</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals"><b data-v="hit">0,7292</b> / <b data-v="mrr">0,5215</b> / <b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0,7500</b> / <b data-v="mrr">0,5340</b> / <b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0,7917</b> / <b data-v="mrr">0,6222</b> / <b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0,7708</b> / <b data-v="mrr">0,6285</b> / <b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b> / <b data-v="mrr">0,6517</b> / <b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="score-panel reveal" data-set="holdout">
+        <h3>Holdout2 (görülmemiş zor test)</h3>
+        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı</div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,7292</b> / <b data-v="mrr">0,5215</b> / <b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7500</b> / <b data-v="mrr">0,5340</b> / <b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7917</b> / <b data-v="mrr">0,6222</b> / <b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b> / <b data-v="mrr">0,6285</b> / <b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">3 ölçütte de en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b> / <b data-v="mrr">0,6517</b> / <b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
-      <div class="score-panel reveal">
-        <h3>Gold Retrieval</h3>
-        <div class="sub">201 sorgu · özenli 99 + şablon 30 + eski açık uçlu 72</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals"><b data-v="hit">0,8955</b> / <b data-v="mrr">0,8558</b> / <b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0,9204</b> / <b data-v="mrr">0,8633</b> / <b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0,9502</b> / <b data-v="mrr">0,8727</b> / <b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0,9403</b> / <b data-v="mrr">0,8799</b> / <b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b> / <b data-v="mrr">0,8784</b> / <b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="score-panel reveal" data-set="gold">
+        <h3>Altın Set (geniş referans testi)</h3>
+        <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72 (çoğu daha kolay olduğu için puanlar yüksek)</div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,8955</b> / <b data-v="mrr">0,8558</b> / <b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9204</b> / <b data-v="mrr">0,8633</b> / <b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9502</b> / <b data-v="mrr">0,8727</b> / <b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9403</b> / <b data-v="mrr">0,8799</b> / <b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b> / <b data-v="mrr">0,8784</b> / <b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
 
     <div class="note reveal">
-      <p><strong>Ayrıca ölçüldü:</strong> sunucu gerçekleri, boss alanları, kaçınma, dayanak ve yerelleştirme <strong>%100</strong> · cevap düzeyi LLM-as-judge (v0.4.1, 301 vaka × 2 öğrenci modeli) DeepSeek <strong>%95,7</strong> / Qwen <strong>%87,7</strong> · bileşik sunucu puanı <strong>%94,96</strong> sözcüksel / <strong>%95,18</strong> hibrit. Reranker isteğe bağlıdır; yoksa arama geri düşme notuyla RRF sıralamasını korur. Jina Reranker v2 CC BY-NC 4.0 lisanslıdır ve asla varsayılan değildir.</p>
+      <p><strong>Ayrıca ölçüldü — otomatik kontroller:</strong> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol, Türkçe terimler (55 boss × 9 kontrol): <strong>%100</strong>. <strong>Yapay zekâ hakemli yanıtlar</strong> (v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi; 301 soru iki yapay zekâ modeli tarafından yanıtlandı ve ayrı yapay zekâ hakemler puanladı): DeepSeek yanıtları <strong>%95,7</strong> / Qwen yanıtları <strong>%87,7</strong>. <strong>Toplam proje puanı</strong> (v0.4.2 girdileri; kendi ağırlıklarımız — %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 kaynak/güven kontrolleri — standart bir kıyas değil): <strong>%94,96</strong> kelime araması / <strong>%95,18</strong> kelime + anlam araması. Yeniden sıralayıcı isteğe bağlıdır; yoksa arama birleştirilmiş kelime + anlam sıralamasını (RRF) korur ve yeniden sıralamanın kapalı olduğuna dair bir not gösterir. Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır ve asla varsayılan değildir.</p>
     </div>
+    <div class="note reveal">
+      <p><strong>Çubuklar nasıl okunur:</strong> <b>Hit@5</b> = doğru wiki sayfasının ilk 5'e girme sıklığı. <b>MRR</b> = ilk doğru sayfanın 1. sıraya ne kadar yakın olduğu (1,0 = her zaman ilk sırada; 0,65 ≈ genellikle 2. sıralarda). <b>nDCG@5</b> = ilk 5'in tamamının ne kadar iyi sıralandığını gösteren 0–1 arası puan (doğru sayfalar üstteyse 1'e yaklaşır; Hit@5'ten daha katıdır). <b>Holdout2</b> ayarlamadan önce kilitlenen 48 soruluk zor testtir; <b>Gold</b> ise çoğu daha kolay sorudan oluşan daha geniş 201 soruluk settir, bu yüzden puanı daha yüksektir. E5-small, Arctic v2, GTE, Jina v2 ve bge hazır yapay zekâ arama modelleridir; <b>yeniden sıralayıcı</b> ilk 25 adayı yeniden sıralar, <b>RRF</b> ise kelime ve anlam aramalarının listelerini birleştirir.</p>
+    </div>
+    <details class="faq-item" style="margin-top:12px">
+      <summary>Skor sözlüğü — sade dille (meraklısına teknik adlar)</summary>
+      <div class="faq-body">
+        <p><b>Holdout2 (zor test):</b> Projenin yazdığı ve herhangi bir ayarlamadan önce kilitlediği 48 açık uçlu soru; yalnızca son kontrol için kullanılır, ayar için asla. %85,4 Hit@5 = 48 sorunun 41'inde doğru sayfa ilk 5'teydi. <i>Teknik:</i> fresh holdout2, 48 sorgu, sayfa düzeyinde birincil etiketler.</p>
+        <p><b>Gold seti (geniş test):</b> 201 soru: 99 elle yazılmış, 30 şablondan üretilmiş, 72 eski açık uçlu. Çoğu kolay soruyla zor soruları karıştırır, bu yüzden puanlar daha yüksek çıkar. "Gold" bu setin projedeki adıdır — kusursuz, insan onaylı bir altın standart değildir.</p>
+        <p><b>Hit@5 / MRR / nDCG@5:</b> Hit@5, doğru sayfanın ilk 5'te olduğu soruları sayar. MRR, ilk doğru sayfayı 1. sıraya koymayı ödüllendirir. nDCG@5 ayrıca tüm doğru sayfaların üst sıralarda olmasını ödüllendirir ve Hit@5'ten daha katıdır. <i>Teknik:</i> HitRate@5, MRR@5, birincil etiketlerde ikili nDCG@5; formüller ve güven aralıkları <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde.</p>
+        <p><b>Model adları (E5-small, Arctic v2, GTE, Jina v2, bge):</b> gömme modeli sayfaları anlamca bulur; yeniden sıralayıcı ilk 25 adayı yeniden sıralar. Varsayılan kurulum E5-small + bge'dir (bu tabloda yok). Jina v2 CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir.</p>
+        <p><b>Yapay zekâ hakemli yanıtlar (LLM-as-judge):</b> iki küçük model (DeepSeek, Qwen) gerçek sunucu üzerinden 301 benzetimli oyuncu sorusunu yanıtladı; ayrı yapay zekâ hakemler bunları puanladı. En son v0.4.1'de ölçüldü: DeepSeek %95,7, Qwen %87,7. v0.5.0 için tekrarlanmadı. <i>Teknik:</i> cevap düzeyi LLM-as-judge, 301 vaka × 2 öğrenci modeli.</p>
+        <p><b>Toplam proje puanı:</b> kendi ağırlıklarımızla tek sayı: %45 oyun bilgisi doğruluğu + %35 tüm 201 soruda arama kalitesi nDCG'si + %20 kaynak ve güven kontrolleri. Sektör standardı değildir ve v0.4.2 sayılarını kullanır; v0.5.0 modelleri dahil değildir. <i>Teknik:</i> bileşik sunucu değerlendirme puanı, 0,9496 sözcüksel / 0,9518 hibrit.</p>
+        <p><b>v0.4.1 / v0.4.2 / v0.5.0:</b> Tarih sırasına göre proje sürümleri (v0.5.0, 2026-12-22, güncel sürümdür). v0.5.0'da yalnızca arama kalitesi yeniden ölçüldü; yanıt testi ve proje puanı eski ölçümlerdir.</p>
+        <p><b>1.923 metin parçası ("chunk") / 271 belge:</b> Aranabilir wiki ve sözlük metninin 271 sayfadan bölünmüş 1.923 pasaj boyutlu parçası.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ============ PROGRESSION ============ -->
@@ -1165,42 +1205,42 @@ Kuvvete +17</pre>
     <div class="section-head reveal">
       <div class="kicker">Adım adım geliştirme</div>
       <h2>Skor nasıl yükseldi?</h2>
-      <p class="section-lead">Her sürüm bir deneydir: temel ölçüm, tek değişiklik, yeniden ölçüm ve kayıt. Aksi belirtilmedikçe skorlar Holdout2 Hit@5 değeridir.</p>
+      <p class="section-lead">Her sürüm bir deneydir: başlangıç puanını kaydet, tek şeyi değiştir, yeniden ölç, ham sonuçları sakla. Aksi belirtilmedikçe skorlar 48 soruluk görülmemiş Holdout2 testinde ilk 5'te doğru sayfa (Hit@5) oranıdır.</p>
     </div>
     <div class="timeline">
       <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.1 · temel</span>
-        <h3>Başlangıç noktasını kaydet</h3>
-        <p>254 belge / 1.856 chunk korpusunda ilk dondurulmuş Holdout2 temeli (48 sorgu); gerçekler, boss alanları ve dayanak zaten %100.</p>
+        <span class="ver"><i></i>v0.4.1 · başlangıç ölçümü</span>
+        <h3>Başlangıç puanını kaydet</h3>
+        <p>254 belge / 1.856 metin parçalık veri setinde ilk kilitli Holdout2 ölçümü (48 soru); eşya bilgileri, boss alanları ve kaynak kontrolleri zaten %100'dü.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 sözcüksel Hit@5 / nDCG</span><b>%66,7 / 0,448</b></li>
-          <li><span>Holdout2 hibrit Hit@5 / nDCG</span><b>%58,3 / 0,393</b></li>
-          <li><span>Bileşik sunucu puanı</span><b>~%92,9</b></li>
+          <li><span>Holdout2 yalnızca kelime: Hit@5 / sıralama kalitesi</span><b>%66,7 / 0,448</b></li>
+          <li><span>Holdout2 kelime + anlam: Hit@5 / sıralama kalitesi</span><b>%58,3 / 0,393</b></li>
+          <li><span>Toplam proje puanı</span><b>~%92,9</b></li>
         </ul>
       </div>
       <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.2 · phase 2</span>
-        <h3>Modelsiz erişim ayarı</h3>
-        <p>Katı sürüm konusu filtresi, ters sözlük kirliliği yok, yoğun sorgu genişletme (≤ 8 terim), 13 yeni konsept kartı (55→68), sözlük 430 terim. Yeni model veya bağımlılık yok.</p>
+        <span class="ver"><i></i>v0.4.2 · 2. aşama</span>
+        <h3>Yapay zekâ modeli eklemeden arama ayarı</h3>
+        <p>Sürüme ve konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim ekleme, 13 yeni kısa açıklama kartı (55→68) ve 430 terimli İngilizce–Türkçe sözlük. Yeni yapay zekâ modeli veya ek bağımlılık yok.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 sözcüksel Hit@5</span><b class="up">%77,1 · +10,4 pp</b></li>
-          <li><span>Holdout2 hibrit Hit@5</span><b class="up">%72,9 · +14,6 pp</b></li>
-          <li><span>Bileşik sözcüksel / hibrit</span><b class="up">%94,96 / %95,18</b></li>
+          <li><span>Holdout2 kelime araması Hit@5</span><b class="up">%77,1 · +10,4 puan</b></li>
+          <li><span>Holdout2 kelime + anlam Hit@5</span><b class="up">%72,9 · +14,6 puan</b></li>
+          <li><span>Toplam puan (kelime / hibrit)</span><b class="up">%94,96 / %95,18</b></li>
         </ul>
       </div>
       <div class="step-card best reveal">
-        <span class="ver"><i></i>v0.5.0 · modeller + reranker</span>
-        <h3>Aynı korpus, daha iyi sıralama</h3>
-        <p>Yeni 1.923 chunk'lık derleme; isteğe bağlı çevrimdışı ONNX reranker (varsayılan <code>bge</code>, GTE, Jina v2) ve isteğe bağlı Snowflake Arctic v2 gömme. Kayıplar dahil tüm satırlar yayımlanır.</p>
+        <span class="ver"><i></i>v0.5.0 · güncel sürüm: daha iyi arama modelleri</span>
+        <h3>Aynı veri seti, daha iyi sıralama</h3>
+        <p>Yeni 1.923 parçalı veri seti; isteğe bağlı, internet gerektirmeyen yeniden sıralayıcı (varsayılan bge; ayrıca GTE ve Jina v2 test edildi) ve isteğe bağlı Snowflake Arctic v2 anlam modeli. Kayıplar dahil tüm satırlar yayımlanır.</p>
         <ul class="delta-list">
-          <li><span>Holdout2 en iyi (Arctic v2 + Jina v2)</span><b class="up">%85,4 / nDCG 0,682</b></li>
-          <li><span>Holdout2 varsayılan (E5 + GTE)</span><b>%79,2 / nDCG 0,639</b></li>
-          <li><span>Gold Retrieval en iyi Hit@5 / nDCG</span><b class="up">%95,0 / 0,877</b></li>
+          <li><span>Holdout2 en iyi kurulum (Arctic v2 + Jina v2) — 3 ölçütte de</span><b class="up">Hit@5 %85,4 · nDCG 0,682</b></li>
+          <li><span>Holdout2 varsayılan gömme ile (E5-small + GTE yeniden sıralayıcı)</span><b>%79,2 · nDCG 0,639</b></li>
+          <li><span>Altın Set en iyi — Hit@5 (E5-small + GTE) / nDCG (Arctic v2 + Jina v2)</span><b class="up">%95,0 / 0,877</b></li>
         </ul>
       </div>
     </div>
     <div class="note reveal">
-      <p><strong>Dürüst okuma:</strong> Holdout2 Hit@5 hâlâ %73–85, çözülmüş değil. Dev ayrımları ayarlandığı için %100'e ulaşır; bunlar üretim doğruluğu değil, aşırı uyum referansıdır. Holdout2 donduruldu ve her değişiklik seti için bir kez değerlendirildi. Etiketler proje tarafından yazılmış ve geçicidir (insan hakemi yok).</p>
+      <p><strong>Dürüst okuma:</strong> görülmemiş Holdout2 testinde beş v0.5.0 kurulumunda doğru sayfa %72,9–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, soruları ezberlemeyi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.5.0 satırları daha yeni ve daha büyük bir veri seti kullanır, bu yüzden sürümler arasında değil kendi sürümü içinde karşılaştır. "Doğru yanıtlar" proje ekibi tarafından yazıldı, bağımsız insan hakemler tarafından değil. Bir de dürüst olalım: hibrit arama her zaman daha iyi değil — yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9).</p>
     </div>
   </section>
 
@@ -1214,28 +1254,28 @@ Kuvvete +17</pre>
     <div class="process-grid">
       <div class="process-card reveal">
         <span class="num">01</span>
-        <h3>Altın set ve ayrımları yaz</h3>
-        <p>201 sorguluk altın set (özenli 99 + şablon 30 + eski 72), ayar için dev1 36 ve dev2 60, her değişiklikten önce dondurulan yeni Holdout2 48.</p>
+        <h3>Test setlerini yaz</h3>
+        <p>Zor test: ayarlamadan önce kilitlenen 48 zor, açık uçlu soru. Geniş set: 201 soru (99 elle yazılmış, 30 şablon, 72 açık uçlu). İki alıştırma seti (36 + 60) yalnızca ayar için kullanılır.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">02</span>
-        <h3>Önce temel ölçüm</h3>
-        <p>Koda dokunmadan önce dev ayrımlarında sözcüksel ve hibrit metrikleri; modelsiz değişiklikler için toplu Holdout2 temelini kaydet.</p>
+        <h3>Değişiklikten önce ölç</h3>
+        <p>Önce mevcut sürümün alıştırma setlerindeki puanını, modeller değişmiyorsa 48 soruluk zor testteki puanını kaydet.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">03</span>
-        <h3>Tek değişiklik, dev'de ayar</h3>
-        <p>Takma adlar, konsept kartları, sorgu köprüsü, reranker veya gömme modeli — her seferinde tek değişken. Ayar yalnızca dev ayrımlarını görür, Holdout2'yi asla.</p>
+        <h3>Tek değişiklik, alıştırmada ayar</h3>
+        <p>Eş anlamlılar, kısa mekanik açıklamaları, soru yeniden yazımı, yeniden sıralayıcı veya yeni anlam araması modeli — her seferinde tek değişken. Ayar yalnızca alıştırma setlerini görür, kilitli zor testi asla.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">04</span>
-        <h3>Dondurulmuş holdout + regresyon</h3>
-        <p>Dondurduktan sonra Holdout2'yi bir kez değerlendir. Özenli/şablon metrikleri, alıntı bütünlüğü, eşya/boss gerçekleri, kaçınma ve dayanak gerilememeli.</p>
+        <h3>Kilitli testi bir kez çalıştır, gerileme var mı bak</h3>
+        <p>Değişiklikten sonra Holdout2'yi bir kez çalıştır. Elle yazılmış/şablon soru puanları, alıntılar, eşya/boss bilgileri, "verimde yok" yanıtları ve kaynak kontrolleri düşmemeli.</p>
       </div>
       <div class="process-card reveal">
         <span class="num">05</span>
-        <h3>Kanıtıyla yayımla</h3>
-        <p>Her koşu <code>evals/results/</code> altına JSON ve <code>docs/experiments/</code> altına tarihli rapor yazar; CI temel ölçümü Linux'ta yeniden üretir.</p>
+        <h3>Her sonucu yayımla</h3>
+        <p>Her ölçüm ham JSON'u <code>evals/results/</code> altına, tarihli raporu <code>docs/experiments/</code> altına kaydeder; otomatik test sistemi (CI) başlangıç ölçümünü Linux'ta yeniden çalıştırır.</p>
       </div>
     </div>
   </section>
@@ -1244,25 +1284,25 @@ Kuvvete +17</pre>
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Neler yapar?</div>
-      <h2>Skorlu erişim, MCP olarak paketli</h2>
-      <p class="section-lead">13 MCP aracı, 271 belge / 1.923 chunk, 138 yapılandırılmış boss kaydı, 4.451 Türkçe varlık adı, 1.701 Türkçe mod şablonu ve 229 test.</p>
+      <h2>Ölçülebilen arama, yapay zekâ uygulamana eklenti (MCP) olarak</h2>
+      <p class="section-lead">13 araç, 271 kaynak belge / 1.923 metin parçası, 138 boss kaydı, 4.451 Türkçe oyun terimi adı, 1.701 Türkçe mod şablonu ve 229 test.</p>
     </div>
     <div class="cards">
       <div class="card reveal">
         <h3>Eşya analizi</h3>
-        <p>Base türünü çözer, her modu RePoE verisiyle eşleştirir; base'e özel tier, mod ailesi büyüklüğü, roll konumları ve aralıklarını ekler, statları 68 özenli konsept kartıyla açıklar.</p>
+        <p>Eşyanın temel türünü (base) tanır, her modu oyun verisiyle (RePoE) eşleştirir; kademeyi (tier), aynı gruptaki mod sayısını, roll konumlarını ve değer aralığını ekler, özellikleri 68 kısa kavram kartıyla açıklar.</p>
       </div>
       <div class="card reveal">
         <h3>Boss ve karşılaşma verisi</h3>
-        <p>Hasar türleri, dirençler ve zayıflıklar, yetenekler, fazlar, konumlar, hazırlık ipuçları ve kaynak revizyonu atıflarıyla yapılandırılmış kayıtlar.</p>
+        <p>Hasar türleri, dirençler ve zayıflıklar, yetenekler, fazlar, konumlar, hazırlık ipuçları ve kaynağın sürümü belirtilerek düzenli kayıtlı boss bilgisi.</p>
       </div>
       <div class="card reveal">
-        <h3>Hibrit erişim (isteğe bağlı)</h3>
-        <p>Bölüm duyarlı BM25 + multilingual-E5 ONNX gömmeleri + LanceDB + RRF, canonical sorgu köprüsü, bağlamsal chunk başlıkları ve isteğe bağlı çevrimdışı reranker.</p>
+        <h3>Hibrit arama (isteğe bağlı ek)</h3>
+        <p>Kelime eşleşmesi (BM25) + anlam vektörleri (yerel çalışan E5 gömmeleri, ONNX) LanceDB'de saklanır ve RRF ile birleştirilir; soruyu oyun terimlerine bağlayan sorgu köprüsü, her metin parçasına bağlam ekleyen başlıklar ve isteğe bağlı çevrimdışı yeniden sıralayıcı.</p>
       </div>
       <div class="card reveal">
-        <h3>Tasarımdan iki dilli</h3>
-        <p>Türkçe ve İngilizce sorgular, 430 terimli sözlük ve Türkçe istemciler için iki dilli pano satırı zenginleştirme.</p>
+        <h3>Tasarımı gereği iki dilli</h3>
+        <p>Türkçe ve İngilizce sorular, 430 terimli İngilizce–Türkçe sözlük ve Türkçe oyun istemcisi için panodan yapıştırılan eşya satırlarını iki dilde karşılıklarıyla zenginleştirme.</p>
       </div>
     </div>
   </section>
@@ -1271,29 +1311,29 @@ Kuvvete +17</pre>
   <section class="wrap" id="quickstart-tr">
     <div class="section-head reveal">
       <div class="kicker">Hızlı başlangıç</div>
-      <h2>Dört komutta çalıştır</h2>
-      <p class="section-lead">Python 3.11+ gerekir. Çekirdek kurulum yalnızca sözcükseldir, API anahtarı istemez ve ilk veri kurulumundan sonra çevrimdışı çalışır.</p>
+      <h2>Birkaç komutta çalıştır</h2>
+      <p class="section-lead">Python 3.11+ gerekir. Temel kurulum yalnızca kelime eşleşmesiyle arar (indirilecek yapay zekâ modeli yok), API anahtarı istemez ve ilk veri kurulumundan sonra çevrimdışı çalışır — internet yalnızca bu ilk kurulum için gerekir.</p>
     </div>
     <div class="code-grid">
       <div class="code-card reveal">
-        <h3>Çekirdek kurulum + yerel web arayüzü</h3>
-        <p>Sağlama toplamı doğrulanan veri paketi veya yerel derleme yedeği; yerel arayüz yalnızca localhost'a bağlanır ve eşya metnini ağa göndermez.</p>
+        <h3>Temel kurulum + yerel web arayüzü</h3>
+        <p>İndirilen veri paketinin bozulmadığı kontrol edilir; olmazsa oyun verisi kendi bilgisayarında hazırlanır. Yerel sayfa yalnızca kendi bilgisayarında (localhost) dinlenir ve eşya metnini asla ağa göndermez.</p>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
 <span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># düzeltme ipuçlarıyla sağlık kontrolü</span></code></pre></div>
+<span class="p">exile-mentor</span> doctor  <span class="c"># her şey çalışıyor mu kontrol eder, ipucu verir</span></code></pre></div>
       </div>
       <div class="code-card reveal">
-        <h3>İsteğe bağlı hibrit erişim <code>[rag]</code></h3>
-        <p>LanceDB vektörleri, yoğun gömmeler ve isteğe bağlı ONNX reranker ekler.</p>
+        <h3>İsteğe bağlı hibrit arama (ek kurulum: <code>[rag]</code>)</h3>
+        <p>Yerel vektör deposu (LanceDB), anlam araması (gömmeler) ve isteğe bağlı, internet gerektirmeyen yeniden sıralayıcı model ekler (ONNX ile çalışır).</p>
         <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
       </div>
     </div>
     <div class="note reveal">
-      <p><strong>Model seçimi isteğe bağlıdır.</strong> Varsayılanlar <code>multilingual-e5-small</code> ve <code>bge-reranker-v2-m3</code> (Apache-2.0). Başka bir model için <code>EXILE_MENTOR_EMBEDDING_MODEL</code> veya <code>EXILE_MENTOR_RERANKER_MODEL</code> ayarlayın. <strong>Jina Reranker v2, CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır</strong> ve asla varsayılan değildir; ticari kullanım için BGE veya GTE (Apache-2.0) kullanın.</p>
+      <p><strong>Gelişmiş — arama modellerini değiştirebilirsin.</strong> Kutu açılışında <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX) ve <code>bge-reranker-v2-m3</code> (Apache-2.0) kullanılır. Başka model için <code>EXILE_MENTOR_EMBEDDING_MODEL</code> veya <code>EXILE_MENTOR_RERANKER_MODEL</code> ayarla. <strong>Jina Reranker v2, CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır</strong> ve asla varsayılan değildir; ticari kullanım için BGE veya GTE (Apache-2.0) kullan.</p>
     </div>
   </section>
 
@@ -1306,27 +1346,27 @@ Kuvvete +17</pre>
     <div class="faq reveal">
       <details class="faq-item" open>
         <summary>Kod bilmem gerekiyor mu?</summary>
-        <div class="faq-body"><p>Hayır. <code>exile-mentor ui</code> yerel bir web sayfası açar; eşya yapıştırır veya soru sorarsın. MCP istemcileri (Claude Desktop, Cursor vb.) için <code>exile-mentor mcp-config</code> kopyala-yapıştır hazır JSON çıktısı verir.</p></div>
+        <div class="faq-body"><p>Hayır. <code>exile-mentor ui</code> yerel bir web sayfası açar; eşya yapıştırır veya soru sorarsın. MCP destekli yapay zekâ uygulamaları (Claude Desktop, Cursor vb.) için <code>exile-mentor mcp-config</code> ayara kopyala-yapıştır hazır bir metin verir.</p></div>
       </details>
       <details class="faq-item">
         <summary>Ücretsiz mi? API anahtarı gerekiyor mu?</summary>
-        <div class="faq-body"><p>Proje ücretsizdir ve MIT lisanslıdır. Çekirdek özellikler API anahtarı istemez ve ilk kurulumdan sonra çevrimdışı çalışır; sunucu bir LLM içermez. Konuşma yanıtını MCP istemcinin kendi modeli yazar.</p></div>
+        <div class="faq-body"><p>Proje ücretsiz ve açık kaynaktır (MIT lisansı). Temel özellikler API anahtarı istemez ve ilk kurulumdan sonra çevrimdışı çalışır; sunucunun içinde yapay zekâ modeli yoktur — konuşma yanıtını bağlandığın yapay zekâ uygulaması yazar.</p></div>
       </details>
       <details class="faq-item">
         <summary>Türkçe çalışıyor mu?</summary>
-        <div class="faq-body"><p>Evet — sorular, yanıtlar ve Türkçe <code>Ctrl+C</code> eşya metni. Pakette 4.451 Türkçe varlık adı, 1.701 Türkçe mod/stat şablonu, 430 terimli EN↔TR sözlük ve 68 iki dilli konsept kartı var.</p></div>
+        <div class="faq-body"><p>Evet — sorular, yanıtlar ve Türkçe <code>Ctrl+C</code> eşya metni. Pakette 4.451 Türkçe ad (eşya, para birimi, gem, unique), 1.701 Türkçe mod/stat şablonu, 430 terimli İngilizce–Türkçe sözlük ve 68 iki dilli kısa açıklama kartı var.</p></div>
       </details>
       <details class="faq-item">
         <summary>Fiyat, DPS veya düşüş oranı verir mi?</summary>
-        <div class="faq-body"><p>Hayır. Canlı fiyat, DPS/EHP simülasyonu veya düşüş oranı asla uydurmaz. Trade, merchant ve craft yardımcıları eşya metni ile oyun verisindeki mod havuzlarından belirlenimci buluşsal yöntemlerdir; tam hesaplar için Path of Building kullan.</p></div>
+        <div class="faq-body"><p>Hayır. Canlı fiyat, DPS/EHP simülasyonu veya düşüş oranı asla uydurmaz. Trade, satıcı ve craft yardımcıları eşya metni ile oyun verisindeki mod havuzlarına dayanan sabit kurallardır; tam hesaplar için Path of Building kullan.</p></div>
       </details>
       <details class="faq-item">
         <summary>Eşya metnim nereye gidiyor?</summary>
-        <div class="faq-body"><p>Hiçbir yere. Yerel arayüz yalnızca <code>127.0.0.1</code> adresine bağlanır, MCP sunucusu salt okunurdur ve sorgu anında çevrimdışıdır. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez.</p></div>
+        <div class="faq-body"><p>Hiçbir yere. Yerel sayfa yalnızca kendi bilgisayarında (<code>127.0.0.1</code>) dinlenir ve yanıtlar internet çağrısı olmadan yerel veriden gelir. İsteğe bağlı tek araç kendi build profillerini yerelde kaydeder; diğer her şey yalnızca okur. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez.</p></div>
       </details>
       <details class="faq-item">
-        <summary>Skor tablosunda neden iki katman var?</summary>
-        <div class="faq-body"><p>Çünkü "yanıt kulağa doğru geliyor" kanıt değildir. Sunucu değerlendirmesi gerçekleri, boss alanlarını, erişim sıralamasını, alıntıları, kaçınmayı ve Türkçe yerelleştirmeyi kontrol eder; cevap düzeyi değerlendirme 301 benzetimli MCP istemci yanıtını iki kalibreli LLM yargıçla puanlar. Sınırlar <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde belgelenmiştir.</p></div>
+        <summary>Skor tablosunda neden iki tür puan var: otomatik kontroller ve yapay zekâ ile puanlanan yanıtlar?</summary>
+        <div class="faq-body"><p>Çünkü "yanıt kulağa doğru geliyor" kanıt değildir. Bir grup kontrol sunucuyu doğrudan dener: eşya bilgileri, boss alanları, aramanın doğru sayfayı üste koyup koymadığı, alıntılar, veri yokken "verimde yok" diyebilme ve Türkçe çıktı. Diğerinde iki küçük yapay zekâ modeli (DeepSeek, Qwen) gerçek sunucu bağlantısı üzerinden 301 benzetimli oyuncu sorusunu yanıtlar ve ayrı yapay zekâ hakemler bunları puanlar. Yanıt puanlama testi en son v0.4.1'de ölçüldü, v0.5.0 için tekrarlanmadı; tüm sınırlar <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde.</p></div>
       </details>
     </div>
   </section>
@@ -1334,7 +1374,7 @@ Kuvvete +17</pre>
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Bağlantılar</div>
-      <h2>Kanıtları okuyun</h2>
+      <h2>Ham sonuçları okuyun</h2>
     </div>
     <div class="links reveal">
       <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub deposu</a>
@@ -1342,7 +1382,7 @@ Kuvvete +17</pre>
       <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
       <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme metodolojisi</a>
       <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Deney raporları</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham değerlendirme JSON'ları</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar (JSON)</a>
       <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
       <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama</a>
     </div>
@@ -1350,7 +1390,7 @@ Kuvvete +17</pre>
 
   <footer class="wrap">
     <p>Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır.</p>
-    <p>Kod MIT lisanslıdır. PoE2 Wiki pasajları CC BY-NC-SA 3.0; Jina Reranker v2 CC BY-NC 4.0 lisanslıdır. Ayrıntılar: <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
+    <p>Kod MIT lisanslıdır (özgürce kullanılabilen açık kaynak). PoE2 Wiki alıntıları CC BY-NC-SA 3.0 (kaynak belirtilerek, ticari olmayan kullanım), Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır. Ayrıntılar: <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
   </footer>
 </div>
 
@@ -1358,8 +1398,8 @@ Kuvvete +17</pre>
 (function () {
   var STORAGE_KEY = "exilementor.lang";
   var TITLES = {
-    en: "ExileMentor MCP — Measurable, scored RAG for Path of Exile 2 (MCP server + CLI)",
-    tr: "ExileMentor MCP — Path of Exile 2 için ölçülebilir, skorlu RAG (MCP sunucusu + CLI)"
+    en: "ExileMentor MCP — Source-cited Path of Exile 2 answers you can check (MCP + CLI)",
+    tr: "ExileMentor MCP — Kaynak gösterilen, test edilmiş Path of Exile 2 yanıtları (MCP sunucusu + CLI)"
   };
   var COPY_LABELS = { en: "Copy", tr: "Kopyala" };
   var COPIED_LABELS = { en: "Copied!", tr: "Kopyalandı!" };
@@ -1368,56 +1408,56 @@ Kuvvete +17</pre>
   var SEARCH_DATA = {
     "en-0": {
       query: "Why does a shield that absorbs punishment recharge only after I stop taking hits for a moment?",
-      type: "paraphrase · EN",
+      type: "reworded question · English",
       expected: "Energy Shield",
       top: ["Energy Shield", "Energy Shield", "Life", "Leech", "Bleeding"],
       rank: 1,
-      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
     },
     "en-1": {
       query: "I just entered a ruined site in a map and found a detonator surrounded by buried remains; what encounter is this?",
-      type: "scenario · EN",
+      type: "in-game situation · English",
       expected: "Expedition",
       top: ["Expedition", "Encounter", "Expedition", "Encounter", "Verisium Remnant"],
       rank: 1,
-      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
     },
     "en-2": {
       query: "vurusum neden hedefe isabet etmiyor",
-      type: "no diacritics · TR (shown in this EN demo)",
+      type: "Turkish typed without accents (in this English demo)",
       expected: "Accuracy",
       top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
       rank: 1,
-      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
     },
     "tr-0": {
       query: "Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?",
-      type: "colloquial · TR",
+      type: "günlük dil · TR",
       expected: "Armour",
       top: ["Armour", "Armour", "Mighty Silverfist", "Evasion", "Flask"],
       rank: 1,
-      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
     },
     "tr-1": {
       query: "vurusum neden hedefe isabet etmiyor hangi deger belirliyor",
-      type: "no diacritics · TR",
+      type: "Türkçe karakter yok · TR",
       expected: "Accuracy",
       top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
       rank: 1,
-      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
     },
     "tr-2": {
       query: "Haritada yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?",
-      type: "scenario · TR",
+      type: "senaryo · TR",
       expected: "Breach",
       top: ["Breach", "Breach", "Encounter", "The Trialmaster", "Cleansed map"],
       rank: 1,
-      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
     }
   };
   var SEARCH_TEXT = {
-    en: { top5: "Top-5 pages", relevant: "labelled relevant page", found: "relevant page at rank" },
-    tr: { top5: "İlk 5 sayfa", relevant: "etiketli ilgili sayfa", found: "ilgili sayfa sırada" }
+    en: { top5: "Top-5 pages", relevant: "page marked as correct", found: "right page at rank" },
+    tr: { top5: "İlk 5 sayfa", relevant: "doğru işaretli sayfa", found: "doğru sayfa sırada" }
   };
 
   function renderSearch(lang, key) {
@@ -1480,16 +1520,40 @@ Kuvvete +17</pre>
   });
 
   /* ---------- metric switch ---------- */
+  var BEST_LABELS = {
+    en: { holdout: "best · all 3 metrics", gold: { hit: "best Hit@5", mrr: "best MRR", ndcg: "best nDCG" } },
+    tr: { holdout: "3 ölçütte de en iyi", gold: { hit: "en iyi Hit@5", mrr: "en iyi MRR", ndcg: "en iyi nDCG" } }
+  };
+
   function setMetric(scope, metric) {
     scope.querySelectorAll(".metric-switch button[data-metric]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.metric === metric ? "true" : "false");
     });
-    scope.querySelectorAll(".bar-row").forEach(function (row) {
-      var value = parseFloat(row.dataset[metric]);
-      if (!isFinite(value)) return;
-      row.style.setProperty("--w", (value * 100).toFixed(1) + "%");
-      row.querySelectorAll(".vals b").forEach(function (b) {
-        b.classList.toggle("active", b.dataset.v === metric);
+    var lang = scope.lang === "tr" ? "tr" : "en";
+    scope.querySelectorAll(".score-panel").forEach(function (panel) {
+      var rows = Array.prototype.slice.call(panel.querySelectorAll(".bar-row"));
+      var bestValue = -1;
+      rows.forEach(function (row) {
+        var value = parseFloat(row.dataset[metric]);
+        if (isFinite(value) && value > bestValue) bestValue = value;
+      });
+      var set = panel.dataset.set === "gold" ? "gold" : "holdout";
+      rows.forEach(function (row) {
+        var value = parseFloat(row.dataset[metric]);
+        if (!isFinite(value)) return;
+        row.style.setProperty("--w", (value * 100).toFixed(1) + "%");
+        row.querySelectorAll(".vals b").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.v === metric);
+        });
+        var isBest = value === bestValue;
+        row.classList.toggle("top", isBest);
+        var tag = row.querySelector(".best-tag");
+        if (tag) {
+          tag.hidden = !isBest;
+          if (isBest) {
+            tag.textContent = set === "holdout" ? BEST_LABELS[lang].holdout : BEST_LABELS[lang].gold[metric];
+          }
+        }
       });
     });
   }

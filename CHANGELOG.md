@@ -47,6 +47,19 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   Deployed by `.github/workflows/pages.yml` (Pages source set to
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
+- **Plain-language scorecard + Holdout2 nDCG@5**: the site now shows six score chips
+  (Holdout2 Hit@5 85.4% and nDCG@5 0.682, Gold Hit@5 95.0% and nDCG@5 0.877,
+  AI-graded answers 95.7%, overall project score 95.18%) with a "how we pick the
+  numbers" note that names the winning setup per metric, marks the v0.4.1/v0.4.2
+  ages and notes that Jina is CC BY-NC 4.0 and the default re-ranker (bge) is not in
+  the table. Jargon pass across site + READMEs: plain metric names (top-5 hit rate,
+  first-hit rank, ranking quality), "hard test / broad set", "AI-graded answers",
+  "project quality score", "re-ranker", "passages", "not in my data", MCP/CLI/RAG
+  glosses, a collapsible score glossary, "how to read the bars" note and a
+  plain-language README `Score glossary` section. Fixed: "13 read-only tools"
+  (12 read-only + `manage_build_profile` local writer), Gold best-row highlight now
+  follows the selected metric, README progression RRF row moved to the hybrid
+  column, honest range 72.9–85.4% and hybrid-not-always-better caveat on the site.
 - **Versioned User-Agent** strings now derive from `exile_mentor.__version__`.
 - **Tests/docs**: 229 tests pass and ruff is clean (12 new tests for setup/doctor hybrid
   behaviour and CLI error/flag handling; the CLI now escapes Rich markup so the

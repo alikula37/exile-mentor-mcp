@@ -8,104 +8,116 @@
 </p>
 
 <p align="center">
-  <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Canlı demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Canl%C4%B1%20demo-Taray%C4%B1c%C4%B1da%20a%C3%A7-e0aa4a?style=for-the-badge"></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Etkileşimli demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Demo-Taray%C4%B1c%C4%B1da%20deneyin-e0aa4a?style=for-the-badge"></a>
   <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"><img alt="Glama MCP sunucu kalite puanı" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" height="56"></a>
-  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>İki dilli sayfa — tek tıkla English / Türkçe geçişi, tarayıcıda demo ve canlı skor çubukları</b></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>İki dilli sayfa — tek tıkla English / Türkçe geçişi, tarayıcıda demo ve etkileşimli skor çubukları</b></a>
 </p>
 
 <h1 align="center">ExileMentor MCP</h1>
 
-<p align="center"><b>Path of Exile 2 için ölçülebilir, skorlu bir RAG sistemi — MCP sunucusu + CLI olarak.</b><br>
-13 MCP aracı · iki dilli Türkçe / İngilizce · dondurulmuş holdout'lar + altın setler · her erişim ve model kararı için tekrarlanabilir değerlendirmeler.</p>
+<p align="center"><b>Test edilmiş, kaynak gösterilen Path of Exile 2 yanıtları — yapay zekâ uygulamanıza eklenti (MCP) ya da terminal aracı (CLI) olarak.</b><br>
+13 araç · Türkçe + İngilizce · kilitli 48 soruluk zor test (Holdout2) + 201 soruluk geniş set (Gold) · her arama ve model kararı kayıtlı sonuçlarla belgelenir.</p>
 
-> Bu dosya `README.md` dosyasının Türkçe çevirisidir. Komutlar, dosya yolları, JSON örnekleri ve teknik terimler orijinal diliyle bırakılmıştır. Çelişki durumunda İngilizce sürüm ve depodaki kod esas alınır.
+> Bu dosya `README.md` dosyasının Türkçe çevirisidir. Teknik terimler ilk geçtiği yerde sade Türkçesiyle birlikte verilmiştir; komutlar, dosya yolları ve model adları orijinal diliyle bırakılmıştır. Çelişki durumunda İngilizce sürüm ve depodaki kod esas alınır.
 
 > Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır.
 
-## Tarayıcıda dene (kurulum yok)
+## Tarayıcıda deneyin (kurulum yok)
 
-[**Canlı demoyu aç →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi:
+[**Etkileşimli sayfayı açın →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi:
 
-- **Eşya analizi** — gerçek bir nadir yüzüğü yapıştır; her modun RePoE eşleşmesini, tier'ını, roll aralığını ve sade açıklamasını gör.
-- **Boss rehberi** — dirençler, fazlar, kaynaklı wiki pasajları ve açık "eksik veri" işaretleriyle yapılandırılmış boss kaydı.
-- **Wiki araması** — gerçek Holdout2 sorgularını ve ilk 5 erişim sayfasını oynat.
-- **Skor çubukları** — Hit@5 / MRR / nDCG arasında geçiş yap, tüm model yapılandırmalarını karşılaştır ve v0.4.1 → v0.5.0 skor gelişimini izle.
-- **Glama** — listelemenin canlı kalite rozeti (araç tanımları A, 13 araç, bakım B) ve yayımlanan konteynerden geçici **Try in Browser** MCP Inspector alanı ([glama.ai listelemesi](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). Sohbet botu veya kalıcı barındırılan uç nokta değil, bir hata ayıklama arayüzüdür.
+- **Eşya analizi** — gerçek bir nadir yüzüğü yapıştırın; her modun oyun verisiyle eşleşmesini, tier'ını, roll aralığını ve sade açıklamasını görün.
+- **Boss rehberi** — dirençler, fazlar, kaynaklı wiki pasajları ve açık "veride yok" notlarıyla boss kaydı.
+- **Wiki araması** — gerçek Holdout2 sorularını ve ilk 5 sonuç sayfasını oynatın.
+- **Skor çubukları** — Hit@5, MRR ve nDCG@5 arasında geçiş yapın, denenen tüm kurulumları karşılaştırın ve v0.4.1 → v0.5.0 gelişimini izleyin.
+- **Glama** — listelemenin canlı kalite rozeti (araç açıklamaları A notu, 13 araç, güncellik B) ve geçici "tarayıcıda dene" test sayfası ([glama.ai listelemesi](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). Sohbet botu veya kalıcı barındırılan hizmet değil, geliştirici test sayfasıdır.
 
 ## Skor tablosu (v0.5.0)
 
-| Katman | Son ölçülen skor | Veri seti / yöntem |
+| Ne ölçülüyor? | Son skor | Nasıl ölçülüyor? |
 | --- | --- | --- |
-| **Erişim — Holdout2** | **Hit@5 %85,4 · MRR 0,652 · nDCG 0,682** (en iyi: Arctic v2 + Jina v2) | 48 dondurulmuş sorgu, 1.923 chunk'lık çevrimdışı derleme, 2026-12-22 |
-| **Erişim — Holdout2 varsayılan** | Hit@5 %79,2 · MRR 0,622 · nDCG 0,639 (E5-small + GTE) | aynı derleme |
-| **Erişim — Gold** | **Hit@5 %95,0** (E5-small + GTE) · **nDCG 0,877** (Arctic v2 + Jina v2) | 201 sorgu: 99 özenli + 30 şablon + 72 eski açık uçlu |
-| **Sunucu gerçekleri / güven** | **%100** eşya gerçekleri (26) · boss alan tam eşleşme + F1 1.000 (55 × 4) · kaçınma 15/15 · dayanak 1.328/1.328 · yerelleştirme 55 × 9 | belirlenimci `exile-mentor eval` |
-| **Cevap düzeyi (LLM-as-judge)** | DeepSeek öğrenci **%95,7** · Qwen öğrenci **%87,7** | v0.4.1, gerçek MCP stdio üzerinden 301 vaka × 2 model; v0.5.0'da yeniden koşulmadı |
-| **Bileşik sunucu puanı** | **%94,96** sözcüksel / **%95,18** hibrit | proje tanımlı ağırlıklar; bkz. [docs/evaluation.md](docs/evaluation.md) |
+| **Arama — Holdout2 (zor test)** | **Hit@5 %85,4 · MRR 0,652 · nDCG@5 0,682** — üçü de Arctic v2 + Jina v2 (5 kurulumun en iyisi) | Ayarlamadan önce kilitlenen 48 zor, açık uçlu soru; 1.923 parçalı veri seti; 2026-12-22 |
+| **Arama — Holdout2, varsayılan anlam modeli** | Hit@5 %79,2 · MRR 0,622 · nDCG@5 0,639 (E5-small + GTE yeniden sıralayıcı) | aynı veri seti; varsayılan yeniden sıralayıcı (bge) bu tabloda yok |
+| **Arama — Gold (geniş set)** | **Hit@5 %95,0** (E5-small + GTE) · **nDCG@5 0,877** (Arctic v2 + Jina v2) · en iyi MRR 0,880 (E5-small + Jina v2) | 201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72; çoğu daha kolay olduğu için Holdout2'den yüksek |
+| **Otomatik dürüstlük kontrolleri** | **%100** eşya bilgileri (26 vaka) · boss alanları birebir, değer F1 1.000 (55 boss × 4 alan) · bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15 · her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol · Türkçe çıktı 55 × 9 kontrol | tekrarlanabilir `exile-mentor eval` çalıştırması |
+| **Yapay zekâ hakemli yanıtlar (LLM-as-judge)** | DeepSeek yanıtları **%95,7** · Qwen yanıtları **%87,7** | v0.4.1: 301 soru × 2 yapay zekâ modeli, gerçek yerel MCP bağlantısı (stdio) üzerinden yanıt verdi, ayrı yapay zekâ hakemler puanladı; **v0.5.0'da yeniden ölçülmedi** |
+| **Toplam proje puanı (kendi formülümüz)** | **%94,96** yalnızca kelime araması / **%95,18** kelime + anlam araması | v0.4.2 girdileri, **v0.5.0 için yeniden hesaplanmadı**; proje ağırlıkları (%45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 kaynak/güven kontrolleri) — standart bir kıyas değil; bkz. [docs/evaluation.md](docs/evaluation.md) |
 
-Reranker isteğe bağlıdır; model veya bağımlılık yoksa arama geri düşme notuyla RRF sıralamasını korur. **Jina Reranker v2, CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır ve asla varsayılan değildir.**
+**Sayıları nasıl seçiyoruz:** Her arama değeri aynı 1.923 parçalı veri setinde (v0.5.0, 2026-12-22) ölçülen 5 kurulumun en iyisidir. Holdout2 daha zor 48 soruluk testtir; bu yüzden puanları daha geniş 201 soruluk Gold setinden düşüktür — ikisini de gösteriyoruz. En iyi kurulum ölçüte göre değişir: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (3 ölçütte de) ve Gold nDCG → Arctic v2 + Jina v2. Jina Reranker v2 **CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır** ve asla varsayılan değildir. Tüm cevap anahtarlarını proje yazdı, dış bir panel değil.
 
 ## Adım adım skor gelişimi
 
-Her sürüm bir deneydir: temel ölçümü kaydet, tek bir şeyi değiştir, dev ayrımlarında ayarla, dondurulmuş holdout'u bir kez değerlendir, kanıtları yayımla. Aksi belirtilmedikçe skorlar **Holdout2 Hit@5** değeridir (48 açık uçlu sorgu, proje tarafından yazılmış geçici etiketler; insan hakemi yok).
+Her sürüm bir deneydir: başlangıç puanını kaydet, tek şeyi değiştir, alıştırma sorularında ayarla, kilitli zor testi bir kez puanla, ham sonuçları yayımla. Aksi belirtilmedikçe skorlar **Holdout2 Hit@5** değeridir ve iki mod yalnızca kelime araması ile kelime + anlam aramasıdır (hibrit).
 
-| Adım | Değişiklik | Holdout2 sözcüksel | Holdout2 hibrit | Diğer ölçülen etki |
+| Adım | Değişiklik | Holdout2 yalnızca kelime | Holdout2 kelime + anlam | Diğer ölçülen etki |
 | --- | --- | --- | --- | --- |
-| **v0.4.1 temel** | İlk dondurulmuş Holdout2 temeli (`c0d88d1`), 254 belge / 1.856 chunk | %66,7 · nDCG 0,448 | %58,3 · nDCG 0,393 | Bileşik sunucu puanı ~%92,9 |
-| **v0.4.2 phase 2** | Modelsiz: katı sürüm konusu filtresi, ters sözlük kirliliği yok, yoğun sorgu genişletme (≤ 8 terim), 13 yeni konsept kartı (55→68), sözlük 430 terim | **%77,1** · nDCG 0,552 (**+10,4 pp**) | **%72,9** · nDCG 0,547 (**+14,6 pp**) | Bileşik %94,96 / %95,18; eski 72 sözcüksel %59,7→%77,8, hibrit %68,1→%79,2 |
-| **v0.5.0 RRF** | Yeni 1.923 chunk'lık derleme: reranker'sız E5-small hibrit | %75,00 · nDCG 0,5665 | — | Gold 201: Hit@5 %92,04 · nDCG 0,8541 |
-| **v0.5.0 + GTE reranker** | En iyi 25 RRF adayı üzerinde isteğe bağlı çevrimdışı ONNX cross-encoder | %79,17 · nDCG 0,6393 | — | Gold **Hit@5 %95,02** · nDCG 0,8690 |
-| **v0.5.0 E5-small + Jina v2** | Aynı reranker yuvası, Jina Reranker v2 (CC BY-NC 4.0) | %77,08 · nDCG 0,6465 | — | Gold %94,03 · **MRR 0,8799** · nDCG 0,8760 |
-| **v0.5.0 Arctic v2 + Jina v2** | İsteğe bağlı Snowflake Arctic Embed v2.0 (768 boyut) + Jina v2 | **%85,42** · MRR 0,6517 · **nDCG 0,6815** | — | Gold %94,53 · nDCG **0,8766** |
+| **v0.4.1 — başlangıç** | İlk kilitli Holdout2 ölçümü (`c0d88d1`), 254 belge / 1.856 metin parçası | %66,7 · nDCG 0,448 | %58,3 · nDCG 0,393 | Toplam proje puanı ~%92,9 |
+| **v0.4.2 — 2. ayar turu** | Yeni yapay zekâ modeli yok: sürüme/konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim, 13 yeni kısa açıklama kartı (55→68), 430 terimli İngilizce–Türkçe sözlük | **%77,1** · nDCG 0,552 (**+10,4 puan**) | **%72,9** · nDCG 0,547 (**+14,6 puan**) | Toplam %94,96 / %95,18; eski 72 açık uçlu soruda %59,7→%77,8 kelime, %68,1→%79,2 hibrit |
+| **v0.5.0 — yalnızca kelime araması** | Yeni 1.923 parçalı veri seti; kelime araması (FTS5/BM25) | %72,92 · nDCG 0,5427 | — | Gold 201: Hit@5 %89,55 · nDCG 0,8429 |
+| **v0.5.0 — E5-small kelime + anlam (RRF)** | Anlam araması eklendi, yeniden sıralayıcı yok | — | %75,00 · nDCG 0,5665 | Gold: %92,04 · nDCG 0,8541 |
+| **v0.5.0 — E5-small + GTE yeniden sıralayıcı** | İlk 25 aday üzerinde isteğe bağlı, internet gerektirmeyen yeniden sıralayıcı | — | %79,17 · nDCG 0,6393 | Gold **Hit@5 %95,02** · nDCG 0,8690 |
+| **v0.5.0 — E5-small + Jina v2 yeniden sıralayıcı** | Aynı yer, Jina Reranker v2 (CC BY-NC 4.0) | — | %77,08 · nDCG 0,6465 | Gold %94,03 · **MRR 0,8799** · nDCG 0,8760 |
+| **v0.5.0 — Arctic v2 + Jina v2 yeniden sıralayıcı** | İsteğe bağlı Snowflake Arctic v2 (768 sayılık vektörler) + Jina v2 | — | **%85,42** · MRR 0,6517 · **nDCG 0,6815** | Gold %94,53 · nDCG **0,8766** |
 
-> **Dürüst okuma:** Holdout2 Hit@5 hâlâ %73–85, çözülmüş değil. Ayarlanan dev ayrımları %100'e ulaşır; bunlar üretim doğruluğu değil, aşırı uyum referansıdır. Holdout2 değişikliklerden önce donduruldu ve her değişiklik seti için bir kez değerlendirildi; v0.5.0 satırları yeni 1.923 chunk'lık korpusu kullanır, bu yüzden korpus sürümleri arasında değil kendi satır grubu içinde karşılaştırın. Tam geçmiş: [docs/experiments/2026-12-17-open-ended-phase2.md](docs/experiments/2026-12-17-open-ended-phase2.md) ve [docs/experiments/2026-12-22-jina-v2-reranker.md](docs/experiments/2026-12-22-jina-v2-reranker.md).
+> **Dürüst okuma:** görülmemiş Holdout2 testinde beş v0.5.0 kurulumunda doğru sayfa soruların **%72,9–85,4**'ünde ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, soruları ezberlemeyi (aşırı uyumu) gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.5.0 satırları daha yeni ve daha büyük bir veri seti kullanır, bu yüzden sürümler arasında değil kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değildir: yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9). "Doğru yanıtlar" proje ekibi tarafından yazıldı, bağımsız insan hakemler tarafından değil. Tam geçmiş: [docs/experiments/2026-12-17-open-ended-phase2.md](docs/experiments/2026-12-17-open-ended-phase2.md) ve [docs/experiments/2026-12-22-jina-v2-reranker.md](docs/experiments/2026-12-22-jina-v2-reranker.md).
 
 ### Nasıl geliştirip skorluyoruz?
 
-1. **Altın set ve ayrımları yaz** — 201 sorguluk altın set (99 özenli + 30 şablon + 72 eski açık uçlu), ayar için dev1 36 ve dev2 60, her değişiklikten önce dondurulan yeni Holdout2 48.
-2. **Önce temel ölçüm** — dev ayrımlarında sözcüksel ve hibrit metrikleri, modelsiz değişiklikler için toplu Holdout2 temelini kaydet.
-3. **Tek değişiklik, dev'de ayar** — takma adlar, konsept kartları, sorgu köprüsü, reranker veya gömme modeli; her seferinde tek değişken. Ayar Holdout2'yi asla görmez.
-4. **Dondurulmuş holdout + regresyon** — dondurduktan sonra Holdout2'yi bir kez değerlendir; özenli/şablon metrikleri, alıntı bütünlüğü, eşya/boss gerçekleri, kaçınma ve dayanak gerilememeli.
-5. **Kanıtıyla yayımla** — her koşu [`evals/results/`](evals/results) altına JSON ve [`docs/experiments/`](docs/experiments) altına tarihli rapor yazar; CI temel ölçümü Linux'ta yeniden üretir.
+1. **Test setlerini yazın** — zor test: ayarlamadan önce kilitlenen 48 zor, açık uçlu soru; geniş set: 201 soru (99 elle yazılmış, 30 şablon, 72 açık uçlu); yalnızca ayar için kullanılan iki alıştırma seti (36 + 60).
+2. **Değişiklikten önce ölçün** — alıştırma setlerinde yalnızca kelime ve hibrit skorlarını, modeller değişmiyorsa 48 soruluk zor testteki puanı kaydedin.
+3. **Tek değişiklik, alıştırmada ayar** — eş anlamlılar, kısa mekanik açıklamaları, soru yeniden yazımı, yeniden sıralayıcı veya yeni anlam araması modeli; her seferinde tek değişken. Ayar yalnızca alıştırma setlerini görür, kilitli testi asla.
+4. **Kilitli testi bir kez çalıştırın, gerileme var mı bakın** — değişiklikten sonra Holdout2'yi bir kez puanlayın; kolay soru puanları, alıntılar, eşya/boss bilgileri, "verimde yok" yanıtları ve kaynak kontrolleri düşmemeli.
+5. **Her sonucu yayımlayın** — her ölçüm ham JSON'u [`evals/results/`](evals/results) altına, tarihli raporu [`docs/experiments/`](docs/experiments) altına kaydeder; otomatik test sistemi (CI) başlangıç ölçümünü Linux'ta yeniden çalıştırır.
 
-## Güncel erişim skorları (v0.5.0)
+## Skor sözlüğü (sade dille)
 
-Geçici çevrimdışı derleme: **271 belge / 1.923 chunk / 138 boss kaydı** (202 wiki + 69 sözlük belgesi); aksi belirtilmedikçe gömme modeli `multilingual-e5-small`. Biçim: Hit@5 / MRR / nDCG.
+- **Hit@5 (ilk 5'te doğru sayfa)** — doğru wiki sayfasının ilk 5 sonuçta göründüğü soruların oranı. Holdout2'de %85,4 = 48 sorunun 41'i.
+- **MRR (doğru sayfanın sıra puanı)** — ilk doğru sayfanın 1. sıraya ne kadar yakın olduğu: 1,0 = her zaman ilk sırada; 0,65 ≈ genellikle 2. sıralarda.
+- **nDCG@5 (sıralama kalitesi)** — ilk 5'in tamamının ne kadar iyi sıralandığını gösteren 0–1 arası puan: doğru sayfalar üstteyse 1'e yaklaşır; Hit@5'ten daha katıdır.
+- **Holdout2 (zor test) ve Gold seti (geniş test)** — Holdout2, ayarlamadan önce kilitlenen 48 sorudur ve her değişiklikte bir kez puanlanır; Gold, çoğu daha kolay 201 proje yazımı sorudur ve gerilemeleri yakalamak için kullanılır. "Gold" yalnızca setin adıdır — kusursuz, insan onaylı bir altın standart değildir.
+- **Kelime araması, hibrit arama, gömmeler, yeniden sıralayıcı, RRF** — kelime araması yazdığınız kelimeleri eşleştirir ve yapay zekâ modeli gerektirmez. Hibrit arama anlam aramasını (gömmeler: metni anlamca eşleştirmek için sayı listelerine çeviren model) ekler ve isteğe bağlı bir yeniden sıralayıcı (ilk 25 adayı yeniden sıralayan ikinci model) kullanabilir. RRF, iki sonuç listesini tek listede birleştiren formüldür.
+- **Kaçınma ve dayanak** — tahmin etmek yerine "bu veri yok" diyebilmek ve her ifadeyi kaynak gösterilen bir sayfaya bağlamak. İkisi de otomatik kontrol edilir.
+- **Yapay zekâ hakemli yanıtlar (LLM-as-judge)** — iki yapay zekâ modeli (DeepSeek, Qwen) 301 tipik soruyu yanıtladı, ayrı yapay zekâ hakemler yanıtları puanladı; %95,7 DeepSeek'in v0.4.1'deki başarı oranıdır (v0.5.0'da yeniden ölçülmedi). Toplam proje puanı, oyun bilgisi, arama kalitesi ve güven kontrollerinin projeye ait bileşimidir — sektör standardı değildir.
+- **MCP ve MCP istemcisi; CLI; RAG** — MCP, yapay zekâ uygulamalarının (Claude Desktop, Cursor vb.) dış araçları çağırmasını sağlayan standarttır; "MCP istemcisi" zaten kullandığınız yapay zekâ uygulamasıdır ve konuşma yanıtını o yazar. CLI = komut satırı aracı. RAG = modelin hafızasına güvenmek yerine yanıtlamadan önce kaynaklarda arama yapmak.
 
-**Holdout2 (48 sorgu)**
+## Güncel arama skorları (v0.5.0)
 
-| Mod | Hit@5 | MRR | nDCG |
+Bu sürümün çevrimdışı veri seti: **271 kaynak belge / 1.923 metin parçası ("chunk") / 138 boss kaydı** (202 wiki + 69 sözlük belgesi). Aksi belirtilmedikçe anlam modeli `multilingual-e5-small`. Sütunlar: Hit@5 (ilk 5'te doğru sayfa) / MRR (doğru sayfanın sıra puanı) / nDCG@5 (sıralama kalitesi).
+
+**Holdout2 — kilitli 48 görülmemiş soru**
+
+| Kurulum | Hit@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- |
-| Yalnızca sözcüksel | 0,7292 | 0,5215 | 0,5427 |
-| E5-small hibrit (RRF, reranker'sız) | 0,7500 | 0,5340 | 0,5665 |
-| E5-small + GTE reranker | 0,7917 | 0,6222 | 0,6393 |
-| E5-small + Jina v2 (CC BY-NC 4.0) | 0,7708 | 0,6285 | 0,6465 |
-| Snowflake Arctic v2 + Jina v2 | **0,8542** | **0,6517** | **0,6815** |
+| Yalnızca kelime araması | 0,7292 | 0,5215 | 0,5427 |
+| E5-small kelime + anlam araması (RRF, yeniden sıralayıcı yok) | 0,7500 | 0,5340 | 0,5665 |
+| E5-small + GTE yeniden sıralayıcı | 0,7917 | 0,6222 | 0,6393 |
+| E5-small + Jina v2 yeniden sıralayıcı (CC BY-NC 4.0) | 0,7708 | 0,6285 | 0,6465 |
+| Arctic v2 + Jina v2 yeniden sıralayıcı | **0,8542** | **0,6517** | **0,6815** |
 
-**Gold Retrieval (201 sorgu)**
+**Gold seti — 201 geniş kapsamlı soru**
 
-| Mod | Hit@5 | MRR | nDCG |
+| Kurulum | Hit@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- |
-| Yalnızca sözcüksel | 0,8955 | 0,8558 | 0,8429 |
-| E5-small hibrit (RRF, reranker'sız) | 0,9204 | 0,8633 | 0,8541 |
-| E5-small + GTE reranker | **0,9502** | 0,8727 | 0,8690 |
-| E5-small + Jina v2 (CC BY-NC 4.0) | 0,9403 | **0,8799** | 0,8760 |
-| Snowflake Arctic v2 + Jina v2 | 0,9453 | 0,8784 | **0,8766** |
+| Yalnızca kelime araması | 0,8955 | 0,8558 | 0,8429 |
+| E5-small kelime + anlam araması (RRF, yeniden sıralayıcı yok) | 0,9204 | 0,8633 | 0,8541 |
+| E5-small + GTE yeniden sıralayıcı | **0,9502** | 0,8727 | 0,8690 |
+| E5-small + Jina v2 yeniden sıralayıcı (CC BY-NC 4.0) | 0,9403 | **0,8799** | 0,8760 |
+| Arctic v2 + Jina v2 yeniden sıralayıcı | 0,9453 | 0,8784 | **0,8766** |
 
-Sonuç JSON'ları: `evals/results/v0.5.0-e5-jina-{holdout2,gold}.json` ve `v0.5.0-e5-rrf-{holdout2,gold}.json`. Cevap düzeyi değerlendirme v0.5.0 için yeniden koşulmadı; son ölçüm v0.4.1 301 vakalık stdio koşusudur (DeepSeek %95,7, Qwen %87,7, eşleştirilmiş fark +8,0 pp, p=0,000717).
+Ham sonuçlar: `evals/results/v0.5.0-e5-jina-{holdout2,gold}.json` ve `v0.5.0-e5-rrf-{holdout2,gold}.json` (diğer satırlar [docs/experiments/](docs/experiments) altındaki tarihli raporlarda). Yapay zekâ hakemli yanıt testi v0.5.0 için yeniden koşulmadı; son ölçüm v0.4.1'dir — DeepSeek %95,7, Qwen %87,7; aradaki 8,0 puanlık fark istatistiksel olarak anlamlıdır (p = 0,0007) ve gerçek yerel MCP bağlantısı üzerinden alınmıştır.
 
 ## Neler yapar?
 
-Kanıt öncelikli, iki dilli (Türkçe / İngilizce) Path of Exile 2 eşya, boss ve mekanik rehberi. Oyundan kopyaladığınız bir eşyayı (`Ctrl+C`) yapıştırın; ExileMentor onu satır satır açıklar: base türünü çözer, her modu oyun verisiyle tier, roll aralıkları ve **kaynak gösterilen kanıt pasajlarıyla** eşleştirir; bir boss veya karşılaşma hakkında sorun, yapılandırılmış wiki gerçeklerini kaynak revizyonu atıflarıyla döndürür. Path of Exile 2 **1.0** (*Conquerors of Wraeclast*) için geliştirilmiştir; yeni ligler için yenileme/bayatlamışlık sistemi içerir.
+Kanıt öncelikli, iki dilli (Türkçe / İngilizce) Path of Exile 2 eşya, boss ve mekanik rehberi. Oyundan kopyaladığınız bir eşyayı (`Ctrl+C`) yapıştırın; ExileMentor onu satır satır açıklar: eşyanın temel türünü (base) tanır, her modu oyun verisiyle tier, roll aralıkları ve **kaynak gösterilen kanıt pasajlarıyla** eşleştirir; bir boss veya karşılaşma hakkında sorun, yapılandırılmış wiki gerçeklerini kaynağın sürümü belirtilerek döndürür. Path of Exile 2 **1.0** (*Conquerors of Wraeclast*) için geliştirilmiştir; yeni ligler için verinin güncelliğini izleyen bir sistem içerir.
 
-**Paketli veri:** 271 belge / 1.923 chunk / 138 boss kaydı · 4.451 Türkçe varlık adı · 1.626 RePoE moduna hizalanmış 1.701 Türkçe mod/stat şablonu · 430 terimli sözlük + 68 konsept kartı · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki anlık görüntüsü 2026-12-19 (207 ham sayfa → 202 wiki belgesi).
+**Paketli veri:** 271 kaynak belge / 1.923 metin parçası / 138 boss kaydı · 4.451 Türkçe ad (eşya, para birimi, gem, unique) · 1.626 RePoE moduna hizalanmış 1.701 Türkçe mod/stat şablonu · 430 terimli İngilizce–Türkçe sözlük + 68 kısa açıklama kartı · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki anlık görüntüsü 2026-12-19 (207 ham wiki sayfası → 202 wiki belgesi).
 
 ### Ne sorabilirim?
 
-| Yapıştırdığın / sorduğun şey | Araç | Geri aldığın |
+| Yapıştırdığınız / sorduğunuz şey | Araç | Geri aldığınız |
 | --- | --- | --- |
-| Oyunda kopyalanan eşya (`Ctrl+C`, TR veya EN) | `explain_item` | Tier, roll aralığı, konsept açıklaması ve kanıt pasajlarıyla satır satır modlar |
-| "Count Geonor'u nasıl yenerim? Dirençleri ne?" | `get_boss_guide` | Yapılandırılmış boss gerçekleri + kaynaklı wiki pasajları; eksik alanlar tahmin edilmez, işaretlenir |
+| Oyunda kopyalanan eşya (`Ctrl+C`, TR veya EN) | `explain_item` | Tier, roll aralığı, açıklama ve kanıt pasajlarıyla satır satır modlar |
+| "Count Geonor'u nasıl yenerim? Dirençleri ne?" | `get_boss_guide` | Boss bilgileri + kaynaklı wiki pasajları; eksik alanlar tahmin edilmez, işaretlenir |
 | "Kalkanım neden sadece hasar almayı bırakınca doluyor?" | `search_knowledge` | Sayfa, bölüm ve lisansla sıralanmış wiki/sözlük kanıtı |
 | "Bu yüzük için trade'de hangi filtreleri aramalıyım?" | `generate_trade_query` | Stat kimliği, tier ve minimum değerle çevrimdışı filtreler (canlı fiyat yok) |
 | "80 eşya seviyesinde Altın Yüzük'e hangi modlar gelebilir?" | `get_mod_pool` | O base için roll aralıkları ve gereken seviyelerle tier'lı mod havuzu |
@@ -115,74 +127,74 @@ Kanıt öncelikli, iki dilli (Türkçe / İngilizce) Path of Exile 2 eşya, boss
 
 | Araç | Neler yapar? |
 | --- | --- |
-| `explain_item` | İki dilli satır satır eşya açıklaması: base, base'e özel tier, roll aralıkları, konsept kartları, profil uyumu, eşleşmeyen nedenleri, kanıt pasajları. İngilizce ve Türkçe pano eşyaları. |
-| `get_boss_guide` | Yapılandırılmış boss/karşılaşma/act kaydı (hasar türleri, dirençler/zayıflıklar, yetenekler, fazlar, konumlar, hazırlık, düşüşler, sürüm uyarıları) + kanıt pasajları. Eksik alanlar asla tahmin edilmez. |
+| `explain_item` | İki dilli satır satır eşya açıklaması: base, base'e özel tier, roll aralıkları, açıklama kartları, profille eşleşmeler, bir satırın neden eşleşmediği, kanıt pasajları. İngilizce ve Türkçe pano eşyaları. |
+| `get_boss_guide` | Boss/karşılaşma/act kaydı (hasar türleri, dirençler/zayıflıklar, yetenekler, fazlar, konumlar, hazırlık, düşüşler, sürüm notları) + kaynaklı pasajlar. Eksik alanlar asla tahmin edilmez. |
 | `generate_trade_query` | Eşya metninden çevrimdışı Trade/Merchant filtreleri: `exact`, `upgrade` veya `similar` modu; stat kimlikleri, tier'lar, minimum değerler ve çıkarılan modlar. |
 | `evaluate_merchant_value` | Base tier'ları, sinerji kuralları ve açık eklerden çevrimdışı Merchant sekmesi değer puanı (0–100); karar + craft ipucu. Canlı fiyat yok. |
 | `suggest_crafting_path` | Açık prefix/suffix yuvaları ve spawn havuzlarından çevrimdışı craft yolu; Türkçe veya İngilizce `target_stat` çözer; olasılıkları yalnızca ağırlık varsa bildirir. |
 | `compare_items` | İki eşya karşılaştırması: ortak modlarda değer/tier farkı, tekil satırlar, özellik farkları, açık silah fiziksel DPS. |
-| `parse_item` | Ham pano metni → yapılandırılmış eşya, çözülmüş base, tier/aile büyüklüğü/roll aralıklarıyla mod eşleşmeleri ve açık `unmatched_reason`. |
-| `search_game_data` | Base eşyalar, unique'ler, gem'ler, anahtar kelimeler, eşya sınıfları ve modlar üzerinde FTS5 arama; Türkçe sorgular doğrudan eşleşir ve sözlük + ad haritalarıyla genişler. |
-| `search_knowledge` | Wiki mekanikleri, boss'lar ve sözlük üzerinde hibrit BM25 + yoğun erişim (RRF): bölüm duyarlı sıralama, canonical sorgu köprüsü, bağlamsal chunk başlıkları, isteğe bağlı reranker; açık `lexical_only` geri düşüşü. |
+| `parse_item` | Ham pano metni → yapılandırılmış eşya, çözülmüş base, tier/aile büyüklüğü/roll aralıklarıyla mod eşleşmeleri ve satır eşleşmediğinde açık neden. |
+| `search_game_data` | Base eşyalar, unique'ler, gem'ler, anahtar kelimeler, eşya sınıfları ve modlar üzerinde tam metin araması (SQLite FTS5); Türkçe sorgular doğrudan eşleşir ve sözlük + ad haritalarıyla genişler. |
+| `search_knowledge` | Wiki mekanikleri, boss'lar ve sözlük üzerinde kelime araması (BM25) + anlam araması (gömmeler, RRF ile birleşik): en iyi eşleşen bölümü öne alır, soruyu eşanlamlı köprüsüyle normalleştirir, her pasaja sayfa başlığıyla başlık ekler ve isteğe bağlı yeniden sıralayıcıyla adayları yeniden sıralar; isteğe bağlı parçalar yoksa açıkça `lexical_only` (yalnızca kelime) moduna düşer. |
 | `get_entry` | Kimlik, İngilizce veya Türkçe adla tek kayıt (base eşya, unique, gem, anahtar kelime, sınıf, mod, boss). Tahmin etmez: aday döndürür. |
 | `get_mod_pool` | Bir base eşyaya hangi modların gelebileceğini üretim türüne göre tier, gereken seviye, roll aralıkları ve statlarla listeler; eşya seviyesi, üretim türü, `contains`, en fazla tier filtreleri. |
-| `manage_build_profile` | Türkçe veya İngilizce öncelikleri kabul eden yerel build profilleri (sınıf, yükseliş, seviye, ana beceri, öncelikler, etiketler); eşya notlarını besler. |
-| `get_data_status` | Veri seti sürümü, zaman damgaları, satır sayıları, bilgi korpusu durumu ve tüm statik katmanların bayatlamışlık özeti. |
+| `manage_build_profile` | Kendi build profillerinizi yerelde kaydeder (sınıf, yükseliş, seviye, ana beceri, öncelikler, etiketler; Türkçe veya İngilizce); diske yazan tek araçtır ve o da yalnızca sizin bilgisayarınızda. |
+| `get_data_status` | Veri seti sürümü, zaman damgaları, satır sayıları, arama koleksiyonu durumu ve tüm statik katmanların tazelik özeti. |
 
-Ayrıca MCP kaynakları (`exile-mentor://data/status`, `exile-mentor://glossary/tr-en`, `exile-mentor://knowledge/sources`) ve istemleri (`item-coach`, `compare-two-items`, `mechanic-tutor`, `boss-coach`). Tüm veri araçları salt okunur olarak işaretlidir ve yapılandırılmış JSON döndürür.
+Ayrıca MCP kaynakları (`exile-mentor://data/status`, `exile-mentor://glossary/tr-en`, `exile-mentor://knowledge/sources`) ve yapay zekâ uygulamanızın kısayol olarak sunabileceği hazır komut şablonları (`item-coach`, `compare-two-items`, `mechanic-tutor`, `boss-coach`). 12 araç yalnızca bilgi verir; `manage_build_profile` tek yerel yazıcıdır.
 
 ## Hızlı başlangıç
 
-**Python 3.11+** gerekir; ağ yalnızca ilk veri kurulumu için.
+**Python 3.11+** gerekir; internet yalnızca ilk veri kurulumu için gerekir.
 
 ```powershell
 pipx install exile-mentor-mcp    # ya da: pip install --user exile-mentor-mcp
-exile-mentor setup               # sağlama toplamı doğrulanan veri paketi veya yerel RePoE/wiki derleme yedeği
-exile-mentor mcp-config          # Claude Desktop, Cursor vb. için kopyala/yapıştır JSON
-exile-mentor ui                  # http://127.0.0.1:8766/ adresinde yerel web arayüzü
-exile-mentor doctor              # düzeltme ipuçlarıyla tek ekran sağlık kontrolü
+exile-mentor setup               # veri paketini indirir ve doğrular; olmazsa oyun verisini kendi bilgisayarında hazırlar
+exile-mentor mcp-config          # Claude Desktop, Cursor vb. için kopyala-yapıştır hazır ayar metni verir
+exile-mentor ui                  # http://127.0.0.1:8766/ adresinde yerel web sayfası
+exile-mentor doctor              # her şey çalışıyor mu kontrol eder, düzeltme ipuçları verir
 ```
 
-`setup` önce sağlama toplamı doğrulanan GitHub Release veri paketini (oyun çekirdeği + sözcüksel korpus) dener; yoksa RePoE JSON'unu indirip paketli wiki anlık görüntüsünden yerel derleme yapar. Arayüz bağımlılıksızdır, localhost'a bağlanır ve eşya metnini asla bir modele veya ağa göndermez. Sunucu bir LLM içermez: belirlenimci gerçekler, boss kayıtları, alıntılar ve yerelleştirilmiş özetler ExileMentor'dan gelir; konuşma yanıtını MCP istemcisinin modeli yazar.
+`setup` önce GitHub Releases üzerindeki doğrulanmış veri paketini (oyun verisi + kelime araması metni) arar; yoksa RePoE JSON'u ve paketli wiki anlık görüntüsünden yerel derleme yapar. Yerel sayfa yalnızca kendi bilgisayarınızda (localhost) dinlenir ve eşya metnini asla ağa göndermez. Sunucunun kendi yapay zekâ modeli yoktur: kesin bilgiler, boss kayıtları, alıntılar ve yerelleştirilmiş özetler ExileMentor'dan gelir; konuşma yanıtını bağlandığınız yapay zekâ uygulaması yazar.
 
-**Çekirdek kurulum ve hibrit erişim.** Çekirdek kurulum **tasarımdan sözcükseldir** (FTS5/BM25, model indirmesi yok, API anahtarı yok, `mode="lexical_only"`). Hibrit erişim ONNX yoğun gömmeler, LanceDB vektörleri, RRF birleştirmesi ve isteğe bağlı reranker'ı isteğe bağlı `[rag]` ek paketiyle ekler:
+**Temel kurulum ve hibrit arama.** Temel kurulum yalnızca kelime eşleşmesiyle arar (SQLite FTS5 / BM25): yapay zekâ modeli indirmez, API anahtarı istemez, `mode="lexical_only"`. Hibrit arama anlam aramasını (ONNX gömmeleri), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı `[rag]` ek kurulumuyla ekler:
 
 ```powershell
 pip install "exile-mentor-mcp[rag]"        # ya da: pipx install "exile-mentor-mcp[rag]"
-exile-mentor setup --with-embeddings       # doğrulanan veri paketi + yoğun bilgi korpusu yeniden derleme
+exile-mentor setup --with-embeddings       # doğrulanmış veri paketi + arama koleksiyonunu anlam vektörleriyle yeniden kurar
 exile-mentor doctor                        # rag_extra: ok, knowledge: mode hybrid
 exile-mentor eval --suite retrieval --retrieval-mode hybrid
 ```
 
-`setup --with-embeddings` önce `[rag]` bağımlılıklarını kontrol eder (eksikse sıfır olmayan çıkış + kurulum ipucu), `exile_mentor.sqlite` dosyasını korur, uyumlu hibrit korpusu yeniden kullanır, aksi halde `knowledge.sqlite` + `vectors/` dizinini yeniden derler ve mevcut dizini değiştirmeden önce gömme modelini yükler. Manuel eşdeğeri: `exile-mentor build-knowledge --offline`; varsayılan kuantize `bge-reranker-v2-m3` modelini önbelleğe almak için `--with-reranker` ekleyin.
+Sade anlatımla `setup --with-embeddings` önce `[rag]` parçalarını kontrol eder (eksikse sıfır olmayan çıkış + kurulum ipucu), `exile_mentor.sqlite` dosyasını korur, uyumlu hibrit koleksiyonu yeniden kullanır, aksi halde `knowledge.sqlite` + `vectors/` dizinini yeniden kurar ve mevcut dizini değiştirmeden önce anlam modelini yükler. Manuel eşdeğeri: `exile-mentor build-knowledge --offline`; varsayılan, daha küçük ve hızlı `bge-reranker-v2-m3` yeniden sıralayıcısını önbelleğe almak için `--with-reranker` ekleyin.
 
 ## Modeller ve lisanslar
 
-| Model | Rol | Lisans |
+| Model | Rol | Lisans (sade dille) |
 | --- | --- | --- |
-| `multilingual-e5-small` (derleme: `-base` / `-large`) | varsayılan gömme, 118 MB kuantize ONNX, 384 boyut | MIT / Apache-2.0 (ONNX dışa aktarımı) |
-| `snowflake-arctic-embed-m-v2.0` | isteğe bağlı gömme, 768 boyut | Apache-2.0 |
-| `bge-reranker-v2-m3` | **varsayılan** reranker | Apache-2.0 |
-| `gte-multilingual-reranker-base` | isteğe bağlı reranker | Apache-2.0 |
-| `jina-reranker-v2-base-multilingual` | isteğe bağlı reranker | **CC BY-NC 4.0 — yalnızca ticari olmayan kullanım** |
+| `multilingual-e5-small` (ayrıca `-base` / `-large`) | varsayılan anlam araması modeli, 118 MB kompakt ONNX, 384 sayılık vektörler | MIT model / Apache-2.0 ONNX — kaynak belirterek ücretsiz kullanılabilir |
+| `snowflake-arctic-embed-m-v2.0` | isteğe bağlı anlam araması modeli, 768 sayılık vektörler | Apache-2.0 — kaynak belirterek ücretsiz kullanılabilir |
+| `bge-reranker-v2-m3` | **varsayılan** isteğe bağlı yeniden sıralayıcı | Apache-2.0 — kaynak belirterek ücretsiz kullanılabilir |
+| `gte-multilingual-reranker-base` | isteğe bağlı yeniden sıralayıcı | Apache-2.0 — kaynak belirterek ücretsiz kullanılabilir |
+| `jina-reranker-v2-base-multilingual` | isteğe bağlı yeniden sıralayıcı | **CC BY-NC 4.0 — yalnızca ticari olmayan kullanım, Jina AI atfı zorunlu** |
 
-Seçim `EXILE_MENTOR_EMBEDDING_MODEL` / `EXILE_MENTOR_RERANKER_MODEL` (veya `--model`) ile isteğe bağlıdır; varsayılanlar `multilingual-e5-small` + `bge-reranker-v2-m3` olarak kalır. Jina Reranker v2, Jina AI atfı gerektirir, OSI açık kaynağı değildir ve ticari kullanım için ayrı lisans gerektirir — bunun yerine BGE veya GTE kullanın. Veri lisansları: RePoE oyun verisi (GGG); PoE2 Wiki ve poe2db `/tr/` veri setleri CC BY-NC-SA 3.0 (atıflı, ayrı dosyalar); kod MIT. Tam tablo: [NOTICE.md](NOTICE.md).
+Kutu açılışında her iki kurulum da `multilingual-e5-small` + `bge-reranker-v2-m3` kullanır; başka model için `EXILE_MENTOR_EMBEDDING_MODEL` / `EXILE_MENTOR_RERANKER_MODEL` (veya `--model`) ayarlayın. Jina Reranker v2 OSI onaylı açık kaynak değildir, asla varsayılan değildir ve ticari kullanım için ayrı lisans gerektirir — bunun yerine BGE veya GTE kullanın. Sade lisans özeti: kod MIT (kaynak belirterek ücretsiz kullanım); PoE2 Wiki ve poe2db `/tr/` verileri CC BY-NC-SA 3.0 (ticari olmayan, aynı lisansla paylaşım, atıf, ayrı dosyalar); RePoE verisi oyundan çıkarılmıştır (GGG). Tam tablo: [NOTICE.md](NOTICE.md).
 
 ## Dürüst sınırlar
 
-- **Etiketler proje tarafından yazılmış/geçicidir**; insan hakemi yok. Cevap düzeyi skorlar kalibreli LLM yargıçları kullanır (v0.4.1, v0.5.0'da yeniden koşulmadı).
-- **Holdout2 hâlâ zor**: Hit@5 %73–85; başlıca kaçışlar Türkçe konuşma dili/senaryo sorguları ve niş endgame sayfaları. %100'e ulaşan ayarlı dev ayrımları aşırı uyum referansıdır.
-- **Hibrit her zaman daha iyi değil**: yeni Holdout2'de sözcüksel, reranker'sız hibriti geçti (%77,1'e karşı %72,9); reranker bunu değiştirir, ancak sözcüksel güvenli varsayılan olarak kalır.
-- **Boss verisi wiki doğası gereği kısmi**: 138 yapılandırılmış kayıt; alan bazında kapsam raporlanır ve eksik alanlar açıktır (ör. 2026-12-19 anlık görüntüsünde hazırlık 3/138, fazlar 14/138). Infobox gecikmesi sürüm geçmişi uyarısı olarak gösterilir.
+- **Cevap anahtarlarını proje ekibi yazdı**, bağımsız insan hakemler değil; insan hakemi yok. Yapay zekâ hakemli yanıtlar, önceden puanlanmış örneklerle test edilmiş yapay zekâ hakemleri kullanır (v0.4.1, v0.5.0'da yeniden ölçülmedi).
+- **Holdout2 hâlâ zor**: v0.5.0 kurulumlarında doğru sayfa soruların %72,9–85,4'ünde ilk 5'te; başlıca kaçışlar Türkçe günlük dil/senaryo soruları ve niş endgame sayfaları. Alıştırma setlerinde %100 yalnızca aşırı uyumu (ezberi) gösterir.
+- **Hibrit arama her zaman daha iyi değil**: yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9); yeniden sıralayıcılar bunu değiştirir, ancak yalnızca kelime araması güvenli varsayılan olarak kalır.
+- **Boss verisi wiki doğası gereği kısmi**: 138 kayıt; alan bazında kapsam raporlanır ve eksik alanlar açıktır (ör. 2026-12-19 anlık görüntüsünde hazırlık 3/138, fazlar 14/138). Wiki'nin bilgi kutuları sayfa metninden geride kalabilir; bu sürüm notu olarak gösterilir.
 - **Türkçe kapsam boşlukları**: 4.451 ad (base 2.339, para birimi 271, gem 1.332, unique 509); DNT/eski/görev girdileri atlanır; 18 poe2db unique yalnızca harici eşleşmedir. 1.701 mod şablonu 1.626 RePoE moduna hizalanır; belirsiz girdiler atlanır, eşleşmeyen satırlar `no_template_match` bildirir.
-- **Fiyat, DPS/EHP simülasyonu veya düşüş oranı yok**: trade/merchant/craft araçları eşya metninden belirlenimci buluşsal yöntemlerdir; tam hesaplar için Path of Building kullanın.
-- **İlk çalıştırma ağ gerektirir**: veri paketi için (wheel'ler ~182 MB çekirdeği içermez); hibrit bir kerelik Hugging Face model indirmesi ister. Glama konteyneri yalnızca sözcüksel gelir.
+- **Fiyat, DPS/EHP simülasyonu veya düşüş oranı yok**: trade/satıcı/craft yardımcıları eşya metni ve oyun verisindeki mod havuzlarına dayanan sabit kurallardır; tam hesaplar için Path of Building kullanın.
+- **İlk çalıştırma internet ister**: veri paketi için (Python paketleri ~182 MB'lık temel veriyi içermez); hibrit arama Hugging Face'ten bir kerelik model indirmesi ister. Glama konteyneri yalnızca kelime aramasıyla gelir.
 
 ## Dokümanlar ve veri
 
-- [docs/evaluation.md](docs/evaluation.md) — metodoloji, metrik tanımları, tam temel geçmişi ve sınırlar
+- [docs/evaluation.md](docs/evaluation.md) — metodoloji, ölçüt tanımları, tam başlangıç geçmişi ve sınırlar
 - [docs/experiments/](docs/experiments) — tarihli deney raporları (tarihsel, asla yeniden yazılmaz)
-- [evals/results/](evals/results) — her koşunun ham JSON'u; [evals/gold/](evals/gold) — altın setler
+- [evals/results/](evals/results) — her ölçümün ham sonuçları (JSON); [evals/gold/](evals/gold) — referans soru setleri
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
 - CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 229 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
