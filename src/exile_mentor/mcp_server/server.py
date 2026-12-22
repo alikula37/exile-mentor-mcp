@@ -132,6 +132,9 @@ CC BY-NC-SA 3.0, glossary/concept cards are MIT.
 - Evidence passages and structured canonical values are quoted in the source language (English \
 PoE2 Wiki). Translate/summarise them in the user's language in your reply; the server's own \
 deterministic summary/hint/notes fields already follow the requested `locale`.
+- If sources conflict (e.g. an older summary/guide vs a newer patch note or wiki page), prefer \
+the source tied to the newest game version or revision, say which source you relied on, and \
+warn that older pages or summaries may lag. Never blend contradictory values.
 - Reply in the user's language (Turkish or English) and keep explanations beginner-friendly."""
 
 _READ_ONLY = ToolAnnotations(
@@ -956,7 +959,10 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             "verify names, tags and keyword definitions.\n3) Answer only from the returned "
             "structured fields and evidence passages; quote chunk titles/URLs/revision ids and "
             "keep licenses. If a structured field is empty or evidence is missing, say so "
-            "explicitly instead of guessing mechanics, resistances or phases.\n4) Keep the "
+            "explicitly instead of guessing mechanics, resistances or phases. If two sources "
+            "conflict, prefer the one tied to the newest game version or revision, name the "
+            "source you chose and warn that older pages may lag; never blend contradictory "
+            "values.\n4) Keep the "
             "answer beginner-friendly and under ~300 words."
         )
 
@@ -980,7 +986,10 @@ def create_server(paths: Paths | None = None) -> MCPServer:
             "English evidence passages into the reply language; cite chunk "
             "ids/URLs/revision ids and keep licenses (wiki CC BY-NC-SA 3.0).\n"
             "5) Never invent damage types, resistances, phase names, abilities, drop rates or "
-            "boss mechanics. If there is no evidence, say so and suggest what data is missing."
+            "boss mechanics. If there is no evidence, say so and suggest what data is missing. "
+            "If two sources conflict, prefer the one tied to the newest game version or "
+            "revision, name the source you chose and warn that older pages may lag; never "
+            "blend contradictory values."
         )
 
     return server

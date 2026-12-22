@@ -98,8 +98,38 @@ TERMINOLOGY_TITLE = "Path of Exile 2 EN-TR terminology"
 TERMINOLOGY_WEIGHT = 0.80
 
 
+_VERSION_TOKEN_RE = re.compile(r"\b\d+\.\d+(?:\.\d+)*[a-z]?\b", re.IGNORECASE)
+_YEAR_RE = re.compile(r"\b20\d{2}\b")
+
+
 def _is_version_page_title(title: str | None) -> bool:
     return bool(_VERSION_TITLE_RE.match(str(title or "")))
+
+
+def extract_version_query_terms(query: str | None) -> set[str]:
+    """Explicit game-version tokens or years mentioned by the user (self-query)."""
+    text = str(query or "")
+    tokens = {match.group(0).casefold() for match in _VERSION_TOKEN_RE.finditer(text)}
+    tokens.update(match.group(0) for match in _YEAR_RE.finditer(text))
+    return tokens
+
+
+def version_page_allowed(
+    title: str | None, query: str | None, *, include_version_docs: bool
+) -> bool:
+    """Version-page metadata filter: hide patch pages unless asked, then match the asked version."""
+    if not _is_version_page_title(title):
+        return True
+    if not include_version_docs:
+        return False
+    terms = extract_version_query_terms(query)
+    if not terms:
+        return True
+    lowered = str(title or "").casefold()
+    return any(
+        re.search(rf"(?<![0-9a-z]){re.escape(term)}(?![0-9a-z])", lowered) is not None
+        for term in terms
+    )
 
 
 def _mentions_version_topic(query: str | None) -> bool:
@@ -414,16 +444,31 @@ def _fts_search_match(
         sql += " AND d.source = ?"
         params.append(source)
     # Patch/version notes pages contain many generic chunks and otherwise pollute
-    # mechanic/boss queries. Exclude them unless the query explicitly asks about
-    # a version, patch or update.
-    if not _mentions_version_topic(query):
+    # mechanic/boss queries. They are excluded unless the query explicitly asks
+    # about a version, patch or update; when it names a version/year, only the
+    # matching version page(s) stay eligible (self-query metadata filter).
+    include_version_docs = _mentions_version_topic(query)
+    if not include_version_docs:
         sql += " AND d.title NOT LIKE 'Version %'"
+    else:
+        version_terms = sorted(extract_version_query_terms(query))
+        if version_terms:
+            clauses = " OR ".join("d.title LIKE ?" for _ in version_terms)
+            sql += f" AND (d.title NOT LIKE 'Version %' OR {clauses})"
+            params.extend(f"%{term}%" for term in version_terms)
     sql += " ORDER BY bm25_score LIMIT ?"
     params.append(max(int(limit) * 4, 40))
     try:
         rows = conn.execute(sql, params).fetchall()
     except sqlite3.OperationalError:
         return []
+    rows = [
+        row
+        for row in rows
+        if version_page_allowed(
+            row["title"], query, include_version_docs=include_version_docs
+        )
+    ]
     query_token_set = {
         token.casefold()
         for term in terms
@@ -867,6 +912,14 @@ def hybrid_search(
                     raw_bridge = [
                         row for row in raw_bridge if not _is_version_page_title(row.get("title"))
                     ][:pool_size]
+                else:
+                    raw_bridge = [
+                        row
+                        for row in raw_bridge
+                        if version_page_allowed(
+                            row.get("title"), search_query, include_version_docs=True
+                        )
+                    ][:pool_size]
                 dense_bridge_rows = raw_bridge
             raw_original = dense_search(
                 paths,
@@ -879,6 +932,14 @@ def hybrid_search(
             if not include_version_docs:
                 raw_original = [
                     row for row in raw_original if not _is_version_page_title(row.get("title"))
+                ][:pool_size]
+            else:
+                raw_original = [
+                    row
+                    for row in raw_original
+                    if version_page_allowed(
+                        row.get("title"), search_query, include_version_docs=True
+                    )
                 ][:pool_size]
             dense_rows = _rrf_merge_lists(
                 raw_original,

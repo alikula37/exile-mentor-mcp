@@ -14,10 +14,12 @@ from exile_mentor.knowledge.retrieval import (
     _mentions_version_topic,
     build_fts_query,
     connect_kb,
+    extract_version_query_terms,
     fts_search,
     get_knowledge_status,
     hybrid_search,
     rrf_fuse,
+    version_page_allowed,
 )
 
 SAMPLE_WIKITEXT = """{{Keyword infobox|EnergyShield}}
@@ -339,6 +341,19 @@ def test_version_topic_detection_and_diversity_cap() -> None:
     assert _mentions_version_topic("Son sürümde ne değişti?")
     assert _mentions_version_topic("What changed in the latest patch?")
     assert not _mentions_version_topic("How does Energy Shield recharge work?")
+
+
+def test_version_self_query_filter_matches_explicit_version() -> None:
+    query = "What changed in Version 1.0.0?"
+    assert extract_version_query_terms(query) == {"1.0.0"}
+    assert version_page_allowed("Version 1.0.0", query, include_version_docs=True)
+    assert not version_page_allowed("Version 1.0.0c", query, include_version_docs=True)
+    suffix_query = "What changed in patch 1.0.0c?"
+    assert version_page_allowed("Version 1.0.0c", suffix_query, include_version_docs=True)
+    assert not version_page_allowed("Version 1.0.0", suffix_query, include_version_docs=True)
+    generic = "How does Energy Shield recharge work?"
+    assert not version_page_allowed("Version 1.0.0", generic, include_version_docs=False)
+    assert version_page_allowed("Energy Shield", generic, include_version_docs=False)
     assert not _mentions_version_topic(
         "How can I combine three lesser socketable stones into a stronger version?"
     )

@@ -53,8 +53,21 @@ def test_clean_wikitext_removes_markup_and_keeps_prose() -> None:
     assert "- It recharges after a short delay." in cleaned
     assert "Chaos damage bypasses it by default." in cleaned
     assert "See the official site for details." in cleaned
-    for forbidden in ("File:", "{{", "}}", "<ref", "[[", "]]", "NOTOC", "{|", "Header", "Some reference"):
+    assert "| Header | Value |" in cleaned
+    assert "| A | B |" in cleaned
+    for forbidden in ("File:", "{{", "}}", "<ref", "[[", "]]", "NOTOC", "{|", "Some reference"):
         assert forbidden not in cleaned
+
+
+def test_clean_wikitext_converts_tables_and_drops_layout_tables() -> None:
+    cleaned = clean_wikitext(
+        '== Mechanics ==\n'
+        '{| class="wikitable"\n! Skill !! Description\n|-\n| Slash || Deals damage.\n|}\n\n'
+        "{| border=0\n|-\n| || ↕ ||\n|-\n| || ↓ ||\n|}\n"
+    )
+    assert "| Skill | Description |" in cleaned
+    assert "| Slash | Deals damage. |" in cleaned
+    assert "↕" not in cleaned and "↓" not in cleaned
 
 
 def test_chunk_text_sections_and_limits() -> None:

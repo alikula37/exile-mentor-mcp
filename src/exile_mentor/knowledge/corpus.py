@@ -184,6 +184,81 @@ class KnowledgeSummary:
 # --------------------------------------------------------------------------- wikitext cleaning
 
 
+_WIKITABLE_MAX_ROWS = 40
+_TABLE_ARROWS = ("↕", "↔", "↓", "↑", "⇑", "⇓")
+
+
+def _table_cell(text: str) -> str:
+    value = " ".join(str(text or "").split())
+    return value.replace("|", "\\|")
+
+
+def _table_to_markdown(block_lines: Sequence[str]) -> str:
+    """Convert one wikitext table into a small Markdown table (or drop layout tables)."""
+    from exile_mentor.knowledge.bosses import parse_wikitable
+
+    raw = "\n".join(block_lines)
+    parsed = parse_wikitable(raw)
+    headers = [_table_cell(h) for h in (parsed.get("headers") or [])]
+    rows = [[_table_cell(c) for c in row] for row in (parsed.get("rows") or [])]
+    nonempty_headers = [h for h in headers if h]
+    if len(nonempty_headers) < 2 or not rows:
+        return ""
+    sample_cells = [*headers, *[cell for row in rows[:10] for cell in row]]
+    nonzero = [c for c in sample_cells if c]
+    if not nonzero:
+        return ""
+    arrowish = sum(
+        1
+        for c in nonzero
+        if all(ch.isspace() or ch in _TABLE_ARROWS or ch in "|-" for ch in c)
+    )
+    if arrowish / len(nonzero) > 0.15:
+        return ""
+    width = max([len(headers), *[len(row) for row in rows]])
+    headers = headers + [""] * (width - len(headers))
+    truncated = len(rows) > _WIKITABLE_MAX_ROWS
+    rows = rows[:_WIKITABLE_MAX_ROWS]
+    out = ["", "Table:", "| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * width) + " |"]
+    for row in rows:
+        padded = (row + [""] * width)[:width]
+        if any(cell for cell in padded):
+            out.append("| " + " | ".join(padded) + " |")
+    if truncated:
+        out.append("| " + " | ".join(["... more rows in source table"] + [""] * (width - 1)) + " |")
+    out.append("")
+    return "\n".join(out)
+
+
+def _replace_wikitables(raw: str) -> str:
+    """Replace each balanced ``{| ... |}`` block with Markdown (or nothing)."""
+    lines = raw.split("\n")
+    out: list[str] = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if line.lstrip().startswith("{|"):
+            depth = 0
+            block: list[str] = []
+            while index < len(lines):
+                current = lines[index]
+                if current.lstrip().startswith("{|"):
+                    depth += 1
+                elif current.lstrip().startswith("|}"):
+                    depth -= 1
+                block.append(current)
+                index += 1
+                if depth <= 0:
+                    break
+            markdown = _table_to_markdown(block)
+            if markdown:
+                out.append(markdown)
+            continue
+        out.append(line)
+        index += 1
+    return "\n".join(out)
+
+
 def _strip_nested(text: str, pattern: str) -> str:
     compiled = re.compile(pattern, re.DOTALL)
     previous = None
@@ -199,7 +274,7 @@ def clean_wikitext(raw: str) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     text = re.sub(r"<ref[^>/]*/>", "", text, flags=re.IGNORECASE)
     text = re.sub(r"<ref.*?</ref>", "", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"\{\|.*?\|\}", "", text, flags=re.DOTALL)
+    text = _replace_wikitables(text)
     text = _strip_nested(text, r"\{\{[^{}]*\}\}")
     text = re.sub(r"\[\[(?:File|Image|Category|Media)\s*:[^\]]*\]\]", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", text)

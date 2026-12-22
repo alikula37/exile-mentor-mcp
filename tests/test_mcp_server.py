@@ -483,8 +483,16 @@ def test_stdio_server_roundtrip_including_resources_and_prompts(synthetic_db_pat
                 assert "get_boss_guide" in boss_text
                 assert "search_knowledge" in boss_text
                 assert "Never invent" in boss_text or "invent" in boss_text
+                assert "If two sources conflict" in boss_text
 
     asyncio.run(run())
+
+
+def test_server_instructions_include_source_conflict_rule() -> None:
+    from exile_mentor.mcp_server.server import INSTRUCTIONS
+
+    assert "If sources conflict" in INSTRUCTIONS
+    assert "prefer the source tied to the newest game version or revision" in INSTRUCTIONS
 
 
 @pytest.mark.parametrize("transport", ["bogus"])

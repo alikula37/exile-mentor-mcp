@@ -47,6 +47,20 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   Deployed by `.github/workflows/pages.yml` (Pages source set to
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
+- **RAG ablation: wiki tables, version self-query, conflict prompt** (2026-12-22):
+  - (a) `clean_wikitext` now converts data wikitables to Markdown (layout/map tables
+    dropped, max 40 rows): corpus 1,935 → 2,082 chunks. Holdout2 hybrid Hit@5
+    0.7500 → 0.7917 (+4.17 pp), nDCG 0.5726 → 0.5921; Gold hybrid nDCG 0.8423 →
+    0.8496. Lexical-only slightly down: Holdout2 Hit@5 0.7500 → 0.7292 (−2.08 pp),
+    Gold nDCG 0.8452 → 0.8417 (keyword-dense table rows compete with mechanics pages).
+  - (b) version/year self-query filter (`extract_version_query_terms`,
+    `version_page_allowed`): explicit `1.0.0` no longer returns `1.0.0c` chunks;
+    neutral on Holdout2/Gold (no version/year queries there).
+  - (c) conflict-resolution rule in MCP `INSTRUCTIONS` and `mechanic-tutor` /
+    `boss-coach` prompts: prefer newest game version/revision source and never blend
+    contradictory values; retrieval delta 0, answer-level re-run not possible here.
+    Report: `docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md`;
+    3 new tests (236 total).
 - **Turkish boss-picker demo**: in the TR panel damage types, resistances and contexts
   are localised (physical → fiziksel, cold → soğuk, Campaign → Kampanya), ability
   descriptions show a Turkish summary under the original English skill name, and
