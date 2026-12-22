@@ -3,6 +3,53 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased (after 0.5.0)
+
+- **Setup/doctor hybrid flow**: `exile-mentor setup --with-embeddings` now verifies the
+  optional `[rag]` modules first (fail-fast with the install hint), reuses an existing
+  hybrid corpus with a matching embedding model, and otherwise keeps
+  `exile_mentor.sqlite` while rebuilding `knowledge.sqlite` + vectors
+  (`source="knowledge_rebuild"`). Fresh setup reuses the verified lexical-only data pack
+  for the game kernel and then rebuilds the knowledge corpus with embeddings from the
+  bundled snapshot; the embedding model is preloaded before replacing an existing KB so
+  a failed download leaves a working index intact. A non-hybrid result is now an error
+  (CLI exit code 1) instead of a silent lexical-only success. `doctor` reports `rag_extra`
+  as `info` (missing extra + install/setup hint) or `warn` (extra installed but corpus
+  lexical-only + rebuild command).
+- **README badges and Turkish README**: `README.md` now has a language switch
+  (English / Türkçe), PyPI/Python/CI/licence/Glama badges and a short
+  "what CC BY-NC 4.0 means" note for the optional Jina Reranker v2. Added
+  `README.tr.md` as the Turkish README.
+- **Jina Reranker v2 benchmark**: E5-small + Jina v2 and the no-reranker hybrid
+  RRF baseline were measured on the current 1,923-chunk offline build (2026-12-22).
+  Holdout2 (48 queries) Hit@5 / MRR / nDCG: RRF `0.7500 / 0.5340 / 0.5665`,
+  E5-small + Jina v2 `0.7708 / 0.6285 / 0.6465`. Gold Retrieval (201 queries):
+  RRF `0.9204 / 0.8633 / 0.8541`, E5-small + Jina v2 `0.9403 / 0.8799 / 0.8760`.
+  Jina v2 reranked the top 25 RRF candidates per query (sampled queries report
+  `reranker_used=true`).
+  Result JSONs added under `evals/results/v0.5.0-e5-{jina,rrf}-{holdout2,gold}.json`;
+  README, `README.tr.md` and `docs/evaluation.md` tables now include both rows.
+  Jina Reranker v2 remains optional, never default, and CC BY-NC 4.0.
+- **Evaluation-first README rewrite**: `README.md` and `README.tr.md` now lead with
+  the v0.5.0 scorecard, a step-by-step score progression table (v0.4.1 baseline →
+  v0.4.2 phase 2 → v0.5.0 model/reranker rows), the five-step evaluation workflow,
+  the full retrieval tables, a compact 13-tool table, model/licence table and
+  shortened limits. Long prose/roadmap sections were removed.
+- **GitHub Pages bilingual landing page**: `site/index.html` (static, self-contained)
+  with a real one-click English / Türkçe switch (JS toggles both panels, persists
+  choice, auto-detects browser language, supports `?lang=tr`), animated score bars
+  for Holdout2 and Gold Retrieval, the step-by-step progression timeline and the
+  evaluation workflow. Deployed by `.github/workflows/pages.yml` (Pages source must
+  be set to **GitHub Actions** once in repository settings).
+- **Versioned User-Agent** strings now derive from `exile_mentor.__version__`.
+- **Tests/docs**: 229 tests pass and ruff is clean (12 new tests for setup/doctor hybrid
+  behaviour and CLI error/flag handling; the CLI now escapes Rich markup so the
+  `[rag]` install hint is not swallowed). README and docs now describe core lexical-only vs opt-in `[rag]` hybrid
+  setup, current bundled data counts (207 snapshot pages → 271 documents / 1,923 chunks,
+  138 boss records; RePoE `1.0.0.5.3`; 1,701 TR mod templates / 1,626 mods; 430 glossary
+  terms + 68 concept cards), v0.5.0 release status, reranker/embedding licenses
+  (including Jina Reranker v2 CC BY-NC 4.0) and the corrected release data-pack flow.
+
 ## 0.5.0 - 2026-12-21
 
 Release consolidating the unreleased 0.4.2 retrieval phase-2 work and the new
@@ -65,8 +112,14 @@ v0.5.0 RAG/reranker architecture. Tool surface: **13 MCP tools**.
   bridge, ONNX reranker fallback/fusion/Jina logits, contextual chunk headers,
   glossary cap/terminology weighting, and Snowflake Arctic prefix/CLS pooling.
   README and CLI help document the new embedding/reranker options and licenses.
+- **Release**: PyPI `0.5.0` and GitHub release `v0.5.0` were published on
+  2026-12-22 (Release run `51005118723`; CI run `51005091609`), with the
+  checksum-verified lexical-only data pack `exile-mentor-data-0.5.0.zip` +
+  `.sha256` attached (18,553,995 bytes; 271 documents / 1,923 chunks /
+  138 boss records, RePoE `1.0.0.5.3`). Glama v0.5.0 sync/release is a manual
+  maintainer step (see `docs/glama.md`).
 
-## 0.4.2 - 2026-12-17 (retrieval phase-2, unreleased in this tree)
+## 0.4.2 - 2026-12-17 (retrieval phase-2; shipped in 0.5.0, never released separately)
 
 - **Open-ended retrieval phase-2 (model-free; no new dependency)**: strict
   version-topic detection (generic "version"/"update" wording no longer disables the
@@ -135,9 +188,9 @@ v0.5.0 RAG/reranker architecture. Tool surface: **13 MCP tools**.
   `...-open-ended-{dev,dev2,holdout2}-{lexical,hybrid}.md`;
   JSON `evals/results/v0.4.2-*.json` + pre-change baselines
   `evals/results/v0.4.1-open-ended-{dev2,holdout2}-*.json`.
-- **Release status**: package version bumped to 0.4.2 and committed locally; no
-  v0.4.2 tag/PyPI/GitHub release/Glama sync yet (v0.4.1 remains latest public
-  release).
+- **Release status**: package version was bumped to 0.4.2 and committed locally, but
+  0.4.2 was never tagged or published separately; its changes shipped inside **v0.5.0**
+  (see above).
 
 ## 0.4.1 — 2026-12-17 (public beta patch)
 

@@ -14,12 +14,12 @@ ExileMentor is an MCP-native "item and mechanics mentor" for Path of Exile 2:
 ```mermaid
 flowchart LR
   subgraph Offline["Offline builds (repeatable)"]
-    R[RePoE fork JSON<br/>1.0.0.4] --> F[fetch + manifest]
+    R[RePoE fork JSON<br/>1.0.0.5.3] --> F[fetch + manifest]
     F --> I[game DB ingest<br/>+ entity FTS]
     W[PoE2 Wiki API<br/>CC BY-NC-SA tier] --> C[knowledge build<br/>clean + chunk]
     G[glossary + concept cards<br/>MIT, bundled] --> C
     C --> K[knowledge.sqlite<br/>chunks + FTS5]
-    C --> M2[E5 ONNX model<br/>downloaded once] --> E2[embeddings] --> L[(LanceDB<br/>vectors)]
+    C --> M2[optional [rag]: E5/Arctic ONNX<br/>downloaded once] --> E2[embeddings] --> L[(LanceDB<br/>vectors)]
   end
   subgraph Runtime["Runtime (local, no LLM key needed)"]
     T[Ctrl+C item text<br/>EN or TR] --> P[parse_item_text]
@@ -44,8 +44,8 @@ flowchart LR
 | Layer | Module | Responsibility |
 | --- | --- | --- |
 | Config | `exile_mentor.config` | data directory resolution + paths (game DB, KB, vectors, models, profiles) |
-| Setup/install | `exile_mentor.install` | GitHub data-pack discovery/download/checksum/extract, local build fallback, release data-pack export |
-| Doctor | `exile_mentor.doctor` | Python/data/RAG/freshness checks with actionable fix hints |
+| Setup/install | `exile_mentor.install` | GitHub data-pack discovery/download/checksum/extract, local build fallback, `setup --with-embeddings` hybrid upgrade (RAG extra check, model preload, knowledge rebuild), release data-pack export |
+| Doctor | `exile_mentor.doctor` | Python/data/RAG/freshness checks with actionable fix hints (missing `[rag]`, lexical-only corpus or embedding-model mismatch) |
 | Local UI | `exile_mentor.ui` | dependency-free threaded HTTP server + localhost web interface for items/bosses |
 | Text normalisation | `exile_mentor.textnorm` | `[Key|Display]` markup stripping, `#` template normalisation |
 | Fetch | `exile_mentor.data.fetch` | download RePoE JSON files, record version + SHA-256 manifest, reuse unchanged files |
@@ -62,9 +62,10 @@ flowchart LR
 | Provenance | `exile_mentor.knowledge.provenance` | `sources_manifest.json` builder/loader: hashes, counts, RePoE/poe2db/glossary baselines, wiki revisions/catalog/game version |
 | Refresh | `exile_mentor.refresh` | online/local staleness probes per layer, freshness cache, glossary merge/refresh, TR re-harvest orchestration, wiki snapshot refresh, KB rebuild, full `refresh_all` |
 | Corpus | `exile_mentor.knowledge.corpus` | PoE2 Wiki fetch/snapshot, wikitext cleaner, chunker, glossary documents, boss extraction hook, `knowledge.sqlite` (v2 with boss tables) + vector build |
-| Embeddings | `exile_mentor.knowledge.embedder` | model registry + download, ONNX E5 embedder (query/passage prefixes, mean pooling, L2 norm) |
+| Embeddings | `exile_mentor.knowledge.embedder` | model registry + download, ONNX E5 / Snowflake Arctic v2 embedders (model-specific query/passage prefixes and pooling) |
+| Reranker | `exile_mentor.knowledge.reranker` | optional quantized ONNX cross-encoder reranker (`bge-reranker-v2-m3` default, `gte-multilingual-reranker-base`, `jina-reranker-v2-base-multilingual`), model cache + explicit RRF fallback |
 | Vector store | `exile_mentor.knowledge.vector_store` | LanceDB table wrapper (cosine search, source filter) |
-| Retrieval | `exile_mentor.knowledge.retrieval` | BM25 (section-aware boost/penalty) + dense (raw query + capped glossary/concept expansion) + RRF hybrid search; strict version-page filter, page-diversity rerank and explicit lexical-only degradation |
+| Retrieval | `exile_mentor.knowledge.retrieval` | BM25 (section-aware boost/penalty) + dense (canonical bridge + capped glossary/concept expansion) + RRF + optional reranker; strict version-page filter, page-diversity rerank, glossary cap/terminology weighting and explicit lexical-only degradation |
 | Explanations | `exile_mentor.explain` | deterministic TR/EN line-by-line explanations, tier/roll/category labels, concept cards, profiles, focused evidence |
 | Comparison | `exile_mentor.compare` | shared mod pairing, value/tier deltas, property diffs, explicit weapon-DPS formula |
 | Trade & crafting | `exile_mentor.trade`, `exile_mentor.craft` | deterministic offline trade query filters, Merchant-tab value score, and crafting-path/target odds from parsed item rolls + spawn pool/weights |
@@ -127,20 +128,21 @@ instead of one global tier.
 | `bosses_fts` | FTS5 over name, entity_type, act, region, locations, damage_types, enemy_types, summary |
 
 Built by `exile-mentor build-knowledge`:
-- **Wiki tier**: 68 curated mechanics/patch pages plus the discovered boss/act/pinnacle/encounter catalog (~135 pages) from `poe2wiki.net` via the MediaWiki API. Live builds discover pages from categories (`Pinnacle bosses`, `Trial unique monsters`, `Act N unique monsters`, `Encounter unique monsters`, `Encounters`), add curated trial/arena seeds and the latest Cargo `versions` page; offline builds load `wiki_snapshot.json` (203 raw pages; 5 short prose stubs kept for identity/boss tables but skipped as corpus documents → 198 wiki documents). Wikitext is cleaned (templates/tables/refs/files handled; headings → `## Section`) and chunked per section (~900 chars, ~180 overlap, sentence-aware); raw wikitext is cached under `raw/wiki/`. Boss pages get extra `## Combat profile`, `## Skills`, `## Preparation and tips`, `## Version history notes`, and `## Tables` sections appended from deterministic extraction so skill-table prose and tips are retrievable/citable.
-- **Glossary tier**: one document per concept card (68) + one terminology list document (430 terms), MIT licensed.
-- **Structured bosses**: `exile_mentor.knowledge.bosses.extract_boss_records` parses `MonsterBox` fields (location, level, damage, resistance/weakness incl. `{{res|...}}` forms, modifier/moncat), skill/ability tables and bullets, trial `Useful tips` tables, drops tables/bullets, encounter/phase headings, and `Version history table row` entries into `bosses` + `bosses_fts`. Fields the wiki doesn't state stay empty and are listed in `extraction.missing_structured_fields`; version-history notes mentioning resistance/damage changes set `resistance_field_may_be_stale` and are surfaced as caveats in `get_boss_guide` instead of silently trusting stale infobox values.
-- **Vectors**: passages embedded as `"passage: " + title — section + text` with the default `multilingual-e5-small` (quantized ONNX, 384 dims, 118 MB) and written to LanceDB (`vectors/chunks.lance`). Rebuilding without vectors removes a stale index so it cannot point at old chunk ids.
+- **Wiki tier**: 68 curated mechanics/patch pages plus the discovered boss/act/pinnacle/encounter catalog (138 catalog pages in the bundled snapshot) from `poe2wiki.net` via the MediaWiki API. Live builds discover pages from categories (`Pinnacle bosses`, `Trial unique monsters`, `Act N unique monsters`, `Encounter unique monsters`, `Encounters`), add curated trial/arena seeds and the latest Cargo `versions` page; offline builds load `wiki_snapshot.json` (207 raw pages, captured 2026-12-19: 68 core + 138 catalog + the current `Version 1.0.0c` page; 5 short prose stubs kept for identity/boss tables but skipped as corpus documents → 202 wiki documents). Wikitext is cleaned (templates/tables/refs/files handled; headings → `## Section`) and chunked per section (~900 chars, ~180 overlap, sentence-aware); raw wikitext is cached under `raw/wiki/`. Boss pages get extra `## Combat profile`, `## Skills`, `## Preparation and tips`, `## Version history notes`, and `## Tables` sections appended from deterministic extraction so skill-table prose and tips are retrievable/citable.
+- **Glossary tier**: one document per concept card (68) + one terminology list document (430 terms), MIT licensed; with the 202 wiki documents the bundled corpus is **271 documents / 1,923 chunks**.
+- **Structured bosses**: `exile_mentor.knowledge.bosses.extract_boss_records` parses `MonsterBox` fields (location, level, damage, resistance/weakness incl. `{{res|...}}` forms, modifier/moncat), skill/ability tables and bullets, trial `Useful tips` tables, drops tables/bullets, encounter/phase headings, and `Version history table row` entries into `bosses` + `bosses_fts` (138 records in the bundled snapshot: 6 act, 54 act_boss, 26 encounter, 28 encounter_boss, 4 overview, 11 pinnacle_boss, 2 trial, 7 trial_boss). Fields the wiki doesn't state stay empty and are listed in `extraction.missing_structured_fields`; version-history notes mentioning resistance/damage changes set `resistance_field_may_be_stale` and are surfaced as caveats in `get_boss_guide` instead of silently trusting stale infobox values.
+- **Vectors (optional, `[rag]`)**: passages are indexed and embedded with a contextual header `[Page: {title} / {Türkçe kavram} | Section: {section}]\n{text}` while the quoted raw `text` stays unchanged. The default `multilingual-e5-small` (quantized ONNX, 384 dims, 118 MB) uses `"passage: "` + mean pooling; optional `snowflake-arctic-embed-m-v2.0` (768 dims, Apache-2.0) uses no passage prefix and L2-normalized CLS pooling. Vectors are written to LanceDB (`vectors/chunks.lance`). Rebuilding without vectors removes a stale index so it cannot point at old chunk ids.
 
 ### Hybrid search
 
 1. **Query expansion & stopwords** — `expand_query` maps Turkish words to English terms with the bundled glossary (incl. boss/encounter vocabulary such as `direnç`, `zayıflık`, `faz`, `hazırlık`, `mekanik`) + concept aliases (suffix-tolerant), used for the BM25 leg and returned in results. English/Turkish question words (`how`, `do`, `beat`, `nasıl`, `yenilir`, ...) are removed from BM25 terms so a boss-name question doesn't match trivia noise.
 2. **BM25 leg** — FTS5 `bm25()` with weights (title 2.0, section 1.0, text 1.0) over quoted `OR` terms, then section-aware re-ranking: Encounter/Phase/Preparation/Skills/Abilities/Mechanics/Combat profile/Strategy/Access sections get a negative score adjustment (boost); Trivia/Videos/Gallery/Poem/Dialogue/References/Lore/Version history get a positive penalty so short trivial chunks don't outrank gameplay sections. Raw `bm25_score` and adjusted `bm25_rank_score` are both reported.
-3. **Dense leg** — query embedded as `"query: "` with E5 ONNX, cosine search in LanceDB (optional source filter).
-4. **Fusion** — Reciprocal Rank Fusion, `k=60`, ranks and contributions reported per result.
-5. **Degradation** — missing RAG deps/index/model → `mode="lexical_only"` + `dense_error`, never a hard failure.
+3. **Dense leg** — the normalized query plus a generic canonical English bridge (original weight 1.0, bridge weight 0.35) and up to 8 deduplicated canonical expansion terms is embedded with the configured model (E5 `"query: "` or Arctic v2) and searched by cosine similarity in LanceDB (optional source filter); `retrieval.dense_query_expanded` exposes the expansion.
+4. **Fusion & ranking** — Reciprocal Rank Fusion, `k=60`, ranks and contributions reported per result. Final ranking keeps at most one glossary document (`glossary_cap=1`) and applies a `0.80` multiplier to the broad EN–TR terminology list, then applies the page-diversity cap and the strict version-page filter unless the query asks about versions/patches.
+5. **Optional reranker** — when enabled and its model is cached, the top 25 RRF candidates are re-scored by the quantized ONNX cross-encoder; final score = `0.75 * rerank_score + 0.25 * min-max normalized RRF score`, page-diversity cap 2. Turkish/mixed queries append canonical bridge terms to the reranker query; pure English queries stay raw. Missing model/dependencies keep the RRF order and report a degraded rerank note.
+6. **Degradation** — missing RAG deps/index/model → `mode="lexical_only"` + `dense_error`, never a hard failure; the core install deliberately stops here.
 
-Model registry: `multilingual-e5-small` (default, 384d, 118 MB), `-base` (768d, 278 MB), `-large` (1024d, 562 MB) from `Xenova/*` ONNX exports; override with `EXILE_MENTOR_EMBEDDING_MODEL`. The embedder uses `onnxruntime` + `tokenizers` directly (no `fastembed`, which failed under Windows Application Control due to its `mmh3` dependency).
+Model registry: `multilingual-e5-small` (default, 384d, 118 MB), `-base` (768d, 278 MB), `-large` (1024d, 562 MB) from `Xenova/*` ONNX exports, plus `snowflake-arctic-embed-m-v2.0` (768d, Apache-2.0, query-only prefix + CLS pooling); override with `EXILE_MENTOR_EMBEDDING_MODEL`. Reranker registry: `bge-reranker-v2-m3` (default, Apache-2.0), `gte-multilingual-reranker-base` (Apache-2.0) and `jina-reranker-v2-base-multilingual` (**CC BY-NC 4.0, non-commercial only**); override with `EXILE_MENTOR_RERANKER_MODEL`. The embedder uses `onnxruntime` + `tokenizers` directly (no `fastembed`, which failed under Windows Application Control due to its `mmh3` dependency).
 
 ## Turkish entity names
 
@@ -150,8 +152,8 @@ Model registry: `multilingual-e5-small` (default, 384d, 118 MB), `-base` (768d, 
 | --- | --- | --- |
 | `base_item` | 2,339 | `Gold Ring` → `Altın Yüzüğü`, `Iron Ring` → `Demir Yüzüğü` |
 | `currency` | 271 | `Exalted Orb` → `Yüce Küresi`, `Chaos Orb` → `Kaos Küresi` |
-| `gem` | 1,202 | `Armour Explosion` → `Zırh Patlaması`, `Herald of Ice` → `Buz Elçisi` |
-| `unique` | 510 (+ TR base type) | `Perandus Seal` → `Perandus Mührü`, `Headhunter` → `Kelle Avcısı` |
+| `gem` | 1,332 | `Armour Explosion` → `Zırh Patlaması`, `Herald of Ice` → `Buz Elçisi` |
+| `unique` | 509 (+ TR base type) | `Perandus Seal` → `Perandus Mührü`, `Headhunter` → `Kelle Avcısı` |
 
 Alignment: the poe2db href slug (last path segment) and the RePoE English name are both normalised with `slugify()` (lower-case ASCII alnum runs joined by `_`, apostrophes dropped) and compared. This avoids reconstructing English names from slugs (lossy for apostrophes) when matching real records.
 
@@ -175,11 +177,11 @@ Integration points:
 
 Anything ambiguous or unmatched is skipped and counted (normal: 916 ambiguous / 399 unmatched of 8,959 entries; overall 1,416 unambiguous mappings). The Turkish stat HTML is rendered to a `#` template (`Span.mods-value` → `#`, `ndash` → `-`, `<br>` → line split) and normalised with the same `normalize_template` used by the parser, so `Maksimum cana +130` → `maksimum cana #` matches `IncreasedLife1/8`. When the same mod appears both untranslated (English) and translated on different pages, the translated variant wins (54 genuine conflicts kept first-seen).
 
-Bundled file `knowledge/data/tr_mod_templates.tsv` (attributed, CC BY-NC-SA 3.0): 1,691 rows for 1,616 RePoE mod ids — item prefix 537 / suffix 389 / corrupted 74 / implicit 264, desecrated 169, flask 52 (20 prefix + 19 suffix + 13 implicit), misc-jewels 206. During enrichment, `_match_tr_template` looks up the parsed line's template, restricts candidates to the base pool (or desecrated/implicit pools), validates roll ranges with the existing scoring, and marks `match_details.matched_via = "tr_template"`, `tr_affix`, `tr_display_template`.
+Bundled file `knowledge/data/tr_mod_templates.tsv` (attributed, CC BY-NC-SA 3.0): **1,701 rows for 1,626 RePoE mod ids** (aligned to RePoE `1.0.0.5.3`; domain/generation breakdown in `sources_manifest.json`: item prefix 537 / suffix 399 / corrupted 74 / unique 264, desecrated prefix 68 / suffix 101, flask prefix 20 / suffix 19 / unique 13, misc prefix 84 / suffix 111 / corrupted 10 / unique 1). During enrichment, `_match_tr_template` looks up the parsed line's template, restricts candidates to the base pool (or desecrated/implicit pools), validates roll ranges with the existing scoring, and marks `match_details.matched_via = "tr_template"`, `tr_affix`, `tr_display_template`.
 
 ## Boss / encounter corpus and structured data
 
-- **Discovery** (`knowledge/wiki_catalog.py`): core 68-page list + curated seeds (Acts 1–6, `Act boss`, `Pinnacle encounter`, `Map boss`, `Trial of the Sekhemas`, `The Trial of Chaos`, `Ascension trials`, `Inscribed Ultimatum`, `Relic`, `The Burning Monolith`, `Twisted Domain`, `Crux of Nothingness`, `Atziri's Temple`, `The Genesis Tree`, `Simulacrum`) + live category discovery (`Pinnacle bosses` 11, `Trial unique monsters` 9, `Act 1–6 unique monsters` 49, `Encounter unique monsters` 30, `Encounters` 20) + Cargo `versions` latest game version page. Current snapshot (refreshed 2026-12-15): 203 raw pages, 135 boss/encounter/act catalog entries, game version `1.0.0`.
+- **Discovery** (`knowledge/wiki_catalog.py`): core 68-page list + curated seeds (Acts 1–6, `Act boss`, `Pinnacle encounter`, `Map boss`, `Trial of the Sekhemas`, `The Trial of Chaos`, `Ascension trials`, `Inscribed Ultimatum`, `Relic`, `The Burning Monolith`, `Twisted Domain`, `Crux of Nothingness`, `Atziri's Temple`, `The Genesis Tree`, `Simulacrum`) + live category discovery (`Pinnacle bosses`, `Trial unique monsters`, `Act 1–6 unique monsters`, `Encounter unique monsters`, `Encounters`) + Cargo `versions` latest game version page. Current bundled snapshot (captured 2026-12-19): **207 raw pages, 138 boss/encounter/act catalog entries, game version `1.0.0c`**.
 - **Extraction** (`knowledge/bosses.py`): `MonsterBox` infobox fields (name, level, locations, damage types, resistances via `{{res|type[|strong|weak]}}N%` + plain lists, weakness, modifier/enemy types `{{moncat|...}}`, quest), skill/ability wikitables (`Skill/Description/Cues/Blockable`) and bold bullet abilities, phases from `Phase` headings, `Useful tips` trial tables, drops tables/bullets, short intro summary, and `Version history table row` notes that mention resistance/damage changes. Missing fields are explicit; no guessing.
 - **Guide** (`get_boss_guide`): looks up the structured record, attaches boss-document chunks ordered by section priority (Encounter/Phase/Skills/Abilities/Mechanics/Preparation first), fills remaining slots with hybrid retrieval hits, reports `missing_structured_fields`, `coverage` (per-field present/missing metrics), `preparation` (`status=wiki_stated|derived_only|missing`, with `wiki_stated` and `derived` separated), labelled `derived_advice` heuristics, and version-history caveats, and generates a deterministic localized `summary_text` (`tr`/`en`). `get_entry(kind="boss"|"encounter")` and `kind="auto"` fallback return the raw structured record; `boss-coach` prompt plus server instructions route the client LLM to cite passages and never invent mechanics/resistances/phases.
 - **Known caveat**: wiki `MonsterBox` resistance values can lag behind patch notes (e.g. Arbiter of Ash, Xesht). The extractor quotes relevant version-history notes and sets `resistance_field_may_be_stale`; the guide summary warns to read the cited passages before treating the infobox value as current.
@@ -188,17 +190,39 @@ Bundled file `knowledge/data/tr_mod_templates.tsv` (attributed, CC BY-NC-SA 3.0)
 
 The wheel is intentionally small: it contains code + bundled attribution/provenance files
 (TR datasets, glossary, concept cards, wiki snapshot, sources manifest) but **not** the
-~182 MB game-data kernel. `exile-mentor setup`:
+~182 MB game-data kernel. The core install is lexical-only; dense retrieval is opt-in
+with the `[rag]` extra. `exile-mentor setup`:
 
 1. creates the data directory;
 2. looks for a GitHub Release data pack (`exile-mentor-data-*.zip`) and verifies its
-   `.sha256` asset;
-3. verifies the `.sha256` asset (refusing packs without one), then extracts
-   `exile_mentor.sqlite`, `knowledge.sqlite`, `raw/manifest.json` (RePoE provenance)
-   and optional `vectors/` into the data dir and validates the kernel;
-4. falls back to `fetch-data → build-db → build-knowledge --offline` if no pack/checksum
+   `.sha256` asset (refusing packs without one), then extracts `exile_mentor.sqlite`,
+   `knowledge.sqlite`, `raw/manifest.json` (RePoE provenance) and optional `vectors/`
+   into the data dir and validates the kernel;
+3. falls back to `fetch-data → build-db → build-knowledge --offline` if no pack/checksum
    is available;
-5. prints next steps (`doctor`, `ui`, `mcp-config`).
+4. prints next steps (`doctor`, `ui`, `mcp-config`).
+
+`exile-mentor setup --with-embeddings` produces a hybrid corpus:
+
+- it first checks the `[rag]` modules (`lancedb`, `numpy`, `onnxruntime`, `pyarrow`,
+  `tokenizers`) and fails fast with the `pip install 'exile-mentor-mcp[rag]'` hint;
+- if `exile_mentor.sqlite` and `knowledge.sqlite` already exist, the game kernel is kept.
+  A hybrid corpus with the same embedding model is reused (`source="existing"`);
+  a lexical-only corpus or a different model triggers `source="knowledge_rebuild"`
+  (model is preloaded before `knowledge.sqlite` is replaced, so a failed download
+  leaves an existing hybrid index intact);
+- a fresh setup reuses the verified data pack (which is lexical-only) and rebuilds
+  its knowledge corpus with embeddings from the bundled wiki snapshot;
+- if the local-build fallback is needed, `no_embeddings=False` and the model name are
+  forwarded and a non-hybrid result is treated as an error (CLI exit code 1).
+
+`exile-mentor build-knowledge --offline` is the manual equivalent: it rebuilds
+`knowledge.sqlite` from the bundled snapshot and embeds all chunks when `[rag]` is
+installed (otherwise it records `embedding_error` and stays lexical-only).
+`build-knowledge --with-reranker` additionally caches the optional cross-encoder
+(default `bge-reranker-v2-m3`). `doctor` reports `rag_extra: info` when dependencies
+are missing, `warn` when they are installed but the corpus is still lexical-only, and
+suggests the matching next command.
 
 `exile-mentor ui` runs a stdlib `ThreadingHTTPServer` bound to `127.0.0.1` by default,
 serving an inline HTML/JS interface with `/api/item`, `/api/boss`, `/api/status` and
@@ -206,10 +230,12 @@ serving an inline HTML/JS interface with `/api/item`, `/api/boss`, `/api/status`
 LLM or outbound request. The UI returns a clear `409 + hint` when data is missing.
 `exile-mentor mcp-config` prints a ready-to-paste `mcpServers` JSON block.
 
-Release workflow builds `exile-mentor-data-<version>.zip` + `.sha256` after a successful
-PyPI publish and attaches them to the GitHub release. The data pack contains the lexical
-knowledge corpus (no dense vectors) so setup is fast and deterministic; users who want
-dense retrieval install `[rag]` and rebuild with `build-knowledge`.
+The release workflow's `data-pack` job is independent of `publish-pypi` (both need
+`verify`) and builds `exile-mentor-data-<version>.zip` + `.sha256` from
+`fetch-data → build-db → build-knowledge --no-embeddings --offline`, attaching them to
+the GitHub release. The data pack contains the lexical knowledge corpus (no dense
+vectors) so setup is fast and deterministic; users who want dense retrieval install
+`[rag]` and run `setup --with-embeddings` or `build-knowledge --offline`.
 
 ## Automation and releases
 
@@ -276,12 +302,16 @@ Names follow `verb_noun`; every description states when to use and when not to; 
 
 | Source | What | License / terms | Tier |
 | --- | --- | --- | --- |
-| RePoE fork (`repoe-fork/poe2`) | base items, mods, spawn pools, gems, uniques, keywords | datamined GGG game data; community export (`1.0.0.4`) | derived facts, attributed |
-| PoE2 Wiki (`poe2wiki.net`) | mechanics prose + `Version 1.0.0` patch notes + boss/act/pinnacle/encounter pages + structured boss records extracted from wikitext (incl. Cargo `versions` discovery for latest game version) | CC BY-NC-SA 3.0 | separate attributed tier, non-commercial; revision ids/timestamps/license stored per document and per boss record |
-| `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms | MIT | bundled, attributed |
+| RePoE fork (`repoe-fork/poe2`) | base items, mods, spawn pools, gems, uniques, keywords | datamined GGG game data; community export (`1.0.0.5.3` in the bundled manifest) | derived facts, attributed |
+| PoE2 Wiki (`poe2wiki.net`) | mechanics prose + `Version 1.0.0c` patch notes + 207-page bundled snapshot (68 core + 138 boss/act/pinnacle/encounter catalog + current version page) → 202 wiki documents + **138 structured boss records** extracted from wikitext (incl. Cargo `versions` discovery for latest game version) | CC BY-NC-SA 3.0 | separate attributed tier, non-commercial; revision ids/timestamps/license stored per document and per boss record |
+| `poe2-turkce-yama` `sozluk.tsv` | base EN→TR glossary terms (351) | MIT | bundled, attributed |
 | ExileMentor concepts/additions | 68 concept cards, 79 added terms/class/boss/colloquial labels (430 terms total) | MIT | bundled |
-| `Xenova/multilingual-e5-*` ONNX | local embeddings | MIT model / Apache-2.0 export | downloaded at build time |
-| poe2db.tw /tr/ | TR entity names (4,451 rows in `tr_names.tsv`; base items 2,339, currencies 271, gems 1,332, uniques 509) and TR mod/stat templates (1,691 rows / 1,616 RePoE mods in `tr_mod_templates.tsv`); official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data files (not MIT, see NOTICE.md); robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names` / `fetch-tr-mods`, cached under `raw/poedb/` |
+| `Xenova/multilingual-e5-*` ONNX | local embeddings (default `multilingual-e5-small`) | MIT model / Apache-2.0 export | downloaded at build time; optional |
+| `Snowflake/snowflake-arctic-embed-m-v2.0` ONNX | optional 768-dim embedding model (`EXILE_MENTOR_EMBEDDING_MODEL=snowflake-arctic-embed-m-v2.0`) | Apache-2.0 | downloaded at build time; optional |
+| `BAAI/bge-reranker-v2-m3` ONNX | default optional cross-encoder reranker (`EXILE_MENTOR_RERANKER_MODEL=bge-reranker-v2-m3`) | Apache-2.0 | downloaded at build time; optional |
+| `Alibaba-NLP/gte-multilingual-reranker-base` ONNX | optional cross-encoder reranker (`EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base`) | Apache-2.0 | downloaded at build time; optional |
+| `jinaai/jina-reranker-v2-base-multilingual` ONNX | optional cross-encoder reranker (`EXILE_MENTOR_RERANKER_MODEL=jina-reranker-v2-base-multilingual`) | **CC BY-NC 4.0 (non-commercial use only)** | downloaded at build time; optional, not default |
+| poe2db.tw /tr/ | TR entity names (4,451 rows in `tr_names.tsv`; base items 2,339, currencies 271, gems 1,332, uniques 509) and TR mod/stat templates (1,701 rows / 1,626 RePoE mods in `tr_mod_templates.tsv`); official TR strings for locale labels; reference URLs | wiki CC BY-NC-SA 3.0, attributed, separate data files (not MIT, see NOTICE.md); robots.txt respected (`/marked`, history paths never requested) | harvested by explicit `fetch-tr-names` / `fetch-tr-mods`, cached under `raw/poedb/` |
 
 Rules:
 
@@ -294,7 +324,7 @@ Rules:
 
 - **No LLM in the core loop.** Parsing, matching, retrieval and explanation prose templates run offline with zero API keys; the MCP client's LLM composes conversational answers on top of returned facts/evidence.
 - **Two local databases.** Facts (`exile_mentor.sqlite`) and prose (`knowledge.sqlite`) stay separate so they keep different licenses and rebuild cadences.
-- **Optional RAG extra with honest degradation.** Core install stays light; `exile-mentor-mcp[rag]` adds LanceDB/onnxruntime/tokenizers; without it retrieval reports `lexical_only` and `explain_item` still works.
+- **Optional RAG extra with honest degradation.** Core install ships lexical-only and stays light; `exile-mentor-mcp[rag]` adds LanceDB/onnxruntime/tokenizers for ONNX E5/Arctic embeddings and optional BGE/GTE/Jina reranking. Without it retrieval reports `lexical_only` and `explain_item` still works; `setup --with-embeddings` verifies the extra before touching data and `doctor` prints the next command.
 - **Two user entry points.** MCP for AI clients, and a dependency-free localhost UI for non-technical users. Both read the same deterministic engine; neither requires an API key.
 - **Data packs for onboarding.** PyPI wheels stay small; first-run setup downloads a checksum-verified kernel+KB pack (or builds locally from bundled provenance sources). Release automation attaches the pack to GitHub Releases.
 - **Own ONNX E5 embedder.** Avoids `fastembed`'s `mmh3` DLL which Windows Application Control blocked on the dev machine, and keeps the model registry explicit (small/base/large).

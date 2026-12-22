@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-We support the latest released minor version (`0.2.x` during the public beta) with
+We support the latest released minor version (`0.5.x` for v0.5.0) with
 security fixes. Older versions may receive fixes when practical.
 
 ## Reporting a vulnerability

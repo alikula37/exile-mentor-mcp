@@ -1,4 +1,4 @@
-# Release checklist (v0.4.x+)
+# Release checklist (v0.5.x+)
 
 This runbook covers the one-time PyPI/GitHub setup and the tag-driven release
 pipeline. The pipeline is `.github/workflows/release.yml`.
@@ -74,30 +74,35 @@ recreated or transferred:
 ## Create the release
 
 ```bash
-git tag -a v0.4.1 -m "v0.4.1 public beta"
-git push origin v0.4.1
+git tag -a v0.5.1 -m "v0.5.1 patch"   # example for the next patch; v0.5.0 was tagged 2026-12-21
+git push origin v0.5.1
 ```
 
 The tag triggers three independent jobs (after `verify`):
 
 | Job | What it does |
 | --- | --- |
-| `verify` | Checks tag == package version, runs `ruff` + `pytest`, builds wheel + sdist, verifies bundled data/license metadata, uploads `dist`. |
-| `publish-pypi` | Publishes `dist/` to PyPI via `pypa/gh-action-pypi-publish` using the `pypi` environment (OIDC). |
-| `data-pack` | Installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-0.4.0.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. |
+| `verify` | Checks tag == package version, runs `ruff` + `pytest` with `.[dev]` (core/lexical; optional RAG cases skip cleanly), builds wheel + sdist, verifies bundled data/license metadata, uploads `dist`. |
+| `publish-pypi` | Needs `verify`; publishes `dist/` to PyPI via `pypa/gh-action-pypi-publish` using the `pypi` environment (OIDC). |
+| `data-pack` | Needs `verify` only; installs the built wheel, runs `fetch-data → build-db → build-knowledge --no-embeddings --offline`, exports `exile-mentor-data-<version>.zip` + `.sha256`, verifies the checksum, creates the GitHub release and attaches the assets. The published data pack is lexical-only. |
 
-`data-pack` does not depend on `publish-pypi`: if PyPI publishing fails (for
-example the pending publisher is missing), the GitHub release and data pack can
-still be created. After fixing the PyPI publisher, re-run the failed
-`publish-pypi` job from the same tag run.
+`data-pack` and `publish-pypi` run in parallel after `verify`; neither depends on the
+other. If PyPI publishing fails (for example the pending publisher is missing), the
+GitHub release and data pack can still be created. After fixing the PyPI publisher,
+re-run the failed `publish-pypi` job from the same tag run.
+
+The optional RAG test suite runs separately in CI (`Optional RAG tests`, installed with
+`.[dev,rag]`); the release `verify` job intentionally keeps the core install so a
+missing optional model stack cannot block a release.
 
 ## Post-release verification
 
-- PyPI JSON shows `0.4.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
-- GitHub release lists `exile-mentor-data-0.4.0.zip` and
-  `exile-mentor-data-0.4.0.zip.sha256`:
+- PyPI JSON shows `0.5.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
+- GitHub release `v0.5.0` lists `exile-mentor-data-0.5.0.zip` and
+  `exile-mentor-data-0.5.0.zip.sha256` (observed 2026-12-22, Release run
+  `51005118723`, CI run `51005091609`):
   <https://github.com/alikula37/exile-mentor-mcp/releases>
-- Clean install test:
+- Clean install test (core, lexical-only):
 
   ```powershell
   pipx install exile-mentor-mcp
@@ -107,9 +112,19 @@ still be created. After fixing the PyPI publisher, re-run the failed
   exile-mentor mcp-config
   ```
 
+- Clean hybrid install test (optional RAG):
+
+  ```powershell
+  pip install "exile-mentor-mcp[rag]"
+  exile-mentor setup --with-embeddings
+  exile-mentor doctor     # rag_extra ok, knowledge hybrid, mode hybrid
+  ```
+
 - Then sync/build/release the Glama container following
   [`docs/glama.md`](glama.md) (Glama Auto-Release builds on GitHub releases; make sure
-  the Glama Dockerfile's Pinned commit SHA is current or cleared first).
+  the Glama Dockerfile's Pinned commit SHA is current or cleared first). PyPI/GitHub
+  v0.5.0 is published; Glama v0.5.0 sync/build/release is still a manual verification
+  step unless the listing confirms it.
 - Only after PyPI, the GitHub release/data pack, and the Glama release are verified,
   publish the LinkedIn beta post.
 
@@ -123,9 +138,12 @@ runs `ruff` + `pytest`, opens/updates the `automation/data-refresh` PR and
 enables auto-merge (squash, delete branch) after required CI checks pass.
 
 No-op refreshes preserve the snapshot `captured_at` and manifest `generated_at`
-so unchanged upstream data does not create a daily timestamp-only PR. On
-2026-12-15 the workflow ran live and picked up RePoE `1.0.0.4`, 17 changed wiki
-pages and 2 new boss/encounter pages automatically.
+so unchanged upstream data does not create a daily timestamp-only PR. Historical
+live example: on 2026-12-15 the workflow picked up RePoE `1.0.0.4`, 17 changed
+wiki pages and 2 new boss/encounter pages automatically. The bundled manifest is
+currently based on the 2026-12-19 refresh (RePoE `1.0.0.5.3`, poe2db `1.0.0C`,
+wiki snapshot 207 pages / game `1.0.0c`, 271 documents / 1,923 chunks / 138 boss
+records); a post-snapshot new-league automation run has not happened yet.
 
 If the workflow fails, run the equivalent locally against a fresh data dir:
 
@@ -139,12 +157,26 @@ pytest -q
 
 Then commit the refreshed `src/exile_mentor/knowledge/data/` files.
 
+## Bilingual landing page (GitHub Pages)
+
+`site/index.html` is a static, self-contained page with a real one-click
+English / Türkçe button (JavaScript toggles both language panels in place and
+remembers the choice; `?lang=tr` / `?lang=en` also work). It shows the v0.5.0
+scorecard, Holdout2 and Gold Retrieval bars, the step-by-step score progression
+from v0.4.1 to v0.5.0 and the evaluation workflow.
+
+`.github/workflows/pages.yml` deploys the `site/` folder on pushes to `main` that
+touch `site/**` (or via `workflow_dispatch`). One-time setup: **Settings → Pages
+→ Build and deployment → Source: GitHub Actions**. The published URL is
+`https://alikula37.github.io/exile-mentor-mcp/`.
+
 ## Version/tag notes
 
 - The `verify` job rejects tags that do not match `pyproject.toml` version.
 - PyPI does not allow re-uploading an existing filename/version; if a release
-  is broken before being used, prefer a new version (e.g. `0.4.2`) over
-  force-moving tags.
+  is broken before being used, prefer a new version (e.g. `0.5.1`) over
+  force-moving tags. `0.4.2` was never released separately; its retrieval
+  changes shipped inside `0.5.0`.
 - Data-pack assets are attached to the GitHub release created from the tag;
   `exile-mentor setup` selects the newest non-draft, non-prerelease release
   that has both `exile-mentor-data-*.zip` and its `.sha256`.

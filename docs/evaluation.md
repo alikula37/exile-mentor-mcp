@@ -191,12 +191,62 @@ at 2 in the top-k, and Turkish colloquial glossary/concept aliases were expanded
   report so results can be audited and re-run. Response caching/resume reuses
   successful calls by model+prompt hash.
 
-## Baseline results (v0.4.2, 2026-12-17) — retrieval phase 2
+## Baseline results (v0.5.0, 2026-12-21; released 2026-12-22; Jina v2 re-measured 2026-12-22)
 
-v0.4.2 is a model-free open-ended retrieval patch on top of v0.4.1: strict
-version-topic detection, removal of reverse glossary pollution on English queries,
-dense query expansion capped at 8 canonical terms, 13 new concept cards (55→68) and
-430 glossary terms (79 additions). Full details, tables and failure analysis:
+v0.5.0 consolidates the v0.4.2 retrieval phase-2 work with the canonical query
+bridge, optional offline ONNX reranker, contextual chunk headers, glossary
+ranking policy and the optional Snowflake Arctic Embed v2.0 model. The bundled
+2026-12-19 snapshot (RePoE `1.0.0.5.3`) builds **271 documents / 1,923 chunks /
+138 boss records** (202 wiki + 69 glossary documents), so the v0.5.0 model
+experiments below were run on 1,923 chunks. The E5-small + Jina v2 row and the
+no-reranker hybrid RRF baseline were measured on 2026-12-22 on the same fresh
+1,923-chunk offline build (`evals/results/v0.5.0-e5-jina-{holdout2,gold}.json`
+and `v0.5.0-e5-rrf-{holdout2,gold}.json`); Jina v2 reranked the top 25 RRF
+candidates per query (sampled queries report `reranker_used=true`).
+
+- Server facts/abstention/grounding/localization: unchanged **100%** (26 item
+  cases, 55 boss records × 4 fields with value F1 1.000, 15/15 abstention,
+  1,328/1,328 lexical grounding checks, 55 bosses × 9 localization checks).
+- Retrieval — Holdout2 (48 queries) Hit@5 / MRR / nDCG:
+
+  | Mode | Hit@5 | MRR | nDCG |
+  | --- | --- | --- | --- |
+  | Lexical only | 0.7292 | 0.5215 | 0.5427 |
+  | E5-small hybrid (RRF, no reranker) | 0.7500 | 0.5340 | 0.5665 |
+  | E5-small + GTE reranker | 0.7917 | 0.6222 | 0.6393 |
+  | E5-small + Jina v2 (CC BY-NC 4.0) | 0.7708 | 0.6285 | 0.6465 |
+  | Snowflake Arctic v2 + Jina v2 | **0.8542** | **0.6517** | **0.6815** |
+
+- Retrieval — Gold Retrieval (201 queries) Hit@5 / MRR / nDCG:
+
+  | Mode | Hit@5 | MRR | nDCG |
+  | --- | --- | --- | --- |
+  | Lexical only | 0.8955 | 0.8558 | 0.8429 |
+  | E5-small hybrid (RRF, no reranker) | 0.9204 | 0.8633 | 0.8541 |
+  | E5-small + GTE reranker | **0.9502** | 0.8727 | 0.8690 |
+  | E5-small + Jina v2 (CC BY-NC 4.0) | 0.9403 | **0.8799** | 0.8760 |
+  | Snowflake Arctic v2 + Jina v2 | 0.9453 | 0.8784 | **0.8766** |
+
+- Reranking is optional: when the model/dependencies are unavailable, search keeps
+  RRF order and reports a degraded rerank note. Jina Reranker v2 is **CC BY-NC 4.0
+  (non-commercial use only)** and is never the default. The E5-small + Jina v2
+  results show the Jina reranker is competitive even with the lightweight default
+  embedding model (Holdout2 nDCG 0.6465, Gold nDCG 0.8760 / MRR 0.8799), while
+  Arctic v2 + Jina v2 remains the best Holdout2 configuration and E5-small + GTE
+  keeps the highest Gold Hit@5. RRF baseline: Holdout2 0.7500 / 0.5340 / 0.5665;
+  Gold 0.9204 / 0.8633 / 0.8541 (Hit@5 / MRR / nDCG).
+- Answer-level LLM-as-judge evaluation was **not re-run for v0.5.0**; the latest
+  numbers remain the v0.4.1 301-case stdio run below. The v0.4.2 phase-2 reports
+  originally recorded 267 documents / 1,871 chunks for their then-current corpus
+  and are kept as historical measurements.
+
+## Baseline results (v0.4.2 phase-2, 2026-12-17; shipped in v0.5.0, never released separately) — retrieval phase 2
+
+v0.4.2 is a model-free open-ended retrieval patch on top of v0.4.1 (shipped inside
+v0.5.0): strict version-topic detection, removal of reverse glossary pollution on
+English queries, dense query expansion capped at 8 canonical terms, 13 new concept
+cards (55→68) and 430 glossary terms (79 additions). Full details, tables and
+failure analysis:
 [`docs/experiments/2026-12-17-open-ended-phase2.md`](experiments/2026-12-17-open-ended-phase2.md).
 
 - Server lexical baseline: [`docs/experiments/2026-12-17-baseline.md`](experiments/2026-12-17-baseline.md) + [`evals/results/v0.4.2-baseline.json`](../evals/results/v0.4.2-baseline.json)
@@ -217,8 +267,9 @@ dense query expansion capped at 8 canonical terms, 13 new concept cards (55→68
 
 Item/boss/abstention/grounding/localization checks remain 100% (unchanged). The
 answer-level LLM-judge evaluation was **not re-run** for v0.4.2; its latest numbers
-remain the v0.4.1 301-case stdio run below. The 13 new concept cards make a fresh
-knowledge build 267 documents / 1,871 chunks (reports record this snapshot).
+remain the v0.4.1 301-case stdio run below. Those v0.4.2 reports recorded 267
+documents / 1,871 chunks for their then-current corpus (the v0.5.0 bundled snapshot
+is 271 documents / 1,923 chunks; see the v0.5.0 section above).
 Labels are still project-authored/provisional and there is no human adjudicator;
 fresh holdout2 was frozen before changes and evaluated once, while dev splits were
 tuned. Dev→fresh gap (100% vs 73–77% Hit@5) is documented honestly; holdout2 should
@@ -444,9 +495,9 @@ wording (glowing monument → Shrine, special bench merge → Rune, sunak/dalga 
 Ritual), Turkish morphology/paraphrase (kalkanımı kaldırınca → Block,
 ıskaladığında → Accuracy, kıvılcım çakması → Shock, hasarın bir kısmını kesen →
 Deflection) and niche endgame pages (Simulacrum, Burning Monolith, Trialmaster).
-Do not tune on holdout2; the next retrieval iteration needs new dev data and/or a
-separately evaluated optional reranker. Labels remain provisional with no human
-annotator. Full experiment write-up:
+Do not tune on holdout2; the next retrieval iteration needs new dev data (an optional
+reranker was separately evaluated in v0.5.0; see the v0.5.0 results above). Labels
+remain provisional with no human annotator. Full experiment write-up:
 [`docs/experiments/2026-12-17-open-ended-phase2.md`](experiments/2026-12-17-open-ended-phase2.md).
 
 ### Answer-level failure analysis (LLM judges, not human adjudication)
@@ -598,15 +649,14 @@ Full answers, context hashes, deterministic checks and per-judge verdicts are in
    it reaches lexical 77.8% / hybrid 79.2%. Dev splits reach 100% after tuning,
    showing a large dev→fresh generalisation gap. Absolute open-ended performance
    remains weak (fresh Turkish scenario hybrid 50.0%, colloquial TR hybrid 50.0%),
-   hybrid is not consistently better than lexical on fresh queries, and all
-   open-ended gold labels are project-authored/provisional. Holdout2 was evaluated
-   once and must not be reused for tuning; further tuning needs fresh dev data
-   and/or a separately evaluated optional reranker.
+   hybrid is not consistently better than lexical with the v0.4.2 model-free setup,
+   and all open-ended gold labels are project-authored/provisional. Holdout2 was
+   evaluated once for v0.4.2 and must not be reused for tuning; the v0.5.0 reranker
+   measurements above are reported separately, and further tuning needs fresh dev data.
 6. **No price/DPS tools exist by design**, so deterministic server scoring cannot
    measure price/DPS answers; answer-level LLM judge cases cover refusal/abstention
    for those questions instead.
-7. **Metric dependence:** item/enrichment and boss expectations are tied to RePoE
-   `1.0.0.4` and the bundled wiki snapshot; reports record package commit, data
+7. **Metric dependence:** item/enrichment and boss expectations are tied to the bundled RePoE data (`1.0.0.5.3` in the current manifest; historical reports record earlier `1.0.0.x` versions) and wiki snapshot; reports record package commit, data
    version, knowledge counts and retrieval mode.
 8. **Human spot-check pending:** `docs/experiments/2026-12-15-answer-review-packet.md`
    packages the 50 calibration rows, consensus failures and sensitivity-judge
@@ -674,17 +724,21 @@ history / `CHANGELOG.md`):
   (50 calibration rows + consensus failures + passing sample; target 40–50 answers)
   and record human-vs-judge agreement/Cohen's kappa.
 - Treat fresh holdout2 as frozen; iterate further only on new dev splits. v0.4.2's
-  remaining misses point to unseen paraphrase wording and niche encounters; a next
-  iteration needs fresh dev queries and/or a separately evaluated optional
-  cross-encoder reranker (not added in v0.4.2). Report dev and fresh-holdout gains
-  separately and never reuse a previously inspected split as a clean final test.
+  remaining misses point to unseen paraphrase wording and niche encounters. The
+  optional cross-encoder reranker was implemented in v0.5.0 (not v0.4.2) and its
+  model comparison on holdout2/gold is reported in the v0.5.0 section above; the
+  reranker remains opt-in, with a CC BY-NC 4.0 caveat for Jina v2. Further iterations
+  still need fresh dev queries and separate reporting of dev vs fresh-holdout gains;
+  never reuse a previously inspected split as a clean final test.
 - Add long/multi-turn live MCP stdio client sessions and other MCP client models;
   v0.4.1 already ran the full 301-case answer eval over `--transport stdio`.
 - Add more student/judge models and repeated judge runs to quantify LLM-judge
   stochasticity; expand deterministic exact/claim checks beyond numeric/ID tokens.
 - Keep CI evaluation jobs (`Evaluation baseline` and manual
   `Hybrid retrieval evaluation`) green and attach JSON/Markdown artifacts to runs.
-  v0.4.2 ships model-free open-ended phase-2 retrieval (fresh holdout2 lexical
-  Hit@5 77.1% / hybrid 72.9%, curated/template 100%, composite 0.950/0.952);
-  answer eval remains the v0.4.1 301-case stdio run, and human spot-check plus
-  releases/Glama verification remain follow-ups.
+  v0.4.2 shipped model-free open-ended phase-2 retrieval inside v0.5.0 (fresh
+  holdout2 lexical Hit@5 77.1% / hybrid 72.9%, curated/template 100%, composite
+  0.950/0.952); v0.5.0 adds opt-in reranker/model options (Holdout2 nDCG up to
+  0.6815 with Arctic v2 + Jina v2; Gold Retrieval up to 0.8766), while answer eval
+  remains the v0.4.1 301-case stdio run. Human spot-check and Glama v0.5.0
+  verification remain follow-ups.
