@@ -392,14 +392,14 @@
           <div class="score-number">85.4%</div>
           <div class="score-copy">
             <div class="score-kicker">Holdout2 Hit@5 · right wiki page in the top 5</div>
-            <p class="score-gloss">A right wiki page made the top 5 for <b>41 of 48</b> locked, unseen questions — the best of five tested search setups (Arctic v2 + Jina v2 re-ranker; optional, CC BY-NC 4.0, not the default).</p>
-            <p class="score-meta">v0.5.0 · 1,923-passage build · 2026-12-22</p>
-            <a class="score-link" href="#scoreboard-en">See the full scoreboard: all 5 setups, the basic install's score and the rest of the evidence →</a>
+            <p class="score-gloss">A right wiki page made the top 5 for <b>41 of 48</b> locked, unseen questions.</p>
+            <p class="score-meta">Best setup: Arctic v2 + Jina v2 re-ranker (optional, not the default) · v0.5.0</p>
+            <a class="score-link" href="#scoreboard-en">See the full scoreboard →</a>
           </div>
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Works inside your AI app.</b> Claude Desktop, Cursor or any MCP client — or its own local page.</span></li>
-          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 271 docs → 1,923 passages, 138 bosses, 4,451 Turkish names — one download, then no internet.</span></li>
+          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 271 docs → 1,923 passages, 138 bosses, 4,451 Turkish names — one download; queries run offline.</span></li>
           <li><span class="pt">▸</span><span><b>Turkish is first-class.</b> Paste Turkish clipboard items; tiers and ranges still resolve.</span></li>
         </ul>
       </div>
@@ -511,11 +511,12 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
       </div>
       <div class="pack-card reveal">
-        <h3>One checked data pack. Then you're offline.</h3>
+        <h3>One checked data pack. Queries run offline.</h3>
         <ul class="pack-list">
           <li><b>Downloaded once, verified on arrival.</b><code>setup</code> fetches <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
           <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 271 wiki/glossary documents → 1,923 searchable passages, 138 boss records, 4,451 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
           <li><b>Stays local.</b>Local SQLite databases and a local search index. The local page only listens on <code>127.0.0.1</code>; the MCP server answers from local files. Using Claude Desktop or Cursor? That app handles the conversation under its own terms.</li>
+          <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.5.0: RePoE 1.0.0.5.3, wiki 2026-12-19). A <b>daily GitHub Action</b> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
         </ul>
         <p class="proof-note">It is a plain GitHub release file, not a torrent — one verified download instead of scraping many sources.</p>
       </div>
@@ -637,6 +638,10 @@
         <summary>Where does my item text go?</summary>
         <div class="faq-body"><p>Nowhere. The local page only listens on your own computer (<code>127.0.0.1</code>), and answers come from local data with no internet call. One optional tool saves your own build profiles locally; everything else only reads. ExileMentor never uploads or sends your text to a model. If you use Claude Desktop or Cursor, that app handles the conversation under its own terms.</p></div>
       </details>
+      <details class="faq-item">
+        <summary>What happens when the game updates?</summary>
+        <div class="faq-body"><p>Your data pack is a snapshot tied to a game version. The project's <b>daily GitHub Action</b> (<code>data-refresh</code>) checks RePoE, poe2db and the wiki; when a layer is stale it refreshes it, runs the tests and opens a pull request that merges after checks pass. The next release publishes a fresh data pack. Your installed copy tells you when it is behind: <code>exile-mentor refresh --check</code> does the online upstream check, <code>doctor</code> and the MCP tool <code>get_data_status</code> show freshness, and <code>exile-mentor setup</code> warns you when a newer data pack exists — run <code>exile-mentor setup --force</code> to install it. Queries keep working offline in the meantime.</p></div>
+      </details>
     </div>
   </section>
 
@@ -679,14 +684,14 @@
           <div class="score-number">%85,4</div>
           <div class="score-copy">
             <div class="score-kicker">Holdout2 Hit@5 · doğru wiki sayfası ilk 5'te</div>
-            <p class="score-gloss">48 kilitli, görülmemiş sorunun <b>41'inde</b> doğru wiki sayfası ilk 5'e girdi — test edilen beş arama kurulumunun en iyisi (Arctic v2 + Jina v2 yeniden sıralayıcı; isteğe bağlı, CC BY-NC 4.0, varsayılan değil).</p>
-            <p class="score-meta">v0.5.0 · 1.923 parçalı veri seti · 2026-12-22</p>
-            <a class="score-link" href="#scoreboard-tr">Tam skor tablosunu gör: 5 kurulum, temel kurulumun puanı ve kanıtın geri kalanı →</a>
+            <p class="score-gloss">48 kilitli, görülmemiş sorunun <b>41'inde</b> doğru wiki sayfası ilk 5'e girdi.</p>
+            <p class="score-meta">En iyi kurulum: Arctic v2 + Jina v2 yeniden sıralayıcı (isteğe bağlı, varsayılan değil) · v0.5.0</p>
+            <a class="score-link" href="#scoreboard-tr">Tam skor tablosunu gör →</a>
           </div>
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Yapay zekâ uygulamanın içinde çalışır.</b> Claude Desktop, Cursor veya herhangi bir MCP istemcisi — ya da kendi yerel sayfası.</span></li>
-          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 271 belge → 1.923 metin parçası, 138 boss, 4.451 Türkçe isim — bir kez indir, sonra internet yok.</span></li>
+          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 271 belge → 1.923 metin parçası, 138 boss, 4.451 Türkçe isim — bir kez indir; sorgular çevrimdışı çalışır.</span></li>
           <li><span class="pt">▸</span><span><b>Türkçe sonradan eklenmedi.</b> Türkçe panodan eşya yapıştır; tier ve aralıklar yine çözülür.</span></li>
         </ul>
       </div>
@@ -724,12 +729,12 @@
   <section class="block wrap">
     <div class="section-head reveal">
       <div class="kicker">Boss aracını dene</div>
-      <h2>Bir patron seç. Gerçekleri, kaynakları ve dürüst boşlukları gör.</h2>
-      <p class="section-lead">Paketli wiki anlık görüntüsünden altı gerçek patron kaydı. Patronu değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları — veride olmayanlar dahil — anında gör.</p>
+      <h2>Bir boss seç. Gerçekleri, kaynakları ve dürüst boşlukları gör.</h2>
+      <p class="section-lead">Paketli wiki anlık görüntüsünden altı gerçek boss kaydı. Boss'u değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları — veride olmayanlar dahil — anında gör.</p>
     </div>
-    <div class="boss-picker reveal" data-demo="bosses" data-lang="tr" aria-label="Patron seçici">
-      <label class="field-label" data-copy="bossPick">Bir patron seç</label>
-      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Bir patron seç"></div>
+    <div class="boss-picker reveal" data-demo="bosses" data-lang="tr" aria-label="Boss seçici">
+      <label class="field-label" data-copy="bossPick">Bir boss seç</label>
+      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Bir boss seç"></div>
       <p class="ask-line"><b data-copy="bossAsk">Sen sorarsın</b> <span data-role="boss-prompt"></span></p>
       <pre class="tool-call" data-role="boss-trace"></pre>
       <div data-role="boss-result"></div>
@@ -798,11 +803,12 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
       </div>
       <div class="pack-card reveal">
-        <h3>Bir kez indirilen doğrulanmış veri paketi. Sonrası çevrimdışı.</h3>
+        <h3>Bir kez indirilen doğrulanmış veri paketi. Sorgular çevrimdışı çalışır.</h3>
         <ul class="pack-list">
           <li><b>Bir kez indirilir, gelirken doğrulanır.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
           <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 271 wiki/sözlük belgesi → 1.923 aranabilir metin parçası, 138 boss kaydı, 4.451 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
           <li><b>Yerelde kalır.</b>Yerel SQLite veritabanları ve yerel arama dizini. Yerel sayfa yalnızca <code>127.0.0.1</code> adresini dinler; MCP sunucusu yerel dosyalardan yanıt verir. Claude Desktop veya Cursor mı kullanıyorsun? Sohbeti o uygulama kendi koşullarıyla yürütür.</li>
+          <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.5.0: RePoE 1.0.0.5.3, wiki 2026-12-19). Depodaki <b>günlük GitHub Actions</b> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
         </ul>
         <p class="proof-note">Bu bir torrent değil, sıradan bir GitHub sürüm dosyası — yirmi kaynak gezmek yerine tek doğrulanmış indirme.</p>
       </div>
@@ -923,6 +929,10 @@
       <details class="faq-item">
         <summary>Eşya metnim nereye gidiyor?</summary>
         <div class="faq-body"><p>Hiçbir yere. Yerel sayfa yalnızca kendi bilgisayarında (<code>127.0.0.1</code>) dinlenir ve yanıtlar internet çağrısı olmadan yerel veriden gelir. İsteğe bağlı tek araç kendi build profillerini yerelde kaydeder; diğer her şey yalnızca okur. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez. Claude Desktop veya Cursor kullanıyorsan sohbeti o uygulama kendi koşullarıyla yürütür.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Oyun güncellenince ne olur?</summary>
+        <div class="faq-body"><p>Veri paketin bir oyun sürümüne bağlı anlık görüntüdür. Projenin <b>günlük GitHub Actions</b> işi (<code>data-refresh</code>) RePoE, poe2db ve wiki'yi kontrol eder; bir katman eskimişse yeniler, testleri çalıştırır ve kontroller geçince birleşen bir pull request açar. Sonraki sürüm yeni bir veri paketi yayımlar. Kurulu kopyan geride kaldığında seni uyarır: <code>exile-mentor refresh --check</code> çevrimiçi upstream kontrolü yapar, <code>doctor</code> ve MCP aracı <code>get_data_status</code> tazeliği gösterir, daha yeni veri paketi varsa <code>exile-mentor setup</code> uyarır — kurmak için <code>exile-mentor setup --force</code> çalıştır. Bu arada sorgular çevrimdışı çalışmaya devam eder.</p></div>
       </details>
     </div>
   </section>

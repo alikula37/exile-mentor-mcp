@@ -32,6 +32,44 @@ DATA_PACK_PREFIX = "exile-mentor-data-"
 DATA_PACK_SUFFIX = ".zip"
 PACK_URL_ENV = "EXILE_MENTOR_DATA_PACK_URL"
 PACK_SHA256_URL_ENV = "EXILE_MENTOR_DATA_PACK_SHA256_URL"
+DATA_PACK_MARKER_FILE = "data_pack.json"
+
+
+def _pack_version_key(version: str | None) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", version or "")[:3])
+
+
+def installed_data_pack(paths: Paths) -> dict[str, Any] | None:
+    """Return the marker written when a release data pack was installed."""
+    marker = paths.root / DATA_PACK_MARKER_FILE
+    if not marker.exists():
+        return None
+    try:
+        data = json.loads(marker.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) and data.get("version") else None
+
+
+def data_pack_update_available(
+    paths: Paths, *, client: httpx.Client | None = None
+) -> dict[str, Any] | None:
+    """Compare the installed data-pack version with the latest published pack."""
+    installed = installed_data_pack(paths)
+    if not installed:
+        return None
+    latest = latest_data_pack_asset(client)
+    if latest is None or not latest.version:
+        return None
+    if _pack_version_key(latest.version) <= _pack_version_key(str(installed.get("version"))):
+        return None
+    return {
+        "installed": installed.get("version"),
+        "latest": latest.version,
+        "asset": latest.name,
+        "release_url": latest.release_url,
+        "hint": "exile-mentor setup --force",
+    }
 
 
 def missing_rag_extra_dependencies() -> list[str]:
@@ -197,13 +235,18 @@ def download_data_pack(
                 conn.execute("SELECT 1")
             finally:
                 conn.close()
+            digest = hashlib.sha256(payload).hexdigest()
+            installed_at = {"version": selected.version, "asset": selected.name, "sha256": digest}
+            (paths.root / DATA_PACK_MARKER_FILE).write_text(
+                json.dumps(installed_at, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
             notify("veri paketi kuruldu")
             return {
                 "source": "data_pack",
                 "asset": selected.name,
                 "version": selected.version,
                 "release_url": selected.release_url,
-                "sha256": hashlib.sha256(payload).hexdigest(),
+                "sha256": digest,
             }
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
@@ -317,10 +360,28 @@ def setup_data(
                 + ", ".join(missing)
                 + f". Kurun: {RAG_INSTALL_HINT}"
             )
+    def _update_notice() -> dict[str, Any] | None:
+        if not download:
+            return None
+        try:
+            update = data_pack_update_available(paths, client=client)
+        except Exception:  # noqa: BLE001 - offline setup must still work
+            return None
+        if update:
+            notify(
+                f"yeni veri paketi mevcut: {update['latest']} (kurulu: {update['installed']}); "
+                f"güncellemek için: {update['hint']}"
+            )
+        return update
+
     if not force and paths.db.exists() and paths.kb_db.exists():
         if not want_embeddings:
             notify("veri zaten hazır")
-            return {"source": "existing", "data_dir": str(paths.root), "ready": True}
+            result = {"source": "existing", "data_dir": str(paths.root), "ready": True}
+            update = _update_notice()
+            if update:
+                result["update"] = update
+            return result
         status = get_knowledge_status(paths)
         model = resolve_model_name(model_name)
         satisfied = (
@@ -332,22 +393,30 @@ def setup_data(
         )
         if satisfied:
             notify(f"veri zaten hazır (hybrid, {model})")
-            return {
+            result = {
                 "source": "existing",
                 "data_dir": str(paths.root),
                 "ready": True,
                 "knowledge": status,
             }
+            update = _update_notice()
+            if update:
+                result["update"] = update
+            return result
         notify("mevcut oyun verisi korunuyor; knowledge korpusu embeddinglerle yeniden kuruluyor")
         knowledge = _build_hybrid_knowledge(
             paths, model_name=model_name, progress=notify, embedder=embedder
         )
-        return {
+        result = {
             "source": "knowledge_rebuild",
             "data_dir": str(paths.root),
             "ready": True,
             "knowledge": knowledge,
         }
+        update = _update_notice()
+        if update:
+            result["update"] = update
+        return result
     errors: list[str] = []
     packed: dict[str, Any] | None = None
     if download:

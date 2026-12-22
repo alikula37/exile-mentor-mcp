@@ -102,7 +102,7 @@
       verdictShort: { high_value_item: "Yüksek değerli", merchant_tab_list: "Merchant sekmesi", niche_craft_base: "Niş craft tabanı", vendor_or_salvage: "Satıcıya ver/parçala" },
       cat: { implicit: "Örtük (Implicit)", explicit: "Açık Değiştirici", prefix: "Ön ek", suffix: "Son ek", crafted: "Craft", desecrated: "Desecrated", rune: "Rune", enchant: "Enchant", unique: "Unique" },
       sampleLabels: { "ring-en": "Doom Loop · Gold Ring (EN)", "ring-tr": "Kader Döngüsü · Altın Yüzük (TR)", "bow-en": "Brood Fletch · Composite Bow (EN)", "belt-en": "Gloom Lash · Utility Belt (EN, açıklamalı)" },
-      bossPick: "Bir patron seç", bossAsk: "Sen sorarsın", bossTrace: "Yapay zekâ uygulamanın çağırdığı araç",
+      bossPick: "Bir boss seç", bossAsk: "Sen sorarsın", bossTrace: "Yapay zekâ uygulamanın çağırdığı araç",
       bossPrompt: function (b) { return "“" + b + " nasıl yenilir?”"; },
       fDamage: "Hasar türleri", fRes: "Dirençler ve zayıflıklar", fPhases: "Aşamalar", fLoc: "Konumlar", fAbilities: "Yetenekler", fMissing: "Veride yok", fEvidence: "Kaynaklı pasajlar",
       abilitiesShown: function (n) { return n + " kayıtlı yetenekten 4'ü gösteriliyor"; },
@@ -112,7 +112,7 @@
       citation: function (s, r) { return "bölüm " + s + " · revizyon " + r + " · PoE2 Wiki · CC BY-NC-SA 3.0"; },
       wikiLink: "PoE2 Wiki'de aç", passageNote: "Pasaj wiki kaynağından İngilizce alıntıdır.",
       bossSr: function (b, d, p, m) { return b + ". " + d + " hasar türü. " + p + " aşama. Eksik alan: " + (m || "yok") + "."; },
-      types: { act_boss: "Bölüm sonu patronu", pinnacle_boss: "Zirve patronu", act: "Bölüm", encounter: "Karşılaşma" },
+      types: { act_boss: "Bölüm sonu boss'u", pinnacle_boss: "Zirve boss'u", act: "Bölüm", encounter: "Karşılaşma" },
       actLabel: function (a) { return a.replace(/^Act\s*/i, "") + ". Bölüm"; }
     }
   };

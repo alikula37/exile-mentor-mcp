@@ -175,6 +175,8 @@ exile-mentor eval --suite retrieval --retrieval-mode hybrid
 
 In plain terms, `setup --with-embeddings` checks the `[rag]` pieces first (non-zero exit + install hint if missing), keeps `exile_mentor.sqlite`, reuses a matching hybrid collection, rebuilds `knowledge.sqlite` + `vectors/` otherwise, and loads the meaning-search model before replacing an existing index. Manual equivalent: `exile-mentor build-knowledge --offline`; add `--with-reranker` to cache the default smaller, faster `bge-reranker-v2-m3` re-ranker.
 
+**When the game updates.** The data pack is a snapshot tied to a game version (v0.5.0: RePoE `1.0.0.5.3`, wiki 2026-12-19). The project's **daily GitHub Action** (`.github/workflows/data-refresh.yml`, 04:17 UTC) checks RePoE, poe2db and the wiki; when a layer is stale it refreshes it, runs the tests and opens a pull request that merges after checks pass — the next release publishes a fresh data pack. Your install warns you when it falls behind: `exile-mentor refresh --check` (online upstream check), `doctor` and the MCP tool `get_data_status` (freshness/staleness), and `exile-mentor setup` tells you when a newer data pack exists (run `exile-mentor setup --force` to install it). Queries keep working offline in the meantime.
+
 ## Models & licences
 
 | Model | Role | Licence (plain terms) |
@@ -204,6 +206,6 @@ Out of the box both installs use `multilingual-e5-small` + `bge-reranker-v2-m3`;
 - [evals/results/](evals/results) — raw results (JSON) for every run; [evals/gold/](evals/gold) — reference question sets
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 231 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 233 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes); Glama v0.5.0 sync is a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

@@ -47,6 +47,18 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   Deployed by `.github/workflows/pages.yml` (Pages source set to
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
+- **Data-update warning + online-pack check**: `download_data_pack` now writes a small
+  `data_pack.json` marker (version/asset/sha256). On an existing install,
+  `exile-mentor setup` compares that marker with the latest published data pack
+  (best-effort; offline setups still work) and reports a newer pack with
+  `exile-mentor setup --force` as the update command; the CLI prints a warning line.
+  Site/README copy now avoids "one download, then no internet": queries run offline,
+  but the pack is a snapshot tied to a game version — the **daily GitHub Action**
+  (`data-refresh`) checks RePoE/poe2db/wiki, refreshes stale layers and opens an
+  auto-merging PR; `refresh --check`, `doctor`, `get_data_status` and `setup` warn
+  when local data falls behind. New FAQ entry covers game updates. Also simplified
+  the headline-score card copy and replaced Turkish "patron" with "boss" across the
+  site and README. 233 tests.
 - **GitHub Pages redesign — shorter, interactive, player-first**: the landing page is
   rebuilt around a compact two-column hero (copy + ONE headline score: Holdout2
   Hit@5 85.4%, 41/48, with config attribution) and a real **Item Bench** demo: four

@@ -107,6 +107,11 @@ def setup_command(
         )
     elif result.get("source") == "existing":
         console.print("kaynak      : mevcut veri (değiştirilmedi)", soft_wrap=True)
+    update = result.get("update")
+    if update:
+        detail = f"yeni veri paketi mevcut: {update.get('latest')} (kurulu: {update.get('installed')})"
+        hint = f"güncellemek için: {update.get('hint')}"
+        console.print(f"[yellow]uyarı[/yellow]       : {escape(detail)} — {escape(hint)}", soft_wrap=True)
     kb = result.get("knowledge") or {}
     if kb:
         bosses = kb.get("bosses")

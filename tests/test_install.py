@@ -297,6 +297,58 @@ def test_setup_with_embeddings_keeps_existing_hybrid_knowledge(
     assert result["ready"] is True
 
 
+def test_installed_data_pack_reports_newer_release(monkeypatch, synthetic_db_paths) -> None:
+    build_knowledge(synthetic_db_paths, embed=False, fetch_wiki=False)
+    root = synthetic_db_paths.root
+    (root / install.DATA_PACK_MARKER_FILE).write_text(
+        json.dumps({"version": "0.4.0", "asset": "exile-mentor-data-0.4.0.zip"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        install,
+        "latest_data_pack_asset",
+        lambda _client=None: install.DataPackAsset(
+            name="exile-mentor-data-0.5.0.zip",
+            url="https://example.test/pack.zip",
+            checksum_url="https://example.test/pack.zip.sha256",
+            version="0.5.0",
+            release_url="https://example.test/release",
+        ),
+    )
+    messages: list[str] = []
+    result = install.setup_data(
+        synthetic_db_paths, download=True, progress=messages.append
+    )
+    assert result["source"] == "existing"
+    assert result["update"]["installed"] == "0.4.0"
+    assert result["update"]["latest"] == "0.5.0"
+    assert result["update"]["hint"] == "exile-mentor setup --force"
+    assert any("yeni veri paketi mevcut" in message for message in messages)
+
+
+def test_installed_data_pack_current_release_has_no_update(monkeypatch, synthetic_db_paths) -> None:
+    build_knowledge(synthetic_db_paths, embed=False, fetch_wiki=False)
+    root = synthetic_db_paths.root
+    (root / install.DATA_PACK_MARKER_FILE).write_text(
+        json.dumps({"version": "0.5.0", "asset": "exile-mentor-data-0.5.0.zip"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        install,
+        "latest_data_pack_asset",
+        lambda _client=None: install.DataPackAsset(
+            name="exile-mentor-data-0.5.0.zip",
+            url="https://example.test/pack.zip",
+            checksum_url="https://example.test/pack.zip.sha256",
+            version="0.5.0",
+            release_url="https://example.test/release",
+        ),
+    )
+    result = install.setup_data(synthetic_db_paths, download=True)
+    assert result["source"] == "existing"
+    assert "update" not in result
+
+
 def test_setup_with_embeddings_upgrades_data_pack_knowledge(monkeypatch, tmp_path) -> None:
     target = resolve_paths(tmp_path / "target")
     monkeypatch.setattr(install, "missing_rag_extra_dependencies", lambda: [])
