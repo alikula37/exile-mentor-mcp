@@ -4,115 +4,168 @@
 <meta charset="utf-8">
 <title>ExileMentor MCP — social card</title>
 <style>
+  :root {
+    --bg: #0c0e13;
+    --border: #273042;
+    --text: #e8ebf1;
+    --accent: #e0aa4a;
+    --accent-2: #f2c36b;
+    --blue: #6ea8ff;
+    --green: #4cc26a;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0e13; }
-  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; color: #e8ebf1; }
-  .card {
-    position: relative; width: 100vw; height: 100vh; overflow: hidden;
-    padding: 52px 66px 46px; display: flex; flex-direction: column; justify-content: space-between;
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  body {
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1200 x 630 banner; original ExileMentor artwork only */
+  .banner {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
     background:
-      radial-gradient(760px 430px at 6% -14%, rgba(224, 170, 74, 0.24) 0%, transparent 62%),
-      radial-gradient(820px 500px at 98% -10%, rgba(70, 110, 200, 0.30) 0%, transparent 62%),
-      radial-gradient(560px 400px at 88% 112%, rgba(224, 170, 74, 0.12) 0%, transparent 65%),
+      radial-gradient(720px 430px at 4% -16%, rgba(224, 170, 74, .23) 0%, rgba(224, 170, 74, 0) 62%),
+      radial-gradient(820px 520px at 99% -14%, rgba(70, 110, 200, .28) 0%, rgba(70, 110, 200, 0) 64%),
+      radial-gradient(560px 380px at 88% 114%, rgba(224, 170, 74, .11) 0%, rgba(224, 170, 74, 0) 66%),
       #0c0e13;
+    color: var(--text);
   }
-  .card::before {
-    content: ""; position: absolute; inset: 20px; border: 1px solid rgba(224, 170, 74, 0.22); border-radius: 24px; pointer-events: none;
+  .banner-frame { position: absolute; inset: 16px; border: 1px solid rgba(224, 170, 74, .20); border-radius: 24px; z-index: 3; pointer-events: none; }
+  .banner-grain { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("../site/assets/motifs/texture-grain.svg") 0 0 / 180px 180px; opacity: .86; }
+  .banner-sigil-floor { position: absolute; left: 610px; bottom: -108px; width: 280px; height: 280px; z-index: 0; opacity: .06; pointer-events: none; }
+  .banner-atlas {
+    position: absolute; left: 271px; top: -38px; width: 1000px; height: auto; z-index: 1; opacity: .9; pointer-events: none;
+    -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0) 12%, #000 50%);
+    mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0) 12%, #000 50%);
   }
-  .card::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.3px);
-    background-size: 26px 26px;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 72%);
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 72%);
+  .b-corner { position: absolute; width: 150px; height: 150px; z-index: 4; opacity: .94; pointer-events: none; }
+  .b-corner.tl { left: 11px; top: 11px; }
+  .b-corner.tr { right: 11px; top: 11px; transform: rotate(90deg); }
+  .b-corner.br { right: 11px; bottom: 11px; transform: rotate(180deg); }
+  .b-corner.bl { left: 11px; bottom: 11px; transform: rotate(270deg); }
+
+  .banner-inner { position: absolute; inset: 0; z-index: 2; padding: 42px 62px 38px; display: flex; flex-direction: column; }
+  .b-brand { display: flex; align-items: center; gap: 15px; width: fit-content; }
+  .b-brand .icon { width: 62px; height: 62px; border-radius: 15px; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 32px rgba(0, 0, 0, .5); }
+  .b-brand-name { font-size: 27px; font-weight: 800; line-height: 1.05; letter-spacing: .1px; color: #f5f7fb; }
+  .b-brand-tag { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: 2.05px; text-transform: uppercase; color: #d8a64e; line-height: 1.3; }
+  .b-ver { display: inline-flex; align-items: center; gap: 7px; margin-left: 10px; align-self: center; padding: 7px 13px; border: 1px solid rgba(224, 170, 74, .36); border-radius: 999px; background: rgba(224, 170, 74, .10); color: var(--accent-2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .b-ver i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: block; box-shadow: 0 0 9px rgba(76, 194, 106, .8); }
+
+  .b-copy { margin-top: 44px; width: 690px; }
+  .b-copy h1 { margin: 0; font-size: 59px; line-height: 1.045; letter-spacing: -2.1px; font-weight: 800; color: #f5f7fb; }
+  .b-copy h1 .gold { background: linear-gradient(180deg, #ffe2a0 0%, #f2c36b 48%, #d79a35 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .b-sub { margin: 15px 0 0; font-size: 22px; line-height: 1.36; color: #b9c2d2; font-weight: 500; }
+  .b-sub b { color: #f5f7fb; font-weight: 700; }
+  .b-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+  .b-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px solid #2c3547; background: rgba(21, 26, 36, .84); color: #d7dce5; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  .gem { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: 0 0 auto; box-shadow: 0 0 0 1.5px #0c0e13, 0 0 0 2.5px rgba(224, 170, 74, .45), 0 0 9px var(--glow); }
+  .gem.small { width: 9px; height: 9px; box-shadow: 0 0 0 1px #0c0e13, 0 0 0 2px rgba(224, 170, 74, .42), 0 0 7px var(--glow); }
+  .gem.amber { --glow: rgba(242, 184, 74, .55); background: radial-gradient(circle at 35% 30%, #fff6dd 0 16%, #ffd58a 32%, #e0aa4a 58%, #7a4212 100%); }
+  .gem.azure { --glow: rgba(110, 168, 255, .6); background: radial-gradient(circle at 35% 30%, #f2f8ff 0 16%, #a8c9ff 32%, #6ea8ff 58%, #234a99 100%); }
+  .gem.jade { --glow: rgba(76, 194, 106, .55); background: radial-gradient(circle at 35% 30%, #f0fff5 0 16%, #93e4a6 32%, #4cc26a 58%, #1d6a3c 100%); }
+
+  .b-flow { display: flex; align-items: center; gap: 9px; margin-top: 21px; color: #9aa5b8; font-size: 12.5px; font-weight: 700; letter-spacing: .15px; }
+  .b-flow .step { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .b-flow .step img { width: 24px; height: 24px; display: block; }
+  .b-flow .link { width: 26px; height: 1px; background-image: linear-gradient(90deg, rgba(224, 170, 74, .58) 50%, transparent 50%); background-size: 7px 1px; opacity: .85; }
+  .b-flow .step b { color: #dfe5ef; font-weight: 700; }
+
+  .b-proof {
+    position: absolute; right: 52px; bottom: 84px; width: 322px; z-index: 2;
+    padding: 18px 22px 18px; border-radius: 20px; overflow: hidden; color: #b9c2d2;
+    border: 1px solid rgba(224, 170, 74, .38);
+    background: linear-gradient(155deg, rgba(37, 43, 58, .96) 0%, rgba(17, 21, 31, .975) 58%, rgba(14, 18, 26, .98) 100%);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
   }
-  .diamond { position: absolute; width: 13px; height: 13px; background: linear-gradient(180deg, #f2c36b, #e0aa4a); transform: rotate(45deg); box-shadow: 0 0 14px rgba(224, 170, 74, 0.55); }
-  .diamond.tl { top: 14px; left: 14px; }
-  .diamond.tr { top: 14px; right: 14px; }
-  .diamond.bl { bottom: 14px; left: 14px; }
-  .diamond.br { bottom: 14px; right: 14px; }
+  .b-proof::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 232, 182, .7), transparent); }
+  .b-proof > * { position: relative; z-index: 1; }
+  .b-proof-sigil { position: absolute !important; z-index: 0 !important; right: -34px; bottom: -40px; width: 154px; height: 154px; opacity: .13; pointer-events: none; }
+  .b-proof-head { padding-right: 72px; }
+  .b-proof-label { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .b-proof-score { display: flex; align-items: baseline; gap: 5px; margin-top: 5px; }
+  .b-proof-score b { font-size: 70px; line-height: .95; font-weight: 800; letter-spacing: -3.5px; background: linear-gradient(180deg, #fff0c4 0%, #f2c36b 46%, #d79a35 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .b-proof-score span { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: -.5px; }
+  .b-flask { position: absolute !important; top: 6px; right: 12px; width: 80px; height: auto; z-index: 1; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .42)); pointer-events: none; }
+  .b-proof-copy { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #b9c2d2; }
+  .b-proof-copy b { color: #f5f7fb; font-weight: 700; }
+  .b-proof-rule { height: 1px; margin: 12px 0 11px; background: linear-gradient(90deg, rgba(224, 170, 74, .5), rgba(224, 170, 74, .06)); }
+  .b-proof-stats { display: flex; gap: 14px; }
+  .b-stat { flex: 1; min-width: 0; }
+  .b-stat b { display: block; font-size: 20px; line-height: 1.1; font-weight: 800; color: #f5f7fb; letter-spacing: -.3px; }
+  .b-stat span { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8d98ac; white-space: nowrap; }
 
-  .top, .main, .bottom { position: relative; z-index: 1; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { display: flex; align-items: center; gap: 18px; }
-  .brand img { width: 74px; height: 74px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 14px 34px rgba(0, 0, 0, 0.5); }
-  .brand-name { font-size: 31px; font-weight: 800; letter-spacing: 0.2px; line-height: 1.1; }
-  .brand-tag { margin-top: 5px; font-size: 12.5px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: #d8a64e; }
-  .ver { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid rgba(224, 170, 74, 0.38); border-radius: 999px; background: rgba(224, 170, 74, 0.10); color: #f2c36b; font-size: 14px; font-weight: 700; letter-spacing: 0.4px; }
-  .ver i { width: 7px; height: 7px; border-radius: 50%; background: #4cc26a; display: block; box-shadow: 0 0 10px rgba(76, 194, 106, 0.8); }
-
-  .main { flex: 1; display: flex; align-items: center; gap: 52px; padding: 10px 0 6px; }
-  .copy { flex: 1.25; min-width: 0; }
-  h1 { font-size: 57px; line-height: 1.06; letter-spacing: -2.1px; font-weight: 800; color: #f5f7fb; }
-  h1 .gold { background: linear-gradient(180deg, #ffe2a0 0%, #f2c36b 48%, #d79a35 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { margin-top: 18px; font-size: 24px; line-height: 1.35; color: #b9c2d2; }
-  .sub b { color: #f5f7fb; font-weight: 700; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; border: 1px solid #2c3547; background: rgba(23, 28, 38, 0.86); color: #d7dce5; font-size: 15.5px; font-weight: 600; }
-  .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e0aa4a; display: block; }
-
-  .panel { width: 372px; flex: 0 0 372px; border-radius: 22px; border: 1px solid rgba(224, 170, 74, 0.34); background: linear-gradient(180deg, rgba(224, 170, 74, 0.10), rgba(23, 28, 38, 0.96)); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45); padding: 24px 26px 22px; }
-  .panel-label { font-size: 12.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #e0aa4a; }
-  .score { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
-  .score b { font-size: 88px; line-height: 1; letter-spacing: -4px; font-weight: 800; background: linear-gradient(180deg, #fff0c4 0%, #f2c36b 46%, #d79a35 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .score span { font-size: 22px; font-weight: 700; color: #e0aa4a; letter-spacing: -0.5px; }
-  .panel p { margin-top: 8px; font-size: 16px; line-height: 1.4; color: #b9c2d2; }
-  .panel p b { color: #f5f7fb; font-weight: 700; }
-  .panel-rule { height: 1px; margin: 16px 0 14px; background: linear-gradient(90deg, rgba(224, 170, 74, 0.45), rgba(224, 170, 74, 0.05)); }
-  .stats { display: flex; gap: 18px; }
-  .stat { flex: 1; }
-  .stat b { display: block; font-size: 21px; font-weight: 800; color: #f5f7fb; letter-spacing: -0.4px; }
-  .stat span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: #8d98ac; }
-
-  .bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .url { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: #e8ebf1; letter-spacing: 0.1px; }
-  .url::before { content: ""; width: 9px; height: 9px; background: #e0aa4a; transform: rotate(45deg); display: block; }
-  .cmd { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 12px; border: 1px solid #273042; background: #080a0e; font-family: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace; font-size: 16.5px; color: #d7dce5; }
-  .cmd i { color: #e0aa4a; font-style: normal; font-weight: 700; }
+  .b-bottom { position: absolute; left: 62px; right: 62px; bottom: 36px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .b-url { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #e8ebf1; letter-spacing: .1px; }
+  .b-url::before { content: ""; width: 8px; height: 8px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); transform: rotate(45deg); display: block; box-shadow: 0 0 10px rgba(224, 170, 74, .45); }
+  .b-cmd { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 11px; border: 1px solid var(--border); background: #080a0e; font-family: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace; font-size: 14.5px; color: #d7dce5; white-space: nowrap; }
+  .b-cmd i { color: var(--accent); font-style: normal; font-weight: 700; }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="diamond tl"></span><span class="diamond tr"></span><span class="diamond bl"></span><span class="diamond br"></span>
+  <div class="banner">
+    <div class="banner-grain" aria-hidden="true"></div>
+    <img class="banner-sigil-floor" src="../site/assets/motifs/motif-sigil.svg" alt="" aria-hidden="true">
+    <img class="banner-atlas" src="../site/assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900">
+    <div class="banner-frame" aria-hidden="true"></div>
+    <img class="b-corner tl" src="../site/assets/motifs/motif-corner.svg" alt="" aria-hidden="true">
+    <img class="b-corner tr" src="../site/assets/motifs/motif-corner.svg" alt="" aria-hidden="true">
+    <img class="b-corner br" src="../site/assets/motifs/motif-corner.svg" alt="" aria-hidden="true">
+    <img class="b-corner bl" src="../site/assets/motifs/motif-corner.svg" alt="" aria-hidden="true">
 
-  <div class="top">
-    <div class="brand">
-      <img src="../site/assets/icon.png" alt="">
-      <div>
-        <div class="brand-name">ExileMentor MCP</div>
-        <div class="brand-tag">Path of Exile 2 answers you can check</div>
+    <div class="banner-inner">
+      <div class="b-brand">
+        <img class="icon" src="../site/assets/icon.png" width="512" height="512" alt="">
+        <div>
+          <div class="b-brand-name">ExileMentor MCP</div>
+          <div class="b-brand-tag">Path of Exile 2 answers you can check</div>
+        </div>
+        <span class="b-ver"><i></i>v0.6.0 · MIT · TR + EN</span>
+      </div>
+
+      <div class="b-copy">
+        <h1>Your AI app, now a<br><span class="gold">Path of Exile 2</span> mentor.</h1>
+        <p class="b-sub">Paste an item. Ask about a boss.<br>Get a <b>source-cited</b> answer.</p>
+        <div class="b-chips">
+          <span class="b-chip"><i class="gem amber"></i>13 MCP tools</span>
+          <span class="b-chip"><i class="gem azure"></i>Offline data pack</span>
+          <span class="b-chip"><i class="gem jade"></i>No API key</span>
+        </div>
+        <div class="b-flow" aria-hidden="true">
+          <span class="step"><img src="../site/assets/motifs/socket-amber.svg" width="96" height="96" alt=""><b>Paste</b></span>
+          <span class="link"></span>
+          <span class="step"><img src="../site/assets/motifs/socket-azure.svg" width="96" height="96" alt=""><b>Ask</b></span>
+          <span class="link"></span>
+          <span class="step"><img src="../site/assets/motifs/socket-jade.svg" width="96" height="96" alt=""><b>Cited answer</b></span>
+        </div>
       </div>
     </div>
-    <div class="ver"><i></i>v0.6.0 · MIT · TR + EN</div>
-  </div>
 
-  <div class="main">
-    <div class="copy">
-      <h1>Your AI app, now a <span class="gold">Path of Exile 2</span> mentor.</h1>
-      <p class="sub">Paste an item. Ask about a boss. Get a <b>source-cited</b> answer.</p>
-      <div class="chips">
-        <span class="chip">13 MCP tools</span>
-        <span class="chip">Offline data pack</span>
-        <span class="chip">No API key</span>
+    <aside class="b-proof" aria-label="Evidence score">
+      <img class="b-proof-sigil" src="../site/assets/motifs/motif-sigil.svg" alt="" aria-hidden="true">
+      <img class="b-flask" src="../site/assets/motifs/motif-flask.svg" alt="" aria-hidden="true" width="240" height="320">
+      <div class="b-proof-head">
+        <div class="b-proof-label"><i class="gem amber small"></i>Holdout2 Hit@5</div>
+        <div class="b-proof-score"><b>85.4</b><span>%</span></div>
       </div>
-    </div>
-    <div class="panel">
-      <div class="panel-label">Holdout2 Hit@5</div>
-      <div class="score"><b>85.4</b><span>%</span></div>
-      <p>Right wiki page in the top 5 for <b>41 of 48</b> locked, unseen questions.</p>
-      <div class="panel-rule"></div>
-      <div class="stats">
-        <div class="stat"><b>274</b><span>docs</span></div>
-        <div class="stat"><b>2,082</b><span>passages</span></div>
-        <div class="stat"><b>141</b><span>bosses</span></div>
+      <p class="b-proof-copy">Right wiki page in the top 5 for <b>41 of 48</b> locked, unseen questions.</p>
+      <div class="b-proof-rule"></div>
+      <div class="b-proof-stats">
+        <div class="b-stat"><b>274</b><span>docs</span></div>
+        <div class="b-stat"><b>2,082</b><span>passages</span></div>
+        <div class="b-stat"><b>141</b><span>bosses</span></div>
       </div>
+    </aside>
+
+    <div class="b-bottom">
+      <div class="b-url">alikula37.github.io/exile-mentor-mcp</div>
+      <div class="b-cmd"><i>$</i>pipx install exile-mentor-mcp</div>
     </div>
   </div>
-
-  <div class="bottom">
-    <div class="url">alikula37.github.io/exile-mentor-mcp</div>
-    <div class="cmd"><i>$</i> pipx install exile-mentor-mcp</div>
-  </div>
-</div>
 </body>
 </html>

@@ -129,6 +129,7 @@
     body {
       margin: 0;
       background:
+        url("assets/motifs/texture-grain.svg") 0 0 / 180px 180px repeat,
         radial-gradient(900px 480px at 16% -8%, rgba(224, 170, 74, 0.11) 0%, transparent 62%),
         radial-gradient(900px 520px at 88% -6%, rgba(70, 110, 200, 0.14) 0%, transparent 60%),
         var(--bg);
@@ -502,6 +503,103 @@
       .fill { transition: none; }
       .nav a::after, .btn, .install-pill, .to-top, .share-btn { transition: none; }
     }
+    /* ---------- original atmosphere motifs (no game assets) ---------- */
+    /* 01 atlas — astrolabe linework rising from the seam between copy and bench */
+    .hero { position: relative; isolation: isolate; overflow: hidden; }
+    .hero-atlas {
+      position: absolute; z-index: -1; top: -44px; left: -204px;
+      width: 980px; height: auto; opacity: .56;
+      pointer-events: none; user-select: none;
+      -webkit-mask-image: linear-gradient(102deg, transparent 0%, #000 36%);
+      mask-image: linear-gradient(102deg, transparent 0%, #000 36%);
+    }
+    @media (max-width: 980px) {
+      .hero-atlas {
+        top: -54px; left: auto; right: -250px; width: 640px; opacity: .34;
+        -webkit-mask-image: linear-gradient(100deg, transparent 10%, #000 58%);
+        mask-image: linear-gradient(100deg, transparent 10%, #000 58%);
+      }
+    }
+    @media (max-width: 600px) {
+      .hero-atlas { top: -48px; right: -236px; width: 600px; opacity: .32; }
+    }
+    /* 02 wayfinder sigil — section-head watermark and footer seal */
+    .section-head { position: relative; }
+    .section-head::after {
+      content: ""; position: absolute; right: 6px; top: 50%;
+      width: 132px; height: 132px; transform: translateY(-54%);
+      background: url("assets/motifs/motif-sigil.svg") center / contain no-repeat;
+      opacity: .13; pointer-events: none;
+    }
+    .footer-legal { position: relative; }
+    .footer-legal::after {
+      content: ""; position: absolute; right: 10px; top: 50%;
+      width: 104px; height: 104px; transform: translateY(-50%);
+      background: url("assets/motifs/motif-sigil.svg") center / contain no-repeat;
+      opacity: .15; pointer-events: none;
+    }
+    @media (min-width: 721px) {
+      .footer-legal p { padding-right: 128px; }
+    }
+    @media (max-width: 720px) {
+      .section-head::after, .footer-legal::after { display: none; }
+      .footer-legal p { padding-right: 0; }
+    }
+    /* 03 gem sockets — 42px step medallions; the step number becomes a kicker */
+    .step .n.socket {
+      width: 42px; height: 42px; margin-bottom: 5px; padding: 0;
+      border: 0; border-radius: 0; background: none; box-shadow: none;
+    }
+    .step .n.socket img {
+      display: block; width: 100%; height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .38));
+    }
+    .step .step-k {
+      display: block; margin: 0 0 3px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 1.1px;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .step h3 { margin: 2px 0 5px; }
+    @media (max-width: 720px) { .step .n.socket { width: 40px; height: 40px; } }
+    /* 04 proof flask — data-pack card heading, no text reflow */
+    .pack-card { position: relative; overflow: hidden; }
+    .pack-card h3 { padding-right: 84px; }
+    .pack-flask {
+      position: absolute; top: 10px; right: 14px; width: 68px; height: auto;
+      opacity: .92; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35));
+    }
+    .pack-card .pack-list li:first-child { padding-right: 82px; }
+    .pack-list strong { color: var(--text); font-size: 13px; }
+    @media (max-width: 600px) {
+      .pack-card h3 { padding-right: 64px; }
+      .pack-flask { top: 10px; right: 10px; width: 54px; }
+      .pack-card .pack-list li:first-child { padding-right: 62px; }
+    }
+    /* 05 waypoint corners — one opposite pair on the data-pack card only */
+    .pack-card::before, .pack-card::after {
+      content: ""; position: absolute; width: 72px; height: 72px;
+      background: url("assets/motifs/motif-corner.svg") center / contain no-repeat;
+      opacity: .74; pointer-events: none;
+    }
+    .pack-card::before { left: -1px; top: -1px; }
+    .pack-card::after { right: -1px; bottom: -1px; transform: rotate(180deg); }
+    @media (max-width: 720px) {
+      .pack-card::before, .pack-card::after { width: 58px; height: 58px; opacity: .62; }
+    }
+    /* faceted gem dots for the existing hero badges */
+    .hero-badges li::before {
+      width: 7px; height: 7px;
+      background: radial-gradient(circle at 35% 30%, #fff6dd 0 16%, #ffd58a 32%, #e0aa4a 58%, #7a4212 100%);
+      box-shadow: 0 0 0 1px rgba(224, 170, 74, .25), 0 0 7px rgba(242, 184, 74, .35);
+    }
+    .hero-badges li.green::before {
+      background: radial-gradient(circle at 35% 30%, #f0fff5 0 16%, #93e4a6 32%, #4cc26a 58%, #1d6a3c 100%);
+      box-shadow: 0 0 0 1px rgba(76, 194, 106, .25), 0 0 7px rgba(76, 194, 106, .35);
+    }
+    .hero-badges li.blue::before {
+      background: radial-gradient(circle at 35% 30%, #f2f8ff 0 16%, #a8c9ff 32%, #6ea8ff 58%, #234a99 100%);
+      box-shadow: 0 0 0 1px rgba(110, 168, 255, .25), 0 0 7px rgba(110, 168, 255, .35);
+    }
   </style>
 </head>
 <body>
@@ -539,6 +637,7 @@
 <div class="lang" id="lang-en" lang="en">
 
   <section class="hero wrap" id="try-en">
+    <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
     <div class="hero-grid">
       <div>
         <div class="hero-copy">
@@ -631,18 +730,18 @@
     </div>
     <div class="steps reveal">
       <div class="step">
-        <span class="n">1</span>
-        <h3>Connect it once</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-amber.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Step 1</span>Connect it once</h3>
         <p>Install from PyPI, run <code>exile-mentor mcp-config</code>, and paste the printed block into Claude Desktop, Cursor or any MCP client.</p>
       </div>
       <div class="step">
-        <span class="n">2</span>
-        <h3>Ask normally</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-azure.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Step 2</span>Ask normally</h3>
         <p>Paste an item with <code>Ctrl+C</code> or ask about a boss, mechanic, craft or trade filter — in English or Turkish. Your AI app chooses the tool.</p>
       </div>
       <div class="step">
-        <span class="n">3</span>
-        <h3>Get a cited answer</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-jade.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Step 3</span>Get a cited answer</h3>
         <p>ExileMentor returns game data, tiered mods and wiki passages with page and revision. Missing fields are flagged, not guessed. Your AI app writes the reply.</p>
       </div>
     </div>
@@ -683,12 +782,13 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
       </div>
       <div class="pack-card reveal">
+        <img class="pack-flask" src="assets/motifs/motif-flask.svg" alt="" aria-hidden="true" width="240" height="320">
         <h3>One verified data pack. Queries run offline.</h3>
         <ul class="pack-list">
           <li><b>One download, SHA-256 checked.</b><code>setup</code> fetches <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
           <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 274 wiki/glossary documents → 2,082 searchable passages, 141 boss records, 4,459 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
           <li><b>Stays local.</b>Local SQLite databases and a local search index. The local page only listens on <code>127.0.0.1</code>; the MCP server answers from local files. Using Claude Desktop or Cursor? That app handles the conversation under its own terms.</li>
-          <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). A <b>daily GitHub Action</b> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
+          <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). A <strong>daily GitHub Action</strong> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
         </ul>
         <p class="proof-note">Downloaded from GitHub Releases and checked against its SHA-256. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18,632,758 bytes, sha256 <code>6d367fc5…7dd2</code> (Release run <code>51178136228</code>).</p>
       </div>
@@ -851,7 +951,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <p>Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games. The browser demo runs on four real sample items and six real boss records; the full package runs the same tools locally against the bundled data pack. Glama also offers a temporary developer test page (raw tool output, not a chatbot).</p>
+      <p>Independent community project. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile and Path of Exile 2 are trademarks of Grinding Gear Games Limited. The browser demo runs on four real sample items and six real boss records; the full package runs the same tools locally against the bundled data pack. Glama also offers a temporary developer test page (raw tool output, not a chatbot).</p>
       <p>Code is open source under the MIT licence. PoE2 Wiki text is used under CC BY-NC-SA 3.0 (non-commercial, share-alike, credit required); Jina Reranker v2 is CC BY-NC 4.0 (non-commercial only). See <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
     </div>
   </footer>
@@ -861,6 +961,7 @@
 <div class="lang" id="lang-tr" lang="tr" hidden>
 
   <section class="hero wrap" id="try-tr">
+    <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
     <div class="hero-grid">
       <div>
         <div class="hero-copy">
@@ -953,18 +1054,18 @@
     </div>
     <div class="steps reveal">
       <div class="step">
-        <span class="n">1</span>
-        <h3>Bir kez bağla</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-amber.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Adım 1</span>Bir kez bağla</h3>
         <p>PyPI'dan kur, <code>exile-mentor mcp-config</code> komutunu çalıştır ve ekrana gelen bloğu Claude Desktop, Cursor veya herhangi bir MCP istemcisine yapıştır.</p>
       </div>
       <div class="step">
-        <span class="n">2</span>
-        <h3>Normal sor</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-azure.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Adım 2</span>Normal sor</h3>
         <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, craft veya trade filtresi sor — Türkçe veya İngilizce. Aracı yapay zekâ uygulaman seçer.</p>
       </div>
       <div class="step">
-        <span class="n">3</span>
-        <h3>Kaynaklı yanıt al</h3>
+        <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-jade.svg" width="42" height="42" alt=""></span>
+        <h3><span class="step-k">Adım 3</span>Kaynaklı yanıt al</h3>
         <p>ExileMentor oyun verisini, tier bilgisiyle modları ve sayfa ile revizyon bilgisi olan wiki pasajlarını döndürür. Eksik alanlar tahmin edilmez, açıkça belirtilir. Yanıtı yapay zekâ uygulaman yazar.</p>
       </div>
     </div>
@@ -1005,12 +1106,13 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
       </div>
       <div class="pack-card reveal">
+        <img class="pack-flask" src="assets/motifs/motif-flask.svg" alt="" aria-hidden="true" width="240" height="320">
         <h3>Doğrulanmış tek veri paketi. Sorgular çevrimdışı çalışır.</h3>
         <ul class="pack-list">
           <li><b>İndir, SHA-256 ile doğrula.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
           <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 274 wiki/sözlük belgesi → 2.082 aranabilir metin parçası, 141 boss kaydı, 4.459 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
           <li><b>Yerelde kalır.</b>Yerel SQLite veritabanları ve yerel arama dizini. Yerel sayfa yalnızca <code>127.0.0.1</code> adresini dinler; MCP sunucusu yerel dosyalardan yanıt verir. Claude Desktop veya Cursor mı kullanıyorsun? Sohbeti o uygulama kendi koşullarıyla yürütür.</li>
-          <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). Depodaki <b>günlük GitHub Actions</b> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
+          <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). Depodaki <strong>günlük GitHub Actions</strong> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
         </ul>
         <p class="proof-note">GitHub Releases'ten indirilir ve SHA-256 özetiyle doğrulanır. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18.632.758 bayt, sha256 <code>6d367fc5…7dd2</code> (Release çalıştırması <code>51178136228</code>).</p>
       </div>
@@ -1173,7 +1275,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <p>Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır. Tarayıcı demosu dört gerçek örnek eşya ve altı gerçek boss kaydı üzerinde çalışır; tam paket aynı araçları paketli veri üzerinde yerelde çalıştırır. Glama ayrıca geçici bir geliştirici test sayfası sunar (ham araç çıktısı, sohbet botu değil).</p>
+      <p>Bağımsız bir topluluk projesidir. Bu ürün Grinding Gear Games ile hiçbir şekilde ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile ve Path of Exile 2, Grinding Gear Games Limited'in ticari markalarıdır. Tarayıcı demosu dört gerçek örnek eşya ve altı gerçek boss kaydı üzerinde çalışır; tam paket aynı araçları paketli veri üzerinde yerelde çalıştırır. Glama ayrıca geçici bir geliştirici test sayfası sunar (ham araç çıktısı, sohbet botu değil).</p>
       <p>Kod MIT lisanslıdır (özgürce kullanılabilen açık kaynak). PoE2 Wiki alıntıları CC BY-NC-SA 3.0 (kaynak belirtilerek, ticari olmayan kullanım), Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır. Ayrıntılar: <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
     </div>
   </footer>

@@ -19,7 +19,7 @@
 Paste an item. Ask about a boss. Get a source-cited answer — inside Claude Desktop or Cursor (MCP), in your terminal (CLI), or on its own local web page.<br>
 One PyPI package · 13 MCP tools · one verified offline data pack · Turkish + English · no API key.</p>
 
-> Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games.
+> Independent community project. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile and Path of Exile 2 are trademarks of Grinding Gear Games Limited.
 
 ## Try it in your browser (no install)
 
@@ -215,6 +215,6 @@ Out of the box hybrid search uses `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — share kit: social preview card, prefilled links, copy-paste posts (EN/TR) and the manual GitHub social-preview step
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 241 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 242 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes). **v0.6.0** was published on PyPI/GitHub on 2026-12-23 (Release run `51178136228`, CI run `51178126720`, Pages run `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18,632,758 bytes, sha256 `6d367fc5…7dd2`). It packages the highest-scoring combination (Arctic v2 + Jina v2 defaults, v1c table-aware corpus, version self-query, conflict prompt); Glama sync for the latest release remains a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

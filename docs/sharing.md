@@ -8,8 +8,13 @@ manual GitHub setting that cannot be done from the repository.
 | File | Size | Used for | How to regenerate |
 | --- | --- | --- | --- |
 | `site/assets/og-card.png` | 1200×630 | Open Graph / X (Twitter) card on the live page (`og:image`, `twitter:image`), served at `https://alikula37.github.io/exile-mentor-mcp/assets/og-card.png` | `python tools/build_social_card.py` |
-| `assets/social-preview.png` | 1280×640 | GitHub repository **Settings → Social preview** (shown on GitHub, LinkedIn, Discord and Slack link previews) | same command |
-| `tools/social_card.html` | — | Editable source of both cards (dark + gold identity, Holdout2 85.4% headline, 274 / 2,082 / 141 counts) | edit, then run the build script |
+| `assets/social-preview.png` | 1200×630 | GitHub repository **Settings → Social preview** (shown on GitHub, LinkedIn, Discord and Slack link previews) | same command |
+| `tools/social_card.html` | — | Editable source of both cards (navy + gold identity, original atlas/compass, round-bottom proof flask and socket motifs, Holdout2 85.4% headline, 274 / 2,082 / 141 counts) | edit, then run the build script |
+| `site/assets/motifs/*.svg` | 8 files, ~71 KB | Original vector artwork used by the live page and the social card: `motif-atlas.svg`, `motif-sigil.svg`, `motif-flask.svg`, `motif-corner.svg`, `socket-amber/azure/jade.svg`, `texture-grain.svg` | `python tools/build_motifs.py` |
+
+All artwork in the cards and the motifs is original linework created for
+ExileMentor (no Grinding Gear Games logos, game icons, screenshots, UI textures
+or fonts). See the "Site artwork" section in [NOTICE.md](../NOTICE.md).
 
 `tools/build_social_card.py` uses an installed Chrome or Edge in headless mode
 (no extra Python package); set `CHROME_PATH` if the browser is not found.

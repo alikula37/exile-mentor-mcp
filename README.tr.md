@@ -21,7 +21,7 @@ Tek PyPI paketi · 13 MCP aracı · tek doğrulanmış çevrimdışı veri paket
 
 > Bu dosya `README.md` dosyasının Türkçe çevirisidir. Teknik terimler ilk geçtiği yerde sade Türkçesiyle birlikte verilmiştir; komutlar, dosya yolları ve model adları orijinal diliyle bırakılmıştır. Çelişki durumunda İngilizce sürüm ve depodaki kod esas alınır.
 
-> Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır.
+> Bağımsız bir topluluk projesidir. Bu ürün Grinding Gear Games ile hiçbir şekilde ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile ve Path of Exile 2, Grinding Gear Games Limited'in ticari markalarıdır.
 
 ## Tarayıcıda deneyin (kurulum yok)
 
@@ -217,6 +217,6 @@ Kutu açılışında hibrit arama `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — paylaşım kiti: sosyal önizleme kartı, hazır bağlantılar, kopyala-yapıştır metinler (EN/TR) ve GitHub sosyal önizleme adımı
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 241 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 242 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
 
 **v0.5.0** 2026-12-22'de PyPI/GitHub'da `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18.553.995 bayt) ile yayımlandı. **v0.6.0** 2026-12-23'te PyPI/GitHub'da yayımlandı (Release çalıştırması `51178136228`, CI `51178126720`, Pages `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18.632.758 bayt, sha256 `6d367fc5…7dd2`). En yüksek skorlu kombinasyonu (varsayılan Arctic v2 + Jina v2, v1c tablo-duyarlı korpus, sürüm self-query, çelişki kuralı) içerir; Glama senkronizasyonu [docs/glama.md](docs/glama.md) içindeki manuel adımdır. Kod **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).

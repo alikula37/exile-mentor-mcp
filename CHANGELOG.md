@@ -7,8 +7,8 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 
 - **GitHub Pages sharing + design polish (2026-12-23)**:
   - Social preview card 1200×630 (`site/assets/og-card.png` for `og:image` /
-    `twitter:image`) and 1280×640 GitHub social preview
-    (`assets/social-preview.png`), rendered from `tools/social_card.html` by
+    `twitter:image`; same card copied to `assets/social-preview.png` for the
+    GitHub social preview), rendered from `tools/social_card.html` by
     `tools/build_social_card.py`; complete Open Graph / Twitter meta with image
     dimensions and alt text, canonical + `hreflang` (English page and `?lang=tr`),
     and `WebSite` / `SoftwareApplication` / `FAQPage` JSON-LD. Title, description,
@@ -22,6 +22,15 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
     `.hero` / `section.block` used to zero the `.wrap` side padding).
   - README (EN/TR) Share section, `docs/sharing.md` share kit with prefilled
     links and copy-paste posts, and `tests/test_site_sharing.py`.
+  - **Original atmosphere motifs (no game assets)**: `site/assets/motifs/`
+    (astrolabe/atlas hero linework, invented wayfinder sigil watermark, gem-socket
+    step medallions, round-bottom proof flask on the data-pack card, waypoint
+    corners, grain tile) rendered from `tools/build_motifs.py`. Hero atlas sits
+    behind the copy/bench seam; sigils watermark section heads and footer; "How it
+    works" steps use 42px amber/azure/jade sockets with visible `Step N`/`Adım N`
+    kickers; the social card was rebuilt from the same kit. No GGG logos, icons,
+    screenshots, textures or fonts are used; disclaimer updated in EN/TR and
+    `NOTICE.md`.
 
 ## 0.6.0 - 2026-12-23
 

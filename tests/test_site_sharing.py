@@ -23,7 +23,29 @@ def _png_size(path: Path) -> tuple[int, int]:
 
 def test_social_cards_exist_with_expected_sizes() -> None:
     assert _png_size(SITE / "assets" / "og-card.png") == (1200, 630)
-    assert _png_size(ROOT / "assets" / "social-preview.png") == (1280, 640)
+    assert _png_size(ROOT / "assets" / "social-preview.png") == (1200, 630)
+
+
+def test_original_motif_assets_exist_and_are_referenced() -> None:
+    expected = (
+        "motif-atlas.svg",
+        "motif-sigil.svg",
+        "motif-flask.svg",
+        "motif-corner.svg",
+        "socket-amber.svg",
+        "socket-azure.svg",
+        "socket-jade.svg",
+        "texture-grain.svg",
+    )
+    for name in expected:
+        path = SITE / "assets" / "motifs" / name
+        assert path.exists(), f"missing motif asset {name}"
+        assert path.read_text(encoding="utf-8").lstrip().startswith("<svg"), name
+        assert name in INDEX, f"{name} is not referenced by site/index.html"
+    # both language panels carry the decorative hero atlas and three step sockets
+    assert INDEX.count('class="hero-atlas"') == 2
+    assert INDEX.count('class="n socket"') == 6
+    assert INDEX.count('class="pack-flask"') == 2
 
 
 def test_index_html_has_social_meta_and_structured_data() -> None:

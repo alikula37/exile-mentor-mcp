@@ -1,8 +1,8 @@
 """Render the social preview cards from ``tools/social_card.html``.
 
-Outputs (both PNG, 1.91:1):
-  * ``site/assets/og-card.png``      — 1200x630, used by Open Graph / Twitter meta tags
-  * ``assets/social-preview.png``    — 1280x640, for GitHub Settings -> Social preview
+Outputs (both PNG, 1200x630):
+  * ``site/assets/og-card.png``      — used by Open Graph / Twitter meta tags
+  * ``assets/social-preview.png``    — for GitHub Settings -> Social preview
 
 Uses an installed Chrome or Edge in headless mode (no extra Python dependency).
 Run from the repository root::
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "social_card.html"
 TARGETS = (
     (ROOT / "site" / "assets" / "og-card.png", 1200, 630),
-    (ROOT / "assets" / "social-preview.png", 1280, 640),
+    (ROOT / "assets" / "social-preview.png", 1200, 630),
 )
 
 CANDIDATES = (

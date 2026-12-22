@@ -45,4 +45,8 @@ If you redistribute ExileMentor or build a commercial product on top of it, revi
 
 ## Game content
 
-Path of Exile 2, its item names, statistics and localization strings are the intellectual property of Grinding Gear Games. ExileMentor is an independent, free, non-commercial community project and is not affiliated with or endorsed by Grinding Gear Games. It never reads game memory, automates input or requests login tokens.
+Path of Exile and Path of Exile 2, their item names, statistics, localization strings, logos and game art are the intellectual property of Grinding Gear Games Limited. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. ExileMentor is an independent, free, non-commercial community project. It never reads game memory, automates input or requests login tokens.
+
+## Site artwork
+
+The GitHub Pages illustrations, icons and social cards (`site/assets/icon.svg`, `site/assets/icon.png`, `site/assets/og-card.png`, `site/assets/motifs/*.svg`, `assets/social-preview.png`, `tools/social_card.html`, and the inline SVG/CSS motifs in `site/index.html`) are original artwork created for ExileMentor. They do not copy or embed Grinding Gear Games logos, item/skill icons, screenshots, UI textures, music or fonts. "Path of Exile 2" is used only descriptively to say which game the tool is for. Any external icon, texture or font asset added later is listed here with its own licence.

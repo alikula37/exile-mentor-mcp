@@ -123,7 +123,7 @@ missing optional model stack cannot block a release.
   exile-mentor doctor     # rag_extra ok, knowledge hybrid, mode hybrid
   ```
 
-- GitHub social preview: upload `assets/social-preview.png` (1280×640, rendered
+- GitHub social preview: upload `assets/social-preview.png` (1200×630, rendered
   from `tools/social_card.html` by `tools/build_social_card.py`) in the repository
   **Settings → Social preview**; the live page's `og:image` / `twitter:image` is
   `site/assets/og-card.png` (1200×630). Details and copy-paste posts:
