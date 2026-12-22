@@ -1,0 +1,1698 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-22T20:25:17Z",
+  "exile_mentor_version": "0.5.0",
+  "git_commit": "2b68c64",
+  "gold_dir": "C:\\Users\\berivan\\Desktop\\poedb\\evals\\gold",
+  "retrieval_file": "C:\\Users\\berivan\\Desktop\\poedb\\evals\\holdout\\retrieval_open_ended_holdout_v2.jsonl",
+  "suite_selection": [
+    "retrieval"
+  ],
+  "requested_retrieval_mode": "hybrid",
+  "data": {
+    "data_version": "1.0.0.5.3",
+    "knowledge_ready": true,
+    "documents": 274,
+    "chunks": 2082,
+    "bosses": 141,
+    "knowledge_mode": "hybrid"
+  },
+  "suites": {
+    "retrieval": {
+      "queries": 48,
+      "evaluated": 48,
+      "k": 5,
+      "requested_retrieval_mode": "hybrid",
+      "retrieval_mode": "hybrid",
+      "hit_at_1": {
+        "value": 0.5,
+        "low": 0.3639,
+        "high": 0.6361,
+        "successes": 24,
+        "n": 48
+      },
+      "hit_at_5": {
+        "value": 0.8542,
+        "low": 0.7283,
+        "high": 0.9275,
+        "successes": 41,
+        "n": 48
+      },
+      "mrr_at_5": {
+        "value": 0.6257,
+        "low": 0.5153,
+        "high": 0.7385,
+        "n": 48
+      },
+      "ndcg_at_5": {
+        "value": 0.6559,
+        "low": 0.5578,
+        "high": 0.757,
+        "n": 48
+      },
+      "graded_ndcg_at_5": {
+        "value": 0.666,
+        "low": 0.5857,
+        "high": 0.7482,
+        "n": 48
+      },
+      "citation_integrity": {
+        "value": 1.0,
+        "low": 0.9842,
+        "high": 1.0,
+        "successes": 240,
+        "n": 240
+      },
+      "by_lang": {
+        "en": {
+          "queries": 20,
+          "hit_at_1": 0.55,
+          "hit_at_5": 0.9,
+          "mrr_at_5": 0.685,
+          "ndcg_at_5": 0.6959,
+          "graded_ndcg_at_5": 0.709
+        },
+        "tr": {
+          "queries": 28,
+          "hit_at_1": 0.4643,
+          "hit_at_5": 0.8214,
+          "mrr_at_5": 0.5833,
+          "ndcg_at_5": 0.6273,
+          "graded_ndcg_at_5": 0.6352
+        }
+      },
+      "by_category": {
+        "damage": {
+          "queries": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.7812,
+          "ndcg_at_5": 0.8038,
+          "graded_ndcg_at_5": 0.7636
+        },
+        "defence": {
+          "queries": 12,
+          "hit_at_1": 0.6667,
+          "hit_at_5": 0.8333,
+          "mrr_at_5": 0.7361,
+          "ndcg_at_5": 0.7609,
+          "graded_ndcg_at_5": 0.7323
+        },
+        "endgame": {
+          "queries": 14,
+          "hit_at_1": 0.0714,
+          "hit_at_5": 0.7857,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.4462,
+          "graded_ndcg_at_5": 0.5127
+        },
+        "items": {
+          "queries": 6,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.8333,
+          "mrr_at_5": 0.6167,
+          "ndcg_at_5": 0.6696,
+          "graded_ndcg_at_5": 0.7169
+        },
+        "multi": {
+          "queries": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.8229,
+          "ndcg_at_5": 0.7072,
+          "graded_ndcg_at_5": 0.6988
+        }
+      },
+      "by_query_type": {
+        "colloquial_tr": {
+          "queries": 8,
+          "hit_at_1": 0.625,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.6562,
+          "ndcg_at_5": 0.6788,
+          "graded_ndcg_at_5": 0.6299
+        },
+        "multi_concept": {
+          "queries": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.8229,
+          "ndcg_at_5": 0.7072,
+          "graded_ndcg_at_5": 0.6988
+        },
+        "no_diacritics_tr": {
+          "queries": 8,
+          "hit_at_1": 0.625,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.7292,
+          "ndcg_at_5": 0.7664,
+          "graded_ndcg_at_5": 0.7626
+        },
+        "paraphrase": {
+          "queries": 8,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9062,
+          "ndcg_at_5": 0.9288,
+          "graded_ndcg_at_5": 0.8728
+        },
+        "scenario": {
+          "queries": 8,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.3063,
+          "ndcg_at_5": 0.4177,
+          "graded_ndcg_at_5": 0.5206
+        },
+        "scenario_tr": {
+          "queries": 8,
+          "hit_at_1": 0.125,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.4365,
+          "graded_ndcg_at_5": 0.5112
+        }
+      },
+      "by_source": {
+        "open_ended_holdout_v2": {
+          "queries": 48,
+          "hit_at_1": {
+            "value": 0.5,
+            "low": 0.3639,
+            "high": 0.6361,
+            "successes": 24,
+            "n": 48
+          },
+          "hit_at_5": {
+            "value": 0.8542,
+            "low": 0.7283,
+            "high": 0.9275,
+            "successes": 41,
+            "n": 48
+          },
+          "mrr_at_5": {
+            "value": 0.6257,
+            "low": 0.5153,
+            "high": 0.7385,
+            "n": 48
+          },
+          "ndcg_at_5": {
+            "value": 0.6559,
+            "low": 0.5578,
+            "high": 0.757,
+            "n": 48
+          },
+          "graded_ndcg_at_5": {
+            "value": 0.666,
+            "low": 0.5857,
+            "high": 0.7482,
+            "n": 48
+          }
+        }
+      },
+      "query_results": [
+        {
+          "id": "ho2_en_01",
+          "query": "Why does a shield that absorbs punishment recharge only after I stop taking hits for a moment?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Life",
+            "Leech",
+            "Bleeding"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_en_02",
+          "query": "What decides whether my swing connects with an evasive target?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Evasion",
+            "The Bloated Miller",
+            "Deflection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_en_03",
+          "query": "How can I turn part of a physical blow into elemental harm?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Damage conversion"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Ailment",
+            "Ritual",
+            "Armour",
+            "Damage conversion",
+            "Ritual"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.3558
+        },
+        {
+          "id": "ho2_en_04",
+          "query": "What causes an enemy to take extra harm from every hit after a lightning strike?",
+          "lang": "en",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Shock",
+            "Ailment",
+            "Verisium Remnant",
+            "Benedictus, First Herald of Utopia",
+            "Benedictus, First Herald of Utopia"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ho2_en_05",
+          "query": "What kind of persistent effect keeps draining a resource while it stays active?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Reservation"
+          ],
+          "secondary_titles": [
+            "Spirit"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Reservation",
+            "Spirit",
+            "Gem",
+            "Spirit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_en_06",
+          "query": "What makes a character briefly lose control of their actions after a strong hit?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Stun"
+          ],
+          "secondary_titles": [
+            "Damage"
+          ],
+          "top_titles": [
+            "Stun",
+            "Stun",
+            "Block",
+            "Mektul, the Forgemaster",
+            "Count Geonor"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "ho2_en_07",
+          "query": "How does a character recover a portion of recent harm over a short period?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Leech",
+            "Life",
+            "Life",
+            "The Aberration"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_en_08",
+          "query": "Which kind of socketed object grants a skill or changes how a skill behaves?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "paraphrase",
+          "expected_titles": [
+            "Gem"
+          ],
+          "secondary_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Gem",
+            "Gem",
+            "Crafting",
+            "Augment",
+            "Augment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9448
+        },
+        {
+          "id": "ho2_en_09",
+          "query": "I just entered a ruined site in a map and found a detonator surrounded by buried remains; what encounter is this?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Expedition"
+          ],
+          "secondary_titles": [
+            "Verisium Remnant"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Expedition",
+            "Expedition",
+            "Encounter",
+            "Atlas"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5213
+        },
+        {
+          "id": "ho2_en_10",
+          "query": "A rare item shows three prefixes and three suffixes; can it hold another one?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Modifier"
+          ],
+          "secondary_titles": [
+            "Item",
+            "Crafting"
+          ],
+          "top_titles": [
+            "Rarity",
+            "Rarity",
+            "Crafting",
+            "Strongbox",
+            "Item"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2147
+        },
+        {
+          "id": "ho2_en_11",
+          "query": "I activated a map item in my hideout device and died inside; what limit gets consumed?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Waystone"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Endgame"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Atlas",
+            "Cleansed map",
+            "Waystone",
+            "Currency item"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5548
+        },
+        {
+          "id": "ho2_en_12",
+          "query": "I want to fight the ultimate threat reached through a mirror in a fog-covered map; which endgame encounter should I look for?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Delirium"
+          ],
+          "secondary_titles": [
+            "Simulacrum"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Delirium",
+            "Encounter",
+            "Delirium",
+            "Simulacrum"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.6278
+        },
+        {
+          "id": "ho2_en_13",
+          "query": "I found a glowing monument that empowers nearby monsters until destroyed; what encounter is this?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Shrine"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Encounter",
+            "Azmerian wisp",
+            "Abyss",
+            "Expedition"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.2754
+        },
+        {
+          "id": "ho2_en_14",
+          "query": "I want to use a special bench to merge lesser socketables into better ones; what system is that?",
+          "lang": "en",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Rune"
+          ],
+          "secondary_titles": [
+            "Augment"
+          ],
+          "top_titles": [
+            "Augment",
+            "Augment",
+            "Crafting",
+            "Item",
+            "Rune"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.3869,
+          "graded_ndcg_at_5": 0.595
+        },
+        {
+          "id": "ho2_en_15",
+          "query": "I completed the campaign and reached a refuge; what system opens with maps and a passive tree?",
+          "lang": "en",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Endgame"
+          ],
+          "secondary_titles": [
+            "Atlas",
+            "Waystone"
+          ],
+          "top_titles": [
+            "Passive Skill Tree",
+            "Endgame",
+            "Atlas",
+            "Passive Skill Tree",
+            "Xesht, We That Are One"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.5792
+        },
+        {
+          "id": "ho2_en_16",
+          "query": "I have a permanent minion buff that requires a resource; which resource is reserved by it?",
+          "lang": "en",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario",
+          "expected_titles": [
+            "Spirit"
+          ],
+          "secondary_titles": [
+            "Reservation"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Spirit",
+            "Minion",
+            "Reservation",
+            "Gem"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.7967
+        },
+        {
+          "id": "ho2_tr_01",
+          "query": "Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "The Trial of Chaos",
+            "Evasion",
+            "Accuracy"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "ho2_tr_02",
+          "query": "Kalkanımı kaldırınca gelen vuruşu tamamen yok etmek hangi şansa bağlı?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Block"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Verisium Remnant",
+            "Critical hit",
+            "Critical hit",
+            "Evasion"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "ho2_tr_03",
+          "query": "Vuruşum hedefi ıskaladığında bunu belirleyen savunma değeri ne?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Evasion",
+            "Accuracy",
+            "The Trial of Chaos",
+            "The Trial of Chaos"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ho2_tr_04",
+          "query": "Düşmandan aldığım hasarın bir kısmını birkaç saniye içinde geri kazanmama ne denir?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Recoup"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Recoup",
+            "Recoup",
+            "Ignite",
+            "Leech",
+            "Life"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9328
+        },
+        {
+          "id": "ho2_tr_05",
+          "query": "Kıvılcım çakması düşmanı daha kolay hasar alır hale nasıl getiriyor?",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Shock"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "The Trial of Chaos",
+            "Evasion",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "ho2_tr_06",
+          "query": "Uzun süre hasar almadığımda yeniden dolan mavi koruma hangi savunma katmanı?",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Energy Shield"
+          ],
+          "secondary_titles": [
+            "Life"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Runic Ward",
+            "Runic Ward",
+            "Quality",
+            "Energy Shield"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "ho2_tr_07",
+          "query": "Haritadaki sunakları etkinleştirip dalgaları keserek ödül kazanıyorum; hangi karşılaşma?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Ritual"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Encounter",
+            "Simulacrum",
+            "Ritual",
+            "Encounter"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5296
+        },
+        {
+          "id": "ho2_tr_08",
+          "query": "Bir eşyanın rastgele özelliklerini değiştiren para birimlerinin genel adı ne?",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "colloquial_tr",
+          "expected_titles": [
+            "Currency item"
+          ],
+          "secondary_titles": [
+            "Crafting",
+            "Modifier"
+          ],
+          "top_titles": [
+            "Currency item",
+            "Currency item",
+            "Rarity",
+            "Crafting",
+            "Modifier"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9241
+        },
+        {
+          "id": "ho2_tr_09",
+          "query": "vurusum neden hedefe isabet etmiyor hangi deger belirliyor",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Accuracy"
+          ],
+          "secondary_titles": [
+            "Evasion"
+          ],
+          "top_titles": [
+            "Accuracy",
+            "Accuracy",
+            "Evasion",
+            "Evasion",
+            "Deflection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_tr_10",
+          "query": "gelen hasar buyudukce zirhin sagladigi azalma neden dusuyor",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Evasion",
+            "Spell",
+            "Flask"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "ho2_tr_11",
+          "query": "dusmani dondurup hareketsiz birakmak icin hangi hasar turu gerekli",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Freeze"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "Ailment",
+            "Beira of the Rotten Pack",
+            "Ailment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9639
+        },
+        {
+          "id": "ho2_tr_12",
+          "query": "kanama zehir ve yanma gibi etkilerin ortak adi nedir",
+          "lang": "tr",
+          "category": "damage",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Ailment"
+          ],
+          "secondary_titles": [
+            "Bleeding",
+            "Poison",
+            "Ignite"
+          ],
+          "top_titles": [
+            "Ailment",
+            "Ailment",
+            "Bleeding",
+            "Ignite",
+            "Bleeding"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8617
+        },
+        {
+          "id": "ho2_tr_13",
+          "query": "esyanin kalitesini artiran para birimi hangi istatistigi yukseltir",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Quality"
+          ],
+          "secondary_titles": [
+            "Currency item"
+          ],
+          "top_titles": [
+            "Currency item",
+            "Quality",
+            "Currency item",
+            "Quality",
+            "Asinia, the Praetor's Consort"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.7967
+        },
+        {
+          "id": "ho2_tr_14",
+          "query": "kalici buff ve yaratiklar icin hangi kaynak rezerve edilir",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Spirit"
+          ],
+          "secondary_titles": [
+            "Reservation",
+            "Minion"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Minion",
+            "Spirit",
+            "Reservation",
+            "Spirit"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.7579
+        },
+        {
+          "id": "ho2_tr_15",
+          "query": "vurustan kacamasam bile hasarin bir kismini kesen sans hangi deger",
+          "lang": "tr",
+          "category": "defence",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Evasion",
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Flask",
+            "The Bloated Miller",
+            "Captain Hartlin",
+            "Evasion",
+            "Shrine"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1043
+        },
+        {
+          "id": "ho2_tr_16",
+          "query": "pasif agac yuvalarina takilan taslar ne saglar",
+          "lang": "tr",
+          "category": "items",
+          "source": "open_ended_holdout_v2",
+          "query_type": "no_diacritics_tr",
+          "expected_titles": [
+            "Jewel"
+          ],
+          "secondary_titles": [
+            "Passive Skill Tree"
+          ],
+          "top_titles": [
+            "Jewel",
+            "Crafting",
+            "Jewel",
+            "Currency item",
+            "Gem"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.8262
+        },
+        {
+          "id": "ho2_tr_17",
+          "query": "Haritada yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Breach"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Breach",
+            "Encounter",
+            "Breach",
+            "Pinnacle encounter",
+            "Atlas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 1.0
+        },
+        {
+          "id": "ho2_tr_18",
+          "query": "Haritadaki çatlakların etrafındaki düşmanları temizleyince çatlak kapanıp yaratık çıkarıyor; hangi karşılaşma?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Abyss"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Encounter",
+            "Atlas",
+            "Abyss",
+            "Minion",
+            "Vessel of Kulemak"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.6885
+        },
+        {
+          "id": "ho2_tr_19",
+          "query": "Kampanyada kristal içinde donmuş bir canavara üç kez vurunca ne oluyor?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Essence (encounter)"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Freeze",
+            "Freeze",
+            "Count Geonor",
+            "Essence (encounter)",
+            "Encounter"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.4624
+        },
+        {
+          "id": "ho2_tr_20",
+          "query": "Aynadan geçip haritanın yüzde yüzüne ulaşınca açılan özel harita hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Simulacrum"
+          ],
+          "secondary_titles": [
+            "Delirium"
+          ],
+          "top_titles": [
+            "Atlas",
+            "Map boss",
+            "Cleansed map",
+            "Atlas",
+            "Flask"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.0
+        },
+        {
+          "id": "ho2_tr_21",
+          "query": "Üç kriz parçasını kapıya takıp içerideki son patronu çağıran yer neresi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "The Burning Monolith"
+          ],
+          "secondary_titles": [
+            "The Arbiter of Ash",
+            "Pinnacle encounter"
+          ],
+          "top_titles": [
+            "Pinnacle encounter",
+            "Map boss",
+            "Atlas",
+            "The Burning Monolith",
+            "Pinnacle encounter"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.4307,
+          "graded_ndcg_at_5": 0.5548
+        },
+        {
+          "id": "ho2_tr_22",
+          "query": "Kule kapısına üç kader parçası yerleştirip son patronla savaştığım yer neresi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "The Trialmaster"
+          ],
+          "secondary_titles": [
+            "The Trial of Chaos"
+          ],
+          "top_titles": [
+            "Pinnacle encounter",
+            "Pinnacle encounter",
+            "The Trialmaster",
+            "Atlas",
+            "Atlas"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5,
+          "graded_ndcg_at_5": 0.4131
+        },
+        {
+          "id": "ho2_tr_23",
+          "query": "Haritada bir detonatörün çevresine patlayıcı yerleştirip kum altındaki kalıntıları ortaya çıkardığım karşılaşma hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Expedition"
+          ],
+          "secondary_titles": [
+            "Verisium Remnant"
+          ],
+          "top_titles": [
+            "Verisium Remnant",
+            "Expedition",
+            "Encounter",
+            "Encounter",
+            "Expedition"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309,
+          "graded_ndcg_at_5": 0.7967
+        },
+        {
+          "id": "ho2_tr_24",
+          "query": "Sunakları etkinleştirip dalga dalga gelen düşmanları kesip ödül seçtiğim karşılaşma hangisi?",
+          "lang": "tr",
+          "category": "endgame",
+          "source": "open_ended_holdout_v2",
+          "query_type": "scenario_tr",
+          "expected_titles": [
+            "Ritual"
+          ],
+          "secondary_titles": [
+            "Encounter"
+          ],
+          "top_titles": [
+            "Pinnacle encounter",
+            "Encounter",
+            "Encounter",
+            "Pinnacle encounter",
+            "Evasion"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "graded_ndcg_at_5": 0.1738
+        },
+        {
+          "id": "ho2_en_17",
+          "query": "How do physical mitigation and percentage elemental reduction differ in how they scale with incoming hit size?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Armour",
+            "Resistance"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Armour",
+            "Armour",
+            "Resistance",
+            "Poison",
+            "Ailment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197,
+          "graded_ndcg_at_5": 0.8344
+        },
+        {
+          "id": "ho2_en_18",
+          "query": "What is the difference between avoiding attacks entirely and taking reduced harm from hits that still connect?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Evasion",
+            "Deflection"
+          ],
+          "secondary_titles": [
+            "Accuracy"
+          ],
+          "top_titles": [
+            "Evasion",
+            "Evasion",
+            "Accuracy",
+            "Attack",
+            "Minion"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.649
+        },
+        {
+          "id": "ho2_en_19",
+          "query": "What distinguishes the burning effect of fire from the toxic buildup caused by chaos?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Ignite",
+            "Poison"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Poison",
+            "The Trial of Chaos",
+            "The Trial of Chaos",
+            "Poison",
+            "Ailment"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.6131,
+          "graded_ndcg_at_5": 0.628
+        },
+        {
+          "id": "ho2_en_20",
+          "query": "How do the three core stats and equipment requirements relate to strength, agility and intelligence?",
+          "lang": "en",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attribute"
+          ],
+          "secondary_titles": [
+            "Strength",
+            "Dexterity",
+            "Intelligence",
+            "Life",
+            "Mana"
+          ],
+          "top_titles": [
+            "Attribute",
+            "Intelligence",
+            "Strength",
+            "Dexterity",
+            "Defences"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9218
+        },
+        {
+          "id": "ho2_tr_25",
+          "query": "Can havuzu, enerji kalkanı ve zırh gelen hasara karşı nasıl birlikte çalışır?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Life",
+            "Energy Shield",
+            "Armour"
+          ],
+          "secondary_titles": [
+            "Defences"
+          ],
+          "top_titles": [
+            "Energy Shield",
+            "Energy Shield",
+            "Armour",
+            "Armour",
+            "Trial of the Sekhemas"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.7039,
+          "graded_ndcg_at_5": 0.6595
+        },
+        {
+          "id": "ho2_tr_26",
+          "query": "Zehir ve kanama gibi zamana yayılı etkiler hangi hasar türleriyle ilişkilidir?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Poison",
+            "Bleeding"
+          ],
+          "secondary_titles": [
+            "Ailment"
+          ],
+          "top_titles": [
+            "Ailment",
+            "Ailment",
+            "Poison",
+            "Tor Gul, the Defiler",
+            "Bleeding"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.3333,
+          "ndcg_at_5": 0.5438,
+          "graded_ndcg_at_5": 0.6788
+        },
+        {
+          "id": "ho2_tr_27",
+          "query": "Sürekli yetenekler için ruh rezervasyonu ile mana maliyeti arasındaki fark nedir?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Reservation",
+            "Spirit"
+          ],
+          "secondary_titles": [
+            "Mana"
+          ],
+          "top_titles": [
+            "Reservation",
+            "Spirit",
+            "Spirit",
+            "Reservation",
+            "Gem"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "graded_ndcg_at_5": 0.9073
+        },
+        {
+          "id": "ho2_tr_28",
+          "query": "Yakın dövüş silahı vuruşları ile büyü vuruşları arasındaki temel fark nedir?",
+          "lang": "tr",
+          "category": "multi",
+          "source": "open_ended_holdout_v2",
+          "query_type": "multi_concept",
+          "expected_titles": [
+            "Attack",
+            "Spell"
+          ],
+          "secondary_titles": [
+            "Weapon"
+          ],
+          "top_titles": [
+            "The Executioner",
+            "Lachlann of Endless Lament",
+            "Lachlann of Endless Lament",
+            "Spell",
+            "Weapon"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.2641,
+          "graded_ndcg_at_5": 0.3113
+        }
+      ]
+    }
+  },
+  "failures": [
+    {
+      "suite": "retrieval",
+      "id": "ho2_en_10",
+      "check": "hit_at_5",
+      "expected": [
+        "Modifier"
+      ],
+      "actual": [
+        "Rarity",
+        "Rarity",
+        "Crafting",
+        "Strongbox",
+        "Item"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_en_13",
+      "check": "hit_at_5",
+      "expected": [
+        "Shrine"
+      ],
+      "actual": [
+        "Encounter",
+        "Encounter",
+        "Azmerian wisp",
+        "Abyss",
+        "Expedition"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_tr_02",
+      "check": "hit_at_5",
+      "expected": [
+        "Block"
+      ],
+      "actual": [
+        "Evasion",
+        "Verisium Remnant",
+        "Critical hit",
+        "Critical hit",
+        "Evasion"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_tr_05",
+      "check": "hit_at_5",
+      "expected": [
+        "Shock"
+      ],
+      "actual": [
+        "Freeze",
+        "Freeze",
+        "The Trial of Chaos",
+        "Evasion",
+        "Vessel of Kulemak"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_tr_15",
+      "check": "hit_at_5",
+      "expected": [
+        "Deflection"
+      ],
+      "actual": [
+        "Flask",
+        "The Bloated Miller",
+        "Captain Hartlin",
+        "Evasion",
+        "Shrine"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_tr_20",
+      "check": "hit_at_5",
+      "expected": [
+        "Simulacrum"
+      ],
+      "actual": [
+        "Atlas",
+        "Map boss",
+        "Cleansed map",
+        "Atlas",
+        "Flask"
+      ]
+    },
+    {
+      "suite": "retrieval",
+      "id": "ho2_tr_24",
+      "check": "hit_at_5",
+      "expected": [
+        "Ritual"
+      ],
+      "actual": [
+        "Pinnacle encounter",
+        "Encounter",
+        "Encounter",
+        "Pinnacle encounter",
+        "Evasion"
+      ]
+    }
+  ],
+  "headline": {
+    "retrieval_scope": "all",
+    "retrieval_hit_rate_at_1": {
+      "value": 0.5,
+      "low": 0.3639,
+      "high": 0.6361,
+      "successes": 24,
+      "n": 48
+    },
+    "retrieval_hit_rate_at_5": {
+      "value": 0.8542,
+      "low": 0.7283,
+      "high": 0.9275,
+      "successes": 41,
+      "n": 48
+    },
+    "retrieval_mrr_at_5": {
+      "value": 0.6257,
+      "low": 0.5153,
+      "high": 0.7385,
+      "n": 48
+    },
+    "retrieval_ndcg_at_5": {
+      "value": 0.6559,
+      "low": 0.5578,
+      "high": 0.757,
+      "n": 48
+    },
+    "retrieval_all_hit_rate_at_5": {
+      "value": 0.8542,
+      "low": 0.7283,
+      "high": 0.9275,
+      "successes": 41,
+      "n": 48
+    },
+    "retrieval_all_mrr_at_5": {
+      "value": 0.6257,
+      "low": 0.5153,
+      "high": 0.7385,
+      "n": 48
+    },
+    "retrieval_all_ndcg_at_5": {
+      "value": 0.6559,
+      "low": 0.5578,
+      "high": 0.757,
+      "n": 48
+    },
+    "retrieval_citation_integrity": {
+      "value": 1.0,
+      "low": 0.9842,
+      "high": 1.0,
+      "successes": 240,
+      "n": 240
+    },
+    "retrieval_mode": "hybrid",
+    "retrieval_requested_mode": "hybrid"
+  }
+}

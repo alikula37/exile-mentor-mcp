@@ -3,7 +3,19 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased (after 0.5.0)
+## 0.6.0 - 2026-12-23
+
+Highest-scoring combination shipped as the defaults: **Snowflake Arctic Embed v2.0**
+(768-number vectors, Apache-2.0) + **Jina Reranker v2** (CC BY-NC 4.0, non-commercial;
+this is a non-commercial community project) + the v1c corpus (wiki wikitables converted
+to Markdown for dense retrieval, table rows excluded from FTS5) + version/year
+self-query filter + source-conflict prompt rule. On the refreshed 2026-12-22 snapshot
+(274 documents / 2,082 passages / 141 boss records), Holdout2 48 queries: lexical
+Hit@5 0.7708 / nDCG 0.5607, Arctic RRF 0.8125 / 0.6257, Arctic + GTE 0.8542 / 0.6632,
+**Arctic + Jina v2 0.8542 / MRR 0.6562 / nDCG 0.6816** (best); Gold 201: lexical
+0.8905 / 0.8417, Arctic RRF 0.9353 / 0.8712, Arctic + GTE 0.9453 / 0.8802,
+**Arctic + Jina v2 0.9453 / MRR 0.8847 / nDCG 0.8801**. Commercial deployments should
+switch the re-ranker to Apache-2.0 GTE/BGE via `EXILE_MENTOR_RERANKER_MODEL`.
 
 - **Setup/doctor hybrid flow**: `exile-mentor setup --with-embeddings` now verifies the
   optional `[rag]` modules first (fail-fast with the install hint), reuses an existing
@@ -29,7 +41,7 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   `reranker_used=true`).
   Result JSONs added under `evals/results/v0.5.0-e5-{jina,rrf}-{holdout2,gold}.json`;
   README, `README.tr.md` and `docs/evaluation.md` tables now include both rows.
-  Jina Reranker v2 remains optional, never default, and CC BY-NC 4.0.
+  Jina Reranker v2 is CC BY-NC 4.0 and became the default in this release.
 - **Evaluation-first README rewrite**: `README.md` and `README.tr.md` now lead with
   the v0.5.0 scorecard, a step-by-step score progression table (v0.4.1 baseline →
   v0.4.2 phase 2 → v0.5.0 model/reranker rows), the five-step evaluation workflow,
@@ -63,7 +75,7 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
     `boss-coach` prompts: prefer newest game version/revision source and never blend
     contradictory values; retrieval delta 0, answer-level re-run not possible here.
     Report: `docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md`;
-    4 new tests (237 total).
+    4 new tests (238 total in v0.6.0).
 - **Turkish boss-picker demo**: in the TR panel damage types, resistances and contexts
   are localised (physical → fiziksel, cold → soğuk, Campaign → Kampanya), ability
   descriptions show a Turkish summary under the original English skill name, and

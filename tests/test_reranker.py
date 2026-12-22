@@ -193,7 +193,12 @@ def test_reranker_loads_from_files_and_configures_tokenizer(tmp_path, monkeypatc
 
 
 def test_reranker_model_specs_and_env_override(monkeypatch) -> None:
-    assert resolve_reranker_name() in {"bge-reranker-v2-m3", "gte-multilingual-reranker-base"}
+    assert resolve_reranker_name() == "jina-reranker-v2-base-multilingual"
+    assert resolve_reranker_name() in {
+        "jina-reranker-v2-base-multilingual",
+        "bge-reranker-v2-m3",
+        "gte-multilingual-reranker-base",
+    }
     assert _spec("BAAI/bge-reranker-v2-m3").repo == "onnx-community/bge-reranker-v2-m3-ONNX"
     assert _spec("gte").repo == "onnx-community/gte-multilingual-reranker-base"
     monkeypatch.setenv("EXILE_MENTOR_RERANKER_MODEL", "gte-multilingual-reranker-base")

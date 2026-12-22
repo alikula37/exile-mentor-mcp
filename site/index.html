@@ -398,13 +398,13 @@
           <div class="score-copy">
             <div class="score-kicker">Holdout2 Hit@5 · right wiki page in the top 5</div>
             <p class="score-gloss">A right wiki page made the top 5 for <b>41 of 48</b> locked, unseen questions.</p>
-            <p class="score-meta">Best setup: Arctic v2 + Jina v2 re-ranker (optional, not the default) · v0.5.0</p>
+            <p class="score-meta">Default setup: Arctic v2 + Jina v2 re-ranker (CC BY-NC 4.0, non-commercial) · v0.6.0</p>
             <a class="score-link" href="#scoreboard-en">See the full scoreboard →</a>
           </div>
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Works inside your AI app.</b> Claude Desktop, Cursor or any MCP client — or its own local page.</span></li>
-          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 271 docs → 1,923 passages, 138 bosses, 4,451 Turkish names — one download; queries run offline.</span></li>
+          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 274 docs → 2,082 passages, 141 bosses, 4,459 Turkish names — one download; queries run offline.</span></li>
           <li><span class="pt">▸</span><span><b>Turkish is first-class.</b> Paste Turkish clipboard items; tiers and ranges still resolve.</span></li>
         </ul>
       </div>
@@ -484,7 +484,7 @@
     <details class="fold reveal">
       <summary>Under the hood: how evidence is found, and all 13 tools</summary>
       <div class="fold-body">
-        <p><b>Evidence search:</b> keyword search (BM25) plus, with the optional <code>[rag]</code> extra, meaning-based search (local E5 embeddings in LanceDB). Both result lists are merged (RRF) and the best 25 candidates can be re-ordered by an optional local re-ranker. A query bridge links Turkish questions to the English game terms, and every passage keeps its page, section, revision and licence.</p>
+        <p><b>Evidence search:</b> keyword search (BM25) plus, with the optional <code>[rag]</code> extra, meaning-based search (local Arctic v2 embeddings in LanceDB by default). Both result lists are merged (RRF) and the best 25 candidates can be re-ordered by an optional local re-ranker. A query bridge links Turkish questions to the English game terms, and every passage keeps its page, section, revision and licence.</p>
         <div class="tool-grid">
           <div class="tool-group"><b>Paste &amp; explain</b><code>explain_item · parse_item · compare_items</code><p>Line-by-line item breakdown with tiers, roll ranges and plain-language explanations. Turkish clipboard supported.</p></div>
           <div class="tool-group"><b>Bosses &amp; mechanics</b><code>get_boss_guide · search_knowledge</code><p>Damage types, resistances, abilities, phases and cited wiki passages. Missing fields are flagged, not invented.</p></div>
@@ -518,12 +518,12 @@
       <div class="pack-card reveal">
         <h3>One checked data pack. Queries run offline.</h3>
         <ul class="pack-list">
-          <li><b>Downloaded once, verified on arrival.</b><code>setup</code> fetches <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
-          <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 271 wiki/glossary documents → 1,923 searchable passages, 138 boss records, 4,451 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
+          <li><b>Downloaded once, verified on arrival.</b><code>setup</code> fetches <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
+          <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 274 wiki/glossary documents → 2,082 searchable passages, 141 boss records, 4,459 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
           <li><b>Stays local.</b>Local SQLite databases and a local search index. The local page only listens on <code>127.0.0.1</code>; the MCP server answers from local files. Using Claude Desktop or Cursor? That app handles the conversation under its own terms.</li>
-          <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.5.0: RePoE 1.0.0.5.3, wiki 2026-12-19). A <b>daily GitHub Action</b> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
+          <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). A <b>daily GitHub Action</b> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
         </ul>
-        <p class="proof-note">It is a plain GitHub release file, not a torrent — one verified download instead of scraping many sources.</p>
+        <p class="proof-note">It is a plain GitHub release file, not a torrent — one verified download instead of scraping many sources. Tables, version self-query and the source-conflict rule are included in this release.</p>
       </div>
     </div>
     <details class="fold reveal">
@@ -533,7 +533,7 @@
         <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-        <p>Defaults: <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX export) and <code>bge-reranker-v2-m3</code> (Apache-2.0). Optional alternatives: <code>gte-multilingual-reranker-base</code> (Apache-2.0), <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0), and <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, non-commercial use only</b>, never the default).</p>
+        <p>Defaults: <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0, 768-number vectors) and <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, non-commercial use only</b>; default because this project is non-commercial). For commercial use set <code>EXILE_MENTOR_RERANKER_MODEL</code> to <code>gte-multilingual-reranker-base</code> or <code>bge-reranker-v2-m3</code> (both Apache-2.0). Embedding alternatives: <code>multilingual-e5-small</code>/-base/-large (MIT/Apache-2.0).</p>
       </div>
     </details>
   </section>
@@ -555,41 +555,40 @@
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
         <h3>Holdout2 (unseen hard test)</h3>
-        <div class="sub">48 player-style questions · locked before tuning · scored once · 1,923-passage build</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.7292</b><b data-v="mrr">0.5215</b><b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7500</b><b data-v="mrr">0.5340</b><b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7917</b><b data-v="mrr">0.6222</b><b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b><b data-v="mrr">0.6285</b><b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best · all 3 metrics</span></span><span class="vals"><b data-v="hit">0.8542</b><b data-v="mrr">0.6517</b><b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">48 player-style questions · locked before tuning · scored once · 2,082-passage build</div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Keyword search only <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b><b data-v="mrr">0.5323</b><b data-v="ndcg" class="active">0.5607</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8125" data-mrr="0.5951" data-ndcg="0.6257" style="--w:62.6%"><div class="bar-meta"><span class="name">Arctic v2 keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8125</b><b data-v="mrr">0.5951</b><b data-v="ndcg" class="active">0.6257</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8542" data-mrr="0.6378" data-ndcg="0.6632" style="--w:66.3%"><div class="bar-meta"><span class="name">Arctic v2 + GTE re-ranker <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8542</b><b data-v="mrr">0.6378</b><b data-v="ndcg" class="active">0.6632</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6562" data-ndcg="0.6816" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">default · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8542</b><b data-v="mrr">0.6562</b><b data-v="ndcg" class="active">0.6816</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal" data-set="gold">
         <h3>Gold set (broad known-answer test)</h3>
         <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.8955</b><b data-v="mrr">0.8558</b><b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9204</b><b data-v="mrr">0.8633</b><b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9502</b><b data-v="mrr">0.8727</b><b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9403</b><b data-v="mrr">0.8799</b><b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8784</b><b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8905" data-mrr="0.8532" data-ndcg="0.8417" style="--w:84.2%"><div class="bar-meta"><span class="name">Keyword search only <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8905</b><b data-v="mrr">0.8532</b><b data-v="ndcg" class="active">0.8417</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9353" data-mrr="0.8798" data-ndcg="0.8712" style="--w:87.1%"><div class="bar-meta"><span class="name">Arctic v2 keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9353</b><b data-v="mrr">0.8798</b><b data-v="ndcg" class="active">0.8712</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9453" data-mrr="0.8871" data-ndcg="0.8802" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + GTE re-ranker <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8871</b><b data-v="ndcg" class="active">0.8802</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8847" data-ndcg="0.8801" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">default · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8847</b><b data-v="ndcg" class="active">0.8801</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
-    <p class="proof-note reveal">Holdout2 is the harder 48-question test, so its scores run lower than the broader 201-question Gold set. The winning setup differs by metric: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (all 3 metrics) and Gold nDCG → Arctic v2 + Jina v2. Jina is optional and non-commercial; the default re-ranker (bge) is not in this table.</p>
+    <p class="proof-note reveal">Holdout2 is the harder 48-question test, so its scores run lower than the broader 201-question Gold set. Default setup is Arctic v2 + Jina v2 (CC BY-NC 4.0, non-commercial; this project is non-commercial); Arctic v2 + GTE is the Apache-2.0 alternative for commercial use. The best Holdout2 ranking is Arctic v2 + Jina v2 (nDCG 0.682); Gold nDCG is a near tie (GTE 0.8802 vs Jina 0.8801).</p>
 
     <details class="fold reveal">
-      <summary>What else we measure — and what wasn't re-run for v0.5.0</summary>
+      <summary>What else we measure — and what wasn't re-run for v0.6.0</summary>
       <div class="fold-body">
         <p><b>Automatic honesty checks (100%):</b> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish output (55 bosses × 9 checks).</p>
-        <p><b>AI-graded answers (v0.4.1 run, not re-run for v0.5.0):</b> DeepSeek answers 95.7%, Qwen answers 87.7% — 301 questions answered by two AI models through a real local MCP connection and graded by separate AI judges.</p>
-        <p><b>Overall project score (v0.4.2 inputs, not recomputed for v0.5.0):</b> 94.96% keyword-only / 95.18% keyword + meaning — our own weights: 45% facts, 35% search quality across all 201 questions, 20% trust checks. Not an industry benchmark.</p>
+        <p><b>AI-graded answers (v0.4.1 run, not re-run for v0.6.0):</b> DeepSeek answers 95.7%, Qwen answers 87.7% — 301 questions answered by two AI models through a real local MCP connection and graded by separate AI judges.</p>
+        <p><b>Overall project score (v0.4.2 inputs, not recomputed for v0.6.0):</b> 94.96% keyword-only / 95.18% keyword + meaning — our own weights: 45% facts, 35% search quality across all 201 questions, 20% trust checks. Not an industry benchmark.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>How the score moved (v0.4.1 → v0.5.0)</summary>
+      <summary>How the score moved (v0.4.1 → v0.6.0)</summary>
       <div class="fold-body">
         <p><b>v0.4.1 (starting point, 254 docs / 1,856 passages):</b> Holdout2 keyword-only 66.7% · nDCG 0.448; keyword + meaning 58.3% · nDCG 0.393; overall project score ~92.9%.</p>
         <p><b>v0.4.2 (second tuning round, no new AI model):</b> stricter version/topic filtering, no stray glossary matches, up to 8 extra related search terms, 13 new explainer cards (55→68), 430-term glossary → keyword-only 77.1% (+10.4 points), keyword + meaning 72.9% (+14.6 points); overall 94.96% / 95.18%.</p>
-        <p><b>v0.5.0 (current, 1,923-passage build):</b> keyword-only 72.92% · nDCG 0.5427; E5-small keyword + meaning (RRF) 75.00% · 0.5665; + GTE re-ranker 79.17% · 0.6393; + Jina v2 re-ranker 77.08% · 0.6465; Arctic v2 + Jina v2 85.42% · nDCG 0.6815. All rows are published, including losses.</p>
-        <p><b>Honest reading:</b> on the unseen hard test the right page lands in the top 5 for 72.9–85.4% of questions across the five v0.5.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; v0.5.0 uses a newer, larger text collection, so compare within a version. Hybrid search is not always better: without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%). All answer keys are written by the project team, not independent human reviewers.</p>
+        <p><b>v0.5.0 (1,923-passage build):</b> keyword-only 72.92% · nDCG 0.5427; E5-small keyword + meaning (RRF) 75.00% · 0.5665; + GTE re-ranker 79.17% · 0.6393; + Jina v2 re-ranker 77.08% · 0.6465; Arctic v2 + Jina v2 85.42% · nDCG 0.6815.</p>
+        <p><b>v0.6.0 (current, 274 docs / 2,082 passages):</b> wikitables → Markdown for dense retrieval, table rows excluded from FTS5; version/year self-query filter; source-conflict prompt rule. keyword-only 77.08% · nDCG 0.5607; Arctic v2 RRF 81.25% · 0.6257; Arctic v2 + GTE 85.42% · nDCG 0.6632; Arctic v2 + Jina v2 85.42% · MRR 0.6562 · nDCG 0.6816. Gold: Arctic v2 + GTE 94.53% · MRR 0.8871 · nDCG 0.8802; Arctic v2 + Jina v2 94.53% · MRR 0.8847 · nDCG 0.8801. All rows are published, including losses.</p>
+        <p><b>Honest reading:</b> on the unseen hard test the right page lands in the top 5 for 77.1–85.4% of questions across the v0.6.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; v0.6.0 uses a refreshed, larger text collection, so compare within a version. Hybrid search is not always better: on v0.5.0 without a re-ranker, keyword-only beat E5 hybrid (77.1% vs 72.9%); on v0.6.0 Arctic RRF beats keyword-only (81.25% vs 77.08%). All answer keys are written by the project team, not independent human reviewers.</p>
       </div>
     </details>
     <details class="fold reveal">
@@ -609,8 +608,8 @@
         <p><b>MRR (first-hit rank)</b> — how close to #1 the first right page lands: 1.0 = always first; 0.65 ≈ usually around 2nd.</p>
         <p><b>nDCG@5 (ranking quality)</b> — a 0-to-1 score for how well the whole top 5 is ordered: right pages nearer the top score closer to 1.0; stricter than Hit@5.</p>
         <p><b>Holdout2 (hard test) vs Gold set (broad test)</b> — Holdout2 is 48 questions locked before any tuning and scored once per change; Gold is 201 project-written questions (many easier), used to catch regressions. "Gold" is just the set's name — not a perfect, human-verified gold standard.</p>
-        <p><b>Setup names</b> — the embedding model finds pages by meaning; the re-ranker re-orders the top 25 candidates. The shipped default is E5-small + bge. Jina v2 is CC BY-NC 4.0 (non-commercial) and never the default.</p>
-        <p><b>1,923 passages ("chunks") / 271 documents</b> — the searchable wiki and glossary text split into 1,923 passage-sized pieces from 271 pages.</p>
+        <p><b>Setup names</b> — the embedding model finds pages by meaning; the re-ranker re-orders the top 25 candidates. The shipped default is Arctic v2 + Jina v2 (Jina is CC BY-NC 4.0, non-commercial; this project is non-commercial). Use GTE or BGE (Apache-2.0) for commercial deployments.</p>
+        <p><b>2,082 passages ("chunks") / 274 documents</b> — the searchable wiki and glossary text split into 2,082 passage-sized pieces from 274 pages; wiki tables are kept for dense search but excluded from FTS5.</p>
       </div>
     </details>
     <p class="raw-links reveal"><a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation methodology</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Experiment reports</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results (JSON)</a></p>
@@ -633,7 +632,7 @@
       </details>
       <details class="faq-item">
         <summary>Does it work in Turkish?</summary>
-        <div class="faq-body"><p>Yes — questions, answers and Turkish <code>Ctrl+C</code> item text. It ships 4,451 Turkish names (base items, currency, gems, uniques), 1,701 Turkish mod/stat templates, a 430-term English↔Turkish glossary and 68 bilingual short explainer cards.</p></div>
+        <div class="faq-body"><p>Yes — questions, answers and Turkish <code>Ctrl+C</code> item text. It ships 4,459 Turkish names (base items, currency, gems, uniques), 1,701 Turkish mod/stat templates, a 430-term English↔Turkish glossary and 68 bilingual short explainer cards.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does it give prices, DPS or drop rates?</summary>
@@ -690,13 +689,13 @@
           <div class="score-copy">
             <div class="score-kicker">Holdout2 Hit@5 · doğru wiki sayfası ilk 5'te</div>
             <p class="score-gloss">48 kilitli, görülmemiş sorunun <b>41'inde</b> doğru wiki sayfası ilk 5'e girdi.</p>
-            <p class="score-meta">En iyi kurulum: Arctic v2 + Jina v2 yeniden sıralayıcı (isteğe bağlı, varsayılan değil) · v0.5.0</p>
+            <p class="score-meta">Varsayılan kurulum: Arctic v2 + Jina v2 yeniden sıralayıcı (CC BY-NC 4.0, ticari olmayan) · v0.6.0</p>
             <a class="score-link" href="#scoreboard-tr">Tam skor tablosunu gör →</a>
           </div>
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Yapay zekâ uygulamanın içinde çalışır.</b> Claude Desktop, Cursor veya herhangi bir MCP istemcisi — ya da kendi yerel sayfası.</span></li>
-          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 271 belge → 1.923 metin parçası, 138 boss, 4.451 Türkçe isim — bir kez indir; sorgular çevrimdışı çalışır.</span></li>
+          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 274 belge → 2.082 metin parçası, 141 boss, 4.459 Türkçe isim — bir kez indir; sorgular çevrimdışı çalışır.</span></li>
           <li><span class="pt">▸</span><span><b>Türkçe sonradan eklenmedi.</b> Türkçe panodan eşya yapıştır; tier ve aralıklar yine çözülür.</span></li>
         </ul>
       </div>
@@ -776,7 +775,7 @@
     <details class="fold reveal">
       <summary>Kaputun altında: kanıt nasıl bulunuyor ve 13 aracın tümü</summary>
       <div class="fold-body">
-        <p><b>Kanıt araması:</b> kelime araması (BM25) ve isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde yerel E5 gömmeleri). İki sonuç listesi birleştirilir (RRF) ve ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar; her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
+        <p><b>Kanıt araması:</b> kelime araması (BM25) ve isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde varsayılan olarak yerel Arctic v2 gömmeleri). İki sonuç listesi birleştirilir (RRF) ve ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar; her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
         <div class="tool-grid">
           <div class="tool-group"><b>Yapıştır &amp; açıkla</b><code>explain_item · parse_item · compare_items</code><p>Tier, roll aralığı ve sade açıklamayla satır satır eşya dökümü. Türkçe panoya destekli.</p></div>
           <div class="tool-group"><b>Boss'lar &amp; mekanikler</b><code>get_boss_guide · search_knowledge</code><p>Hasar türleri, dirençler, yetenekler, fazlar ve kaynaklı wiki pasajları. Eksik alanlar uydurulmaz, işaretlenir.</p></div>
@@ -810,12 +809,12 @@
       <div class="pack-card reveal">
         <h3>Bir kez indirilen doğrulanmış veri paketi. Sorgular çevrimdışı çalışır.</h3>
         <ul class="pack-list">
-          <li><b>Bir kez indirilir, gelirken doğrulanır.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
-          <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 271 wiki/sözlük belgesi → 1.923 aranabilir metin parçası, 138 boss kaydı, 4.451 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
+          <li><b>Bir kez indirilir, gelirken doğrulanır.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
+          <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 274 wiki/sözlük belgesi → 2.082 aranabilir metin parçası, 141 boss kaydı, 4.459 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
           <li><b>Yerelde kalır.</b>Yerel SQLite veritabanları ve yerel arama dizini. Yerel sayfa yalnızca <code>127.0.0.1</code> adresini dinler; MCP sunucusu yerel dosyalardan yanıt verir. Claude Desktop veya Cursor mı kullanıyorsun? Sohbeti o uygulama kendi koşullarıyla yürütür.</li>
-          <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.5.0: RePoE 1.0.0.5.3, wiki 2026-12-19). Depodaki <b>günlük GitHub Actions</b> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
+          <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). Depodaki <b>günlük GitHub Actions</b> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
         </ul>
-        <p class="proof-note">Bu bir torrent değil, sıradan bir GitHub sürüm dosyası — yirmi kaynak gezmek yerine tek doğrulanmış indirme.</p>
+        <p class="proof-note">Bu bir torrent değil, sıradan bir GitHub sürüm dosyası — yirmi kaynak gezmek yerine tek doğrulanmış indirme. Tablolar, sürüm self-query ve çelişki kuralı bu sürümde.</p>
       </div>
     </div>
     <details class="fold reveal">
@@ -825,7 +824,7 @@
         <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-        <p>Varsayılanlar: <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX) ve <code>bge-reranker-v2-m3</code> (Apache-2.0). İsteğe bağlı alternatifler: <code>gte-multilingual-reranker-base</code> (Apache-2.0), <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0) ve <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, yalnızca ticari olmayan kullanım</b>, asla varsayılan değil).</p>
+        <p>Varsayılanlar: <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0, 768 sayılık vektörler) ve <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, yalnızca ticari olmayan kullanım</b>; proje ticari olmadığı için varsayılan). Ticari kullanım için <code>EXILE_MENTOR_RERANKER_MODEL</code> değerini <code>gte-multilingual-reranker-base</code> veya <code>bge-reranker-v2-m3</code> yapın (ikisi de Apache-2.0). Gömme alternatifleri: <code>multilingual-e5-small</code>/-base/-large (MIT/Apache-2.0).</p>
       </div>
     </details>
   </section>
@@ -847,41 +846,40 @@
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
         <h3>Holdout2 (görülmemiş zor test)</h3>
-        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 1.923 parçalı veri seti</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,7292</b><b data-v="mrr">0,5215</b><b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7500</b><b data-v="mrr">0,5340</b><b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7917</b><b data-v="mrr">0,6222</b><b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b><b data-v="mrr">0,6285</b><b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">3 ölçütte de en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b><b data-v="mrr">0,6517</b><b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 2.082 parçalı veri seti</div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Yalnızca kelime araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b><b data-v="mrr">0,5323</b><b data-v="ndcg" class="active">0,5607</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8125" data-mrr="0.5951" data-ndcg="0.6257" style="--w:62.6%"><div class="bar-meta"><span class="name">Arctic v2 kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8125</b><b data-v="mrr">0,5951</b><b data-v="ndcg" class="active">0,6257</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8542" data-mrr="0.6378" data-ndcg="0.6632" style="--w:66.3%"><div class="bar-meta"><span class="name">Arctic v2 + GTE yeniden sıralayıcı <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8542</b><b data-v="mrr">0,6378</b><b data-v="ndcg" class="active">0,6632</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6562" data-ndcg="0.6816" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">varsayılan · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8542</b><b data-v="mrr">0,6562</b><b data-v="ndcg" class="active">0,6816</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal" data-set="gold">
         <h3>Altın Set (geniş referans testi)</h3>
         <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,8955</b><b data-v="mrr">0,8558</b><b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9204</b><b data-v="mrr">0,8633</b><b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9502</b><b data-v="mrr">0,8727</b><b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9403</b><b data-v="mrr">0,8799</b><b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8784</b><b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8905" data-mrr="0.8532" data-ndcg="0.8417" style="--w:84.2%"><div class="bar-meta"><span class="name">Yalnızca kelime araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8905</b><b data-v="mrr">0,8532</b><b data-v="ndcg" class="active">0,8417</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9353" data-mrr="0.8798" data-ndcg="0.8712" style="--w:87.1%"><div class="bar-meta"><span class="name">Arctic v2 kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9353</b><b data-v="mrr">0,8798</b><b data-v="ndcg" class="active">0,8712</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9453" data-mrr="0.8871" data-ndcg="0.8802" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + GTE yeniden sıralayıcı <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8871</b><b data-v="ndcg" class="active">0,8802</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8847" data-ndcg="0.8801" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">varsayılan · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8847</b><b data-v="ndcg" class="active">0,8801</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
-    <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; puanları daha geniş 201 soruluk Gold setinden düşüktür. En iyi kurulum ölçüte göre değişir: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (3 ölçütte de) ve Gold nDCG → Arctic v2 + Jina v2. Jina isteğe bağlıdır ve ticari olmayan kullanım içindir; varsayılan yeniden sıralayıcı (bge) bu tabloda yok.</p>
+    <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; puanları daha geniş 201 soruluk Gold setinden düşüktür. Varsayılan kurulum Arctic v2 + Jina v2'dir (CC BY-NC 4.0, ticari olmayan; bu proje ticari değil); ticari kullanım için Apache-2.0 alternatifi Arctic v2 + GTE'dir. Holdout2'nin en iyi sıralaması Arctic v2 + Jina v2'dir (nDCG 0,682); Gold nDCG neredeyse eşittir (GTE 0,8802 / Jina 0,8801).</p>
 
     <details class="fold reveal">
-      <summary>Başka neleri ölçüyoruz — ve v0.5.0'da neler yeniden ölçülmedi</summary>
+      <summary>Başka neleri ölçüyoruz — ve v0.6.0'da neler yeniden ölçülmedi</summary>
       <div class="fold-body">
         <p><b>Otomatik dürüstlük kontrolleri (%100):</b> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol ve Türkçe çıktı (55 boss × 9 kontrol).</p>
-        <p><b>Yapay zekâ hakemli yanıtlar (v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi):</b> DeepSeek yanıtları %95,7, Qwen yanıtları %87,7 — 301 soru iki yapay zekâ modeli tarafından gerçek yerel MCP bağlantısı üzerinden yanıtlandı ve ayrı yapay zekâ hakemler puanladı.</p>
-        <p><b>Toplam proje puanı (v0.4.2 girdileri, v0.5.0 için yeniden hesaplanmadı):</b> %94,96 kelime araması / %95,18 kelime + anlam — kendi ağırlıklarımız: %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 güven kontrolleri. Standart bir kıyas değil.</p>
+        <p><b>Yapay zekâ hakemli yanıtlar (v0.4.1 ölçümü, v0.6.0'da yeniden ölçülmedi):</b> DeepSeek yanıtları %95,7, Qwen yanıtları %87,7 — 301 soru iki yapay zekâ modeli tarafından gerçek yerel MCP bağlantısı üzerinden yanıtlandı ve ayrı yapay zekâ hakemler puanladı.</p>
+        <p><b>Toplam proje puanı (v0.4.2 girdileri, v0.6.0 için yeniden hesaplanmadı):</b> %94,96 kelime araması / %95,18 kelime + anlam — kendi ağırlıklarımız: %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 güven kontrolleri. Standart bir kıyas değil.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>Skor nasıl yükseldi? (v0.4.1 → v0.5.0)</summary>
+      <summary>Skor nasıl yükseldi? (v0.4.1 → v0.6.0)</summary>
       <div class="fold-body">
         <p><b>v0.4.1 (başlangıç, 254 belge / 1.856 parça):</b> Holdout2 yalnızca kelime %66,7 · nDCG 0,448; kelime + anlam %58,3 · nDCG 0,393; toplam proje puanı ~%92,9.</p>
         <p><b>v0.4.2 (2. ayar turu, yeni yapay zekâ modeli yok):</b> sürüme/konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim, 13 yeni açıklama kartı (55→68), 430 terimli sözlük → yalnızca kelime %77,1 (+10,4 puan), kelime + anlam %72,9 (+14,6 puan); toplam %94,96 / %95,18.</p>
-        <p><b>v0.5.0 (güncel, 1.923 parçalı veri seti):</b> yalnızca kelime %72,92 · nDCG 0,5427; E5-small kelime + anlam (RRF) %75,00 · 0,5665; + GTE yeniden sıralayıcı %79,17 · 0,6393; + Jina v2 yeniden sıralayıcı %77,08 · 0,6465; Arctic v2 + Jina v2 %85,42 · nDCG 0,6815. Kayıplar dahil tüm satırlar yayımlanır.</p>
-        <p><b>Dürüst okuma:</b> görülmemiş zor testte beş v0.5.0 kurulumunda doğru sayfa %72,9–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, ezberi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.5.0 daha yeni ve büyük bir veri seti kullanır, bu yüzden kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değil: yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9). Tüm cevap anahtarlarını proje ekibi yazdı, bağımsız insan hakemler değil.</p>
+        <p><b>v0.5.0 (1.923 parçalı veri seti):</b> yalnızca kelime %72,92 · nDCG 0,5427; E5-small kelime + anlam (RRF) %75,00 · 0,5665; + GTE yeniden sıralayıcı %79,17 · 0,6393; + Jina v2 yeniden sıralayıcı %77,08 · 0,6465; Arctic v2 + Jina v2 %85,42 · nDCG 0,6815.</p>
+        <p><b>v0.6.0 (güncel, 274 belge / 2.082 parça):</b> wiki tabloları → Markdown (dense'de), tablo satırları FTS5 dışında; sürüm/yıl self-query filtresi; çelişki kuralı. yalnızca kelime %77,08 · nDCG 0,5607; Arctic v2 RRF %81,25 · 0,6257; Arctic v2 + GTE %85,42 · nDCG 0,6632; Arctic v2 + Jina v2 %85,42 · MRR 0,6562 · nDCG 0,6816. Gold: Arctic v2 + GTE %94,53 · MRR 0,8871 · nDCG 0,8802; Arctic v2 + Jina v2 %94,53 · MRR 0,8847 · nDCG 0,8801. Kayıplar dahil tüm satırlar yayımlanır.</p>
+        <p><b>Dürüst okuma:</b> görülmemiş zor testte v0.6.0 kurulumlarında doğru sayfa %77,1–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, ezberi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.6.0 yenilenmiş ve daha büyük bir veri seti kullanır, bu yüzden kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değil: v0.5.0'da yeniden sıralayıcı olmadan yalnızca kelime araması E5 hibritini geçti (%77,1'e karşı %72,9); v0.6.0'da Arctic RRF yalnızca kelime aramasını geçiyor (%81,25'e karşı %77,08). Tüm cevap anahtarlarını proje ekibi yazdı, bağımsız insan hakemler değil.</p>
       </div>
     </details>
     <details class="fold reveal">
@@ -901,8 +899,8 @@
         <p><b>MRR (doğru sayfanın sıra puanı)</b> — ilk doğru sayfanın 1. sıraya ne kadar yakın olduğu: 1,0 = her zaman ilk sırada; 0,65 ≈ genellikle 2. sıralarda.</p>
         <p><b>nDCG@5 (sıralama kalitesi)</b> — ilk 5'in tamamının ne kadar iyi sıralandığını gösteren 0–1 arası puan: doğru sayfalar üstteyse 1'e yaklaşır; Hit@5'ten daha katıdır.</p>
         <p><b>Holdout2 (zor test) ve Gold seti (geniş test)</b> — Holdout2 ayarlamadan önce kilitlenen 48 sorudur ve her değişiklikte bir kez puanlanır; Gold çoğu daha kolay 201 proje yazımı sorudur, gerilemeleri yakalamak için kullanılır. "Gold" yalnızca setin adıdır — kusursuz, insan onaylı bir altın standart değildir.</p>
-        <p><b>Kurulum adları</b> — gömme modeli sayfaları anlamca bulur; yeniden sıralayıcı ilk 25 adayı yeniden sıralar. Varsayılan kurulum E5-small + bge'dir. Jina v2 CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir.</p>
-        <p><b>1.923 metin parçası ("chunk") / 271 belge</b> — aranabilir wiki ve sözlük metninin 271 sayfadan bölünmüş 1.923 pasaj boyutlu parçası.</p>
+        <p><b>Kurulum adları</b> — gömme modeli sayfaları anlamca bulur; yeniden sıralayıcı ilk 25 adayı yeniden sıralar. Varsayılan kurulum Arctic v2 + Jina v2'dir (Jina CC BY-NC 4.0, ticari olmayan; bu proje ticari değil). Ticari kurulumlar için GTE veya BGE (Apache-2.0) kullanın.</p>
+        <p><b>2.082 metin parçası ("chunk") / 274 belge</b> — aranabilir wiki ve sözlük metninin 274 sayfadan bölünmüş 2.082 pasaj boyutlu parçası; wiki tabloları dense aramada tutulur, FTS5 dışındadır.</p>
       </div>
     </details>
     <p class="raw-links reveal"><a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme metodolojisi</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Deney raporları</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar (JSON)</a></p>
@@ -925,7 +923,7 @@
       </details>
       <details class="faq-item">
         <summary>Türkçe çalışıyor mu?</summary>
-        <div class="faq-body"><p>Evet — sorular, yanıtlar ve Türkçe <code>Ctrl+C</code> eşya metni. Pakette 4.451 Türkçe ad (eşya, para birimi, gem, unique), 1.701 Türkçe mod/stat şablonu, 430 terimli İngilizce–Türkçe sözlük ve 68 iki dilli kısa açıklama kartı var.</p></div>
+        <div class="faq-body"><p>Evet — sorular, yanıtlar ve Türkçe <code>Ctrl+C</code> eşya metni. Pakette 4.459 Türkçe ad (eşya, para birimi, gem, unique), 1.701 Türkçe mod/stat şablonu, 430 terimli İngilizce–Türkçe sözlük ve 68 iki dilli kısa açıklama kartı var.</p></div>
       </details>
       <details class="faq-item">
         <summary>Fiyat, DPS veya düşüş oranı verir mi?</summary>

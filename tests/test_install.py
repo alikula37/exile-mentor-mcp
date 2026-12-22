@@ -281,7 +281,7 @@ def test_setup_with_embeddings_keeps_existing_hybrid_knowledge(
             "mode": "hybrid",
             "vectors": 3,
             "vector_index_present": True,
-            "embedding_model": "multilingual-e5-small",
+            "embedding_model": "snowflake-arctic-embed-m-v2.0",
             "documents": 1,
             "chunks": 3,
             "bosses": {"count": 0},

@@ -490,8 +490,8 @@ def main() -> None:
         kb_conn.close()
 
     meta = {
-        "dataVersion": "0.5.0",
-        "generatedFrom": "bundled 2026-12-19 snapshot (RePoE 1.0.0.5.3 / knowledge 271 docs, 1,923 passages, 138 bosses)",
+        "dataVersion": "0.6.0",
+        "generatedFrom": "bundled 2026-12-22 snapshot (RePoE 1.0.0.5.3 / knowledge 274 docs, 2,082 passages, 141 bosses)",
         "counts": {"samples": len(samples), "families": len(families), "bosses": len(bosses)},
     }
     payload = {"meta": meta, "samples": samples, "families": families, "bosses": bosses}

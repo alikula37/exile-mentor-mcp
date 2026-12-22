@@ -73,8 +73,17 @@ class _FakeSession:
         return [output]
 
 
-def test_e5_default_spec_keeps_prefixes_and_mean_pooling() -> None:
+def test_default_embedding_spec_is_arctic_v2() -> None:
     spec = _spec(DEFAULT_EMBEDDING_MODEL)
+    assert spec.repo == "Snowflake/snowflake-arctic-embed-m-v2.0"
+    assert spec.dim == 768
+    assert spec.query_prefix == "query: "
+    assert spec.passage_prefix == ""
+    assert spec.pooling == "cls"
+
+
+def test_e5_spec_keeps_prefixes_and_mean_pooling() -> None:
+    spec = _spec("multilingual-e5-small")
     assert spec.repo == "Xenova/multilingual-e5-small"
     assert spec.dim == 384
     assert spec.query_prefix == "query: "

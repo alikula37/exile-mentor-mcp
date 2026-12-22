@@ -524,8 +524,8 @@ def build_knowledge_command(
         typer.Option(
             "--model",
             help=(
-                "Embedding model: multilingual-e5-small (default), -base, -large, or "
-                "snowflake-arctic-embed-m-v2.0."
+                "Embedding model: snowflake-arctic-embed-m-v2.0 (default), "
+                "multilingual-e5-small, -base, or -large."
             ),
         ),
     ] = None,
@@ -615,8 +615,8 @@ def refresh_command(
         typer.Option(
             "--model",
             help=(
-                "Embedding model: multilingual-e5-small (default), -base, -large, or "
-                "snowflake-arctic-embed-m-v2.0."
+                "Embedding model: snowflake-arctic-embed-m-v2.0 (default), "
+                "multilingual-e5-small, -base, or -large."
             ),
         ),
     ] = None,

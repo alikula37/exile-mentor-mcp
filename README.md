@@ -39,18 +39,18 @@ exile-mentor mcp-config         # 3 · paste the printed block into Claude Deskt
 # no AI app?  exile-mentor ui   → local web page at http://127.0.0.1:8766/
 ```
 
-## Scorecard (v0.5.0)
+## Scorecard (v0.6.0)
 
 | What is measured | Latest score | How it is measured |
 | --- | --- | --- |
-| **Search — Holdout2 (hard test)** | **Hit@5 85.4% · MRR 0.652 · nDCG@5 0.682** — all three from Arctic v2 + Jina v2 (best of 5 setups) | 48 hard, open-ended questions locked before tuning; 1,923-passage build; 2026-12-22 |
-| **Search — Holdout2, default embedding** | Hit@5 79.2% · MRR 0.622 · nDCG@5 0.639 (E5-small + GTE re-ranker) | same build; the shipped default re-ranker (bge) is not in this table |
-| **Search — Gold (broad set)** | **Hit@5 95.0%** (E5-small + GTE) · **nDCG@5 0.877** (Arctic v2 + Jina v2) · best MRR 0.880 (E5-small + Jina v2) | 201 questions: 99 hand-written + 30 template-generated + 72 open-ended; many easier, so higher than Holdout2 |
+| **Search — Holdout2 (hard test)** | **Hit@5 85.4% · MRR 0.656 · nDCG@5 0.682** — default combination: Arctic v2 + Jina v2 | 48 hard, open-ended questions locked before tuning; 274-document / 2,082-passage build; 2026-12-23 |
+| **Search — Holdout2, Apache-2.0 alternative** | Hit@5 85.4% · MRR 0.638 · nDCG@5 0.663 (Arctic v2 + GTE re-ranker) | same build; use this instead of Jina for commercial deployments |
+| **Search — Gold (broad set)** | **Hit@5 94.5% · MRR 0.887 · nDCG@5 0.880** (Arctic v2 + GTE; Arctic v2 + Jina v2: MRR 0.885, nDCG 0.880) | 201 questions: 99 hand-written + 30 template-generated + 72 open-ended; many easier, so higher than Holdout2 |
 | **Automatic honesty checks** | **100%** item facts (26 cases) · boss fields exact, value F1 1.000 (55 bosses × 4 fields) · says "not in my data" instead of guessing (abstention) 15/15 · every claim tied to a cited source (grounding) 1,328/1,328 checks · Turkish output 55 × 9 checks | repeatable run of `exile-mentor eval` |
-| **AI-graded answers (LLM-as-judge)** | **95.7%** DeepSeek answers · **87.7%** Qwen answers | v0.4.1: 301 questions × 2 AI models answering through a real local MCP connection (stdio), graded by separate AI judges; **not re-run in v0.5.0** |
-| **Overall project score (our own formula)** | **94.96%** keyword-only search / **95.18%** keyword + meaning search | v0.4.2 inputs, **not recomputed for v0.5.0**; project-chosen weights (45% facts, 35% search quality across all 201 questions, 20% trust checks) — not an industry benchmark; see [docs/evaluation.md](docs/evaluation.md) |
+| **AI-graded answers (LLM-as-judge)** | **95.7%** DeepSeek answers · **87.7%** Qwen answers | v0.4.1: 301 questions × 2 AI models answering through a real local MCP connection (stdio), graded by separate AI judges; **not re-run in v0.6.0** |
+| **Overall project score (our own formula)** | **94.96%** keyword-only search / **95.18%** keyword + meaning search | v0.4.2 inputs, **not recomputed for v0.6.0**; project-chosen weights (45% facts, 35% search quality across all 201 questions, 20% trust checks) — not an industry benchmark; see [docs/evaluation.md](docs/evaluation.md) |
 
-**How we pick the numbers:** every search figure is the best of 5 setups measured on the same 1,923-passage build (v0.5.0, 2026-12-22). Holdout2 is the harder 48-question test, so its scores are lower than the broader 201-question Gold set — both are shown. The winning setup differs by metric: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (all 3 metrics) and Gold nDCG → Arctic v2 + Jina v2. Jina Reranker v2 is **CC BY-NC 4.0 (non-commercial use only)** and never the default. All answer keys are written by the project, not an outside panel.
+**How we pick the numbers:** every search figure is measured on the same 274-document / 2,082-passage build (v0.6.0, 2026-12-23). The shipped defaults are **Snowflake Arctic Embed v2.0** (Apache-2.0, 768-number vectors) and **Jina Reranker v2** (CC BY-NC 4.0, non-commercial use only; this is a non-commercial community project). Holdout2 is the harder 48-question test, so its scores are lower than the broader 201-question Gold set — both are shown. The Apache-2.0 alternative **Arctic v2 + GTE** matches the default on Hit@5 and is nearly equal on Gold nDCG; for commercial use switch via `EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base`. All answer keys are written by the project, not an outside panel.
 
 ## Step-by-step score progression
 
@@ -60,13 +60,17 @@ Every release is an experiment: record a starting score, change one thing, tune 
 | --- | --- | --- | --- | --- |
 | **v0.4.1 — starting point** | First locked Holdout2 baseline (`c0d88d1`), 254 documents / 1,856 passages | 66.7% · nDCG 0.448 | 58.3% · nDCG 0.393 | Overall project score ~92.9% |
 | **v0.4.2 — second tuning round** | No new AI model: stricter game-version/topic filtering, no stray glossary matches, up to 8 extra related search terms, 13 new short explainer cards (55→68), 430-term English↔Turkish glossary | **77.1%** · nDCG 0.552 (**+10.4 points**) | **72.9%** · nDCG 0.547 (**+14.6 points**) | Overall 94.96% / 95.18%; legacy 72 open-ended 59.7→77.8% keyword, 68.1→79.2% hybrid |
-| **v0.5.0 — keyword search only** | New 1,923-passage build; keyword search (FTS5/BM25) | 72.92% · nDCG 0.5427 | — | Gold 201: Hit@5 89.55% · nDCG 0.8429 |
+| **v0.5.0 — keyword search only** | 1,923-passage build; keyword search (FTS5/BM25) | 72.92% · nDCG 0.5427 | — | Gold 201: Hit@5 89.55% · nDCG 0.8429 |
 | **v0.5.0 — E5-small keyword + meaning (RRF)** | Meaning-based search added, no re-ranker | — | 75.00% · nDCG 0.5665 | Gold: 92.04% · nDCG 0.8541 |
-| **v0.5.0 — E5-small + GTE re-ranker** | Optional offline re-ranker over the top 25 candidates | — | 79.17% · nDCG 0.6393 | Gold **Hit@5 95.02%** · nDCG 0.8690 |
+| **v0.5.0 — E5-small + GTE re-ranker** | Offline re-ranker over the top 25 candidates | — | 79.17% · nDCG 0.6393 | Gold **Hit@5 95.02%** · nDCG 0.8690 |
 | **v0.5.0 — E5-small + Jina v2 re-ranker** | Same slot, Jina Reranker v2 (CC BY-NC 4.0) | — | 77.08% · nDCG 0.6465 | Gold 94.03% · **MRR 0.8799** · nDCG 0.8760 |
-| **v0.5.0 — Arctic v2 + Jina v2 re-ranker** | Optional Snowflake Arctic v2 (768-number vectors) + Jina v2 | — | **85.42%** · MRR 0.6517 · **nDCG 0.6815** | Gold 94.53% · nDCG **0.8766** |
+| **v0.5.0 — Arctic v2 + Jina v2 re-ranker** | Snowflake Arctic v2 (768-number vectors) + Jina v2 | — | 85.42% · MRR 0.6517 · nDCG 0.6815 | Gold 94.53% · nDCG 0.8766 |
+| **v0.6.0 — keyword search only** | Refreshed 2026-12-22 snapshot (274 docs / 2,082 passages); wikitables → Markdown for dense retrieval, table rows excluded from FTS5; version/year self-query filter; source-conflict prompt rule | 77.08% · nDCG 0.5607 | — | Gold 201: Hit@5 89.05% · nDCG 0.8417 |
+| **v0.6.0 — Arctic v2 keyword + meaning (RRF)** | Default embedding Arctic v2 (Apache-2.0), no re-ranker | — | 81.25% · nDCG 0.6257 | Gold: 93.53% · nDCG 0.8712 |
+| **v0.6.0 — Arctic v2 + GTE re-ranker** | Apache-2.0 alternative | — | 85.42% · MRR 0.6378 · nDCG 0.6632 | Gold Hit@5 94.53% · MRR 0.8871 · nDCG 0.8802 |
+| **v0.6.0 — Arctic v2 + Jina v2 re-ranker** | **Shipped default combination** (Jina CC BY-NC 4.0; non-commercial project) | — | **85.42%** · MRR **0.6562** · **nDCG 0.6816** | Gold 94.53% · MRR 0.8847 · nDCG 0.8801 |
 
-> **Honest reading:** on the unseen Holdout2 test the right page lands in the top 5 for **72.9–85.4%** of questions across the five v0.5.0 setups (best 85.4%) — not solved. The practice sets were tuned until they scored 100%, so those numbers show memorisation (overfitting), not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; the v0.5.0 rows use a newer, larger text collection, so compare within a version, not across versions. Hybrid search is not always better: without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%). The "correct answers" were written by the project team, not independent human reviewers. Full history: [docs/experiments/2026-12-17-open-ended-phase2.md](docs/experiments/2026-12-17-open-ended-phase2.md) and [docs/experiments/2026-12-22-jina-v2-reranker.md](docs/experiments/2026-12-22-jina-v2-reranker.md).
+> **Honest reading:** on the unseen Holdout2 test the right page lands in the top 5 for **77.1–85.4%** of questions across the v0.6.0 setups (best 85.4%) — not solved. The practice sets were tuned until they scored 100%, so those numbers show memorisation (overfitting), not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; v0.6.0 uses a refreshed, larger text collection, so compare within a version, not across versions. Hybrid search is not always better: on v0.5.0 without a re-ranker, keyword-only beat E5 hybrid on Holdout2 (77.1% vs 72.9%); on v0.6.0 Arctic RRF beats keyword-only (81.25% vs 77.08%). The "correct answers" were written by the project team, not independent human reviewers. Full history: [docs/experiments/2026-12-17-open-ended-phase2.md](docs/experiments/2026-12-17-open-ended-phase2.md), [docs/experiments/2026-12-22-jina-v2-reranker.md](docs/experiments/2026-12-22-jina-v2-reranker.md) and [docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md](docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md).
 
 ### How we build and score it
 
@@ -84,40 +88,38 @@ Every release is an experiment: record a starting score, change one thing, tune 
 - **Holdout2 (hard test) vs Gold set (broad test)** — Holdout2 is 48 questions locked before any tuning and scored once per change; Gold is 201 project-written questions (many easier), used to catch regressions. "Gold" is just the set's name — it is not a perfect, human-verified gold standard.
 - **Keyword search, hybrid search, embeddings, re-ranker, RRF** — keyword search matches the words you typed and needs no AI model. Hybrid search adds embeddings (a model that turns text into number lists so search can match meaning) and can use a re-ranker (an optional second model that re-orders the best 25 candidates). RRF is the formula that merges both result lists.
 - **Abstention and grounding** — saying "this data is missing" instead of guessing, and tying every statement to a cited source page. Both are checked automatically.
-- **AI-graded answers (LLM-as-judge)** — two AI models (DeepSeek, Qwen) answered 301 typical questions and separate AI judges graded the replies; 95.7% is DeepSeek's pass rate from v0.4.1 (not re-run for v0.5.0). The overall project score is the project's own mix of facts, search quality and trust checks — a project yardstick, not an industry benchmark.
+- **AI-graded answers (LLM-as-judge)** — two AI models (DeepSeek, Qwen) answered 301 typical questions and separate AI judges graded the replies; 95.7% is DeepSeek's pass rate from v0.4.1 (not re-run for v0.6.0). The overall project score is the project's own mix of facts, search quality and trust checks — a project yardstick, not an industry benchmark.
 - **MCP and MCP client; CLI; RAG** — MCP is a standard way for AI chat apps (Claude Desktop, Cursor, etc.) to call outside tools; the "MCP client" is simply the AI chat app you already use, and it writes the conversational reply. CLI = command-line tool. RAG = looking things up before answering instead of relying on the model's memory.
 
-## Latest search scores (v0.5.0)
+## Latest search scores (v0.6.0)
 
-Current offline data build: **271 source documents / 1,923 text passages ("chunks") / 138 boss records** (202 wiki + 69 glossary documents). Embedding model `multilingual-e5-small` unless noted. Columns: Hit@5 (top-5 hit rate) / MRR (first-hit rank) / nDCG@5 (ranking quality).
+Current offline data build: **274 source documents / 2,082 text passages ("chunks") / 141 boss records** (205 wiki + 69 glossary documents; wikitables converted to Markdown for dense retrieval and excluded from FTS5). Default embedding model **`snowflake-arctic-embed-m-v2.0`** (Apache-2.0, 768-number vectors), default re-ranker **`jina-reranker-v2-base-multilingual`** (CC BY-NC 4.0, non-commercial use; this project is non-commercial). Columns: Hit@5 (top-5 hit rate) / MRR (first-hit rank) / nDCG@5 (ranking quality).
 
 **Holdout2 — 48 locked unseen questions**
 
 | Setup | Hit@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- |
-| Keyword search only | 0.7292 | 0.5215 | 0.5427 |
-| E5-small keyword + meaning search (RRF, no re-ranker) | 0.7500 | 0.5340 | 0.5665 |
-| E5-small + GTE re-ranker | 0.7917 | 0.6222 | 0.6393 |
-| E5-small + Jina v2 re-ranker (CC BY-NC 4.0) | 0.7708 | 0.6285 | 0.6465 |
-| Arctic v2 + Jina v2 re-ranker | **0.8542** | **0.6517** | **0.6815** |
+| Keyword search only | 0.7708 | 0.5323 | 0.5607 |
+| Arctic v2 keyword + meaning search (RRF, no re-ranker) | 0.8125 | 0.5951 | 0.6257 |
+| Arctic v2 + GTE re-ranker (Apache-2.0 alternative) | 0.8542 | 0.6378 | 0.6632 |
+| **Arctic v2 + Jina v2 re-ranker (default; CC BY-NC 4.0)** | **0.8542** | **0.6562** | **0.6816** |
 
 **Gold set — 201 broad questions**
 
 | Setup | Hit@5 | MRR | nDCG@5 |
 | --- | --- | --- | --- |
-| Keyword search only | 0.8955 | 0.8558 | 0.8429 |
-| E5-small keyword + meaning search (RRF, no re-ranker) | 0.9204 | 0.8633 | 0.8541 |
-| E5-small + GTE re-ranker | **0.9502** | 0.8727 | 0.8690 |
-| E5-small + Jina v2 re-ranker (CC BY-NC 4.0) | 0.9403 | **0.8799** | 0.8760 |
-| Arctic v2 + Jina v2 re-ranker | 0.9453 | 0.8784 | **0.8766** |
+| Keyword search only | 0.8905 | 0.8532 | 0.8417 |
+| Arctic v2 keyword + meaning search (RRF, no re-ranker) | 0.9353 | 0.8798 | 0.8712 |
+| Arctic v2 + GTE re-ranker (Apache-2.0 alternative) | **0.9453** | **0.8871** | **0.8802** |
+| **Arctic v2 + Jina v2 re-ranker (default; CC BY-NC 4.0)** | **0.9453** | 0.8847 | 0.8801 |
 
-Raw results: `evals/results/v0.5.0-e5-jina-{holdout2,gold}.json` and `v0.5.0-e5-rrf-{holdout2,gold}.json` (the other rows are in the dated reports under [docs/experiments/](docs/experiments)). The AI-graded answer test was not re-run for v0.5.0; the latest is the v0.4.1 run — DeepSeek 95.7%, Qwen 87.7%, an 8.0-point gap that is statistically significant (p = 0.0007) — over a real local MCP connection.
+Raw results: `evals/results/v0.6.0-{lexical,arctic-rrf,arctic-gte,arctic-jina}-{holdout2,gold}.json` plus partial Holdout2 rows `v0.6.0-e5-{gte,jina}-holdout2.json` (the v0.5.0 E5-small + re-ranker Gold numbers are kept in the dated reports). The AI-graded answer test was not re-run for v0.6.0; the latest is the v0.4.1 run — DeepSeek 95.7%, Qwen 87.7%, an 8.0-point gap that is statistically significant (p = 0.0007) — over a real local MCP connection.
 
 ## What it does
 
 Evidence-first, bilingual (Turkish / English) Path of Exile 2 item, boss and mechanics mentor. Paste an item copied from the game (`Ctrl+C`) and ExileMentor explains it line by line: finds the base type, matches every mod to datamined game data with tier, roll ranges and **cited evidence passages**; ask about a boss or encounter and it returns structured wiki facts with source revision citations. Built for Path of Exile 2 **1.0** (*Conquerors of Wraeclast*), with a freshness tracker for new leagues.
 
-**Bundled data:** 271 source documents / 1,923 passages / 138 boss records · 4,451 Turkish names (base items, currency, gems, uniques) · 1,701 Turkish mod/stat templates aligned to 1,626 RePoE mods · 430-term English↔Turkish glossary + 68 short explainer cards · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki snapshot 2026-12-19 (207 raw wiki pages → 202 wiki documents).
+**Bundled data:** 274 source documents / 2,082 passages / 141 boss records · 4,459 Turkish names (base items, currency, gems, uniques) · 1,701 Turkish mod/stat templates aligned to 1,626 RePoE mods · 430-term English↔Turkish glossary + 68 short explainer cards · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki snapshot 2026-12-22 (210 raw wiki pages → 205 wiki documents).
 
 ### What can I ask?
 
@@ -173,29 +175,29 @@ exile-mentor doctor                        # rag_extra: ok, knowledge: mode hybr
 exile-mentor eval --suite retrieval --retrieval-mode hybrid
 ```
 
-In plain terms, `setup --with-embeddings` checks the `[rag]` pieces first (non-zero exit + install hint if missing), keeps `exile_mentor.sqlite`, reuses a matching hybrid collection, rebuilds `knowledge.sqlite` + `vectors/` otherwise, and loads the meaning-search model before replacing an existing index. Manual equivalent: `exile-mentor build-knowledge --offline`; add `--with-reranker` to cache the default smaller, faster `bge-reranker-v2-m3` re-ranker.
+In plain terms, `setup --with-embeddings` checks the `[rag]` pieces first (non-zero exit + install hint if missing), keeps `exile_mentor.sqlite`, reuses a matching hybrid collection, rebuilds `knowledge.sqlite` + `vectors/` otherwise, and loads the meaning-search model before replacing an existing index. Manual equivalent: `exile-mentor build-knowledge --offline`; add `--with-reranker` to cache the default `jina-reranker-v2-base-multilingual` re-ranker (or set `EXILE_MENTOR_RERANKER_MODEL` to `gte`/`bge` for Apache-2.0).
 
-**When the game updates.** The data pack is a snapshot tied to a game version (v0.5.0: RePoE `1.0.0.5.3`, wiki 2026-12-19). The project's **daily GitHub Action** (`.github/workflows/data-refresh.yml`, 04:17 UTC) checks RePoE, poe2db and the wiki; when a layer is stale it refreshes it, runs the tests and opens a pull request that merges after checks pass — the next release publishes a fresh data pack. Your install warns you when it falls behind: `exile-mentor refresh --check` (online upstream check), `doctor` and the MCP tool `get_data_status` (freshness/staleness), and `exile-mentor setup` tells you when a newer data pack exists (run `exile-mentor setup --force` to install it). Queries keep working offline in the meantime.
+**When the game updates.** The data pack is a snapshot tied to a game version (v0.6.0: RePoE `1.0.0.5.3`, wiki snapshot 2026-12-22). The project's **daily GitHub Action** (`.github/workflows/data-refresh.yml`, 04:17 UTC) checks RePoE, poe2db and the wiki; when a layer is stale it refreshes it, runs the tests and opens a pull request that merges after checks pass — the next release publishes a fresh data pack. Your install warns you when it falls behind: `exile-mentor refresh --check` (online upstream check), `doctor` and the MCP tool `get_data_status` (freshness/staleness), and `exile-mentor setup` tells you when a newer data pack exists (run `exile-mentor setup --force` to install it). Queries keep working offline in the meantime.
 
 ## Models & licences
 
 | Model | Role | Licence (plain terms) |
 | --- | --- | --- |
-| `multilingual-e5-small` (also `-base` / `-large`) | default meaning-search model, 118 MB compact ONNX, 384-number vectors | MIT model / Apache-2.0 ONNX export — free to reuse with credit |
-| `snowflake-arctic-embed-m-v2.0` | optional meaning-search model, 768-number vectors | Apache-2.0 — free to reuse with credit |
-| `bge-reranker-v2-m3` | **default** optional re-ranker | Apache-2.0 — free to reuse with credit |
-| `gte-multilingual-reranker-base` | optional re-ranker | Apache-2.0 — free to reuse with credit |
-| `jina-reranker-v2-base-multilingual` | optional re-ranker | **CC BY-NC 4.0 — non-commercial use only, credit to Jina AI required** |
+| `snowflake-arctic-embed-m-v2.0` | **default** meaning-search model, 768-number vectors (Apache-2.0) | Apache-2.0 — free to reuse with credit |
+| `multilingual-e5-small` (also `-base` / `-large`) | optional meaning-search model, 118 MB compact ONNX, 384-number vectors | MIT model / Apache-2.0 ONNX export — free to reuse with credit |
+| `jina-reranker-v2-base-multilingual` | **default** optional re-ranker | **CC BY-NC 4.0 — non-commercial use only, credit to Jina AI required** |
+| `gte-multilingual-reranker-base` | optional Apache-2.0 re-ranker (recommended for commercial use) | Apache-2.0 — free to reuse with credit |
+| `bge-reranker-v2-m3` | optional Apache-2.0 re-ranker | Apache-2.0 — free to reuse with credit |
 
-Out of the box both installs use `multilingual-e5-small` + `bge-reranker-v2-m3`; choose another with `EXILE_MENTOR_EMBEDDING_MODEL` / `EXILE_MENTOR_RERANKER_MODEL` (or `--model`). Jina Reranker v2 is not open source under an OSI licence, is never the default and needs a separate licence for commercial use — pick BGE or GTE instead. Licences in plain terms: code is MIT (free to reuse with credit); PoE2 Wiki and poe2db `/tr/` data are CC BY-NC-SA 3.0 (non-commercial, share-alike, attribution, separate files); RePoE data is datamined from the game (GGG). Full table: [NOTICE.md](NOTICE.md).
+Out of the box hybrid search uses `snowflake-arctic-embed-m-v2.0` + `jina-reranker-v2-base-multilingual`; choose another with `EXILE_MENTOR_EMBEDDING_MODEL` / `EXILE_MENTOR_RERANKER_MODEL` (or `--model`). Jina Reranker v2 is **CC BY-NC 4.0 (non-commercial use only; credit to Jina AI required, not an OSI open-source licence)** and is the default because this is a non-commercial community project; **commercial deployments must set `EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base` or `bge-reranker-v2-m3`** (both Apache-2.0) and get a separate licence from Jina AI for any commercial use of Jina v2. Licences in plain terms: code is MIT (free to reuse with credit); PoE2 Wiki and poe2db `/tr/` data are CC BY-NC-SA 3.0 (non-commercial, share-alike, attribution, separate files); RePoE data is datamined from the game (GGG). Full table: [NOTICE.md](NOTICE.md).
 
 ## Honest limits
 
-- **Answer keys are written by the project team**, not independent human reviewers; no human judge is available. AI-graded answers use AI judges checked against pre-graded examples (v0.4.1, not re-run for v0.5.0).
-- **Holdout2 is still hard**: the right page is in the top 5 for 72.9–85.4% of questions across the v0.5.0 setups; Turkish colloquial/scenario questions and niche endgame pages are the main misses. Practice sets scoring 100% only show overfitting (memorisation).
+- **Answer keys are written by the project team**, not independent human reviewers; no human judge is available. AI-graded answers use AI judges checked against pre-graded examples (v0.4.1, not re-run for v0.6.0).
+- **Holdout2 is still hard**: the right page is in the top 5 for 77.1–85.4% of questions across the v0.6.0 setups; Turkish colloquial/scenario questions and niche endgame pages are the main misses. Practice sets scoring 100% only show overfitting (memorisation).
 - **Hybrid search is not always better**: without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%); re-rankers change that, but keyword-only remains the safe default.
-- **Boss data is partial by wiki nature**: 138 records; per-field coverage is reported and missing fields are explicit (e.g. preparation 3/138, phases 14/138 in the 2026-12-19 snapshot). The wiki's summary boxes can lag behind the page text, shown as version notes.
-- **Turkish coverage gaps**: 4,451 names (base 2,339, currency 271, gems 1,332, uniques 509); DNT/legacy/quest entries are skipped; 18 poe2db uniques are external matches only. 1,701 mod templates align to 1,626 RePoE mods; ambiguous entries are skipped, unmatched lines report `no_template_match`.
+- **Boss data is partial by wiki nature**: 141 records; per-field coverage is reported and missing fields are explicit (preparation and phases are filled for only a minority of records in the 2026-12-22 snapshot). The wiki's summary boxes can lag behind the page text, shown as version notes.
+- **Turkish coverage gaps**: 4,459 names (base 2,339, currency 271, gems 1,337, uniques 512); DNT/legacy/quest entries are skipped; 18 poe2db uniques are external matches only. 1,701 mod templates align to 1,626 RePoE mods; ambiguous entries are skipped, unmatched lines report `no_template_match`.
 - **No prices, DPS/EHP simulation or drop rates**: trade/vendor/crafting helpers follow fixed rules based on item text and datamined mod pools; use Path of Building for full calculations.
 - **First run needs internet** for the data pack (the Python packages leave out the ~182 MB core data); hybrid search needs a one-time download of the search model from Hugging Face. The Glama container ships keyword-only.
 
@@ -206,6 +208,6 @@ Out of the box both installs use `multilingual-e5-small` + `bge-reranker-v2-m3`;
 - [evals/results/](evals/results) — raw results (JSON) for every run; [evals/gold/](evals/gold) — reference question sets
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 237 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 238 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
-**v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes); Glama v0.5.0 sync is a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).
+**v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes). **v0.6.0** packages the highest-scoring combination (Arctic v2 + Jina v2 defaults, v1c table-aware corpus, version self-query, conflict prompt) and is the current release; Glama sync for the latest release remains a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

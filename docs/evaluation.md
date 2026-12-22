@@ -191,6 +191,57 @@ at 2 in the top-k, and Turkish colloquial glossary/concept aliases were expanded
   report so results can be audited and re-run. Response caching/resume reuses
   successful calls by model+prompt hash.
 
+## Baseline results (v0.6.0, 2026-12-23)
+
+v0.6.0 ships the best-measured model combination as the default: **Snowflake Arctic
+Embed v2.0** (`snowflake-arctic-embed-m-v2.0`, Apache-2.0, 768 dims) for dense
+retrieval and **Jina Reranker v2** (`jina-reranker-v2-base-multilingual`, **CC BY-NC
+4.0, non-commercial use only**, attribution required) as the reranker. Jina v2 is the
+default because this project is non-commercial; `EXILE_MENTOR_RERANKER_MODEL=gte-multilingual-reranker-base`
+(Apache-2.0) is the recommended alternative for commercial use, and
+`EXILE_MENTOR_EMBEDDING_MODEL` still selects `multilingual-e5-small`/`-base`/`-large`.
+
+The bundled 2026-12-22 snapshot (RePoE `1.0.0.5.3`) builds **274 documents / 2,082
+chunks / 141 structured boss records** (205 wiki + 69 glossary documents; 210 raw
+wiki pages). The corpus change ("v1c") converts wiki tables to Markdown for dense
+retrieval, excludes table rows from the FTS5 index, adds a version/year self-query
+filter, and adds a source-conflict instruction rule to the MCP prompts. Full
+methodology and tables: [`docs/experiments/2026-12-23-v1c-model-matrix.md`](experiments/2026-12-23-v1c-model-matrix.md)
+and [`docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md`](experiments/2026-12-22-tables-selfquery-prompt-ablation.md).
+
+- Server facts/abstention/grounding/localization: **unchanged 100%** (26 item cases,
+  55 boss records × 4 fields with value F1 1.000, 15/15 abstention, 1,328/1,328
+  grounding checks, 55 bosses × 9 localization checks).
+- Retrieval — Holdout2 (48 queries) Hit@5 / MRR / nDCG (`evals/results/v0.6.0-*-holdout2.json`):
+
+  | Mode | Hit@5 | MRR | nDCG |
+  | --- | --- | --- | --- |
+  | Lexical only | 0.7708 | 0.5323 | 0.5607 |
+  | Arctic v2 hybrid (RRF, no reranker) | 0.8125 | 0.5951 | 0.6257 |
+  | Arctic v2 + GTE reranker (Apache-2.0) | **0.8542** | 0.6378 | 0.6632 |
+  | **Arctic v2 + Jina v2 reranker (default; CC BY-NC 4.0)** | **0.8542** | **0.6562** | **0.6816** |
+  | E5-small + GTE reranker (Apache-2.0)† | **0.8542** | 0.6257 | 0.6559 |
+  | E5-small + Jina v2 reranker (CC BY-NC 4.0)† | 0.8333 | 0.6351 | 0.6626 |
+
+  † Holdout2 only; E5 Gold runs were not completed on the v1c corpus. v0.5.0 E5
+  Gold numbers are kept in the v0.5.0 section below and in the dated reports.
+
+- Retrieval — Gold Retrieval (201 queries) Hit@5 / MRR / nDCG (`evals/results/v0.6.0-*-gold.json`):
+
+  | Mode | Hit@5 | MRR | nDCG |
+  | --- | --- | --- | --- |
+  | Lexical only | 0.8905 | 0.8532 | 0.8417 |
+  | Arctic v2 hybrid (RRF, no reranker) | 0.9353 | 0.8798 | 0.8712 |
+  | Arctic v2 + GTE reranker (Apache-2.0) | **0.9453** | **0.8871** | **0.8802** |
+  | **Arctic v2 + Jina v2 reranker (default; CC BY-NC 4.0)** | **0.9453** | 0.8847 | 0.8801 |
+
+- Within v0.6.0, Arctic v2 + Jina v2 has the best Holdout2 nDCG (0.6816) and MRR
+  (0.6562); Arctic v2 + GTE ties Hit@5 and is a near-tie on Gold nDCG (0.8802 vs
+  0.8801). Compare rows within this version, not against v0.5.0's 1,923-chunk corpus.
+- Answer-level LLM-as-judge evaluation was **not re-run for v0.6.0**; the latest
+  numbers remain the v0.4.1 301-case stdio run below. The composite project score
+  was not recomputed for v0.6.0 either.
+
 ## Baseline results (v0.5.0, 2026-12-21; released 2026-12-22; Jina v2 re-measured 2026-12-22)
 
 v0.5.0 consolidates the v0.4.2 retrieval phase-2 work with the canonical query
@@ -229,7 +280,8 @@ candidates per query (sampled queries report `reranker_used=true`).
 
 - Reranking is optional: when the model/dependencies are unavailable, search keeps
   RRF order and reports a degraded rerank note. Jina Reranker v2 is **CC BY-NC 4.0
-  (non-commercial use only)** and is never the default. The E5-small + Jina v2
+  (non-commercial use only)** and is never the default in v0.5.0 (it becomes the
+  default in v0.6.0). The E5-small + Jina v2
   results show the Jina reranker is competitive even with the lightweight default
   embedding model (Holdout2 nDCG 0.6465, Gold nDCG 0.8760 / MRR 0.8799), while
   Arctic v2 + Jina v2 remains the best Holdout2 configuration and E5-small + GTE

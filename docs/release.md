@@ -1,4 +1,4 @@
-# Release checklist (v0.5.x+)
+# Release checklist (v0.6.x+)
 
 This runbook covers the one-time PyPI/GitHub setup and the tag-driven release
 pipeline. The pipeline is `.github/workflows/release.yml`.
@@ -74,8 +74,8 @@ recreated or transferred:
 ## Create the release
 
 ```bash
-git tag -a v0.5.1 -m "v0.5.1 patch"   # example for the next patch; v0.5.0 was tagged 2026-12-21
-git push origin v0.5.1
+git tag -a v0.6.0 -m "v0.6.0"   # v0.6.0 was tagged 2026-12-23; v0.5.0 was tagged 2026-12-21
+git push origin v0.6.0
 ```
 
 The tag triggers three independent jobs (after `verify`):
@@ -97,10 +97,11 @@ missing optional model stack cannot block a release.
 
 ## Post-release verification
 
-- PyPI JSON shows `0.5.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
-- GitHub release `v0.5.0` lists `exile-mentor-data-0.5.0.zip` and
-  `exile-mentor-data-0.5.0.zip.sha256` (observed 2026-12-22, Release run
-  `51005118723`, CI run `51005091609`):
+- PyPI JSON shows `0.6.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
+- GitHub release `v0.6.0` lists `exile-mentor-data-0.6.0.zip` and
+  `exile-mentor-data-0.6.0.zip.sha256` (run IDs to be filled in after the tag
+  run completes; v0.5.0 was verified 2026-12-22 with Release run
+  `51005118723`, CI run `51005091609` and asset size 18,553,995 bytes):
   <https://github.com/alikula37/exile-mentor-mcp/releases>
 - Clean install test (core, lexical-only):
 
@@ -123,7 +124,7 @@ missing optional model stack cannot block a release.
 - Then sync/build/release the Glama container following
   [`docs/glama.md`](glama.md) (Glama Auto-Release builds on GitHub releases; make sure
   the Glama Dockerfile's Pinned commit SHA is current or cleared first). PyPI/GitHub
-  v0.5.0 is published; Glama v0.5.0 sync/build/release is still a manual verification
+  v0.6.0 is published; Glama v0.6.0 sync/build/release is still a manual verification
   step unless the listing confirms it.
 - Only after PyPI, the GitHub release/data pack, and the Glama release are verified,
   publish the LinkedIn beta post.
@@ -141,8 +142,8 @@ No-op refreshes preserve the snapshot `captured_at` and manifest `generated_at`
 so unchanged upstream data does not create a daily timestamp-only PR. Historical
 live example: on 2026-12-15 the workflow picked up RePoE `1.0.0.4`, 17 changed
 wiki pages and 2 new boss/encounter pages automatically. The bundled manifest is
-currently based on the 2026-12-19 refresh (RePoE `1.0.0.5.3`, poe2db `1.0.0C`,
-wiki snapshot 207 pages / game `1.0.0c`, 271 documents / 1,923 chunks / 138 boss
+currently based on the 2026-12-22 refresh (RePoE `1.0.0.5.3`, poe2db `1.0.0C`,
+wiki snapshot 210 pages / game `1.0.0c`, 274 documents / 2,082 chunks / 141 boss
 records); a post-snapshot new-league automation run has not happened yet.
 
 If the workflow fails, run the equivalent locally against a fresh data dir:

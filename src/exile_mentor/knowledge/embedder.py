@@ -1,8 +1,10 @@
 """Local ONNX embeddings for hybrid retrieval (multilingual, no API key).
 
-The default model is the quantized multilingual E5 small model (118 MB, 384
-dimensions) exported to ONNX by Xenova. It is downloaded once into the local
-data directory and runs on CPU through ``onnxruntime`` + ``tokenizers``.
+The default model is the quantized Snowflake Arctic Embed m v2.0 model (768
+dimensions, Apache-2.0). It is downloaded once into the local data directory and
+runs on CPU through ``onnxruntime`` + ``tokenizers``. The lighter E5 models
+(``multilingual-e5-small`` 118 MB / 384 dims, ``-base``, ``-large``) remain
+selectable with ``EXILE_MENTOR_EMBEDDING_MODEL`` / ``--model``.
 
 Prefix/pooling conventions are model-specific and live on :class:`ModelSpec`:
 
@@ -27,7 +29,7 @@ from typing import Any
 from exile_mentor.config import Paths
 
 ENV_EMBEDDING_MODEL = "EXILE_MENTOR_EMBEDDING_MODEL"
-DEFAULT_EMBEDDING_MODEL = "multilingual-e5-small"
+DEFAULT_EMBEDDING_MODEL = "snowflake-arctic-embed-m-v2.0"
 HF_BASE = "https://huggingface.co"
 USER_AGENT = "exile-mentor-mcp (+https://github.com/alikula37/exile-mentor-mcp)"
 

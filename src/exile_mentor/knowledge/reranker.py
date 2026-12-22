@@ -9,15 +9,17 @@ It uses the optional ``[rag]`` dependencies only (``onnxruntime``, ``tokenizers`
 ``<data_dir>/models/<model>/``. Nothing here imports PyTorch/transformers.
 
 Model selection: ``EXILE_MENTOR_RERANKER_MODEL`` (default
-``bge-reranker-v2-m3``; the lighter ``gte-multilingual-reranker-base`` and
-``jina-reranker-v2-base-multilingual`` are also supported). If dependencies or
+``jina-reranker-v2-base-multilingual``; ``bge-reranker-v2-m3`` and the lighter
+``gte-multilingual-reranker-base`` are also supported). If dependencies or
 model files are missing the retrieval layer catches :class:`RerankerUnavailable`
 and gracefully keeps the RRF ordering.
 
 License note: ``jinaai/jina-reranker-v2-base-multilingual`` is published under
-CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International) and is therefore
-suitable for non-commercial use only. The default ``bge-reranker-v2-m3`` and
-``gte-multilingual-reranker-base`` models are Apache-2.0.
+CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International): it is suitable for
+non-commercial use only and requires attribution to Jina AI. This project is a
+non-commercial community project, so it is the default re-ranker. Commercial
+deployments must pick ``bge-reranker-v2-m3`` or ``gte-multilingual-reranker-base``
+(both Apache-2.0) instead.
 """
 
 from __future__ import annotations
@@ -38,7 +40,7 @@ from exile_mentor.knowledge.embedder import (
 )
 
 ENV_RERANKER_MODEL = "EXILE_MENTOR_RERANKER_MODEL"
-DEFAULT_RERANKER_MODEL = "bge-reranker-v2-m3"
+DEFAULT_RERANKER_MODEL = "jina-reranker-v2-base-multilingual"
 DEFAULT_MAX_LENGTH = 512
 DEFAULT_BATCH_SIZE = 8
 MODEL_FILENAME = "model_quantized.onnx"
