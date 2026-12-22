@@ -53,6 +53,11 @@
       sampleLabels: { "ring-en": "Doom Loop · Gold Ring", "ring-tr": "Kader Döngüsü · Altın Yüzük (TR)", "bow-en": "Brood Fletch · Composite Bow", "belt-en": "Gloom Lash · Utility Belt (annotated)" },
       /* boss picker */
       bossPick: "Pick a boss", bossAsk: "You ask", bossTrace: "What your AI app calls",
+      dmgNames: { physical: "physical", cold: "cold", fire: "fire", lightning: "lightning", chaos: "chaos" },
+      contextNames: { Campaign: "Campaign", Citadel: "Citadel" },
+      abilityNote: "",
+      trSummary: "",
+      englishQuote: "",
       bossPrompt: function (b) { return "“How do I beat " + b + "?”"; },
       fDamage: "Damage types", fRes: "Resistances & weaknesses", fPhases: "Phases", fLoc: "Locations", fAbilities: "Abilities", fMissing: "Not in the data", fEvidence: "Cited passages",
       abilitiesShown: function (n) { return "Showing 4 of " + n + " recorded abilities"; },
@@ -103,6 +108,11 @@
       cat: { implicit: "Örtük (Implicit)", explicit: "Açık Değiştirici", prefix: "Ön ek", suffix: "Son ek", crafted: "Craft", desecrated: "Desecrated", rune: "Rune", enchant: "Enchant", unique: "Unique" },
       sampleLabels: { "ring-en": "Doom Loop · Gold Ring (EN)", "ring-tr": "Kader Döngüsü · Altın Yüzük (TR)", "bow-en": "Brood Fletch · Composite Bow (EN)", "belt-en": "Gloom Lash · Utility Belt (EN, açıklamalı)" },
       bossPick: "Bir boss seç", bossAsk: "Sen sorarsın", bossTrace: "Yapay zekâ uygulamanın çağırdığı araç",
+      dmgNames: { physical: "fiziksel", cold: "soğuk", fire: "ateş", lightning: "yıldırım", chaos: "kaos" },
+      contextNames: { Campaign: "Kampanya", Citadel: "Citadel" },
+      abilityNote: "Yetenek adları oyun kaydındaki gibidir; açıklamalar wiki metninin Türkçe özetidir.",
+      trSummary: "Türkçe özet:",
+      englishQuote: "İngilizce alıntı",
       bossPrompt: function (b) { return "“" + b + " nasıl yenilir?”"; },
       fDamage: "Hasar türleri", fRes: "Dirençler ve zayıflıklar", fPhases: "Aşamalar", fLoc: "Konumlar", fAbilities: "Yetenekler", fMissing: "Veride yok", fEvidence: "Kaynaklı pasajlar",
       abilitiesShown: function (n) { return n + " kayıtlı yetenekten 4'ü gösteriliyor"; },
@@ -110,7 +120,7 @@
       noPhases: "Bu kayıtta aşama bilgisi yok.", noDamage: "Bu kayıtta hasar türü yok.",
       nullRes: "değer kayıtlı değil", weak: "(zayıflık)", strong: "(güçlü)",
       citation: function (s, r) { return "bölüm " + s + " · revizyon " + r + " · PoE2 Wiki · CC BY-NC-SA 3.0"; },
-      wikiLink: "PoE2 Wiki'de aç", passageNote: "Pasaj wiki kaynağından İngilizce alıntıdır.",
+      wikiLink: "PoE2 Wiki'de aç", passageNote: "Alıntılar wiki kaynağından İngilizce; üstlerindeki Türkçe özet proje tarafından eklendi. Yetenek adları oyun kaydındaki gibidir.",
       bossSr: function (b, d, p, m) { return b + ". " + d + " hasar türü. " + p + " aşama. Eksik alan: " + (m || "yok") + "."; },
       types: { act_boss: "Bölüm sonu boss'u", pinnacle_boss: "Zirve boss'u", act: "Bölüm", encounter: "Karşılaşma" },
       actLabel: function (a) { return a.replace(/^Act\s*/i, "") + ". Bölüm"; }
@@ -472,25 +482,32 @@
     var res = (boss.resistances || []).map(function (r) {
       var val = r.value == null ? c.nullRes : r.value;
       var strength = r.strength === "strong" ? " " + c.strong : r.strength === "weak" ? " " + c.weak : "";
-      var ctx = r.context ? " · " + r.context : "";
-      return '<div class="res-row"><b>' + esc(r.dmg) + ' ' + esc(val) + '</b>' + esc(strength + ctx) + '</div>';
+      var ctx = r.context ? " · " + (c.contextNames[r.context] || r.context) : "";
+      return '<div class="res-row"><b>' + esc(c.dmgNames[r.dmg] || r.dmg) + ' ' + esc(val) + '</b>' + esc(strength + ctx) + '</div>';
     }).join("") || '<span class="muted">—</span>';
     var damage = (boss.damageTypes || []).length
-      ? boss.damageTypes.map(function (d) { return '<span class="chip-tag">' + esc(d) + '</span>'; }).join("")
+      ? boss.damageTypes.map(function (d) { return '<span class="chip-tag">' + esc(c.dmgNames[d] || d) + '</span>'; }).join("")
       : '<span class="muted">' + esc(c.noDamage) + '</span>';
     var phases = (boss.phases || []).length
       ? boss.phases.map(function (p) { return '<i>' + esc(p) + '</i>'; }).join("")
       : '<span class="muted">' + esc(c.noPhases) + '</span>';
     var locs = (boss.locations || []).length ? boss.locations.map(esc).join(" · ") : '<span class="muted">—</span>';
     var abilities = (boss.abilities.shown || []).map(function (a) {
-      return '<li><b>' + esc(a.name) + '</b>' + (a.desc ? ' — ' + esc(a.desc) : '') + '</li>';
+      var desc = (state.lang === "tr" && boss.trAbilities && boss.trAbilities[a.name]) || a.desc;
+      return '<li><b>' + esc(a.name) + '</b>' + (desc ? ' — ' + esc(desc) : '') + '</li>';
     }).join("");
     var missing = (boss.missing || []).length
       ? boss.missing.map(function (f) { return '<li>' + esc(c.missingNote(f)) + '</li>'; }).join("")
       : '<li>' + esc(state.lang === "tr" ? "Eksik zorunlu alan yok." : "No missing required fields.") + '</li>';
-    var evidence = (boss.evidence || []).map(function (e) {
-      return '<blockquote class="boss-quote" lang="en"><p>' + esc(e.text) + '</p>' +
-        '<cite>' + esc(e.title) + ' · ' + esc(c.citation(e.section, boss.source.revisionId)) + ' · <a href="' + esc(e.url || boss.source.url) + '" target="_blank" rel="noopener">' + esc(c.wikiLink) + ' ↗</a></cite></blockquote>';
+    var evidence = (boss.evidence || []).map(function (e, index) {
+      var summary = state.lang === "tr" ? (boss.trEvidence || [])[index] : "";
+      return '<div class="evidence-item">' +
+        (summary ? '<p class="tr-summary"><b>' + esc(c.trSummary) + '</b> ' + esc(summary) + '</p>' : "") +
+        '<blockquote class="boss-quote" lang="en">' +
+        (summary ? '<span class="quote-label">' + esc(c.englishQuote) + '</span>' : "") +
+        '<p>' + esc(e.text) + '</p>' +
+        '<cite>' + esc(e.title) + ' · ' + esc(c.citation(e.section, boss.source.revisionId)) + ' · <a href="' + esc(e.url || boss.source.url) + '" target="_blank" rel="noopener">' + esc(c.wikiLink) + ' ↗</a></cite></blockquote>' +
+        '</div>';
     }).join("");
     out.innerHTML =
       '<div class="boss-head"><h3>' + esc(boss.name) + '</h3><span class="chip-tag gold">' + esc(tag) + '</span>' +
@@ -500,7 +517,7 @@
       '<div class="boss-cell"><span>' + esc(c.fRes) + '</span>' + res + '</div>' +
       '<div class="boss-cell"><span>' + esc(c.fPhases) + '</span><div class="phase-list">' + phases + '</div></div>' +
       '<div class="boss-cell"><span>' + esc(c.fLoc) + '</span><b>' + locs + '</b></div>' +
-      '<div class="boss-cell wide"><span>' + esc(c.fAbilities) + '</span><ul class="ability-list">' + abilities + '</ul><p class="mod-note">' + esc(c.abilitiesShown(boss.abilities.total)) + '</p></div>' +
+      '<div class="boss-cell wide"><span>' + esc(c.fAbilities) + '</span><ul class="ability-list">' + abilities + '</ul><p class="mod-note">' + esc(c.abilitiesShown(boss.abilities.total)) + (c.abilityNote ? ' · ' + esc(c.abilityNote) : '') + '</p></div>' +
       '<div class="boss-cell wide missing-cell"><span>' + esc(c.fMissing) + '</span><ul class="missing-list">' + missing + '</ul></div>' +
       '</div>' +
       '<div class="evidence-block"><span class="cell-title">' + esc(c.fEvidence) + '</span>' + evidence +

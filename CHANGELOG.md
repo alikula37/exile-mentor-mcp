@@ -47,6 +47,12 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   Deployed by `.github/workflows/pages.yml` (Pages source set to
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
+- **Turkish boss-picker demo**: in the TR panel damage types, resistances and contexts
+  are localised (physical → fiziksel, cold → soğuk, Campaign → Kampanya), ability
+  descriptions show a Turkish summary under the original English skill name, and
+  each cited wiki passage gets a Turkish summary above the original English quote
+  (labelled "Türkçe özet" / "İngilizce alıntı" with the source note). `demo-data.js`
+  grows to ~46.5 KB (still under the 48 KB guard).
 - **Data-update warning + online-pack check**: `download_data_pack` now writes a small
   `data_pack.json` marker (version/asset/sha256). On an existing install,
   `exile-mentor setup` compares that marker with the latest published data pack

@@ -57,6 +57,84 @@ BOSS_NAMES = [
     "Zarokh, the Temporal",
 ]
 
+# Turkish summaries for the demo's shown abilities and cited passages. The wiki
+# source is English; skill names stay as in the game record, descriptions and
+# quoted passages are summarised in Turkish (the original quote is shown too).
+TR_BOSS: dict[str, dict[str, Any]] = {
+    "Count Geonor": {
+        "abilities": {
+            "Slash Combo": "Geonor ilerlerken art arda kesme ve saplama vuruşları yapar.",
+            "Freezing Thrust": "Kılıcında kısa süre enerji toplar, ardından arenada düz bir çizgide mermi fırlatır. Soğuk hasar verir ve yüksek donma biriktirir.",
+            "Impaling Charge": "Kılıcını gösterip ileri atılır. İsabet ederse karakteri sersemletir ve arenanın kenarına fırlatır; ıskalarsa ardından Frost Cleave yapar.",
+            "Frost Cleave": "Kaçırılan Impaling Charge sonrası kullanılır: Geonor dönerek arkasındaki çok geniş yarım daireye savurur. Soğuk hasar verir.",
+        },
+        "evidence": [
+            "Arenaya girince Crazed Guards saldırır. Onlar yenildikten sonra Oriana, Count Geonor'a karakteri öldürmesini emreder. Geonor arenanın ortasına atlayıp yere vurur ve dövüş başlar.",
+            "Canı %75'e inince Geonor kılıcı Agnar'ı yere saplar ve kurt formuna geçer. Kurt formunda saldırır ve Court Werewolves çağırır; Agnar'ın çevresindeki buz runeleri, içine giren karakteri dondurur.",
+        ],
+    },
+    "Jamanra, the Abomination": {
+        "abilities": {
+            "Sword Projectile": "Oyuncuya fırlatmak için bir kılıç çağırır.",
+            "Arc": "Turuncu yıldırım huzmeleri fırlatır.",
+            "Lightning Tendrils": "İleri doğru iki yıldırım huzmesi yollar, sonra geriye doğru süpürür.",
+            "Lightning Pillar Explosion": "Yıldırımla patlayan iki sütun çağırır.",
+        },
+        "evidence": [
+            "Canı %66'ya inince Dreadnought'u keser, oyuncuyu yeni bir arenaya ışınlar ve 2. faza geçer.",
+            "Yetenekler: Sword Projectile (kılıç fırlatma), Arc (turuncu yıldırım huzmeleri), Lightning Tendrils (ileri iki huzme, geriye süpürme), Lightning Pillar Explosion (yıldırımla patlayan iki sütun).",
+        ],
+    },
+    "Doryani, Royal Thaumaturge": {
+        "abilities": {
+            "Flamethrower": "Sağ eldiveninden önündeki alana alev püskürtür.",
+            "Fireball": "Sağ eldiveninden, çarpınca birkaç havan topuna ayrılan bir ateş topu fırlatır.",
+            "Flameblast": "Sağ eldiveninden enerji toplar; maksimum boyuta ulaşınca patlayan turuncu bir daire oluşturur.",
+            "Arc": "Sol eldiveninden oyuncuya hızlı bir yıldırım huzmesi yollar.",
+        },
+        "evidence": [
+            "Canı %50'ye inince 2. faza geçer, Doryani's Triumph adlı dev mekanik yengeci çağırır ve canını tamamen doldurur.",
+            "Yetenekler: Flamethrower (alev püskürtme), Fireball (patlayınca havan toplarına ayrılan ateş topu), Flameblast (patlayan turuncu daire), Arc (hızlı yıldırım huzmesi).",
+        ],
+    },
+    "Tavakai, the Chieftain": {
+        "abilities": {
+            "Hook Throw": "Kancasını ileri fırlatır; bir süre havada kaldıktan sonra geri çeker.",
+            "Tukohama Slam": "Ataların ruhunu çağırıp geniş bir alana yere vurur.",
+            "Rolling Slam": "Hareket ederken hızla art arda üç kez yere vurur.",
+            "Melee Combo": "Precursor silahı ve baltasıyla ileri yürürken önündeki alana savurur.",
+        },
+        "evidence": [
+            "1. faz: Hook Throw (kancayı fırlatıp geri çekme), Tukohama Slam (geniş alana yere vurma), Rolling Slam (hareket ederken üç hızlı yere vurma).",
+            "Canı %50'ye inince Tavakai, the Fallen'a dönüşür, canını doldurur ve taştan ikincil dairesel arenaya kaçar. Melee Combo ve Corrupted Barrage (geniş kırmızı enerji yağmuru) kullanır.",
+        ],
+    },
+    "The Arbiter of Ash": {
+        "abilities": {
+            "Beam": "Uzun bir ateş huzmesi kanalize eder.",
+            "Flaming Gales": "Arenayı kırmızı sisle kaplar; ortada bir şerit bırakır. Silahıyla işaret ettiğinde kırmızı sisli alanlar alevli rüzgârlara dönüşür; farklı yönlerde birkaç kez tekrarlar.",
+            "Falling Flame Seed": "Gökten sırayla ateş tohumları düşer ve bir halka oluşturur; kısa süre sonra halkanın dışındaki alan ateşle patlar.",
+            "Falling Flame Seed Combo": "Hızla ışınlanır; gökten sırayla düşen birkaç ateş tohumu halkalar oluşturur, halkaların dışı ateşle patlar.",
+        },
+        "evidence": [
+            "1. faz: Beam (uzun ateş huzmesi), Flaming Gales (kırmızı sisle kaplanan alanlarda alevli rüzgâr), Falling Flame Seed (gökten düşen, halka oluşturan ve dışını ateşle patlatan tohumlar).",
+            "1. faz: Sword Combo (hareket ederken 2-3 kılıç savurması), Sword Slash (havaya uçup ileri şok dalgası oluşturan iniş), Flying Slam (geniş alana yere çakılma), Bullet Hell (yavaş hareket eden ve düzenli olarak küçük mermiler saçan ateş küreleri).",
+        ],
+    },
+    "Zarokh, the Temporal": {
+        "abilities": {
+            "Temporal Trap": "Yere birkaç tuzak kurar; basan karakter 2 saniye boyunca Frozen debuff'ının farklı bir sürümüne maruz kalır.",
+            "Explosive Rods": "Arenada yay şeklinde hareket eden birkaç çubuk çarpışınca patlar; dodge roll ile patlatılırsa Honour hasarı vermez.",
+            "Orb Projectile": "İleri doğru yavaş hareket eden küre mermileri saçar; arenadaki sekiz ayna da dönem dönem bunları fırlatabilir.",
+            "Slowing Orb": "Çevresinde geniş bir baloncuk taşıyan yavaş bir küre fırlatır; baloncuğun içinde hareket hızını yavaşlatır.",
+        },
+        "evidence": [
+            "Yetenekler: Temporal Trap (yere tuzaklar; basan 2 sn boyunca farklı bir Frozen etkisi alır), Explosive Rods (yay çizerek uçan ve çarpışınca patlayan çubuklar), Orb Projectile (yavaş küre mermileri; aynalar da fırlatabilir).",
+            "Yetenekler: Lightning Tendrils (arenanın ortasından dönerek yıldırım konisi), Clock Phase (Zarokh kaybolur, ortada bir saat oluşur; dokununca 6 kum saati çıkar ve bir tur dolmadan toplanmalıdır).",
+        ],
+    },
+}
+
 RANGE_JS = re.compile(r"\(\s*-?\d+(?:\.\d+)?\s*-\s*-?\d+(?:\.\d+)?\s*\)")
 NUMBER_JS = re.compile(r"[+-]?\d+(?:\.\d+)?")
 RUNE_RE = re.compile(r"\(rune\)\s*$")
@@ -376,6 +454,11 @@ def _build_bosses(kb_conn: sqlite3.Connection, paths: Paths) -> list[dict[str, A
                 "abilities": {"total": len(abilities), "shown": shown_abilities},
                 "missing": list(result.get("missing_structured_fields") or []),
                 "evidence": evidence,
+                "trAbilities": (TR_BOSS.get(name) or {}).get("abilities", {}),
+                "trEvidence": [
+                    summary
+                    for summary in ((TR_BOSS.get(name) or {}).get("evidence") or [])[: len(evidence)]
+                ],
                 "source": {
                     "url": source.get("url") or "",
                     "revisionId": str(source.get("revision_id") or ""),

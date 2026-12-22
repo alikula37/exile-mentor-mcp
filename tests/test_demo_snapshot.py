@@ -72,3 +72,4 @@ def test_demo_snapshot_presets_and_bosses() -> None:
     assert geonor["damageTypes"] == ["physical", "cold"]
     assert len(geonor["evidence"]) == 2
     assert all(re.match(r"^[a-z_]+$", b["id"]) for b in data["bosses"])
+    assert all(b["trAbilities"] and len(b["trEvidence"]) == 2 for b in data["bosses"])
