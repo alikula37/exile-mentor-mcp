@@ -15,8 +15,9 @@
 
 <h1 align="center">ExileMentor MCP</h1>
 
-<p align="center"><b>Test edilmiş, kaynak gösterilen Path of Exile 2 yanıtları — yapay zekâ uygulamanıza eklenti (MCP) ya da terminal aracı (CLI) olarak.</b><br>
-13 araç · Türkçe + İngilizce · kilitli 48 soruluk zor test (Holdout2) + 201 soruluk geniş set (Gold) · her arama ve model kararı kayıtlı sonuçlarla belgelenir.</p>
+<p align="center"><b>Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru.</b><br>
+Eşya yapıştır. Boss sor. Kaynaklı yanıt al — Claude Desktop veya Cursor içinde (MCP), terminalde (CLI) ya da kendi yerel web sayfasında.<br>
+Tek PyPI paketi · 13 MCP aracı · tek doğrulanmış çevrimdışı veri paketi · Türkçe + İngilizce · API anahtarı yok.</p>
 
 > Bu dosya `README.md` dosyasının Türkçe çevirisidir. Teknik terimler ilk geçtiği yerde sade Türkçesiyle birlikte verilmiştir; komutlar, dosya yolları ve model adları orijinal diliyle bırakılmıştır. Çelişki durumunda İngilizce sürüm ve depodaki kod esas alınır.
 
@@ -26,11 +27,19 @@
 
 [**Etkileşimli sayfayı açın →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi:
 
-- **Eşya analizi** — gerçek bir nadir yüzüğü yapıştırın; her modun oyun verisiyle eşleşmesini, tier'ını, roll aralığını ve sade açıklamasını görün.
-- **Boss rehberi** — dirençler, fazlar, kaynaklı wiki pasajları ve açık "veride yok" notlarıyla boss kaydı.
-- **Wiki araması** — gerçek Holdout2 sorularını ve ilk 5 sonuç sayfasını oynatın.
-- **Skor çubukları** — Hit@5, MRR ve nDCG@5 arasında geçiş yapın, denenen tüm kurulumları karşılaştırın ve v0.4.1 → v0.5.0 gelişimini izleyin.
-- **Glama** — listelemenin canlı kalite rozeti (araç açıklamaları A notu, 13 araç, güncellik B) ve geçici "tarayıcıda dene" test sayfası ([glama.ai listelemesi](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). Sohbet botu veya kalıcı barındırılan hizmet değil, geliştirici test sayfasıdır.
+- **Eşya Tezgâhı — gerçekten etkileşimli:** dört gerçek pano eşyasından birini seçin, herhangi bir sayıyı değiştirin ya da **Düşük roll / Kusursuz roll** düğmesine basın. Eşleşen her mod, tier, roll aralığı ve çevrimdışı değer puanı anında yeniden hesaplanır (sayfa içinde küçük bir motorla `explain_item` + `evaluate_merchant_value` — sunucu yok, API anahtarı yok, yapay zekâ modeli yok). Varsayılan Altın Yüzük'te *Düşük roll* puanı 97'den 30'a düşürür ve T1 Can'ı T8'e çevirir.
+- **Patron seçici:** altı gerçek patron kaydı arasında geçiş yapın; hasar türleri, dirençler, aşamalar, kaynaklı wiki pasajları ve açık "veride yok" alanlarını görün.
+- **Tam skor tablosu:** hero'da tek manşet skor, aşağıda Hit@5 / MRR / nDCG@5 geçişli tüm test edilen kurulumlar — ve derin kanıt, gelişim ve yöntem katlanır bölümlerde.
+- **Glama:** listeleme footer'da bağlantılı; Glama'nın kendi "tarayıcıda dene" sayfası sohbet botu değil, geçici bir geliştirici test sayfasıdır (ham araç çıktısı).
+
+### İlk yanıtına üç komut
+
+```powershell
+pipx install exile-mentor-mcp   # 1 · PyPI paketini kur (Python 3.11+)
+exile-mentor setup              # 2 · çevrimdışı veri paketini indir ve doğrula (~19 MB)
+exile-mentor mcp-config         # 3 · yazdırılan bloğu Claude Desktop / Cursor'a yapıştır
+# yapay zekâ uygulaması yok mu?  exile-mentor ui   → http://127.0.0.1:8766/
+```
 
 ## Skor tablosu (v0.5.0)
 
@@ -197,6 +206,6 @@ Kutu açılışında her iki kurulum da `multilingual-e5-small` + `bge-reranker-
 - [evals/results/](evals/results) — her ölçümün ham sonuçları (JSON); [evals/gold/](evals/gold) — referans soru setleri
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 229 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 231 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
 
 **v0.5.0** 2026-12-22'de PyPI/GitHub'da `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18.553.995 bayt) ile yayımlandı; Glama v0.5.0 senkronizasyonu [docs/glama.md](docs/glama.md) içindeki manuel adımdır. Kod **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).

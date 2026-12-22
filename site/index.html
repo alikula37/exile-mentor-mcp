@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ExileMentor MCP — Source-cited Path of Exile 2 answers you can check (MCP + CLI)</title>
-  <meta name="description" content="ExileMentor MCP: tested, source-cited Path of Exile 2 answers — item analysis, boss guides and wiki search via an AI chat add-on (MCP) or terminal (CLI). See real examples, plain-language scores and the honest test history.">
+  <title>ExileMentor MCP — Source-cited Path of Exile 2 answers for your AI app</title>
+  <meta name="description" content="Paste an item, ask about a boss, search the wiki. ExileMentor plugs into Claude Desktop, Cursor or any MCP client and answers from one verified offline Path of Exile 2 data pack.">
   <meta name="theme-color" content="#0c0e13">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ExileMentor MCP — Source-cited Path of Exile 2 answers you can check">
-  <meta property="og:description" content="Paste an item, ask about a boss, search the wiki. A locked 48-question test, a 201-question broad set and repeatable scoring behind every answer. Bilingual Turkish / English.">
+  <meta property="og:title" content="ExileMentor MCP — Your AI app, now a Path of Exile 2 mentor">
+  <meta property="og:description" content="Paste an item. Ask about a boss. Get a source-cited answer. One PyPI install, one verified offline data pack, 13 MCP tools.">
   <meta property="og:url" content="https://alikula37.github.io/exile-mentor-mcp/">
   <meta property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/icon.png">
   <link rel="icon" href="assets/icon.png" type="image/png">
@@ -26,10 +26,11 @@
       --accent-2: #f2c36b;
       --accent-soft: rgba(224, 170, 74, 0.13);
       --green: #4cc26a;
-      --green-soft: rgba(76, 194, 106, 0.12);
+      --green-soft: rgba(76, 194, 106, 0.13);
+      --red: #e06c5a;
       --blue: #6ea8ff;
       --radius: 16px;
-      --max: 1080px;
+      --max: 1120px;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
@@ -37,8 +38,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(900px 480px at 18% -8%, rgba(224, 170, 74, 0.10) 0%, transparent 62%),
-        radial-gradient(900px 520px at 86% -4%, rgba(70, 110, 200, 0.14) 0%, transparent 60%),
+        radial-gradient(900px 480px at 16% -8%, rgba(224, 170, 74, 0.11) 0%, transparent 62%),
+        radial-gradient(900px 520px at 88% -6%, rgba(70, 110, 200, 0.14) 0%, transparent 60%),
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -49,388 +50,288 @@
     a:hover { text-decoration: underline; }
     code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     /* ---------- top bar ---------- */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(12, 14, 19, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(12, 14, 19, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-soft); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .2px; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
     .brand:hover { text-decoration: none; }
-    .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; }
-    .nav { display: flex; gap: 20px; margin-left: auto; margin-right: 8px; }
+    .brand small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; }
+    .nav { display: flex; gap: 22px; margin-left: auto; margin-right: 8px; }
     .nav a { color: var(--muted); font-size: 14px; font-weight: 600; }
     .nav a:hover { color: var(--text); text-decoration: none; }
-
-    .lang-switch {
-      display: inline-flex;
-      padding: 4px;
-      gap: 4px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-    }
-    .lang-switch button {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background .18s ease, color .18s ease;
-    }
+    .lang-switch { display: inline-flex; padding: 4px; gap: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; }
+    .lang-switch button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 13.5px; padding: 6px 15px; border-radius: 999px; cursor: pointer; transition: background .18s ease, color .18s ease; }
     .lang-switch button:hover { color: var(--text); }
-    .lang-switch button[aria-pressed="true"] {
-      background: linear-gradient(180deg, var(--accent-2), var(--accent));
-      color: #1a1408;
-      box-shadow: 0 2px 10px rgba(224, 170, 74, 0.28);
-    }
+    .lang-switch button[aria-pressed="true"] { background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #1a1408; }
     .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ---------- hero ---------- */
-    .hero { padding: 72px 0 30px; text-align: center; position: relative; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: .5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(224, 170, 74, 0.32);
-      border-radius: 999px;
-      padding: 6px 15px;
-    }
-    .hero h1 {
-      font-size: clamp(38px, 6.6vw, 64px);
-      line-height: 1.05;
-      margin: 22px 0 12px;
-      letter-spacing: -1.8px;
-      background: linear-gradient(180deg, #ffffff 0%, #c9d1e0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero .tagline { font-size: clamp(18px, 2.5vw, 23px); font-weight: 700; max-width: 820px; margin: 0 auto 14px; color: var(--text); }
-    .hero .tagline em { font-style: normal; color: var(--accent-2); }
-    .hero p.lead { color: var(--muted); max-width: 780px; margin: 0 auto; font-size: 16.5px; }
-    .hero-note { margin: 18px auto 0; font-size: 13px; color: var(--muted); }
-    .hero-note b { color: var(--accent-2); }
-    .hero-note .dot { margin: 0 7px; color: #3d4658; }
-
-    /* ---------- glama ---------- */
-    .glama-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
-    .glama-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
-    .glama-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .glama-card p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
-    .glama-badge { display: block; width: 100%; max-width: 290px; height: auto; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
-    .glama-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 15px;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
-    }
+    /* ---------- buttons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
     .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
-    .btn.primary {
-      background: linear-gradient(180deg, var(--accent-2), var(--accent));
-      color: #1a1408;
-      border-color: transparent;
-      box-shadow: 0 8px 24px rgba(224, 170, 74, 0.25);
-    }
-    .btn.primary:hover { box-shadow: 0 10px 30px rgba(224, 170, 74, 0.36); }
+    .btn.primary { background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #1a1408; border-color: transparent; box-shadow: 0 8px 24px rgba(224, 170, 74, 0.24); }
+    .btn.primary:hover { box-shadow: 0 10px 28px rgba(224, 170, 74, 0.34); }
+    .btn.quiet { background: transparent; border-color: transparent; color: var(--muted); padding-left: 8px; padding-right: 8px; }
+    .btn.quiet:hover { color: var(--text); }
 
-    .score-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 44px 0 10px; }
-    .chips-note { margin: 10px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); text-align: left; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 15px; }
-    .chips-note b { color: var(--text); }
-    .chip {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px 16px;
-      text-align: left;
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .chip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .75; }
-    .chip:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.45); }
-    .chip strong { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.5px; color: var(--accent-2); }
-    .chip b { display: block; font-size: 13.5px; margin-top: 6px; }
-    .chip span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    /* ---------- hero ---------- */
+    .hero { padding: 40px 0 26px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 30px; align-items: start; }
+    .hero-copy { padding-top: 8px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.32); border-radius: 999px; padding: 5px 13px; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 58px); line-height: 1.04; margin: 18px 0 12px; letter-spacing: -1.6px; background: linear-gradient(180deg, #ffffff 0%, #c9d1e0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .tagline { font-size: clamp(19px, 2.3vw, 24px); font-weight: 700; line-height: 1.32; margin: 0 0 12px; letter-spacing: -0.3px; }
+    .hero .tagline em { font-style: normal; color: var(--accent-2); }
+    .hero p.lead { color: var(--muted); margin: 0 0 22px; font-size: 16px; max-width: 52ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .hero-trust { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+    .hero-trust span { margin: 0 6px; color: #3d4658; }
 
-    /* ---------- sections ---------- */
-    section { padding: 54px 0 8px; }
-    .section-head { margin-bottom: 22px; }
-    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
-    section h2 { font-size: clamp(25px, 3.4vw, 32px); margin: 6px 0 6px; letter-spacing: -0.6px; }
-    section p.section-lead { color: var(--muted); margin: 0; max-width: 780px; }
+    /* ---------- headline score ---------- */
+    .headline-score { margin-top: 26px; display: flex; gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .score-number { font-size: 56px; font-weight: 800; letter-spacing: -2px; line-height: 1; color: var(--accent-2); white-space: nowrap; }
+    .score-copy .score-kicker { font-size: 13px; font-weight: 700; color: var(--text); }
+    .score-gloss { margin: 5px 0 4px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .score-gloss b { color: var(--text); }
+    .score-meta { margin: 0; font-size: 11.5px; color: #7d8799; }
+    .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; }
+    .hero-points { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+    .hero-points li { display: flex; gap: 9px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .hero-points li b { color: var(--text); }
+    .hero-points .pt { color: var(--accent); font-weight: 800; }
+    .syn-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.3); color: #e8d2a3; font-size: 11.5px; }
+    .syn-tag b { color: var(--accent-2); }
 
-    /* ---------- demo ---------- */
-    .demo-shell { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
-    .demo-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-soft); border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
-    .demo-dots { display: inline-flex; gap: 6px; margin-right: 8px; }
-    .demo-dots i { width: 10px; height: 10px; border-radius: 50%; background: #2c3446; display: block; }
-    .demo-dots i:nth-child(1) { background: #e06c5a; }
-    .demo-dots i:nth-child(2) { background: #e0aa4a; }
-    .demo-dots i:nth-child(3) { background: #4cc26a; }
-    .tab-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background .15s ease, color .15s ease, border-color .15s ease;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn[aria-selected="true"] { color: var(--accent-2); background: var(--accent-soft); border-color: rgba(224, 170, 74, 0.3); }
-    .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .demo-body { padding: 22px; }
-    .demo-panel[hidden] { display: none; }
-    .demo-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 18px; align-items: start; }
-    .demo-input h3, .demo-output h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .item-paste {
-      margin: 0;
-      padding: 16px;
-      background: #080a0e;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: #d7dce5;
-      white-space: pre-wrap;
-    }
-    .item-paste .r { color: #e0aa4a; }
-    .item-paste .sep { color: #4a5568; }
-    .paste-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
-    .result-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .result-head h3 { margin: 0; color: var(--accent-2); font-size: 18px; }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--panel); color: var(--muted); white-space: nowrap; }
-    .pill.ok { color: var(--green); border-color: rgba(76, 194, 106, 0.35); background: var(--green-soft); }
-    .pill.warn { color: var(--accent-2); border-color: rgba(224, 170, 74, 0.35); background: var(--accent-soft); }
-    .pill.blue { color: var(--blue); border-color: rgba(110, 168, 255, 0.35); background: rgba(110, 168, 255, 0.10); }
-    .mod-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .mod { border: 1px solid var(--border-soft); border-radius: 10px; padding: 11px 13px; background: var(--panel); }
-    .mod-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .mod-text { font-weight: 700; font-size: 14px; }
-    .mod-cat { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
-    .mod-meta { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
-    .mod-meta code { color: #c8d2e4; font-size: 12px; background: rgba(255,255,255,.04); padding: 1px 5px; border-radius: 5px; }
-    .mod-explain { margin: 6px 0 0; font-size: 13px; color: #c3cbd9; }
-    .tier { font-weight: 800; font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-2); border: 1px solid rgba(224, 170, 74, 0.3); white-space: nowrap; }
-    .tier.t1 { background: rgba(76, 194, 106, 0.14); color: var(--green); border-color: rgba(76, 194, 106, 0.4); }
+    /* ---------- section basics ---------- */
+    section.block { padding: 42px 0 6px; }
+    .section-head { margin-bottom: 18px; }
+    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
+    section h2 { font-size: clamp(24px, 3.1vw, 31px); margin: 5px 0 6px; letter-spacing: -0.6px; line-height: 1.2; }
+    section p.section-lead { color: var(--muted); margin: 0; max-width: 76ch; font-size: 15.5px; }
 
-    .boss-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .boss-head h3 { margin: 0; font-size: 22px; color: var(--accent-2); }
-    .boss-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .boss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .boss-cell { background: var(--panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 11px 13px; }
-    .boss-cell span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-    .boss-cell b { font-size: 14px; }
-    .boss-cell small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-    .phase-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .phase-list i { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid var(--border-soft); color: #d7dce5; }
-    .evidence { margin-top: 12px; border-left: 3px solid var(--blue); background: rgba(110, 168, 255, 0.07); border-radius: 0 10px 10px 0; padding: 11px 14px; font-size: 13.5px; }
-    .evidence .src { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .missing-line { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    /* ---------- bench (demo) ---------- */
+    .bench { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+    .bench-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--bg-soft); border-bottom: 1px solid var(--border-soft); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
+    .bench-bar .dots { display: inline-flex; gap: 6px; margin-right: 4px; }
+    .bench-bar .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .bench-bar .dots i:nth-child(1) { background: #e06c5a; }
+    .bench-bar .dots i:nth-child(2) { background: #e0aa4a; }
+    .bench-bar .dots i:nth-child(3) { background: #4cc26a; }
+    .bench-bar .bar-left { display: flex; align-items: center; gap: 8px; }
+    .bench-body { padding: 16px 16px 14px; }
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .sample-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sample-btn, .chip-btn { appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font: inherit; font-weight: 600; font-size: 12.5px; padding: 7px 11px; border-radius: 9px; cursor: pointer; text-align: left; transition: border-color .15s ease, background .15s ease, color .15s ease; min-height: 34px; }
+    .sample-btn:hover, .chip-btn:hover { border-color: var(--accent); }
+    .sample-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(224, 170, 74, 0.55); color: var(--accent-2); }
+    .sample-btn:focus-visible, .chip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sample-btn .boss-chip-sub { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .editor { width: 100%; min-height: 168px; resize: vertical; background: #080a0e; color: #d7dce5; border: 1px solid var(--border-soft); border-radius: 11px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 1.6; }
+    .editor:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .editor-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { padding: 6px 11px; min-height: 32px; }
+    .chip-btn.primary-ish { border-color: rgba(224, 170, 74, 0.45); color: var(--accent-2); background: var(--accent-soft); }
+    .chip-btn.ghost { background: transparent; color: var(--muted); }
+    .chip-btn[disabled] { opacity: .38; cursor: not-allowed; }
+    .input-lang { font-size: 11.5px; color: var(--muted); }
+    .hint-line { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .delta-line { margin: 8px 0 0; padding: 8px 11px; border-radius: 9px; background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.35); color: var(--accent-2); font-size: 12.5px; font-weight: 700; }
+    .ask-line { margin: 14px 0 6px; font-size: 13px; }
+    .ask-line b { color: var(--accent-2); font-weight: 600; margin-right: 6px; }
+    .ask-line span { color: var(--muted); }
+    .tool-call { margin: 0 0 12px; padding: 9px 12px; background: #080a0e; border: 1px solid var(--border-soft); border-radius: 9px; color: #9fb0c8; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .result-region { max-height: 560px; overflow: auto; padding-right: 4px; }
+    .result-region:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .score-card { display: flex; gap: 16px; align-items: center; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px; margin-bottom: 12px; }
+    .score-card.tone-good { border-color: rgba(76, 194, 106, 0.45); }
+    .score-card.tone-ok { border-color: rgba(224, 170, 74, 0.45); }
+    .score-card.tone-warn { border-color: rgba(224, 170, 74, 0.3); }
+    .score-card.tone-bad { border-color: rgba(224, 108, 90, 0.4); }
+    .score-big { display: flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+    .score-big .num { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: var(--accent-2); }
+    .tone-good .score-big .num { color: var(--green); }
+    .tone-ok .score-big .num { color: var(--accent-2); }
+    .tone-bad .score-big .num, .tone-warn .score-big .num { color: #e7c27a; }
+    .score-big .den { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .score-info { min-width: 0; }
+    .score-info .verdict { display: block; font-size: 15px; font-weight: 800; }
+    .score-sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .score-break { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .score-break b { color: var(--text); }
+    .score-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .score-meta b { color: var(--text); }
+    .mod-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .mod-row { border: 1px solid var(--border-soft); border-radius: 11px; padding: 10px 12px; background: var(--panel-2); }
+    .mod-row.unmatched { border-style: dashed; background: rgba(224, 170, 74, 0.05); }
+    .mod-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mod-textline { font-weight: 700; font-size: 13.5px; }
+    .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 7px; white-space: nowrap; }
+    .badge-tier { background: var(--accent-soft); color: var(--accent-2); border: 1px solid rgba(224, 170, 74, 0.3); }
+    .badge-t1 { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76, 194, 106, 0.4); }
+    .badge-unmatched { background: rgba(224, 170, 74, 0.08); color: var(--accent-2); border: 1px solid rgba(224, 170, 74, 0.25); }
+    .out-warn { color: var(--accent-2); font-weight: 600; }
+    .mod-meta { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); }
+    .mod-meta code, .why-card code { font-size: 11px; color: #c8d2e4; background: rgba(255,255,255,.05); padding: 1px 5px; border-radius: 5px; }
+    .rolls { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+    .roll { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #c3cbd9; }
+    .roll-val { font-weight: 700; min-width: 26px; }
+    .roll-track { width: 70px; height: 6px; border-radius: 999px; background: #0b0d12; border: 1px solid var(--border-soft); overflow: hidden; display: inline-block; }
+    .roll-fill { display: block; height: 100%; background: linear-gradient(90deg, #8f6a25, var(--accent), var(--accent-2)); }
+    .roll-range { color: var(--muted); }
+    .mod-explain { margin: 5px 0 0; font-size: 12.5px; color: #c3cbd9; line-height: 1.5; }
+    .mod-source { margin: 4px 0 0; font-size: 11px; color: #748095; }
+    .mod-note { margin: 5px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .more-lines { margin-top: 8px; }
+    .more-lines summary { cursor: pointer; color: var(--accent); font-size: 12.5px; font-weight: 700; padding: 5px 0; }
+    .more-lines[open] summary { margin-bottom: 6px; }
+    .why-card { margin-top: 10px; background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 11px; padding: 11px 13px; font-size: 12.5px; }
+    .why-card b { display: block; margin-bottom: 4px; }
+    .why-entries { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .empty-state { background: var(--bg-soft); border: 1px dashed var(--border); border-radius: 12px; padding: 18px; }
+    .empty-state b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty-state p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+    .scope-note { margin: 0; padding: 11px 16px; border-top: 1px solid var(--border-soft); background: var(--bg-soft); color: var(--muted); font-size: 12px; line-height: 1.55; }
 
-    .search-queries { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .query-chip {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color .15s ease, background .15s ease, color .15s ease;
-      text-align: left;
-    }
-    .query-chip:hover { border-color: var(--accent); }
-    .query-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(224, 170, 74, 0.5); color: var(--accent-2); }
-    .query-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .search-result { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .search-q { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
-    .search-q small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
-    .rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-    .rank-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--panel); font-size: 14px; }
-    .rank-item .n { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--bg-soft); color: var(--muted); flex: none; }
-    .rank-item.hit { border-color: rgba(76, 194, 106, 0.45); background: linear-gradient(90deg, rgba(76, 194, 106, 0.13), var(--panel)); }
-    .rank-item.hit .n { background: var(--green-soft); color: var(--green); }
-    .rank-item.hit .t { font-weight: 700; }
-    .rank-item .t { flex: 1; }
-    .rank-item .mark { font-size: 11.5px; font-weight: 700; color: var(--green); white-space: nowrap; }
-    .search-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    /* ---------- boss picker ---------- */
+    .boss-picker { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .boss-picker .sample-row { margin-bottom: 12px; }
+    .boss-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .boss-head h3 { margin: 0; font-size: 20px; color: var(--accent-2); }
+    .chip-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); font-size: 12px; font-weight: 600; color: #cdd5e2; margin: 2px 4px 2px 0; }
+    .chip-tag.gold { color: var(--accent-2); border-color: rgba(224, 170, 74, 0.35); background: var(--accent-soft); }
+    .boss-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .boss-cell { background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 11px; padding: 10px 12px; font-size: 13px; }
+    .boss-cell.wide { grid-column: span 2; }
+    .boss-cell > span:first-child, .cell-title { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .boss-cell b { font-size: 13.5px; }
+    .res-row { font-size: 12.5px; margin-bottom: 2px; }
+    .res-row b { font-size: 13px; }
+    .phase-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .phase-list i { font-style: normal; font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid var(--border-soft); color: #d7dce5; }
+    .ability-list, .missing-list { margin: 0; padding-left: 17px; display: grid; gap: 4px; font-size: 12.5px; color: #c3cbd9; }
+    .missing-cell { border-color: rgba(224, 170, 74, 0.3); }
+    .evidence-block { margin-top: 10px; }
+    .boss-quote { margin: 0 0 8px; padding: 10px 13px; border-left: 3px solid var(--blue); background: rgba(110, 168, 255, 0.07); border-radius: 0 10px 10px 0; font-size: 13px; }
+    .boss-quote p { margin: 0 0 5px; }
+    .boss-quote cite { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
 
-    .demo-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+    /* ---------- how it works ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 16px; }
+    .step { border-top: 1px solid var(--border); padding-top: 14px; }
+    .step .n { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+    .step h3 { margin: 4px 0 5px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .step code, .inline-code { font-size: 12.5px; background: rgba(255,255,255,.05); border: 1px solid var(--border-soft); padding: 1px 5px; border-radius: 5px; color: #c8d2e4; }
+    .how-foot { margin: 0; font-size: 13px; color: var(--muted); }
 
-    /* ---------- pipeline ---------- */
-    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; position: relative; }
-    .pipe-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: relative; transition: transform .2s ease, border-color .2s ease; }
-    .pipe-card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.45); }
-    .pipe-card .step-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; font-size: 13px; font-weight: 800; color: #1a1408; background: linear-gradient(180deg, var(--accent-2), var(--accent)); margin-bottom: 10px; }
-    .pipe-card h3 { margin: 0 0 5px; font-size: 15.5px; }
-    .pipe-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .pipe-card .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-    .pipe-card .tag-row code { font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--border-soft); color: #c8d2e4; }
+    /* ---------- details ---------- */
+    details.fold { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; margin-top: 10px; }
+    details.fold summary { cursor: pointer; list-style: none; padding: 13px 42px 13px 16px; font-weight: 700; font-size: 14.5px; position: relative; }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 20px; font-weight: 600; line-height: 1; }
+    details.fold[open] summary::after { content: "–"; }
+    details.fold[open] summary { border-bottom: 1px solid var(--border-soft); }
+    .fold-body { padding: 14px 16px 16px; color: var(--muted); font-size: 14px; }
+    .fold-body p { margin: 0 0 9px; }
+    .fold-body p:last-child { margin-bottom: 0; }
+    .fold-body b { color: var(--text); }
+    .fold-body h4 { margin: 14px 0 5px; color: var(--text); font-size: 14.5px; }
+    .fold-body h4:first-child { margin-top: 0; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+    .tool-group { background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 11px; padding: 11px 12px; }
+    .tool-group b { display: block; margin-bottom: 3px; }
+    .tool-group code { font-size: 11px; color: #c8d2e4; background: rgba(255,255,255,.05); padding: 1px 5px; border-radius: 5px; }
+    .tool-group p { margin: 5px 0 0; font-size: 12.5px; }
 
-    /* ---------- scoreboard ---------- */
-    .metric-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 18px; max-width: 100%; }
-    .metric-switch button {
-      appearance: none; border: 0; background: transparent; color: var(--muted);
-      font: inherit; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
-      transition: background .15s ease, color .15s ease;
-    }
-    .metric-switch button:hover { color: var(--text); }
-    .metric-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 0 0 0 1px rgba(224, 170, 74, 0.35); }
-    .metric-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .score-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 18px; }
-    .score-panel h3 { margin: 0 0 2px; font-size: 18px; }
-    .score-panel .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-    .bar-row { display: grid; grid-template-columns: 1fr; gap: 4px; margin-bottom: 14px; }
-    .bar-row:last-child { margin-bottom: 0; }
-    .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
-    .bar-meta .name { color: var(--text); font-weight: 600; }
-    .bar-meta .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; color: #b6a072; background: rgba(224, 170, 74, 0.12); border: 1px solid rgba(224, 170, 74, 0.25); vertical-align: 1px; }
-    .bar-meta .vals { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12.5px; }
-    .bar-meta .vals b { color: #7d8799; font-weight: 600; transition: color .15s ease; }
-    .bar-meta .vals b.active { color: var(--text); font-weight: 800; }
-    .track { height: 9px; background: #0b0d12; border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; }
-    .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8f6a25, var(--accent), var(--accent-2)); transition: width .7s cubic-bezier(.22,.78,.28,1); }
-    .bar-row.top .fill { background: linear-gradient(90deg, #b3802a, #f2c36b, #ffe1a3); box-shadow: 0 0 14px rgba(242, 195, 107, 0.35); }
-    .bar-row.top .name { color: var(--accent-2); }
-    .note { margin-top: 16px; padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--text); }
-    .note p { margin: 0; }
-
-    /* ---------- progression ---------- */
-    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .step-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; position: relative; transition: transform .2s ease, border-color .2s ease; }
-    .step-card:hover { transform: translateY(-3px); border-color: rgba(224, 170, 74, 0.45); }
-    .step-card .ver { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--accent); }
-    .step-card .ver i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .step-card h3 { margin: 10px 0 6px; font-size: 18px; }
-    .step-card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-    .delta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    .delta-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; border-top: 1px dashed var(--border); padding-top: 8px; }
-    .delta-list li span { color: var(--muted); }
-    .delta-list li b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
-    .delta-list li b.up { color: var(--green); }
-    .step-card.best { border-color: rgba(224, 170, 74, 0.5); background: linear-gradient(180deg, rgba(224, 170, 74, 0.08), var(--panel)); }
-
-    /* ---------- process ---------- */
-    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .process-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .2s ease, border-color .2s ease; }
-    .process-card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.4); }
-    .process-card .num { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.3); display: inline-flex; padding: 3px 10px; border-radius: 8px; }
-    .process-card h3 { margin: 12px 0 6px; font-size: 16.5px; }
-    .process-card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    /* ---------- features ---------- */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .2s ease, border-color .2s ease; }
-    .card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.4); }
-    .card h3 { margin: 0 0 8px; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-    /* ---------- code ---------- */
-    .code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .code-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .code-card h3 { margin: 0 0 4px; font-size: 16px; }
-    .code-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    /* ---------- install ---------- */
+    .install-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 16px; align-items: start; }
+    .code-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .code-wrap { position: relative; }
-    pre {
-      margin: 0;
-      padding: 14px 16px;
-      background: #080a0e;
-      border: 1px solid var(--border-soft);
-      border-radius: 11px;
-      overflow-x: auto;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #d7dce5;
-    }
+    pre { margin: 0; padding: 14px 16px; background: #080a0e; border: 1px solid var(--border-soft); border-radius: 11px; overflow-x: auto; font-size: 13px; line-height: 1.75; color: #d7dce5; }
     pre .c { color: #6f7b8f; }
     pre .p { color: var(--accent-2); }
-    .copy-btn {
-      position: absolute; top: 8px; right: 8px;
-      appearance: none; border: 1px solid var(--border); background: rgba(23, 28, 38, 0.92); color: var(--muted);
-      font: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer;
-      opacity: .75; transition: opacity .15s ease, color .15s ease, border-color .15s ease;
-    }
+    .copy-btn { position: absolute; top: 8px; right: 8px; appearance: none; border: 1px solid var(--border); background: rgba(23, 28, 38, 0.92); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer; opacity: .8; transition: opacity .15s ease, color .15s ease, border-color .15s ease; }
     .copy-btn:hover { opacity: 1; color: var(--text); border-color: var(--accent); }
-    .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .copy-btn.done { color: var(--green); border-color: rgba(76, 194, 106, 0.45); opacity: 1; }
+    .alt-ui { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+    .pack-card { background: linear-gradient(180deg, rgba(224, 170, 74, 0.08), var(--panel)); border: 1px solid rgba(224, 170, 74, 0.35); border-radius: var(--radius); padding: 18px 20px; }
+    .pack-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .pack-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .pack-list li { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .pack-list b { color: var(--text); display: block; font-size: 13px; }
+    .inline-links { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .inline-links a { margin-right: 12px; font-weight: 600; }
 
-    /* ---------- FAQ ---------- */
-    .faq { display: grid; gap: 10px; }
-    details.faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 0 18px; transition: border-color .15s ease; }
-    details.faq-item[open] { border-color: rgba(224, 170, 74, 0.4); }
-    details.faq-item summary { cursor: pointer; list-style: none; padding: 15px 26px 15px 0; font-weight: 700; font-size: 15.5px; position: relative; }
+    /* ---------- scoreboard ---------- */
+    .metric-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 14px; max-width: 100%; }
+    .metric-switch button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 13px; padding: 6px 13px; border-radius: 999px; cursor: pointer; }
+    .metric-switch button:hover { color: var(--text); }
+    .metric-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 0 0 0 1px rgba(224, 170, 74, 0.35); }
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .score-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px 14px; }
+    .score-panel h3 { margin: 0 0 2px; font-size: 17px; }
+    .score-panel .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+    .bar-meta .name { color: var(--text); font-weight: 600; }
+    .bar-meta .tag { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: #b6a072; background: rgba(224, 170, 74, 0.12); border: 1px solid rgba(224, 170, 74, 0.25); vertical-align: 1px; }
+    .bar-meta .vals { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+    .bar-meta .vals b { display: none; }
+    .bar-meta .vals b.active { display: inline; color: var(--text); font-weight: 800; }
+    .track { height: 8px; background: #0b0d12; border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8f6a25, var(--accent), var(--accent-2)); transition: width .6s cubic-bezier(.22,.78,.28,1); }
+    .bar-row.top .fill { background: linear-gradient(90deg, #b3802a, #f2c36b, #ffe1a3); }
+    .bar-row.top .name { color: var(--accent-2); }
+    .raw-links { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .raw-links a { margin-right: 14px; font-weight: 600; }
+    .proof-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    /* ---------- faq ---------- */
+    .faq-list { display: grid; gap: 8px; }
+    details.faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    details.faq-item summary { cursor: pointer; list-style: none; padding: 13px 42px 13px 16px; font-weight: 700; font-size: 14.5px; position: relative; }
     details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 20px; font-weight: 600; line-height: 1; }
+    details.faq-item summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 19px; font-weight: 600; line-height: 1; }
     details.faq-item[open] summary::after { content: "–"; }
-    details.faq-item .faq-body { padding: 0 0 16px; color: var(--muted); font-size: 14.5px; }
-    details.faq-item .faq-body p { margin: 0 0 8px; }
-    details.faq-item .faq-body p:last-child { margin-bottom: 0; }
+    details.faq-item .faq-body { padding: 0 16px 14px; color: var(--muted); font-size: 14px; }
+    details.faq-item .faq-body p { margin: 0; }
 
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .links a { display: inline-flex; align-items: center; padding: 10px 17px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 14.5px; font-weight: 600; transition: border-color .18s ease, transform .18s ease; }
-    .links a:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-
-    footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 13.5px; }
+    /* ---------- footer ---------- */
+    footer { margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 13px; }
     footer p { margin: 6px 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0; }
+    .footer-links a { color: var(--text); font-weight: 600; font-size: 13px; }
 
-    /* ---------- reveal (only when JS is active) ---------- */
-    .anim .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    /* ---------- reveal (only when JS is active, never on the demo) ---------- */
+    .anim .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
     .anim .reveal.in { opacity: 1; transform: none; }
 
     [hidden] { display: none !important; }
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .nav { display: none; }
-      .score-chips { grid-template-columns: repeat(2, 1fr); }
-      .score-grid, .timeline, .glama-grid { grid-template-columns: 1fr; }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .pipeline { grid-template-columns: repeat(2, 1fr); }
-      .demo-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-copy { padding-top: 0; }
+      .score-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+      .install-grid { grid-template-columns: 1fr; }
+      .boss-grid { grid-template-columns: repeat(2, 1fr); }
+      .tool-grid { grid-template-columns: 1fr 1fr; }
+      .result-region { max-height: none; overflow: visible; padding-right: 0; }
     }
-    @media (max-width: 560px) {
-      .topbar-inner { min-height: 58px; }
+    @media (max-width: 600px) {
+      .hero { padding-top: 26px; }
       .brand small { display: none; }
-      .hero { padding-top: 44px; }
-      .score-chips { grid-template-columns: 1fr 1fr; }
-      .process-grid, .pipeline { grid-template-columns: 1fr; }
-      .demo-body { padding: 14px; }
+      .headline-score { flex-direction: column; align-items: flex-start; gap: 6px; padding: 15px 16px; }
+      .score-number { font-size: 46px; }
+      .boss-grid { grid-template-columns: 1fr; }
+      .boss-cell.wide { grid-column: auto; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .bench-body { padding: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -445,24 +346,20 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="./">
       <img src="assets/icon.png" alt="ExileMentor MCP">
-      <span>ExileMentor MCP<small>Path of Exile 2 answers you can check</small></span>
+      <span>ExileMentor MCP<small id="brand-tag">Path of Exile 2 answers you can check</small></span>
     </a>
     <nav class="nav" id="nav-en" aria-label="Sections">
-      <a href="#demo-en">Try it</a>
+      <a href="#try-en">Try it</a>
       <a href="#how-en">How it works</a>
-      <a href="#scoreboard-en">Scores</a>
-      <a href="#progression-en">Progress</a>
-      <a href="#glama-en">Glama</a>
       <a href="#quickstart-en">Install</a>
+      <a href="#scoreboard-en">Scores</a>
       <a href="#faq-en">FAQ</a>
     </nav>
     <nav class="nav" id="nav-tr" aria-label="Bölümler" hidden>
-      <a href="#demo-tr">Dene</a>
+      <a href="#try-tr">Dene</a>
       <a href="#how-tr">Nasıl çalışır?</a>
-      <a href="#scoreboard-tr">Skorlar</a>
-      <a href="#progression-tr">Gelişim</a>
-      <a href="#glama-tr">Glama</a>
       <a href="#quickstart-tr">Kurulum</a>
+      <a href="#scoreboard-tr">Skorlar</a>
       <a href="#faq-tr">SSS</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language / Dil">
@@ -475,222 +372,175 @@
 <!-- ============================== ENGLISH ============================== -->
 <div class="lang" id="lang-en" lang="en">
 
-  <div class="wrap">
-    <div class="hero">
-      <span class="eyebrow">v0.5.0 · Source-cited answers, tested · Path of Exile 2 1.0</span>
-      <h1>ExileMentor MCP</h1>
-      <p class="tagline">Tested, <em>source-cited</em> Path of Exile 2 answers — plug into your AI chat app (MCP) or run in a terminal (CLI).</p>
-      <p class="lead">Paste an item, ask about a boss, or search the wiki. Every answer comes from datamined game data and a cited wiki corpus — and a locked 48-question test (Holdout2), a 201-question broad set (Gold) and repeatable scoring runs decide what ships.</p>
-      <div class="cta">
-        <a class="btn primary" href="#demo-en">Try the demo</a>
-        <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">View on GitHub</a>
-        <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">Install from PyPI</a>
+  <section class="hero wrap" id="try-en">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-copy">
+          <span class="eyebrow">PyPI package · 13 MCP tools · no API key · offline after setup</span>
+          <h1>ExileMentor MCP</h1>
+          <p class="tagline">Your AI app, now a Path of Exile 2 mentor. Paste an item. Ask about a boss. Get a <em>source-cited</em> answer.</p>
+          <p class="lead">ExileMentor plugs into Claude Desktop or Cursor, and comes with its own local web page. It runs on one verified offline knowledge pack: datamined game data, the wiki, and Turkish names and mods.</p>
+          <div class="cta">
+            <a class="btn primary" href="#try-en" data-focus-demo>Try it now — no install</a>
+            <a class="btn" href="#quickstart-en">Install from PyPI</a>
+            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+          </div>
+          <p class="hero-trust">Free &amp; open source (MIT)<span>·</span>Python 3.11+<span>·</span>No API key<span>·</span>Works offline after setup</p>
+        </div>
+
+        <div class="headline-score reveal">
+          <div class="score-number">85.4%</div>
+          <div class="score-copy">
+            <div class="score-kicker">Holdout2 Hit@5 · right wiki page in the top 5</div>
+            <p class="score-gloss">A right wiki page made the top 5 for <b>41 of 48</b> locked, unseen questions — the best of five tested search setups (Arctic v2 + Jina v2 re-ranker; optional, CC BY-NC 4.0, not the default).</p>
+            <p class="score-meta">v0.5.0 · 1,923-passage build · 2026-12-22</p>
+            <a class="score-link" href="#scoreboard-en">See the full scoreboard: all 5 setups, the basic install's score and the rest of the evidence →</a>
+          </div>
+        </div>
+        <ul class="hero-points reveal">
+          <li><span class="pt">▸</span><span><b>Works inside your AI app.</b> Claude Desktop, Cursor or any MCP client — or its own local page.</span></li>
+          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 271 docs → 1,923 passages, 138 bosses, 4,451 Turkish names — one download, then no internet.</span></li>
+          <li><span class="pt">▸</span><span><b>Turkish is first-class.</b> Paste Turkish clipboard items; tiers and ranges still resolve.</span></li>
+        </ul>
       </div>
-      <p class="hero-note">Listed on Glama (an AI-tool directory): <b>tool descriptions graded A</b> · 13 tools · upkeep B<span class="dot">•</span><a href="#glama-en">Try in browser (temporary demo)</a></p>
-    </div>
 
-    <div class="score-chips reveal">
-      <div class="chip"><strong>85.4%</strong><b>Holdout2 Hit@5 (top-5 hit rate)</b><span>best setup: Arctic v2 + Jina v2 · 48 locked unseen questions</span></div>
-      <div class="chip"><strong>0.682</strong><b>Holdout2 nDCG@5 (ranking quality)</b><span>Arctic v2 + Jina v2 · 0–1 score for top-5 ordering · same 48 questions</span></div>
-      <div class="chip"><strong>95.0%</strong><b>Gold Hit@5 (broad set)</b><span>best: E5-small + GTE re-ranker · 201 questions, many easier</span></div>
-      <div class="chip"><strong>0.877</strong><b>Gold nDCG@5 (broad set)</b><span>best: Arctic v2 + Jina v2 · same 201 questions</span></div>
-      <div class="chip"><strong>95.7%</strong><b>AI-graded answers (LLM-as-judge)</b><span>DeepSeek answers · 301 questions · v0.4.1 run, not re-run for v0.5.0</span></div>
-      <div class="chip"><strong>95.18%</strong><b>Overall project score (our formula)</b><span>hybrid search · v0.4.2 inputs · our own weighting, not an industry standard</span></div>
+      <!-- live item bench -->
+      <div class="bench" data-demo="items" data-lang="en" aria-label="The Item Bench">
+        <div class="bench-bar">
+          <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBar">Browser mini-engine · 4 real samples</span></span>
+          <span>No server · no API key</span>
+        </div>
+        <div class="bench-body">
+          <label class="field-label" data-copy="samplesLabel">Pick a real item</label>
+          <div class="sample-row" data-role="samples" role="group" aria-label="Pick a real item"></div>
+          <label class="field-label" for="item-editor-en" data-copy="clipboardLabel">Clipboard text</label>
+          <textarea class="editor" id="item-editor-en" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+          <div class="editor-foot">
+            <div class="preset-row" data-role="presets" role="group" aria-label="One-click experiments"></div>
+            <span class="input-lang" data-role="input-lang"></span>
+          </div>
+          <p class="hint-line" data-copy="clipboardHint"></p>
+          <p class="hint-line" data-role="preset-hint"></p>
+          <p class="delta-line" data-role="delta" hidden></p>
+          <p class="ask-line"><b data-copy="ask">You ask</b> <span data-copy="prompt">“Is this item any good? Which mods matter?”</span></p>
+          <pre class="tool-call" data-role="tool-call"></pre>
+          <div class="result-region" data-role="result" role="region" aria-label="Tool result" tabindex="0"></div>
+          <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="scope-note" data-scope></p>
+      </div>
     </div>
-    <p class="chips-note reveal"><b>How we pick the numbers:</b> every search figure is the best of 5 setups measured on the same 1,923-passage build (v0.5.0, 2026-12-22). Holdout2 is the harder 48-question test locked before tuning, so its scores are lower than the broader 201-question Gold set — both are shown. The winning setup differs by metric: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (all 3 metrics) and Gold nDCG → Arctic v2 + Jina v2. Jina is CC BY-NC 4.0 (non-commercial) and never the default; the default reranker (bge) is not in this table. The AI-graded answer test was last run in v0.4.1 and the project score uses v0.4.2 inputs — neither was re-measured for v0.5.0. All answer keys are written by the project, not an outside panel.</p>
-  </div>
+    <noscript><p class="hint-line">The live demo needs JavaScript. The rest of this page works without it.</p></noscript>
+  </section>
 
-  <!-- ============ DEMO ============ -->
-  <section class="wrap" id="demo-en">
+  <!-- ============ BOSS PICKER ============ -->
+  <section class="block wrap">
     <div class="section-head reveal">
-      <div class="kicker">Try it without installing</div>
-      <h2>Three real answers, generated from the bundled data</h2>
-      <p class="section-lead">Click a tab. Everything below is rendered from real ExileMentor output and a measured search run — no live server needed.</p>
+      <div class="kicker">Try the boss tool</div>
+      <h2>Pick a boss. Get facts, citations, and honest gaps.</h2>
+      <p class="section-lead">Six real boss records from the bundled wiki snapshot. Switch bosses to see the structured fields <code class="inline-code">get_boss_guide</code> returns — including what the data does not contain.</p>
     </div>
-
-    <div class="demo-shell reveal">
-      <div class="demo-bar">
-        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="demo-tabs" role="tablist" aria-label="Demo tools">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="item-en">Item analysis</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="boss-en">Boss guide</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search-en">Wiki search</button>
-        </div>
-      </div>
-      <div class="demo-body">
-
-        <div class="demo-panel" id="item-en" role="tabpanel">
-          <div class="demo-grid">
-            <div class="demo-input">
-              <h3>Pasted from the game (Ctrl+C)</h3>
-              <pre class="item-paste"><span class="r">Rarity: Rare</span>
-<span class="r">Doom Loop</span>
-<span class="r">Gold Ring</span>
-<span class="sep">--------</span>
-Item Level: 80
-<span class="sep">--------</span>
-12% increased Rarity of Items found
-<span class="sep">--------</span>
-+130 to maximum Life
-+150 to maximum Mana
-+34% to Fire Resistance
-+33% to Cold Resistance
-+17 to Strength</pre>
-              <p class="paste-hint">English or Turkish clipboard text. No item text ever leaves your machine; the server has no AI model of its own.</p>
-            </div>
-            <div class="demo-output">
-              <h3>explain_item → line-by-line result</h3>
-              <div class="result-card">
-                <div class="result-head">
-                  <h3>Doom Loop · Gold Ring</h3>
-                  <span class="pill ok">6/6 lines matched</span>
-                </div>
-                <ul class="mod-list">
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">12% increased Rarity of Items found</span><span class="mod-cat">Implicit</span></div>
-                    <p class="mod-meta"><code>RingImplicitItemFoundRarityIncrease1</code> · req level 50</p>
-                    <p class="mod-explain">"Increased Rarity" improves the chance that dropped items are Magic, Rare or Unique instead of Normal; it does not add more drops.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">+130 to maximum Life</span><span class="tier t1">T1/8 · best tier</span></div>
-                    <p class="mod-meta"><code>IncreasedLife8</code> "Virile" · roll range 120–139 · req level 54</p>
-                    <p class="mod-explain">Your health pool. When it reaches 0 your character dies. "+X to maximum Life" on gear raises your maximum Life; "% increased maximum Life" scales it by a percentage.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">+150 to maximum Mana</span><span class="tier">T2/12</span></div>
-                    <p class="mod-meta"><code>IncreasedMana11</code> "Blue" · roll range 150–164 · req level 70</p>
-                    <p class="mod-explain">Resource spent to cast spells and use many skills. "+X to maximum Mana" raises the pool; some passive and item effects scale damage from maximum Mana.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">+34% to Fire Resistance</span><span class="tier">T3/8</span></div>
-                    <p class="mod-meta"><code>FireResist6</code> "of the Volcano" · roll range 31–35% · req level 60</p>
-                    <p class="mod-explain">Reduces fire damage taken from hits and ignites.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">+33% to Cold Resistance</span><span class="tier">T3/8</span></div>
-                    <p class="mod-meta"><code>ColdResist6</code> "of the Polar Bear" · roll range 31–35% · req level 60</p>
-                    <p class="mod-explain">Reduces cold damage taken and helps resist freezing and chilling.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">+17 to Strength</span><span class="tier">T5/8</span></div>
-                    <p class="mod-meta"><code>Strength4</code> "of the Lion" · roll range 17–20 · req level 33</p>
-                    <p class="mod-explain">An attribute that supports Strength-based gear and skills (red gems) and contributes to melee damage and Life-related scaling on some effects.</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-panel" id="boss-en" role="tabpanel" hidden>
-          <div class="result-card">
-            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">Act boss</span><span class="pill">Act 1 · Ogham</span></div>
-            <div class="boss-chips">
-              <span class="pill blue">Damage: physical, cold</span>
-              <span class="pill">17 recorded abilities</span>
-              <span class="pill hit ok" style="color:var(--green)">Cited evidence attached</span>
-            </div>
-            <div class="boss-grid">
-              <div class="boss-cell"><span>Resistances &amp; weaknesses</span><b>Cold 30%</b><small>Campaign context</small><b style="display:block;margin-top:4px">Cold 75% (strong)</b><small>Citadel context</small></div>
-              <div class="boss-cell"><span>Phases</span><div class="phase-list"><i>Phase 1A</i><i>Phase 1B: Wolf form</i><i>Phase 2A: Monstrous form</i><i>Phase 2B: Fog circle</i></div></div>
-              <div class="boss-cell"><span>Locations</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
-              <div class="boss-cell"><span>Not in the data</span><b>recommended_preparation</b><small>Reported as missing, never guessed — the answer leans on cited wiki passages.</small></div>
-            </div>
-            <div class="evidence">
-              "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
-              <span class="src">— Count Geonor · section <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">source page</a></span>
-            </div>
-            <p class="missing-line">Advice generated by ExileMentor (if any) is labelled separately from wiki text, and changes to the wiki's summary box are shown as version notes.</p>
-          </div>
-        </div>
-
-        <div class="demo-panel" id="search-en" role="tabpanel" hidden>
-          <div class="search-queries" id="queries-en" role="group" aria-label="Sample queries">
-            <button type="button" class="query-chip" aria-pressed="true" data-q="en-0">Why does a shield recharge only after I stop taking hits?</button>
-            <button type="button" class="query-chip" aria-pressed="false" data-q="en-1">What encounter has a detonator among buried remains?</button>
-            <button type="button" class="query-chip" aria-pressed="false" data-q="en-2">vurusum neden hedefe isabet etmiyor?</button>
-          </div>
-          <div class="search-result" id="search-result-en"></div>
-          <div class="demo-note">Top 5 pages come from the measured Holdout2 run using the E5-small + Jina v2 setup (77.1% Hit@5 · 0.647 nDCG; 2026-12-22); the header's 85.4% / 0.682 comes from the optional Arctic v2 + Jina v2 setup. Green rows are the page marked as the right answer.</div>
-        </div>
-
-      </div>
+    <div class="boss-picker reveal" data-demo="bosses" data-lang="en" aria-label="Boss picker">
+      <label class="field-label" data-copy="bossPick">Pick a boss</label>
+      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Pick a boss"></div>
+      <p class="ask-line"><b data-copy="bossAsk">You ask</b> <span data-role="boss-prompt"></span></p>
+      <pre class="tool-call" data-role="boss-trace"></pre>
+      <div data-role="boss-result"></div>
+      <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
     </div>
-    <p class="demo-note reveal">Item and boss panels show real tool output from the bundled 2026-12-19 data; the search panel replays stored test results.</p>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
-  <section class="wrap" id="how-en">
+  <section class="block wrap" id="how-en">
     <div class="section-head reveal">
-      <div class="kicker">Under the hood</div>
-      <h2>From question to cited answer</h2>
-      <p class="section-lead">The server never invents — it either finds the exact answer in the game data or says what is missing. The AI chat app you connect it to (an "MCP client" such as Claude Desktop or Cursor) writes the conversational reply.</p>
+      <div class="kicker">How it works with your AI app</div>
+      <h2>Your AI app asks. ExileMentor supplies the evidence.</h2>
+      <p class="section-lead">ExileMentor is an MCP server: a local toolbox your AI app can call. It does not write the chat reply — it hands your AI exact facts, cited passages and honest gaps to answer with.</p>
     </div>
-    <div class="pipeline">
-      <div class="pipe-card reveal">
-        <span class="step-n">1</span>
-        <h3>You ask</h3>
-        <p>Paste an item with <code>Ctrl+C</code>, or ask about a boss, mechanic, trade filter or craft in Turkish or English.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <span class="n">1</span>
+        <h3>Connect it once</h3>
+        <p>Install from PyPI, run <code>exile-mentor mcp-config</code>, and paste the printed block into Claude Desktop, Cursor or any MCP client.</p>
       </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">2</span>
-        <h3>Your AI app picks a tool</h3>
-        <p>13 tools it can call: missing data is reported, never guessed; results come back as structured data. (12 only look things up; 1 saves your own build profiles on this machine.)</p>
-        <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
+      <div class="step">
+        <span class="n">2</span>
+        <h3>Ask normally</h3>
+        <p>Paste an item with <code>Ctrl+C</code> or ask about a boss, mechanic, craft or trade filter — in English or Turkish. Your AI app chooses the tool.</p>
       </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">3</span>
-        <h3>It looks up evidence</h3>
-        <p>Keyword search (BM25) and meaning-based search (E5-small text model + local LanceDB vector store) work side by side; both lists are merged (RRF) and the best 25 candidates can optionally be re-ordered by a second model (re-ranker).</p>
-        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>re-ranker</code></div>
-      </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">4</span>
-        <h3>Cited answer</h3>
-        <p>Facts from RePoE (the community's datamined game data) + 138 boss records, and passages with page, section, revision and licence. Every claim is checkable.</p>
-        <div class="tag-row"><code>SQLite</code><code>FTS5 full-text</code><code>CC BY-NC-SA</code></div>
+      <div class="step">
+        <span class="n">3</span>
+        <h3>Get a cited answer</h3>
+        <p>ExileMentor returns datamined facts, tiered mods and wiki passages with page and revision. Missing fields are flagged, never guessed. Your AI writes the reply around that evidence.</p>
       </div>
     </div>
-  </section>
+    <p class="how-foot reveal">12 tools are read-only. 1 saves build profiles on your machine. No API key. No hosted service. No AI model inside ExileMentor.</p>
 
-  <!-- ============ GLAMA ============ -->
-  <section class="wrap" id="glama-en">
-    <div class="section-head reveal">
-      <div class="kicker">MCP directory</div>
-      <h2>Also on Glama</h2>
-      <p class="section-lead">Glama (a directory of AI-tool servers) lists ExileMentor MCP with a live quality badge and a temporary "Try in browser" test page built from the published package.</p>
-    </div>
-    <div class="glama-grid">
-      <div class="glama-card reveal">
-        <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" aria-label="ExileMentor MCP on Glama">
-          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — MCP server rated A on Glama: tool descriptions rated A, 13 tools, upkeep rated B" loading="lazy">
-        </a>
-        <div class="glama-pills">
-          <span class="pill ok">Tool descriptions: A (Glama grade)</span>
-          <span class="pill">13 tools</span>
-          <span class="pill warn">Upkeep: B (Glama grade)</span>
+    <details class="fold reveal">
+      <summary>Under the hood: how evidence is found, and all 13 tools</summary>
+      <div class="fold-body">
+        <p><b>Evidence search:</b> keyword search (BM25) plus, with the optional <code>[rag]</code> extra, meaning-based search (local E5 embeddings in LanceDB). Both result lists are merged (RRF) and the best 25 candidates can be re-ordered by an optional local re-ranker. A query bridge links Turkish questions to the English game terms, and every passage keeps its page, section, revision and licence.</p>
+        <div class="tool-grid">
+          <div class="tool-group"><b>Paste &amp; explain</b><code>explain_item · parse_item · compare_items</code><p>Line-by-line item breakdown with tiers, roll ranges and plain-language explanations. Turkish clipboard supported.</p></div>
+          <div class="tool-group"><b>Bosses &amp; mechanics</b><code>get_boss_guide · search_knowledge</code><p>Damage types, resistances, abilities, phases and cited wiki passages. Missing fields are flagged, not invented.</p></div>
+          <div class="tool-group"><b>Look things up</b><code>search_game_data · get_entry · get_mod_pool</code><p>Search 27,500+ entities and see which mods — and which tiers — can roll on a base at your item level.</p></div>
+          <div class="tool-group"><b>Trade, vendor &amp; crafting</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Offline filter suggestions, a merchant-tab verdict and open-slot craft paths. No live prices.</p></div>
+          <div class="tool-group"><b>Your build</b><code>manage_build_profile</code><p>Save class, ascendancy, skill and priorities locally for tailored notes. The only tool that writes to disk.</p></div>
+          <div class="tool-group"><b>Data honesty</b><code>get_data_status</code><p>Which game version and data build you're on, and how fresh each layer is.</p></div>
         </div>
-        <p>The badge is served live by Glama from the listing, so it always reflects the current grade and tool count.</p>
-        <a class="btn primary" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Open the Glama listing</a>
+        <p style="margin-top:10px">Plus 3 MCP resources and 4 one-click prompt templates: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
       </div>
-      <div class="glama-card reveal">
-        <h3>Try in browser (temporary developer demo)</h3>
-        <p>Glama can launch a temporary developer test page (MCP Inspector) from the published package. It shows raw tool output, shuts down on its own, and is not a chatbot or a permanently hosted service. For normal question-and-answer use, connect the server to your own AI chat app (Claude Desktop, Cursor, etc.) — that app's AI writes the reply.</p>
-        <p>Prefer running it locally? The basic install is a few commands and works offline after the first setup — no API key, no hosted service.</p>
-        <a class="btn" href="#quickstart-en">See the quick start</a>
-      </div>
-    </div>
+    </details>
   </section>
 
-  <!-- ============ SCOREBOARD ============ -->
-  <section class="wrap" id="scoreboard-en">
+  <!-- ============ INSTALL ============ -->
+  <section class="block wrap" id="quickstart-en">
     <div class="section-head reveal">
-      <div class="kicker">Latest scorecard</div>
-      <h2>Search-quality test results (v0.5.0)</h2>
-      <p class="section-lead">Current offline data build: 271 source documents / 1,923 text passages ("chunks") / 138 boss records. Pick a metric — the bars show that metric's score (0–1; multiply by 100 for a percentage). The best row is highlighted per metric.</p>
+      <div class="kicker">Install from PyPI</div>
+      <h2>Install once. Keep the data — and your items — on your machine.</h2>
+      <p class="section-lead">Python 3.11+. Install the package from PyPI; <code class="inline-code">setup</code> downloads a checksum-verified data pack (or builds it from bundled raw data). After that, the basic install runs entirely offline: no account, no API key, and ExileMentor never uploads your item text.</p>
+    </div>
+    <div class="install-grid">
+      <div class="code-card reveal">
+        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
+<span class="p">exile-mentor</span> setup
+<span class="p">exile-mentor</span> mcp-config
+<span class="p">exile-mentor</span> ui      <span class="c"># optional local web UI: http://127.0.0.1:8766/</span>
+<span class="p">exile-mentor</span> doctor  <span class="c"># checks everything, with fix hints</span></code></pre></div>
+        <p class="alt-ui">Or use <code>pip install --user exile-mentor-mcp</code>. No AI app? <code>exile-mentor ui</code> opens a local page for item and boss lookups with no model and no internet.</p>
+        <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
+      </div>
+      <div class="pack-card reveal">
+        <h3>One checked data pack. Then you're offline.</h3>
+        <ul class="pack-list">
+          <li><b>Downloaded once, verified on arrival.</b><code>setup</code> fetches <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
+          <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 271 wiki/glossary documents → 1,923 searchable passages, 138 boss records, 4,451 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
+          <li><b>Stays local.</b>Local SQLite databases and a local search index. The local page only listens on <code>127.0.0.1</code>; the MCP server answers from local files. Using Claude Desktop or Cursor? That app handles the conversation under its own terms.</li>
+        </ul>
+        <p class="proof-note">It is a plain GitHub release file, not a torrent — one verified download instead of scraping many sources.</p>
+      </div>
+    </div>
+    <details class="fold reveal">
+      <summary>Optional: add hybrid search ([rag]) — local embeddings, re-ranker and model licences</summary>
+      <div class="fold-body">
+        <p>Hybrid search adds meaning-based search (ONNX embeddings, model downloaded once from Hugging Face), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker. The basic install stays keyword-only by design.</p>
+        <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+<span class="p">exile-mentor</span> setup --with-embeddings
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
+        <p>Defaults: <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX export) and <code>bge-reranker-v2-m3</code> (Apache-2.0). Optional alternatives: <code>gte-multilingual-reranker-base</code> (Apache-2.0), <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0), and <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, non-commercial use only</b>, never the default).</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ PROOF / SCOREBOARD ============ -->
+  <section class="block wrap" id="scoreboard-en">
+    <div class="section-head reveal">
+      <div class="kicker">Scoreboard &amp; evidence</div>
+      <h2>The full scoreboard — and the rest of the evidence.</h2>
+      <p class="section-lead">The headline is the locked hard test. Here is every tested setup, the broader Gold set, and the checks that don't fit in one number.</p>
     </div>
 
-    <div class="metric-switch" role="group" aria-label="Metric">
+    <div class="metric-switch reveal" role="group" aria-label="Metric">
       <button type="button" data-metric="hit" aria-pressed="false">Top-5 hit rate (Hit@5)</button>
       <button type="button" data-metric="mrr" aria-pressed="false">First-hit rank (MRR)</button>
       <button type="button" data-metric="ndcg" aria-pressed="true">Ranking quality (nDCG@5)</button>
@@ -699,197 +549,81 @@ Item Level: 80
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
         <h3>Holdout2 (unseen hard test)</h3>
-        <div class="sub">48 player-style questions · locked before tuning · scored once</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.7292</b> / <b data-v="mrr">0.5215</b> / <b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7500</b> / <b data-v="mrr">0.5340</b> / <b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7917</b> / <b data-v="mrr">0.6222</b> / <b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b> / <b data-v="mrr">0.6285</b> / <b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best · all 3 metrics</span></span><span class="vals"><b data-v="hit">0.8542</b> / <b data-v="mrr">0.6517</b> / <b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">48 player-style questions · locked before tuning · scored once · 1,923-passage build</div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.7292</b><b data-v="mrr">0.5215</b><b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7500</b><b data-v="mrr">0.5340</b><b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7917</b><b data-v="mrr">0.6222</b><b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b><b data-v="mrr">0.6285</b><b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best · all 3 metrics</span></span><span class="vals"><b data-v="hit">0.8542</b><b data-v="mrr">0.6517</b><b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal" data-set="gold">
         <h3>Gold set (broad known-answer test)</h3>
-        <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended (many easier, so scores run higher)</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.8955</b> / <b data-v="mrr">0.8558</b> / <b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9204</b> / <b data-v="mrr">0.8633</b> / <b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9502</b> / <b data-v="mrr">0.8727</b> / <b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9403</b> / <b data-v="mrr">0.8799</b> / <b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b> / <b data-v="mrr">0.8784</b> / <b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended</div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Keyword search only</span><span class="vals"><b data-v="hit">0.8955</b><b data-v="mrr">0.8558</b><b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9204</b><b data-v="mrr">0.8633</b><b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE re-ranker <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9502</b><b data-v="mrr">0.8727</b><b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9403</b><b data-v="mrr">0.8799</b><b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8784</b><b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
+    <p class="proof-note reveal">Holdout2 is the harder 48-question test, so its scores run lower than the broader 201-question Gold set. The winning setup differs by metric: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (all 3 metrics) and Gold nDCG → Arctic v2 + Jina v2. Jina is optional and non-commercial; the default re-ranker (bge) is not in this table.</p>
 
-    <div class="note reveal">
-      <p><strong>Also measured — automatic checks:</strong> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish localisation (55 bosses × 9 checks): <strong>100%</strong>. <strong>AI-graded answers</strong> (v0.4.1 run, not re-run for v0.5.0; 301 questions answered by two AI models and graded by separate AI judges): <strong>95.7%</strong> DeepSeek answers / <strong>87.7%</strong> Qwen answers. <strong>Overall project score</strong> (v0.4.2 inputs; our own weighting — 45% facts, 35% search quality across all 201 questions, 20% trust checks — not an industry standard): <strong>94.96%</strong> keyword search / <strong>95.18%</strong> keyword + meaning search. The re-ranker is optional; if it is unavailable, search keeps the merged keyword + meaning order (RRF) and shows a notice that re-ranking is off. Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only) and is never the default.</p>
-    </div>
-    <div class="note reveal">
-      <p><strong>How to read the bars:</strong> <b>Hit@5</b> = share of questions where a right wiki page makes the top 5. <b>MRR</b> = how close to #1 the first right page lands (1.0 = always first; 0.65 ≈ usually around 2nd). <b>nDCG@5</b> = a 0–1 score for how well the whole top 5 is ordered (right pages nearer the top = closer to 1.0; stricter than Hit@5). <b>Holdout2</b> is the 48-question hard test locked before tuning; <b>Gold</b> is the broader 201-question set with many easier questions, so it scores higher. E5-small, Arctic v2, GTE, Jina v2 and bge are off-the-shelf AI search models; a <b>re-ranker</b> re-orders the top 25 candidates, and <b>RRF</b> merges the keyword and meaning result lists.</p>
-    </div>
-    <details class="faq-item" style="margin-top:12px">
-      <summary>Score glossary — plain-language version (exact terms for the curious)</summary>
-      <div class="faq-body">
-        <p><b>Holdout2 (the hard test):</b> 48 open-ended questions written by the project and locked before any tuning; used only as a final check, never to tune. 85.4% Hit@5 = 41 of 48 questions had the right page in the top 5. <i>Technical:</i> fresh holdout2, 48 queries, page-level primary labels.</p>
-        <p><b>Gold set (the broad test):</b> 201 questions: 99 hand-written, 30 template-generated, 72 older open-ended. It mixes many straightforward questions with hard ones, so scores run higher. "Gold" is just the project's name for this set — it is not a perfect, human-verified gold standard.</p>
-        <p><b>Hit@5 / MRR / nDCG@5:</b> Hit@5 counts questions with a right page in the top 5. MRR rewards putting the first right page at #1. nDCG@5 also rewards putting all right pages near the top and is stricter than Hit@5. <i>Technical:</i> HitRate@5, MRR@5, binary nDCG@5 on primary labels; formulas and confidence intervals in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p>
-        <p><b>Model names (E5-small, Arctic v2, GTE, Jina v2, bge):</b> the embedding model finds pages by meaning; the re-ranker re-orders the top 25 candidates. The shipped default is E5-small + bge (not in this table). Jina v2 is CC BY-NC 4.0 (non-commercial) and never the default.</p>
-        <p><b>AI-graded answers (LLM-as-judge):</b> two small models (DeepSeek, Qwen) answered 301 simulated player questions through the real server; separate AI judges graded them. Last run in v0.4.1: DeepSeek 95.7%, Qwen 87.7%. Not re-run for v0.5.0. <i>Technical:</i> answer-level LLM-as-judge, 301 cases × 2 student models.</p>
-        <p><b>Overall project score:</b> one number using our own weights: 45% fact accuracy + 35% search-quality nDCG over all 201 questions + 20% source and trust checks. It is not an industry benchmark and uses v0.4.2 numbers; v0.5.0 models are not included. <i>Technical:</i> composite server eval score, 0.9496 lexical / 0.9518 hybrid.</p>
-        <p><b>v0.4.1 / v0.4.2 / v0.5.0:</b> project releases in date order (v0.5.0, 2026-12-22, is current). Only search quality was re-measured in v0.5.0; the answer test and project score are older runs.</p>
-        <p><b>1,923 passages ("chunks") / 271 documents:</b> the searchable wiki and glossary text split into 1,923 passage-sized pieces from 271 pages.</p>
+    <details class="fold reveal">
+      <summary>What else we measure — and what wasn't re-run for v0.5.0</summary>
+      <div class="fold-body">
+        <p><b>Automatic honesty checks (100%):</b> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish output (55 bosses × 9 checks).</p>
+        <p><b>AI-graded answers (v0.4.1 run, not re-run for v0.5.0):</b> DeepSeek answers 95.7%, Qwen answers 87.7% — 301 questions answered by two AI models through a real local MCP connection and graded by separate AI judges.</p>
+        <p><b>Overall project score (v0.4.2 inputs, not recomputed for v0.5.0):</b> 94.96% keyword-only / 95.18% keyword + meaning — our own weights: 45% facts, 35% search quality across all 201 questions, 20% trust checks. Not an industry benchmark.</p>
       </div>
     </details>
-  </section>
-
-  <!-- ============ PROGRESSION ============ -->
-  <section class="wrap" id="progression-en">
-    <div class="section-head reveal">
-      <div class="kicker">Step-by-step development</div>
-      <h2>How the score moved</h2>
-      <p class="section-lead">Each release is an experiment: record a starting score, change one thing, re-measure, keep the raw results. Scores are top-5 hit rate (Hit@5) on the 48-question unseen test (Holdout2) unless noted.</p>
-    </div>
-    <div class="timeline">
-      <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.1 · starting point</span>
-        <h3>Record the starting point</h3>
-        <p>First locked Holdout2 baseline (48 questions) on the 254-document / 1,856-passage text collection; item facts, boss fields and source checks were already 100%.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 keyword-only: Hit@5 / ranking quality</span><b>66.7% / 0.448</b></li>
-          <li><span>Holdout2 keyword + meaning: Hit@5 / ranking quality</span><b>58.3% / 0.393</b></li>
-          <li><span>Overall project score</span><b>~92.9%</b></li>
-        </ul>
+    <details class="fold reveal">
+      <summary>How the score moved (v0.4.1 → v0.5.0)</summary>
+      <div class="fold-body">
+        <p><b>v0.4.1 (starting point, 254 docs / 1,856 passages):</b> Holdout2 keyword-only 66.7% · nDCG 0.448; keyword + meaning 58.3% · nDCG 0.393; overall project score ~92.9%.</p>
+        <p><b>v0.4.2 (second tuning round, no new AI model):</b> stricter version/topic filtering, no stray glossary matches, up to 8 extra related search terms, 13 new explainer cards (55→68), 430-term glossary → keyword-only 77.1% (+10.4 points), keyword + meaning 72.9% (+14.6 points); overall 94.96% / 95.18%.</p>
+        <p><b>v0.5.0 (current, 1,923-passage build):</b> keyword-only 72.92% · nDCG 0.5427; E5-small keyword + meaning (RRF) 75.00% · 0.5665; + GTE re-ranker 79.17% · 0.6393; + Jina v2 re-ranker 77.08% · 0.6465; Arctic v2 + Jina v2 85.42% · nDCG 0.6815. All rows are published, including losses.</p>
+        <p><b>Honest reading:</b> on the unseen hard test the right page lands in the top 5 for 72.9–85.4% of questions across the five v0.5.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; v0.5.0 uses a newer, larger text collection, so compare within a version. Hybrid search is not always better: without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%). All answer keys are written by the project team, not independent human reviewers.</p>
       </div>
-      <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.2 · second tuning round</span>
-        <h3>Tuning search without AI models</h3>
-        <p>Stricter filtering by game version and topic, no stray glossary matches, up to 8 extra related search terms added to the query, 13 new short explainer cards (55→68) and a 430-term English↔Turkish glossary. No new AI model or dependency.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 keyword-only Hit@5</span><b class="up">77.1% · +10.4 points</b></li>
-          <li><span>Holdout2 keyword + meaning Hit@5</span><b class="up">72.9% · +14.6 points</b></li>
-          <li><span>Overall score (keyword / hybrid)</span><b class="up">94.96% / 95.18%</b></li>
-        </ul>
+    </details>
+    <details class="fold reveal">
+      <summary>How we test without fooling ourselves</summary>
+      <div class="fold-body">
+        <p><b>1. Write the test sets.</b> The hard test: 48 hard open-ended questions locked before tuning. The broad set: 201 questions (99 hand-picked, 30 templated, 72 open-ended). Two practice sets (36 + 60) are only for tuning.</p>
+        <p><b>2. Measure before changing.</b> Record the current scores on the practice sets and, when no models change, on the 48-question hard test.</p>
+        <p><b>3. Change one thing, tune on practice.</b> Synonyms, explainer cards, question rewriting, a re-ranker or a new meaning-search model — one at a time. Tuning only ever sees the practice sets, never the locked hard test.</p>
+        <p><b>4. Check the locked test once, then check nothing broke.</b> Score Holdout2 once after the change; hand-written and template-question scores, citations, item/boss facts, "not in my data" answers and source checks must not go down.</p>
+        <p><b>5. Publish every result.</b> Every run saves raw JSON to <code>evals/results/</code> and a dated report to <code>docs/experiments/</code>; the automated build check (CI) re-runs the baseline on Linux.</p>
       </div>
-      <div class="step-card best reveal">
-        <span class="ver"><i></i>v0.5.0 · current release: better search models</span>
-        <h3>Same text collection, better ranking</h3>
-        <p>New 1,923-passage build; an optional offline re-ranker (bge by default; GTE and Jina v2 also tested) and the optional Snowflake Arctic v2 meaning-search model. All rows are published, including losses.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 best setup (Arctic v2 + Jina v2) — all 3 metrics</span><b class="up">Hit@5 85.4% · nDCG 0.682</b></li>
-          <li><span>Holdout2 with default embedding (E5-small + GTE re-ranker)</span><b>79.2% · nDCG 0.639</b></li>
-          <li><span>Gold set best — Hit@5 (E5-small + GTE) / nDCG (Arctic v2 + Jina v2)</span><b class="up">95.0% / 0.877</b></li>
-        </ul>
+    </details>
+    <details class="fold reveal">
+      <summary>What do Hit@5, MRR and nDCG@5 mean?</summary>
+      <div class="fold-body">
+        <p><b>Hit@5 (top-5 hit rate)</b> — share of questions where a right wiki page appears in the top 5 results. 85.4% on Holdout2 = 41 of 48 questions.</p>
+        <p><b>MRR (first-hit rank)</b> — how close to #1 the first right page lands: 1.0 = always first; 0.65 ≈ usually around 2nd.</p>
+        <p><b>nDCG@5 (ranking quality)</b> — a 0-to-1 score for how well the whole top 5 is ordered: right pages nearer the top score closer to 1.0; stricter than Hit@5.</p>
+        <p><b>Holdout2 (hard test) vs Gold set (broad test)</b> — Holdout2 is 48 questions locked before any tuning and scored once per change; Gold is 201 project-written questions (many easier), used to catch regressions. "Gold" is just the set's name — not a perfect, human-verified gold standard.</p>
+        <p><b>Setup names</b> — the embedding model finds pages by meaning; the re-ranker re-orders the top 25 candidates. The shipped default is E5-small + bge. Jina v2 is CC BY-NC 4.0 (non-commercial) and never the default.</p>
+        <p><b>1,923 passages ("chunks") / 271 documents</b> — the searchable wiki and glossary text split into 1,923 passage-sized pieces from 271 pages.</p>
       </div>
-    </div>
-    <div class="note reveal">
-      <p><strong>Honest reading:</strong> on the unseen Holdout2 test the right page lands in the top 5 for 72.9–85.4% of questions across the five v0.5.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; the v0.5.0 rows use a newer, larger text collection, so compare within a version, not across versions. The "correct answers" were written by the project team, not independent human reviewers. Also honest: hybrid search is not always better — without a re-ranker, keyword-only beat hybrid on Holdout2 (77.1% vs 72.9%).</p>
-    </div>
-  </section>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Evaluation-driven workflow</div>
-      <h2>How we build and score it</h2>
-      <p class="section-lead">Every feature or model decision follows the same five steps, and every report is checked into the repository.</p>
-    </div>
-    <div class="process-grid">
-      <div class="process-card reveal">
-        <span class="num">01</span>
-        <h3>Write the test sets</h3>
-        <p>The hard test: 48 hard open-ended questions, locked before tuning. The broad set: 201 questions (99 hand-picked, 30 templated, 72 open-ended). Two practice sets (36 + 60) are only for tuning.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">02</span>
-        <h3>Measure before changing</h3>
-        <p>First record how the current version scores on the practice sets and, when no models change, on the 48-question hard test.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">03</span>
-        <h3>Change one thing, tune on practice</h3>
-        <p>Synonyms, short mechanics explainers, question rewriting, a re-ranker or a new meaning-search model — one at a time. Tuning only ever sees the practice sets, never the locked hard test.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">04</span>
-        <h3>Check the locked test once, then check nothing broke</h3>
-        <p>Run Holdout2 once after the change. Hand-written and template-question scores, citations, item/boss facts, "not in my data" answers and source checks must not go down.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">05</span>
-        <h3>Publish every result</h3>
-        <p>Every run saves raw JSON to <code>evals/results/</code> and a dated report to <code>docs/experiments/</code>; the automated build check (CI) re-runs the baseline on Linux.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES ============ -->
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">What it does</div>
-      <h2>Search you can measure, ready for your AI chat app (MCP)</h2>
-      <p class="section-lead">13 tools, 271 source documents / 1,923 passages, 138 boss records, 4,451 Turkish game-term names, 1,701 Turkish mod templates and 229 tests.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal">
-        <h3>Item analysis</h3>
-        <p>Finds the base type, matches every mod to RePoE game data, adds per-base tier, family size, roll positions and ranges, and explains stats with 68 short mechanics explainers.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Boss &amp; encounter data</h3>
-        <p>Structured records with damage types, resistances and weaknesses, abilities, phases, locations, preparation tips and source revision citations.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Hybrid search (optional extra)</h3>
-        <p>Keyword matching (BM25) + meaning-based search vectors (E5 embeddings, run locally via ONNX) stored in LanceDB and merged with RRF; a query-normalising step, heading-enriched passage titles and an optional offline re-ranker.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Bilingual by design</h3>
-        <p>Turkish and English questions, a 430-term English↔Turkish glossary and extra Turkish explanations for item lines copied from a Turkish game client.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QUICK START ============ -->
-  <section class="wrap" id="quickstart-en">
-    <div class="section-head reveal">
-      <div class="kicker">Quick start</div>
-      <h2>Run it in a few commands</h2>
-      <p class="section-lead">Requires Python 3.11+. The basic install searches by keywords only (no AI model to download), needs no API key and works offline after the first data setup — which is the only part that needs the internet.</p>
-    </div>
-    <div class="code-grid">
-      <div class="code-card reveal">
-        <h3>Core install + local web UI</h3>
-        <p>Downloads a checked game-data pack (or builds it locally from raw data); the local page only listens on your computer (localhost) and never sends item text over the network.</p>
-        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
-<span class="p">exile-mentor</span> setup
-<span class="p">exile-mentor</span> mcp-config
-<span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># checks everything works, with fix hints</span></code></pre></div>
-      </div>
-      <div class="code-card reveal">
-        <h3>Optional hybrid search (extra install: <code>[rag]</code>)</h3>
-        <p>Adds a local vector database (LanceDB), meaning-based search (embeddings) and the optional re-ranker model (runs offline via ONNX).</p>
-        <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
-<span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-      </div>
-    </div>
-    <div class="note reveal">
-      <p><strong>Advanced — you can swap the AI search models.</strong> Out of the box it uses <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX export) and <code>bge-reranker-v2-m3</code> (Apache-2.0). Set <code>EXILE_MENTOR_EMBEDDING_MODEL</code> or <code>EXILE_MENTOR_RERANKER_MODEL</code> to choose another model. <strong>Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only)</strong> and is never the default; use BGE or GTE (Apache-2.0) for commercial use.</p>
-    </div>
+    </details>
+    <p class="raw-links reveal"><a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation methodology</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Experiment reports</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results (JSON)</a></p>
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="wrap" id="faq-en">
+  <section class="block wrap" id="faq-en">
     <div class="section-head reveal">
       <div class="kicker">FAQ</div>
       <h2>Common questions from players</h2>
     </div>
-    <div class="faq reveal">
-      <details class="faq-item" open>
+    <div class="faq-list reveal">
+      <details class="faq-item">
         <summary>Do I need to know how to code?</summary>
         <div class="faq-body"><p>No. <code>exile-mentor ui</code> opens a local web page where you paste an item or ask a question. For AI chat apps that support MCP (Claude Desktop, Cursor, etc.), <code>exile-mentor mcp-config</code> prints a ready-to-paste settings block.</p></div>
       </details>
       <details class="faq-item">
         <summary>Is it free? Does it need an API key?</summary>
-        <div class="faq-body"><p>The project is free and open source (MIT licence). Basic features need no API key and work offline after the first setup; no AI model is bundled inside the server — the AI chat app you connect it to writes the conversational reply.</p></div>
+        <div class="faq-body"><p>The project is free and open source (MIT licence). Basic features need no API key and work offline after the first setup; no AI model is bundled inside the server — the AI chat app you connect writes the conversational reply.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does it work in Turkish?</summary>
@@ -901,34 +635,23 @@ Item Level: 80
       </details>
       <details class="faq-item">
         <summary>Where does my item text go?</summary>
-        <div class="faq-body"><p>Nowhere. The local page only listens on your own computer (<code>127.0.0.1</code>), and answers come from local data with no internet call. One optional tool saves your own build profiles locally; everything else only reads. ExileMentor never uploads or sends your text to a model.</p></div>
+        <div class="faq-body"><p>Nowhere. The local page only listens on your own computer (<code>127.0.0.1</code>), and answers come from local data with no internet call. One optional tool saves your own build profiles locally; everything else only reads. ExileMentor never uploads or sends your text to a model. If you use Claude Desktop or Cursor, that app handles the conversation under its own terms.</p></div>
       </details>
-      <details class="faq-item">
-        <summary>Why are there two kinds of score: automated checks and AI-graded answers?</summary>
-        <div class="faq-body"><p>Because "the answer sounds right" is not evidence. One set of checks tests the server directly: item facts, boss fields, whether search puts the right page on top, citations, saying "not in my data" when data is missing, and Turkish output. The other lets two small AI models (DeepSeek, Qwen) answer 301 simulated player questions through the real server and has separate AI judges grade them. The AI-graded test was last run in v0.4.1 and has not been repeated for v0.5.0; all limits are listed in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p></div>
-      </details>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Links</div>
-      <h2>Read the raw results</h2>
-    </div>
-    <div class="links reveal">
-      <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub repository</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.md">README (English)</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation methodology</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Experiment reports</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results (JSON)</a>
-      <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
-      <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama</a>
     </div>
   </section>
 
   <footer class="wrap">
-    <p>Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games.</p>
+    <div class="footer-links">
+      <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.md">README (English)</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
+      <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
+      <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama listing ↗</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">Licences</a>
+    </div>
+    <p>Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games. The browser demo runs on four real sample items and six real boss records; the full package runs the same tools locally against the bundled data pack. Glama also offers a temporary developer test page (raw tool output, not a chatbot).</p>
     <p>Code is open source under the MIT licence. PoE2 Wiki text is used under CC BY-NC-SA 3.0 (non-commercial, share-alike, credit required); Jina Reranker v2 is CC BY-NC 4.0 (non-commercial only). See <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
   </footer>
 </div>
@@ -936,222 +659,175 @@ Item Level: 80
 <!-- ============================== TÜRKÇE ============================== -->
 <div class="lang" id="lang-tr" lang="tr" hidden>
 
-  <div class="wrap">
-    <div class="hero">
-      <span class="eyebrow">v0.5.0 · Kaynak gösterilen, test edilmiş yanıtlar · Path of Exile 2 1.0</span>
-      <h1>ExileMentor MCP</h1>
-      <p class="tagline">Path of Exile 2 için <em>test edilmiş, kaynak gösterilen yanıtlar</em> — yapay zekâ uygulamana eklenti (MCP sunucusu) ya da terminal aracı (CLI) olarak.</p>
-      <p class="lead">Bir eşya yapıştır, boss sor ya da wiki'de ara. Her yanıt oyun verisinden ve kaynak gösterilen wiki metinlerinden gelir — neyin yayımlanacağını önceden kilitlenen 48 soruluk zor test (Holdout2), 201 soruluk geniş set (Gold) ve tekrarlanabilir ölçümler belirler.</p>
-      <div class="cta">
-        <a class="btn primary" href="#demo-tr">Demoyu dene</a>
-        <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">GitHub'da görüntüle</a>
-        <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">PyPI'dan kur (Python paketleri)</a>
+  <section class="hero wrap" id="try-tr">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-copy">
+          <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok · çevrimdışı</span>
+          <h1>ExileMentor MCP</h1>
+          <p class="tagline">Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru. Eşya yapıştır. Boss sor. <em>Kaynaklı</em> yanıt al.</p>
+          <p class="lead">ExileMentor, Claude Desktop veya Cursor'a bağlanır; kendi yerel web sayfası da var. Tek bir doğrulanmış çevrimdışı bilgi paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
+          <div class="cta">
+            <a class="btn primary" href="#try-tr" data-focus-demo>Hemen dene — kurulum yok</a>
+            <a class="btn" href="#quickstart-tr">PyPI'dan kur</a>
+            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+          </div>
+          <p class="hero-trust">Ücretsiz ve açık kaynak (MIT)<span>·</span>Python 3.11+<span>·</span>API anahtarı yok<span>·</span>Kurulumdan sonra çevrimdışı</p>
+        </div>
+
+        <div class="headline-score reveal">
+          <div class="score-number">%85,4</div>
+          <div class="score-copy">
+            <div class="score-kicker">Holdout2 Hit@5 · doğru wiki sayfası ilk 5'te</div>
+            <p class="score-gloss">48 kilitli, görülmemiş sorunun <b>41'inde</b> doğru wiki sayfası ilk 5'e girdi — test edilen beş arama kurulumunun en iyisi (Arctic v2 + Jina v2 yeniden sıralayıcı; isteğe bağlı, CC BY-NC 4.0, varsayılan değil).</p>
+            <p class="score-meta">v0.5.0 · 1.923 parçalı veri seti · 2026-12-22</p>
+            <a class="score-link" href="#scoreboard-tr">Tam skor tablosunu gör: 5 kurulum, temel kurulumun puanı ve kanıtın geri kalanı →</a>
+          </div>
+        </div>
+        <ul class="hero-points reveal">
+          <li><span class="pt">▸</span><span><b>Yapay zekâ uygulamanın içinde çalışır.</b> Claude Desktop, Cursor veya herhangi bir MCP istemcisi — ya da kendi yerel sayfası.</span></li>
+          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 271 belge → 1.923 metin parçası, 138 boss, 4.451 Türkçe isim — bir kez indir, sonra internet yok.</span></li>
+          <li><span class="pt">▸</span><span><b>Türkçe sonradan eklenmedi.</b> Türkçe panodan eşya yapıştır; tier ve aralıklar yine çözülür.</span></li>
+        </ul>
       </div>
-      <p class="hero-note">Glama'da listeli (yapay zekâ araçları dizini): <b>araç açıklamaları A notu</b> · 13 araç · güncellik B<span class="dot">•</span><a href="#glama-tr">Tarayıcıda dene (geçici demo)</a></p>
-    </div>
 
-    <div class="score-chips reveal">
-      <div class="chip"><strong>%85,4</strong><b>Holdout2 Hit@5 (ilk 5'te doğru sayfa)</b><span>en iyi kurulum: Arctic v2 + Jina v2 · 48 kilitli görülmemiş soru</span></div>
-      <div class="chip"><strong>0,682</strong><b>Holdout2 nDCG@5 (sıralama kalitesi)</b><span>Arctic v2 + Jina v2 · ilk 5'in sıralaması için 0–1 puan · aynı 48 soru</span></div>
-      <div class="chip"><strong>%95,0</strong><b>Gold Hit@5 (geniş set)</b><span>en iyi: E5-small + GTE yeniden sıralayıcı · 201 soru, çoğu daha kolay</span></div>
-      <div class="chip"><strong>0,877</strong><b>Gold nDCG@5 (geniş set)</b><span>en iyi: Arctic v2 + Jina v2 · aynı 201 soru</span></div>
-      <div class="chip"><strong>%95,7</strong><b>Yapay zekâ hakemli yanıt puanı</b><span>DeepSeek yanıtları · 301 soru · v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi</span></div>
-      <div class="chip"><strong>%95,18</strong><b>Toplam proje puanı (kendi formülümüz)</b><span>hibrit arama · v0.4.2 girdileri · ağırlıklar projeye ait, standart bir kıyas değil</span></div>
+      <!-- live item bench -->
+      <div class="bench" data-demo="items" data-lang="tr" aria-label="Eşya Tezgâhı">
+        <div class="bench-bar">
+          <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBarTr">Tarayıcı mini motoru · 4 gerçek örnek</span></span>
+          <span>Sunucu yok · API anahtarı yok</span>
+        </div>
+        <div class="bench-body">
+          <label class="field-label" data-copy="samplesLabel">Gerçek bir eşya seç</label>
+          <div class="sample-row" data-role="samples" role="group" aria-label="Gerçek bir eşya seç"></div>
+          <label class="field-label" for="item-editor-tr" data-copy="clipboardLabel">Pano metni</label>
+          <textarea class="editor" id="item-editor-tr" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+          <div class="editor-foot">
+            <div class="preset-row" data-role="presets" role="group" aria-label="Tek tıkla dene"></div>
+            <span class="input-lang" data-role="input-lang"></span>
+          </div>
+          <p class="hint-line" data-copy="clipboardHint"></p>
+          <p class="hint-line" data-role="preset-hint"></p>
+          <p class="delta-line" data-role="delta" hidden></p>
+          <p class="ask-line"><b data-copy="ask">Sen sorarsın</b> <span data-copy="prompt">“Bu eşya iyi mi? Hangi modlar önemli?”</span></p>
+          <pre class="tool-call" data-role="tool-call"></pre>
+          <div class="result-region" data-role="result" role="region" aria-label="Araç sonucu" tabindex="0"></div>
+          <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="scope-note" data-scope></p>
+      </div>
     </div>
-    <p class="chips-note reveal"><b>Sayıları nasıl seçiyoruz:</b> Her arama değeri aynı 1.923 parçalı veri setinde (v0.5.0, 2026-12-22) ölçülen 5 kurulumun en iyisidir. Holdout2 ayarlamadan önce kilitlenen daha zor 48 soruluk testtir; bu yüzden puanları daha geniş 201 soruluk Gold setinden düşüktür — ikisini de gösteriyoruz. En iyi kurulum ölçüte göre değişir: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (3 ölçütte de) ve Gold nDCG → Arctic v2 + Jina v2. Jina CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir; varsayılan yeniden sıralayıcı (bge) bu tabloda yok. Yapay zekâ hakemli yanıt testi en son v0.4.1'de, toplam proje puanı ise v0.4.2 girdileriyle hesaplandı — ikisi de v0.5.0 için yeniden ölçülmedi. Tüm cevap anahtarlarını proje yazdı, dış bir panel değil.</p>
-  </div>
+    <noscript><p class="hint-line">Canlı demo için JavaScript gerekir. Sayfanın geri kalanı JavaScript olmadan da çalışır.</p></noscript>
+  </section>
 
-  <!-- ============ DEMO ============ -->
-  <section class="wrap" id="demo-tr">
+  <!-- ============ BOSS PICKER ============ -->
+  <section class="block wrap">
     <div class="section-head reveal">
-      <div class="kicker">Kurulum olmadan dene</div>
-      <h2>Paketli veriden üretilmiş üç gerçek yanıt</h2>
-      <p class="section-lead">Bir sekmeye tıkla. Aşağıdaki her şey gerçek ExileMentor çıktısından ve ölçülmüş bir arama denemesinden gelir — canlı sunucu gerekmez.</p>
+      <div class="kicker">Boss aracını dene</div>
+      <h2>Bir patron seç. Gerçekleri, kaynakları ve dürüst boşlukları gör.</h2>
+      <p class="section-lead">Paketli wiki anlık görüntüsünden altı gerçek patron kaydı. Patronu değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları — veride olmayanlar dahil — anında gör.</p>
     </div>
-
-    <div class="demo-shell reveal">
-      <div class="demo-bar">
-        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="demo-tabs" role="tablist" aria-label="Demo araçları">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="item-tr">Eşya analizi</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="boss-tr">Boss rehberi</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search-tr">Wiki araması</button>
-        </div>
-      </div>
-      <div class="demo-body">
-
-        <div class="demo-panel" id="item-tr" role="tabpanel">
-          <div class="demo-grid">
-            <div class="demo-input">
-              <h3>Oyundan kopyalandı (Ctrl+C)</h3>
-              <pre class="item-paste"><span class="r">Nadirlik: Nadir</span>
-<span class="r">Kader Döngüsü</span>
-<span class="r">Altın Yüzük</span>
-<span class="sep">--------</span>
-Eşya Seviyesi: 80
-<span class="sep">--------</span>
-Bulunan eşyalar için %12 artırılmış nadirlik
-<span class="sep">--------</span>
-Maksimum cana +130
-Maksimum manaya +150
-Ateş Direncine %34
-Soğuk Direncine %33
-Kuvvete +17</pre>
-              <p class="paste-hint">İngilizce veya Türkçe pano metni. Eşya metnin bilgisayarından çıkmaz; sunucunun kendi yapay zekâ modeli yoktur.</p>
-            </div>
-            <div class="demo-output">
-              <h3>explain_item → satır satır sonuç</h3>
-              <div class="result-card">
-                <div class="result-head">
-                  <h3>Kader Döngüsü · Altın Yüzük</h3>
-                  <span class="pill ok">6/6 satır eşleşti</span>
-                </div>
-                <ul class="mod-list">
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Bulunan eşyalar için %12 artırılmış nadirlik</span><span class="mod-cat">Örtük mod (Implicit)</span></div>
-                    <p class="mod-meta"><code>RingImplicitItemFoundRarityIncrease1</code> · gereken seviye 50</p>
-                    <p class="mod-explain">"Artırılmış Nadirlik" düşen eşyaların Normal yerine Sihirli, Nadir veya Eşsiz gelme şansını yükseltir; daha fazla eşya düşürmez.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Maksimum cana +130</span><span class="tier t1">T1/8 · en iyi tier</span></div>
-                    <p class="mod-meta"><code>IncreasedLife8</code> "Virile" · roll aralığı 120–139 · gereken seviye 54</p>
-                    <p class="mod-explain">Can havuzun. 0'a düştüğünde karakter ölür. Eşyadaki "+X maksimum can" değeri havuzu doğrudan yükseltir; "% artırılmış maksimum can" ise yüzdelik olarak ölçekler.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Maksimum manaya +150</span><span class="tier">T2/12</span></div>
-                    <p class="mod-meta"><code>IncreasedMana11</code> "Blue" · roll aralığı 150–164 · gereken seviye 70</p>
-                    <p class="mod-explain">Büyü yapmak ve birçok beceriyi kullanmak için harcanan kaynak. "+X maksimum mana" havuzu yükseltir; bazı pasif ve eşya etkileri hasarı maksimum manadan ölçekler.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Ateş Direncine %34</span><span class="tier">T3/8</span></div>
-                    <p class="mod-meta"><code>FireResist6</code> "of the Volcano" · roll aralığı %31–35 · gereken seviye 60</p>
-                    <p class="mod-explain">Vuruşlardan ve yakma etkilerinden alınan ateş hasarını azaltır.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Soğuk Direncine %33</span><span class="tier">T3/8</span></div>
-                    <p class="mod-meta"><code>ColdResist6</code> "of the Polar Bear" · roll aralığı %31–35 · gereken seviye 60</p>
-                    <p class="mod-explain">Alınan soğuk hasarı azaltır ve donma ile üşümeye karşı direnç sağlar.</p>
-                  </li>
-                  <li class="mod">
-                    <div class="mod-top"><span class="mod-text">Kuvvete +17</span><span class="tier">T5/8</span></div>
-                    <p class="mod-meta"><code>Strength4</code> "of the Lion" · roll aralığı 17–20 · gereken seviye 33</p>
-                    <p class="mod-explain">Kuvvet tabanlı eşya ve becerileri (kırmızı gem'ler) destekleyen, bazı etkilerde yakın dövüş hasarına ve cana katkı veren bir nitelik.</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-panel" id="boss-tr" role="tabpanel" hidden>
-          <div class="result-card">
-            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">Bölüm sonu patronu (act_boss)</span><span class="pill">Act 1 · Ogham</span></div>
-            <div class="boss-chips">
-              <span class="pill blue">Hasar: fiziksel, soğuk</span>
-              <span class="pill">17 kayıtlı yetenek</span>
-              <span class="pill ok">Kanıt pasajı eklendi</span>
-            </div>
-            <div class="boss-grid">
-              <div class="boss-cell"><span>Dirençler ve zayıflıklar</span><b>Soğuk %30</b><small>Kampanya (hikâye) bağlamı</small><b style="display:block;margin-top:4px">Soğuk %75 (güçlü)</b><small>Citadel bağlamı</small></div>
-              <div class="boss-cell"><span>Fazlar</span><div class="phase-list"><i>Faz 1A</i><i>Faz 1B: Kurt formu</i><i>Faz 2A: Canavar formu</i><i>Faz 2B: Sis çemberi</i></div></div>
-              <div class="boss-cell"><span>Konumlar</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
-              <div class="boss-cell"><span>Veride eksik: önerilen hazırlık</span><b>recommended_preparation</b><small>Eksik olarak bildirilir, asla tahmin edilmez — yanıt kaynaklı wiki pasajlarına dayanır.</small></div>
-            </div>
-            <div class="evidence">
-              "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
-              <span class="src">— Count Geonor · bölüm <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">kaynak sayfa</a></span>
-            </div>
-            <p class="missing-line">ExileMentor'un ürettiği tavsiyeler (varsa) wiki metninden ayrı etiketlenir; wiki bilgi kutusundaki değişiklikler sürüm notu olarak gösterilir.</p>
-          </div>
-        </div>
-
-        <div class="demo-panel" id="search-tr" role="tabpanel" hidden>
-          <div class="search-queries" id="queries-tr" role="group" aria-label="Örnek sorgular">
-            <button type="button" class="query-chip" aria-pressed="true" data-q="tr-0">Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?</button>
-            <button type="button" class="query-chip" aria-pressed="false" data-q="tr-1">vurusum neden hedefe isabet etmiyor hangi deger belirliyor</button>
-            <button type="button" class="query-chip" aria-pressed="false" data-q="tr-2">Yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?</button>
-          </div>
-          <div class="search-result" id="search-result-tr"></div>
-          <div class="demo-note">İlk 5 sayfa, E5-small + Jina v2 kurulumuyla ölçülmüş Holdout2 denemesinden alınmıştır (%77,1 Hit@5 · 0,647 nDCG; 2026-12-22); üstteki %85,4 / 0,682 isteğe bağlı Arctic v2 + Jina v2 kurulumundan gelir. Yeşil satırlar doğru sayfa olarak işaretlenenlerdir.</div>
-        </div>
-
-      </div>
+    <div class="boss-picker reveal" data-demo="bosses" data-lang="tr" aria-label="Patron seçici">
+      <label class="field-label" data-copy="bossPick">Bir patron seç</label>
+      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Bir patron seç"></div>
+      <p class="ask-line"><b data-copy="bossAsk">Sen sorarsın</b> <span data-role="boss-prompt"></span></p>
+      <pre class="tool-call" data-role="boss-trace"></pre>
+      <div data-role="boss-result"></div>
+      <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
     </div>
-    <p class="demo-note reveal">Eşya ve boss panelleri paketli 2026-12-19 verisinden gerçek araç çıktısını gösterir; arama paneli kayıtlı test sonuçlarını oynatır.</p>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
-  <section class="wrap" id="how-tr">
+  <section class="block wrap" id="how-tr">
     <div class="section-head reveal">
-      <div class="kicker">Kaputun altında</div>
-      <h2>Sorudan kaynak gösterilen yanıta</h2>
-      <p class="section-lead">Sunucu asla uydurmaz — ya oyun verisindeki kesin bilgiyi bulur ya da neyin eksik olduğunu söyler. Konuşma yanıtını bağlandığın yapay zekâ uygulaması (MCP istemcisi; ör. Claude Desktop, Cursor) yazar.</p>
+      <div class="kicker">Yapay zekâ uygulamanla nasıl çalışır?</div>
+      <h2>Yapay zekâ uygulaman sorar. Kanıtı ExileMentor sağlar.</h2>
+      <p class="section-lead">ExileMentor bir MCP sunucusudur: yapay zekâ uygulamanın çağırabildiği, bilgisayarında çalışan bir araç kutusu. Sohbet yanıtını yazmaz; yapay zekâna kesin bilgileri, kaynaklı pasajları ve "verimde yok" dediği eksikleri verir.</p>
     </div>
-    <div class="pipeline">
-      <div class="pipe-card reveal">
-        <span class="step-n">1</span>
-        <h3>Sen sorarsın</h3>
-        <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, trade filtresi veya craft hakkında Türkçe ya da İngilizce sor.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <span class="n">1</span>
+        <h3>Bir kez bağla</h3>
+        <p>PyPI'dan kur, <code>exile-mentor mcp-config</code> komutunu çalıştır ve ekrana gelen bloğu Claude Desktop, Cursor veya herhangi bir MCP istemcisine yapıştır.</p>
       </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">2</span>
-        <h3>Yapay zekâ doğru aracı seçer</h3>
-        <p>Çağırabileceği 13 araç net kurallarla çalışır: eksik veri bildirilir, asla tahmin edilmez; sonuçlar düzenli veri (JSON) olarak döner. (12 araç yalnızca bilgi verir; 1'i kendi build profillerini bu bilgisayarda kaydeder.)</p>
-        <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
+      <div class="step">
+        <span class="n">2</span>
+        <h3>Normal sor</h3>
+        <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, craft veya trade filtresi sor — Türkçe veya İngilizce. Aracı yapay zekâ uygulaman seçer.</p>
       </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">3</span>
-        <h3>Arama kanıtı bulur</h3>
-        <p>Kelime araması (BM25) ile anlam araması (E5-small metin modeli + yerel LanceDB vektör deposu) birlikte çalışır; iki liste RRF ile tek listede birleştirilir, istenirse ilk 25 aday ikinci bir modelle (yeniden sıralayıcı) yeniden sıralanır.</p>
-        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>yeniden sıralayıcı</code></div>
-      </div>
-      <div class="pipe-card reveal">
-        <span class="step-n">4</span>
-        <h3>Kaynaklı yanıt</h3>
-        <p>RePoE (topluluğun oyundan çıkardığı veri) + 138 boss kaydından kesin bilgiler; sayfa, bölüm, sürüm ve lisansla metin parçaları. Her iddia kontrol edilebilir.</p>
-        <div class="tag-row"><code>SQLite</code><code>FTS5 tam metin</code><code>CC BY-NC-SA</code></div>
+      <div class="step">
+        <span class="n">3</span>
+        <h3>Kaynaklı yanıt al</h3>
+        <p>ExileMentor oyun verisini, tier bilgisiyle modları ve sayfa ile sürüm bilgisi olan wiki pasajlarını döndürür. Eksik alanlar tahmin edilmez, açıkça belirtilir. Yanıtı bu kanıtın etrafında yapay zekâ uygulaman yazar.</p>
       </div>
     </div>
-  </section>
+    <p class="how-foot reveal">12 araç yalnızca okur. 1'i build profillerini kendi bilgisayarında saklar. API anahtarı yok. Barındırılan hizmet yok. ExileMentor'un içinde yapay zekâ modeli yok.</p>
 
-  <!-- ============ GLAMA ============ -->
-  <section class="wrap" id="glama-tr">
-    <div class="section-head reveal">
-      <div class="kicker">MCP dizini</div>
-      <h2>Glama'da da var</h2>
-      <p class="section-lead">Glama (yapay zekâ araç sunucularını listeleyen dizin), ExileMentor MCP'yi canlı kalite rozetiyle ve yayımlanan sürümden açılan geçici bir "tarayıcıda dene" test sayfasıyla listeler.</p>
-    </div>
-    <div class="glama-grid">
-      <div class="glama-card reveal">
-        <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" aria-label="Glama'da ExileMentor MCP">
-          <img class="glama-badge" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" alt="ExileMentor MCP — Glama'da A notlu MCP sunucusu: araç açıklamaları A, 13 araç, güncellik B" loading="lazy">
-        </a>
-        <div class="glama-pills">
-          <span class="pill ok">Araç açıklamaları: A (Glama notu)</span>
-          <span class="pill">13 araç</span>
-          <span class="pill warn">Güncellik: B (Glama notu)</span>
+    <details class="fold reveal">
+      <summary>Kaputun altında: kanıt nasıl bulunuyor ve 13 aracın tümü</summary>
+      <div class="fold-body">
+        <p><b>Kanıt araması:</b> kelime araması (BM25) ve isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde yerel E5 gömmeleri). İki sonuç listesi birleştirilir (RRF) ve ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar; her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
+        <div class="tool-grid">
+          <div class="tool-group"><b>Yapıştır &amp; açıkla</b><code>explain_item · parse_item · compare_items</code><p>Tier, roll aralığı ve sade açıklamayla satır satır eşya dökümü. Türkçe panoya destekli.</p></div>
+          <div class="tool-group"><b>Boss'lar &amp; mekanikler</b><code>get_boss_guide · search_knowledge</code><p>Hasar türleri, dirençler, yetenekler, fazlar ve kaynaklı wiki pasajları. Eksik alanlar uydurulmaz, işaretlenir.</p></div>
+          <div class="tool-group"><b>Veriye bak</b><code>search_game_data · get_entry · get_mod_pool</code><p>27.500+ varlıkta ara; bir tabana item seviyesinde hangi modların ve hangi tier'ların çıkabileceğini gör.</p></div>
+          <div class="tool-group"><b>Takas, satıcı &amp; üretim</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Çevrimdışı filtre önerileri, satıcı sekmesi kararı ve açık slot üretim yolu. Canlı fiyat yok.</p></div>
+          <div class="tool-group"><b>Build'in</b><code>manage_build_profile</code><p>Sınıf, yükseliş, beceri ve öncelikleri yerelde kaydet; notlar sana göre şekillensin. Diske yazan tek araç.</p></div>
+          <div class="tool-group"><b>Veri dürüstlüğü</b><code>get_data_status</code><p>Hangi oyun sürümü ve veri derlemesinde olduğunu, her katmanın ne kadar güncel olduğunu söyler.</p></div>
         </div>
-        <p>Rozet doğrudan Glama tarafından listelemeden sunulur; bu yüzden güncel notu ve araç sayısını her zaman yansıtır.</p>
-        <a class="btn primary" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama listelemesini aç</a>
+        <p style="margin-top:10px">Ayrıca 3 MCP kaynağı ve 4 tek tık istem şablonu: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
       </div>
-      <div class="glama-card reveal">
-        <h3>Tarayıcıda dene (geçici geliştirici demosu)</h3>
-        <p>Glama, yayımlanan sürümü geçici bir geliştirici test sayfasında (MCP Inspector) açabilir. Ham araç çıktısını gösterir, kendiliğinden kapanır; sohbet botu veya kalıcı barındırılan bir hizmet değildir. Normal soru-cevap için sunucuyu kendi yapay zekâ uygulamana (Claude Desktop, Cursor vb.) bağla — yanıtı o uygulamanın yapay zekâsı yazar.</p>
-        <p>Yerelde çalıştırmayı mı tercih ediyorsun? Temel kurulum birkaç komuttan oluşur ve ilk kurulumdan sonra çevrimdışı çalışır — API anahtarı yok, barındırılan hizmet yok.</p>
-        <a class="btn" href="#quickstart-tr">Hızlı başlangıca bak</a>
-      </div>
-    </div>
+    </details>
   </section>
 
-  <!-- ============ SCOREBOARD ============ -->
-  <section class="wrap" id="scoreboard-tr">
+  <!-- ============ INSTALL ============ -->
+  <section class="block wrap" id="quickstart-tr">
     <div class="section-head reveal">
-      <div class="kicker">Güncel skor tablosu</div>
-      <h2>Arama kalitesi test sonuçları (v0.5.0)</h2>
-      <p class="section-lead">Bu sürümün çevrimdışı veri seti: 271 kaynak belge / 1.923 metin parçası ("chunk") / 138 boss kaydı. Bir ölçüt seç — çubuklar o ölçütteki puanı gösterir (0–1 arası; yüzde için 100 ile çarp). En iyi satır her ölçütte ayrıca vurgulanır.</p>
+      <div class="kicker">PyPI'dan kurulum</div>
+      <h2>Bir kez kur. Veri de eşyaların da senin bilgisayarında kalsın.</h2>
+      <p class="section-lead">Python 3.11+. Paketi PyPI'dan kur; <code class="inline-code">setup</code> sağlama toplamıyla doğrulanan veri paketini indirir (ya da paketli ham veriden oluşturur). Sonrasında temel kurulum tamamen çevrimdışı çalışır: hesap yok, API anahtarı yok ve ExileMentor eşya metnini asla yüklemez.</p>
+    </div>
+    <div class="install-grid">
+      <div class="code-card reveal">
+        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
+<span class="p">exile-mentor</span> setup
+<span class="p">exile-mentor</span> mcp-config
+<span class="p">exile-mentor</span> ui      <span class="c"># isteğe bağlı yerel web arayüzü: http://127.0.0.1:8766/</span>
+<span class="p">exile-mentor</span> doctor  <span class="c"># her şeyi kontrol eder, çözüm ipuçları verir</span></code></pre></div>
+        <p class="alt-ui">Ya da <code>pip install --user exile-mentor-mcp</code>. Yapay zekâ uygulaması yok mu? <code>exile-mentor ui</code> model ve internet olmadan eşya ve boss sorguları için yerel bir sayfa açar.</p>
+        <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
+      </div>
+      <div class="pack-card reveal">
+        <h3>Bir kez indirilen doğrulanmış veri paketi. Sonrası çevrimdışı.</h3>
+        <ul class="pack-list">
+          <li><b>Bir kez indirilir, gelirken doğrulanır.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.5.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
+          <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 271 wiki/sözlük belgesi → 1.923 aranabilir metin parçası, 138 boss kaydı, 4.451 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
+          <li><b>Yerelde kalır.</b>Yerel SQLite veritabanları ve yerel arama dizini. Yerel sayfa yalnızca <code>127.0.0.1</code> adresini dinler; MCP sunucusu yerel dosyalardan yanıt verir. Claude Desktop veya Cursor mı kullanıyorsun? Sohbeti o uygulama kendi koşullarıyla yürütür.</li>
+        </ul>
+        <p class="proof-note">Bu bir torrent değil, sıradan bir GitHub sürüm dosyası — yirmi kaynak gezmek yerine tek doğrulanmış indirme.</p>
+      </div>
+    </div>
+    <details class="fold reveal">
+      <summary>İsteğe bağlı: hibrit arama ekle ([rag]) — yerel gömmeler, yeniden sıralayıcı ve model lisansları</summary>
+      <div class="fold-body">
+        <p>Hibrit arama anlam aramasını (ONNX gömmeleri, model bir kez Hugging Face'ten indirilir), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı ekler. Temel kurulum tasarımı gereği yalnızca kelime aramasıyla kalır.</p>
+        <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+<span class="p">exile-mentor</span> setup --with-embeddings
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
+        <p>Varsayılanlar: <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX) ve <code>bge-reranker-v2-m3</code> (Apache-2.0). İsteğe bağlı alternatifler: <code>gte-multilingual-reranker-base</code> (Apache-2.0), <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0) ve <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, yalnızca ticari olmayan kullanım</b>, asla varsayılan değil).</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ PROOF / SCOREBOARD ============ -->
+  <section class="block wrap" id="scoreboard-tr">
+    <div class="section-head reveal">
+      <div class="kicker">Skor tablosu ve kanıtlar</div>
+      <h2>Tam skor tablosu — ve kanıtın geri kalanı.</h2>
+      <p class="section-lead">Üstteki manşet skor, kilitli zor testtir. Burada test edilen tüm kurulumlar, daha geniş Gold seti ve tek bir sayıya sığmayan kontroller var.</p>
     </div>
 
-    <div class="metric-switch" role="group" aria-label="Ölçüt">
+    <div class="metric-switch reveal" role="group" aria-label="Ölçüt">
       <button type="button" data-metric="hit" aria-pressed="false">İlk 5'te doğru sayfa (Hit@5)</button>
       <button type="button" data-metric="mrr" aria-pressed="false">Doğru sayfanın sıra puanı (MRR)</button>
       <button type="button" data-metric="ndcg" aria-pressed="true">Sıralama kalitesi (nDCG@5)</button>
@@ -1160,191 +836,75 @@ Kuvvete +17</pre>
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
         <h3>Holdout2 (görülmemiş zor test)</h3>
-        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı</div>
-        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,7292</b> / <b data-v="mrr">0,5215</b> / <b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7500</b> / <b data-v="mrr">0,5340</b> / <b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7917</b> / <b data-v="mrr">0,6222</b> / <b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b> / <b data-v="mrr">0,6285</b> / <b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">3 ölçütte de en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b> / <b data-v="mrr">0,6517</b> / <b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 1.923 parçalı veri seti</div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,7292</b><b data-v="mrr">0,5215</b><b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7500</b><b data-v="mrr">0,5340</b><b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7917</b><b data-v="mrr">0,6222</b><b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b><b data-v="mrr">0,6285</b><b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">3 ölçütte de en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b><b data-v="mrr">0,6517</b><b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal" data-set="gold">
         <h3>Altın Set (geniş referans testi)</h3>
-        <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72 (çoğu daha kolay olduğu için puanlar yüksek)</div>
-        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,8955</b> / <b data-v="mrr">0,8558</b> / <b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9204</b> / <b data-v="mrr">0,8633</b> / <b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9502</b> / <b data-v="mrr">0,8727</b> / <b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9403</b> / <b data-v="mrr">0,8799</b> / <b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b> / <b data-v="mrr">0,8784</b> / <b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72</div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca kelime araması</span><span class="vals"><b data-v="hit">0,8955</b><b data-v="mrr">0,8558</b><b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9204</b><b data-v="mrr">0,8633</b><b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE yeniden sıralayıcı <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9502</b><b data-v="mrr">0,8727</b><b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9403</b><b data-v="mrr">0,8799</b><b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">CC BY-NC 4.0</span> <span class="tag best-tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8784</b><b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
+    <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; puanları daha geniş 201 soruluk Gold setinden düşüktür. En iyi kurulum ölçüte göre değişir: Gold Hit@5 → E5-small + GTE; Gold MRR → E5-small + Jina v2; Holdout2 (3 ölçütte de) ve Gold nDCG → Arctic v2 + Jina v2. Jina isteğe bağlıdır ve ticari olmayan kullanım içindir; varsayılan yeniden sıralayıcı (bge) bu tabloda yok.</p>
 
-    <div class="note reveal">
-      <p><strong>Ayrıca ölçüldü — otomatik kontroller:</strong> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol, Türkçe terimler (55 boss × 9 kontrol): <strong>%100</strong>. <strong>Yapay zekâ hakemli yanıtlar</strong> (v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi; 301 soru iki yapay zekâ modeli tarafından yanıtlandı ve ayrı yapay zekâ hakemler puanladı): DeepSeek yanıtları <strong>%95,7</strong> / Qwen yanıtları <strong>%87,7</strong>. <strong>Toplam proje puanı</strong> (v0.4.2 girdileri; kendi ağırlıklarımız — %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 kaynak/güven kontrolleri — standart bir kıyas değil): <strong>%94,96</strong> kelime araması / <strong>%95,18</strong> kelime + anlam araması. Yeniden sıralayıcı isteğe bağlıdır; yoksa arama birleştirilmiş kelime + anlam sıralamasını (RRF) korur ve yeniden sıralamanın kapalı olduğuna dair bir not gösterir. Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır ve asla varsayılan değildir.</p>
-    </div>
-    <div class="note reveal">
-      <p><strong>Çubuklar nasıl okunur:</strong> <b>Hit@5</b> = doğru wiki sayfasının ilk 5'e girme sıklığı. <b>MRR</b> = ilk doğru sayfanın 1. sıraya ne kadar yakın olduğu (1,0 = her zaman ilk sırada; 0,65 ≈ genellikle 2. sıralarda). <b>nDCG@5</b> = ilk 5'in tamamının ne kadar iyi sıralandığını gösteren 0–1 arası puan (doğru sayfalar üstteyse 1'e yaklaşır; Hit@5'ten daha katıdır). <b>Holdout2</b> ayarlamadan önce kilitlenen 48 soruluk zor testtir; <b>Gold</b> ise çoğu daha kolay sorudan oluşan daha geniş 201 soruluk settir, bu yüzden puanı daha yüksektir. E5-small, Arctic v2, GTE, Jina v2 ve bge hazır yapay zekâ arama modelleridir; <b>yeniden sıralayıcı</b> ilk 25 adayı yeniden sıralar, <b>RRF</b> ise kelime ve anlam aramalarının listelerini birleştirir.</p>
-    </div>
-    <details class="faq-item" style="margin-top:12px">
-      <summary>Skor sözlüğü — sade dille (meraklısına teknik adlar)</summary>
-      <div class="faq-body">
-        <p><b>Holdout2 (zor test):</b> Projenin yazdığı ve herhangi bir ayarlamadan önce kilitlediği 48 açık uçlu soru; yalnızca son kontrol için kullanılır, ayar için asla. %85,4 Hit@5 = 48 sorunun 41'inde doğru sayfa ilk 5'teydi. <i>Teknik:</i> fresh holdout2, 48 sorgu, sayfa düzeyinde birincil etiketler.</p>
-        <p><b>Gold seti (geniş test):</b> 201 soru: 99 elle yazılmış, 30 şablondan üretilmiş, 72 eski açık uçlu. Çoğu kolay soruyla zor soruları karıştırır, bu yüzden puanlar daha yüksek çıkar. "Gold" bu setin projedeki adıdır — kusursuz, insan onaylı bir altın standart değildir.</p>
-        <p><b>Hit@5 / MRR / nDCG@5:</b> Hit@5, doğru sayfanın ilk 5'te olduğu soruları sayar. MRR, ilk doğru sayfayı 1. sıraya koymayı ödüllendirir. nDCG@5 ayrıca tüm doğru sayfaların üst sıralarda olmasını ödüllendirir ve Hit@5'ten daha katıdır. <i>Teknik:</i> HitRate@5, MRR@5, birincil etiketlerde ikili nDCG@5; formüller ve güven aralıkları <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde.</p>
-        <p><b>Model adları (E5-small, Arctic v2, GTE, Jina v2, bge):</b> gömme modeli sayfaları anlamca bulur; yeniden sıralayıcı ilk 25 adayı yeniden sıralar. Varsayılan kurulum E5-small + bge'dir (bu tabloda yok). Jina v2 CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir.</p>
-        <p><b>Yapay zekâ hakemli yanıtlar (LLM-as-judge):</b> iki küçük model (DeepSeek, Qwen) gerçek sunucu üzerinden 301 benzetimli oyuncu sorusunu yanıtladı; ayrı yapay zekâ hakemler bunları puanladı. En son v0.4.1'de ölçüldü: DeepSeek %95,7, Qwen %87,7. v0.5.0 için tekrarlanmadı. <i>Teknik:</i> cevap düzeyi LLM-as-judge, 301 vaka × 2 öğrenci modeli.</p>
-        <p><b>Toplam proje puanı:</b> kendi ağırlıklarımızla tek sayı: %45 oyun bilgisi doğruluğu + %35 tüm 201 soruda arama kalitesi nDCG'si + %20 kaynak ve güven kontrolleri. Sektör standardı değildir ve v0.4.2 sayılarını kullanır; v0.5.0 modelleri dahil değildir. <i>Teknik:</i> bileşik sunucu değerlendirme puanı, 0,9496 sözcüksel / 0,9518 hibrit.</p>
-        <p><b>v0.4.1 / v0.4.2 / v0.5.0:</b> Tarih sırasına göre proje sürümleri (v0.5.0, 2026-12-22, güncel sürümdür). v0.5.0'da yalnızca arama kalitesi yeniden ölçüldü; yanıt testi ve proje puanı eski ölçümlerdir.</p>
-        <p><b>1.923 metin parçası ("chunk") / 271 belge:</b> Aranabilir wiki ve sözlük metninin 271 sayfadan bölünmüş 1.923 pasaj boyutlu parçası.</p>
+    <details class="fold reveal">
+      <summary>Başka neleri ölçüyoruz — ve v0.5.0'da neler yeniden ölçülmedi</summary>
+      <div class="fold-body">
+        <p><b>Otomatik dürüstlük kontrolleri (%100):</b> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol ve Türkçe çıktı (55 boss × 9 kontrol).</p>
+        <p><b>Yapay zekâ hakemli yanıtlar (v0.4.1 ölçümü, v0.5.0'da yeniden ölçülmedi):</b> DeepSeek yanıtları %95,7, Qwen yanıtları %87,7 — 301 soru iki yapay zekâ modeli tarafından gerçek yerel MCP bağlantısı üzerinden yanıtlandı ve ayrı yapay zekâ hakemler puanladı.</p>
+        <p><b>Toplam proje puanı (v0.4.2 girdileri, v0.5.0 için yeniden hesaplanmadı):</b> %94,96 kelime araması / %95,18 kelime + anlam — kendi ağırlıklarımız: %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 güven kontrolleri. Standart bir kıyas değil.</p>
       </div>
     </details>
-  </section>
-
-  <!-- ============ PROGRESSION ============ -->
-  <section class="wrap" id="progression-tr">
-    <div class="section-head reveal">
-      <div class="kicker">Adım adım geliştirme</div>
-      <h2>Skor nasıl yükseldi?</h2>
-      <p class="section-lead">Her sürüm bir deneydir: başlangıç puanını kaydet, tek şeyi değiştir, yeniden ölç, ham sonuçları sakla. Aksi belirtilmedikçe skorlar 48 soruluk görülmemiş Holdout2 testinde ilk 5'te doğru sayfa (Hit@5) oranıdır.</p>
-    </div>
-    <div class="timeline">
-      <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.1 · başlangıç ölçümü</span>
-        <h3>Başlangıç puanını kaydet</h3>
-        <p>254 belge / 1.856 metin parçalık veri setinde ilk kilitli Holdout2 ölçümü (48 soru); eşya bilgileri, boss alanları ve kaynak kontrolleri zaten %100'dü.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 yalnızca kelime: Hit@5 / sıralama kalitesi</span><b>%66,7 / 0,448</b></li>
-          <li><span>Holdout2 kelime + anlam: Hit@5 / sıralama kalitesi</span><b>%58,3 / 0,393</b></li>
-          <li><span>Toplam proje puanı</span><b>~%92,9</b></li>
-        </ul>
+    <details class="fold reveal">
+      <summary>Skor nasıl yükseldi? (v0.4.1 → v0.5.0)</summary>
+      <div class="fold-body">
+        <p><b>v0.4.1 (başlangıç, 254 belge / 1.856 parça):</b> Holdout2 yalnızca kelime %66,7 · nDCG 0,448; kelime + anlam %58,3 · nDCG 0,393; toplam proje puanı ~%92,9.</p>
+        <p><b>v0.4.2 (2. ayar turu, yeni yapay zekâ modeli yok):</b> sürüme/konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim, 13 yeni açıklama kartı (55→68), 430 terimli sözlük → yalnızca kelime %77,1 (+10,4 puan), kelime + anlam %72,9 (+14,6 puan); toplam %94,96 / %95,18.</p>
+        <p><b>v0.5.0 (güncel, 1.923 parçalı veri seti):</b> yalnızca kelime %72,92 · nDCG 0,5427; E5-small kelime + anlam (RRF) %75,00 · 0,5665; + GTE yeniden sıralayıcı %79,17 · 0,6393; + Jina v2 yeniden sıralayıcı %77,08 · 0,6465; Arctic v2 + Jina v2 %85,42 · nDCG 0,6815. Kayıplar dahil tüm satırlar yayımlanır.</p>
+        <p><b>Dürüst okuma:</b> görülmemiş zor testte beş v0.5.0 kurulumunda doğru sayfa %72,9–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, ezberi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.5.0 daha yeni ve büyük bir veri seti kullanır, bu yüzden kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değil: yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9). Tüm cevap anahtarlarını proje ekibi yazdı, bağımsız insan hakemler değil.</p>
       </div>
-      <div class="step-card reveal">
-        <span class="ver"><i></i>v0.4.2 · 2. aşama</span>
-        <h3>Yapay zekâ modeli eklemeden arama ayarı</h3>
-        <p>Sürüme ve konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim ekleme, 13 yeni kısa açıklama kartı (55→68) ve 430 terimli İngilizce–Türkçe sözlük. Yeni yapay zekâ modeli veya ek bağımlılık yok.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 kelime araması Hit@5</span><b class="up">%77,1 · +10,4 puan</b></li>
-          <li><span>Holdout2 kelime + anlam Hit@5</span><b class="up">%72,9 · +14,6 puan</b></li>
-          <li><span>Toplam puan (kelime / hibrit)</span><b class="up">%94,96 / %95,18</b></li>
-        </ul>
+    </details>
+    <details class="fold reveal">
+      <summary>Kendimizi yanıltmadan nasıl test ediyoruz?</summary>
+      <div class="fold-body">
+        <p><b>1. Test setlerini yaz.</b> Zor test: ayarlamadan önce kilitlenen 48 zor, açık uçlu soru. Geniş set: 201 soru (99 elle yazılmış, 30 şablon, 72 açık uçlu). İki alıştırma seti (36 + 60) yalnızca ayar için.</p>
+        <p><b>2. Değişiklikten önce ölç.</b> Mevcut puanı alıştırma setlerinde ve modeller değişmiyorsa 48 soruluk zor testte kaydet.</p>
+        <p><b>3. Tek değişiklik, alıştırmada ayar.</b> Eş anlamlılar, açıklama kartları, soru yeniden yazımı, yeniden sıralayıcı veya yeni anlam modeli — her seferinde tek değişken. Ayar yalnızca alıştırma setlerini görür, kilitli testi asla.</p>
+        <p><b>4. Kilitli testi bir kez çalıştır, gerileme var mı bak.</b> Değişiklikten sonra Holdout2'yi bir kez puanla; soru puanları, alıntılar, eşya/boss bilgileri, "verimde yok" yanıtları ve kaynak kontrolleri düşmemeli.</p>
+        <p><b>5. Her sonucu yayımla.</b> Her ölçüm ham JSON'u <code>evals/results/</code> altına, tarihli raporu <code>docs/experiments/</code> altına kaydeder; otomatik test sistemi (CI) başlangıç ölçümünü Linux'ta yeniden çalıştırır.</p>
       </div>
-      <div class="step-card best reveal">
-        <span class="ver"><i></i>v0.5.0 · güncel sürüm: daha iyi arama modelleri</span>
-        <h3>Aynı veri seti, daha iyi sıralama</h3>
-        <p>Yeni 1.923 parçalı veri seti; isteğe bağlı, internet gerektirmeyen yeniden sıralayıcı (varsayılan bge; ayrıca GTE ve Jina v2 test edildi) ve isteğe bağlı Snowflake Arctic v2 anlam modeli. Kayıplar dahil tüm satırlar yayımlanır.</p>
-        <ul class="delta-list">
-          <li><span>Holdout2 en iyi kurulum (Arctic v2 + Jina v2) — 3 ölçütte de</span><b class="up">Hit@5 %85,4 · nDCG 0,682</b></li>
-          <li><span>Holdout2 varsayılan gömme ile (E5-small + GTE yeniden sıralayıcı)</span><b>%79,2 · nDCG 0,639</b></li>
-          <li><span>Altın Set en iyi — Hit@5 (E5-small + GTE) / nDCG (Arctic v2 + Jina v2)</span><b class="up">%95,0 / 0,877</b></li>
-        </ul>
+    </details>
+    <details class="fold reveal">
+      <summary>Hit@5, MRR ve nDCG@5 ne demek?</summary>
+      <div class="fold-body">
+        <p><b>Hit@5 (ilk 5'te doğru sayfa)</b> — doğru wiki sayfasının ilk 5 sonuçta göründüğü soruların oranı. Holdout2'de %85,4 = 48 sorunun 41'i.</p>
+        <p><b>MRR (doğru sayfanın sıra puanı)</b> — ilk doğru sayfanın 1. sıraya ne kadar yakın olduğu: 1,0 = her zaman ilk sırada; 0,65 ≈ genellikle 2. sıralarda.</p>
+        <p><b>nDCG@5 (sıralama kalitesi)</b> — ilk 5'in tamamının ne kadar iyi sıralandığını gösteren 0–1 arası puan: doğru sayfalar üstteyse 1'e yaklaşır; Hit@5'ten daha katıdır.</p>
+        <p><b>Holdout2 (zor test) ve Gold seti (geniş test)</b> — Holdout2 ayarlamadan önce kilitlenen 48 sorudur ve her değişiklikte bir kez puanlanır; Gold çoğu daha kolay 201 proje yazımı sorudur, gerilemeleri yakalamak için kullanılır. "Gold" yalnızca setin adıdır — kusursuz, insan onaylı bir altın standart değildir.</p>
+        <p><b>Kurulum adları</b> — gömme modeli sayfaları anlamca bulur; yeniden sıralayıcı ilk 25 adayı yeniden sıralar. Varsayılan kurulum E5-small + bge'dir. Jina v2 CC BY-NC 4.0 (ticari olmayan) lisanslıdır ve asla varsayılan değildir.</p>
+        <p><b>1.923 metin parçası ("chunk") / 271 belge</b> — aranabilir wiki ve sözlük metninin 271 sayfadan bölünmüş 1.923 pasaj boyutlu parçası.</p>
       </div>
-    </div>
-    <div class="note reveal">
-      <p><strong>Dürüst okuma:</strong> görülmemiş Holdout2 testinde beş v0.5.0 kurulumunda doğru sayfa %72,9–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, soruları ezberlemeyi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.5.0 satırları daha yeni ve daha büyük bir veri seti kullanır, bu yüzden sürümler arasında değil kendi sürümü içinde karşılaştır. "Doğru yanıtlar" proje ekibi tarafından yazıldı, bağımsız insan hakemler tarafından değil. Bir de dürüst olalım: hibrit arama her zaman daha iyi değil — yeniden sıralayıcı olmadan Holdout2'de yalnızca kelime araması hibriti geçti (%77,1'e karşı %72,9).</p>
-    </div>
-  </section>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Değerlendirme odaklı akış</div>
-      <h2>Nasıl geliştirip skorluyoruz?</h2>
-      <p class="section-lead">Her özellik veya model kararı aynı beş adımı izler; her rapor depoya işlenir.</p>
-    </div>
-    <div class="process-grid">
-      <div class="process-card reveal">
-        <span class="num">01</span>
-        <h3>Test setlerini yaz</h3>
-        <p>Zor test: ayarlamadan önce kilitlenen 48 zor, açık uçlu soru. Geniş set: 201 soru (99 elle yazılmış, 30 şablon, 72 açık uçlu). İki alıştırma seti (36 + 60) yalnızca ayar için kullanılır.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">02</span>
-        <h3>Değişiklikten önce ölç</h3>
-        <p>Önce mevcut sürümün alıştırma setlerindeki puanını, modeller değişmiyorsa 48 soruluk zor testteki puanını kaydet.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">03</span>
-        <h3>Tek değişiklik, alıştırmada ayar</h3>
-        <p>Eş anlamlılar, kısa mekanik açıklamaları, soru yeniden yazımı, yeniden sıralayıcı veya yeni anlam araması modeli — her seferinde tek değişken. Ayar yalnızca alıştırma setlerini görür, kilitli zor testi asla.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">04</span>
-        <h3>Kilitli testi bir kez çalıştır, gerileme var mı bak</h3>
-        <p>Değişiklikten sonra Holdout2'yi bir kez çalıştır. Elle yazılmış/şablon soru puanları, alıntılar, eşya/boss bilgileri, "verimde yok" yanıtları ve kaynak kontrolleri düşmemeli.</p>
-      </div>
-      <div class="process-card reveal">
-        <span class="num">05</span>
-        <h3>Her sonucu yayımla</h3>
-        <p>Her ölçüm ham JSON'u <code>evals/results/</code> altına, tarihli raporu <code>docs/experiments/</code> altına kaydeder; otomatik test sistemi (CI) başlangıç ölçümünü Linux'ta yeniden çalıştırır.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES ============ -->
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Neler yapar?</div>
-      <h2>Ölçülebilen arama, yapay zekâ uygulamana eklenti (MCP) olarak</h2>
-      <p class="section-lead">13 araç, 271 kaynak belge / 1.923 metin parçası, 138 boss kaydı, 4.451 Türkçe oyun terimi adı, 1.701 Türkçe mod şablonu ve 229 test.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal">
-        <h3>Eşya analizi</h3>
-        <p>Eşyanın temel türünü (base) tanır, her modu oyun verisiyle (RePoE) eşleştirir; kademeyi (tier), aynı gruptaki mod sayısını, roll konumlarını ve değer aralığını ekler, özellikleri 68 kısa kavram kartıyla açıklar.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Boss ve karşılaşma verisi</h3>
-        <p>Hasar türleri, dirençler ve zayıflıklar, yetenekler, fazlar, konumlar, hazırlık ipuçları ve kaynağın sürümü belirtilerek düzenli kayıtlı boss bilgisi.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Hibrit arama (isteğe bağlı ek)</h3>
-        <p>Kelime eşleşmesi (BM25) + anlam vektörleri (yerel çalışan E5 gömmeleri, ONNX) LanceDB'de saklanır ve RRF ile birleştirilir; soruyu oyun terimlerine bağlayan sorgu köprüsü, her metin parçasına bağlam ekleyen başlıklar ve isteğe bağlı çevrimdışı yeniden sıralayıcı.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Tasarımı gereği iki dilli</h3>
-        <p>Türkçe ve İngilizce sorular, 430 terimli İngilizce–Türkçe sözlük ve Türkçe oyun istemcisi için panodan yapıştırılan eşya satırlarını iki dilde karşılıklarıyla zenginleştirme.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QUICK START ============ -->
-  <section class="wrap" id="quickstart-tr">
-    <div class="section-head reveal">
-      <div class="kicker">Hızlı başlangıç</div>
-      <h2>Birkaç komutta çalıştır</h2>
-      <p class="section-lead">Python 3.11+ gerekir. Temel kurulum yalnızca kelime eşleşmesiyle arar (indirilecek yapay zekâ modeli yok), API anahtarı istemez ve ilk veri kurulumundan sonra çevrimdışı çalışır — internet yalnızca bu ilk kurulum için gerekir.</p>
-    </div>
-    <div class="code-grid">
-      <div class="code-card reveal">
-        <h3>Temel kurulum + yerel web arayüzü</h3>
-        <p>İndirilen veri paketinin bozulmadığı kontrol edilir; olmazsa oyun verisi kendi bilgisayarında hazırlanır. Yerel sayfa yalnızca kendi bilgisayarında (localhost) dinlenir ve eşya metnini asla ağa göndermez.</p>
-        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
-<span class="p">exile-mentor</span> setup
-<span class="p">exile-mentor</span> mcp-config
-<span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># her şey çalışıyor mu kontrol eder, ipucu verir</span></code></pre></div>
-      </div>
-      <div class="code-card reveal">
-        <h3>İsteğe bağlı hibrit arama (ek kurulum: <code>[rag]</code>)</h3>
-        <p>Yerel vektör deposu (LanceDB), anlam araması (gömmeler) ve isteğe bağlı, internet gerektirmeyen yeniden sıralayıcı model ekler (ONNX ile çalışır).</p>
-        <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
-<span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-      </div>
-    </div>
-    <div class="note reveal">
-      <p><strong>Gelişmiş — arama modellerini değiştirebilirsin.</strong> Kutu açılışında <code>multilingual-e5-small</code> (MIT model / Apache-2.0 ONNX) ve <code>bge-reranker-v2-m3</code> (Apache-2.0) kullanılır. Başka model için <code>EXILE_MENTOR_EMBEDDING_MODEL</code> veya <code>EXILE_MENTOR_RERANKER_MODEL</code> ayarla. <strong>Jina Reranker v2, CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır</strong> ve asla varsayılan değildir; ticari kullanım için BGE veya GTE (Apache-2.0) kullan.</p>
-    </div>
+    </details>
+    <p class="raw-links reveal"><a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme metodolojisi</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Deney raporları</a><a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar (JSON)</a></p>
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="wrap" id="faq-tr">
+  <section class="block wrap" id="faq-tr">
     <div class="section-head reveal">
       <div class="kicker">SSS</div>
       <h2>Oyuncuların sık sorduğu sorular</h2>
     </div>
-    <div class="faq reveal">
-      <details class="faq-item" open>
+    <div class="faq-list reveal">
+      <details class="faq-item">
         <summary>Kod bilmem gerekiyor mu?</summary>
         <div class="faq-body"><p>Hayır. <code>exile-mentor ui</code> yerel bir web sayfası açar; eşya yapıştırır veya soru sorarsın. MCP destekli yapay zekâ uygulamaları (Claude Desktop, Cursor vb.) için <code>exile-mentor mcp-config</code> ayara kopyala-yapıştır hazır bir metin verir.</p></div>
       </details>
@@ -1362,34 +922,23 @@ Kuvvete +17</pre>
       </details>
       <details class="faq-item">
         <summary>Eşya metnim nereye gidiyor?</summary>
-        <div class="faq-body"><p>Hiçbir yere. Yerel sayfa yalnızca kendi bilgisayarında (<code>127.0.0.1</code>) dinlenir ve yanıtlar internet çağrısı olmadan yerel veriden gelir. İsteğe bağlı tek araç kendi build profillerini yerelde kaydeder; diğer her şey yalnızca okur. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez.</p></div>
+        <div class="faq-body"><p>Hiçbir yere. Yerel sayfa yalnızca kendi bilgisayarında (<code>127.0.0.1</code>) dinlenir ve yanıtlar internet çağrısı olmadan yerel veriden gelir. İsteğe bağlı tek araç kendi build profillerini yerelde kaydeder; diğer her şey yalnızca okur. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez. Claude Desktop veya Cursor kullanıyorsan sohbeti o uygulama kendi koşullarıyla yürütür.</p></div>
       </details>
-      <details class="faq-item">
-        <summary>Skor tablosunda neden iki tür puan var: otomatik kontroller ve yapay zekâ ile puanlanan yanıtlar?</summary>
-        <div class="faq-body"><p>Çünkü "yanıt kulağa doğru geliyor" kanıt değildir. Bir grup kontrol sunucuyu doğrudan dener: eşya bilgileri, boss alanları, aramanın doğru sayfayı üste koyup koymadığı, alıntılar, veri yokken "verimde yok" diyebilme ve Türkçe çıktı. Diğerinde iki küçük yapay zekâ modeli (DeepSeek, Qwen) gerçek sunucu bağlantısı üzerinden 301 benzetimli oyuncu sorusunu yanıtlar ve ayrı yapay zekâ hakemler bunları puanlar. Yanıt puanlama testi en son v0.4.1'de ölçüldü, v0.5.0 için tekrarlanmadı; tüm sınırlar <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde.</p></div>
-      </details>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Bağlantılar</div>
-      <h2>Ham sonuçları okuyun</h2>
-    </div>
-    <div class="links reveal">
-      <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub deposu</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.md">README (English)</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme metodolojisi</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/docs/experiments">Deney raporları</a>
-      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar (JSON)</a>
-      <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
-      <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama</a>
     </div>
   </section>
 
   <footer class="wrap">
-    <p>Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır.</p>
+    <div class="footer-links">
+      <a href="https://github.com/alikula37/exile-mentor-mcp">GitHub</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.md">README (English)</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
+      <a href="https://pypi.org/project/exile-mentor-mcp/">PyPI</a>
+      <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp">Glama listelemesi ↗</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar</a>
+      <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">Lisanslar</a>
+    </div>
+    <p>Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır. Tarayıcı demosu dört gerçek örnek eşya ve altı gerçek boss kaydı üzerinde çalışır; tam paket aynı araçları paketli veri üzerinde yerelde çalıştırır. Glama ayrıca geçici bir geliştirici test sayfası sunar (ham araç çıktısı, sohbet botu değil).</p>
     <p>Kod MIT lisanslıdır (özgürce kullanılabilen açık kaynak). PoE2 Wiki alıntıları CC BY-NC-SA 3.0 (kaynak belirtilerek, ticari olmayan kullanım), Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır. Ayrıntılar: <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
   </footer>
 </div>
@@ -1398,133 +947,42 @@ Kuvvete +17</pre>
 (function () {
   var STORAGE_KEY = "exilementor.lang";
   var TITLES = {
-    en: "ExileMentor MCP — Source-cited Path of Exile 2 answers you can check (MCP + CLI)",
-    tr: "ExileMentor MCP — Kaynak gösterilen, test edilmiş Path of Exile 2 yanıtları (MCP sunucusu + CLI)"
+    en: "ExileMentor MCP — Source-cited Path of Exile 2 answers for your AI app",
+    tr: "ExileMentor MCP — Yapay zekâ uygulaman için kaynaklı Path of Exile 2 yanıtları"
   };
   var COPY_LABELS = { en: "Copy", tr: "Kopyala" };
   var COPIED_LABELS = { en: "Copied!", tr: "Kopyalandı!" };
-
-  /* ---------- demo search data (from measured Holdout2 E5-small + Jina v2 run) ---------- */
-  var SEARCH_DATA = {
-    "en-0": {
-      query: "Why does a shield that absorbs punishment recharge only after I stop taking hits for a moment?",
-      type: "reworded question · English",
-      expected: "Energy Shield",
-      top: ["Energy Shield", "Energy Shield", "Life", "Leech", "Bleeding"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
-    },
-    "en-1": {
-      query: "I just entered a ruined site in a map and found a detonator surrounded by buried remains; what encounter is this?",
-      type: "in-game situation · English",
-      expected: "Expedition",
-      top: ["Expedition", "Encounter", "Expedition", "Encounter", "Verisium Remnant"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
-    },
-    "en-2": {
-      query: "vurusum neden hedefe isabet etmiyor",
-      type: "Turkish typed without accents (in this English demo)",
-      expected: "Accuracy",
-      top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 setup: top-5 hit rate 77.1% · first-hit rank 0.629 · ranking quality 0.647 (48-question average)"
-    },
-    "tr-0": {
-      query: "Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?",
-      type: "günlük dil · TR",
-      expected: "Armour",
-      top: ["Armour", "Armour", "Mighty Silverfist", "Evasion", "Flask"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
-    },
-    "tr-1": {
-      query: "vurusum neden hedefe isabet etmiyor hangi deger belirliyor",
-      type: "Türkçe karakter yok · TR",
-      expected: "Accuracy",
-      top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
-    },
-    "tr-2": {
-      query: "Haritada yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?",
-      type: "senaryo · TR",
-      expected: "Breach",
-      top: ["Breach", "Breach", "Encounter", "The Trialmaster", "Cleansed map"],
-      rank: 1,
-      metrics: "E5-small + Jina v2 kurulumu: ilk 5'te doğru sayfa %77,1 · doğru sayfanın sıra puanı 0,629 · sıralama kalitesi 0,647 (48 sorunun ortalaması)"
-    }
-  };
-  var SEARCH_TEXT = {
-    en: { top5: "Top-5 pages", relevant: "page marked as correct", found: "right page at rank" },
-    tr: { top5: "İlk 5 sayfa", relevant: "doğru işaretli sayfa", found: "doğru sayfa sırada" }
-  };
-
-  function renderSearch(lang, key) {
-    var data = SEARCH_DATA[key];
-    var host = document.getElementById("search-result-" + lang);
-    if (!data || !host) return;
-    var t = SEARCH_TEXT[lang];
-    var rows = data.top.map(function (title, i) {
-      var hit = title === data.expected && data.top.indexOf(title) === i;
-      return '<li class="rank-item' + (hit ? " hit" : "") + '">' +
-        '<span class="n">' + (i + 1) + "</span>" +
-        '<span class="t">' + escapeHtml(title) + "</span>" +
-        (hit ? '<span class="mark">✓ ' + t.relevant + "</span>" : "") +
-        "</li>";
-    }).join("");
-    host.innerHTML =
-      '<p class="search-q">' + escapeHtml(data.query) + "<small>" + escapeHtml(data.type) + "</small></p>" +
-      '<ol class="rank-list">' + rows + "</ol>" +
-      '<div class="search-foot">' +
-      '<span class="pill ok">' + t.found + " #" + data.rank + "</span>" +
-      '<span class="pill">' + t.top5 + ": " + escapeHtml(data.top[0]) + " …</span>" +
-      '<span class="pill">' + escapeHtml(data.metrics) + "</span>" +
-      "</div>";
-  }
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function (ch) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
-    });
-  }
-
-  function initSearch(lang) {
-    var group = document.getElementById("queries-" + lang);
-    if (!group) return;
-    group.addEventListener("click", function (event) {
-      var btn = event.target.closest("button[data-q]");
-      if (!btn) return;
-      group.querySelectorAll("button[data-q]").forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      renderSearch(lang, btn.dataset.q);
-    });
-    var first = group.querySelector("button[data-q]");
-    if (first) renderSearch(lang, first.dataset.q);
-  }
-
-  /* ---------- tabs ---------- */
-  document.querySelectorAll(".demo-tabs").forEach(function (tabs) {
-    tabs.addEventListener("click", function (event) {
-      var btn = event.target.closest("button[data-tab]");
-      if (!btn) return;
-      var scope = tabs.closest(".demo-shell");
-      tabs.querySelectorAll("button[data-tab]").forEach(function (b) {
-        b.setAttribute("aria-selected", b === btn ? "true" : "false");
-      });
-      scope.querySelectorAll(".demo-panel").forEach(function (panel) {
-        panel.hidden = panel.id !== btn.dataset.tab;
-      });
-    });
-  });
-
-  /* ---------- metric switch ---------- */
   var BEST_LABELS = {
     en: { holdout: "best · all 3 metrics", gold: { hit: "best Hit@5", mrr: "best MRR", ndcg: "best nDCG" } },
     tr: { holdout: "3 ölçütte de en iyi", gold: { hit: "en iyi Hit@5", mrr: "en iyi MRR", ndcg: "en iyi nDCG" } }
   };
+  var BRAND_TAGS = {
+    en: "Path of Exile 2 answers you can check",
+    tr: "Kontrol edilebilir Path of Exile 2 yanıtları"
+  };
+  var buttons = document.querySelectorAll(".lang-switch button");
+  var panels = { en: document.getElementById("lang-en"), tr: document.getElementById("lang-tr") };
+  var navs = { en: document.getElementById("nav-en"), tr: document.getElementById("nav-tr") };
+  document.documentElement.classList.add("anim");
 
+  function normalize(value) { return value && value.toLowerCase().indexOf("tr") === 0 ? "tr" : "en"; }
+
+  var observer = null;
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+  }
+  function observePanel(panel) {
+    if (!panel) return;
+    panel.querySelectorAll(".reveal").forEach(function (el) {
+      if (observer) observer.observe(el); else el.classList.add("in");
+    });
+  }
+
+  /* ---------- metric switch ---------- */
   function setMetric(scope, metric) {
     scope.querySelectorAll(".metric-switch button[data-metric]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.metric === metric ? "true" : "false");
@@ -1542,141 +1000,92 @@ Kuvvete +17</pre>
         var value = parseFloat(row.dataset[metric]);
         if (!isFinite(value)) return;
         row.style.setProperty("--w", (value * 100).toFixed(1) + "%");
-        row.querySelectorAll(".vals b").forEach(function (b) {
-          b.classList.toggle("active", b.dataset.v === metric);
-        });
+        row.querySelectorAll(".vals b").forEach(function (b) { b.classList.toggle("active", b.dataset.v === metric); });
         var isBest = value === bestValue;
         row.classList.toggle("top", isBest);
         var tag = row.querySelector(".best-tag");
         if (tag) {
           tag.hidden = !isBest;
-          if (isBest) {
-            tag.textContent = set === "holdout" ? BEST_LABELS[lang].holdout : BEST_LABELS[lang].gold[metric];
-          }
+          if (isBest) tag.textContent = set === "holdout" ? BEST_LABELS[lang].holdout : BEST_LABELS[lang].gold[metric];
         }
       });
     });
   }
-
   document.querySelectorAll(".metric-switch").forEach(function (group) {
     var scope = group.closest(".lang");
     group.addEventListener("click", function (event) {
       var btn = event.target.closest("button[data-metric]");
-      if (!btn) return;
-      setMetric(scope, btn.dataset.metric);
+      if (btn) setMetric(scope, btn.dataset.metric);
     });
   });
 
   /* ---------- copy buttons ---------- */
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+    document.body.removeChild(area);
+  }
   document.querySelectorAll(".code-wrap").forEach(function (wrap) {
     var pre = wrap.querySelector("pre");
     if (!pre) return;
     var button = document.createElement("button");
-    button.type = "button";
-    button.className = "copy-btn";
-    button.textContent = COPY_LABELS.en;
+    button.type = "button"; button.className = "copy-btn"; button.textContent = COPY_LABELS.en;
     button.addEventListener("click", function () {
       var text = pre.innerText.replace(/\s+# .*$/gm, "").trimEnd();
       var lang = document.documentElement.lang === "tr" ? "tr" : "en";
       var done = function () {
-        button.textContent = COPIED_LABELS[lang];
-        button.classList.add("done");
-        setTimeout(function () {
-          button.textContent = COPY_LABELS[lang];
-          button.classList.remove("done");
-        }, 1600);
+        button.textContent = COPIED_LABELS[lang]; button.classList.add("done");
+        setTimeout(function () { button.textContent = COPY_LABELS[lang]; button.classList.remove("done"); }, 1600);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      else { fallbackCopy(text); done(); }
     });
     wrap.appendChild(button);
   });
 
-  function fallbackCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
-    document.body.removeChild(area);
-  }
-
   /* ---------- language switch ---------- */
-  var buttons = document.querySelectorAll(".lang-switch button");
-  var panels = { en: document.getElementById("lang-en"), tr: document.getElementById("lang-tr") };
-  var navs = { en: document.getElementById("nav-en"), tr: document.getElementById("nav-tr") };
-  document.documentElement.classList.add("anim");
-
-  function normalize(value) {
-    return value && value.toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
-  }
-
-  var observer = null;
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
-  }
-
-  function observePanel(panel) {
-    if (!panel) return;
-    panel.querySelectorAll(".reveal").forEach(function (el) {
-      if (observer) {
-        observer.observe(el);
-      } else {
-        el.classList.add("in");
-      }
-    });
-  }
-
   function applyLang(lang, persist) {
     lang = lang === "tr" ? "tr" : "en";
     document.documentElement.lang = lang;
     document.title = TITLES[lang];
+    var brandTag = document.getElementById("brand-tag");
+    if (brandTag) brandTag.textContent = BRAND_TAGS[lang];
     Object.keys(panels).forEach(function (key) {
       panels[key].hidden = key !== lang;
       navs[key].hidden = key !== lang;
     });
-    buttons.forEach(function (button) {
-      button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
-    });
-    document.querySelectorAll(".copy-btn").forEach(function (btn) {
-      if (!btn.classList.contains("done")) btn.textContent = COPY_LABELS[lang];
-    });
+    buttons.forEach(function (button) { button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false"); });
+    document.querySelectorAll(".copy-btn").forEach(function (btn) { if (!btn.classList.contains("done")) btn.textContent = COPY_LABELS[lang]; });
     observePanel(panels[lang]);
-    if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
-    }
+    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ } }
   }
+  buttons.forEach(function (button) { button.addEventListener("click", function () { applyLang(button.dataset.lang, true); }); });
 
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      applyLang(button.dataset.lang, true);
+  /* ---------- hero CTA focuses the demo editor when it is already in view ---------- */
+  document.querySelectorAll("[data-focus-demo]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      var panel = link.closest(".lang");
+      var editor = panel && panel.querySelector('[data-demo="items"] [data-role="editor"]');
+      if (!editor) return;
+      if (editor.getBoundingClientRect().top < window.innerHeight) {
+        event.preventDefault();
+        editor.focus();
+        editor.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
     });
   });
-
-  initSearch("en");
-  initSearch("tr");
 
   var params = new URLSearchParams(window.location.search);
   var fromUrl = params.get("lang");
   var stored = null;
-  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
   var initial = fromUrl ? normalize(fromUrl) : (stored ? normalize(stored) : normalize(navigator.language));
   applyLang(initial, false);
 })();
 </script>
+<script src="assets/demo-data.js" defer></script>
+<script src="assets/demo.js" defer></script>
 </body>
 </html>

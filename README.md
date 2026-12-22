@@ -15,8 +15,9 @@
 
 <h1 align="center">ExileMentor MCP</h1>
 
-<p align="center"><b>Tested, source-cited Path of Exile 2 answers — plug into your AI chat app (MCP) or run in a terminal (CLI).</b><br>
-13 tools · Turkish + English · a locked 48-question hard test (Holdout2) + a 201-question broad set (Gold) · every search and model decision backed by saved results.</p>
+<p align="center"><b>Your AI app, now a Path of Exile 2 mentor.</b><br>
+Paste an item. Ask about a boss. Get a source-cited answer — inside Claude Desktop or Cursor (MCP), in your terminal (CLI), or on its own local web page.<br>
+One PyPI package · 13 MCP tools · one verified offline data pack · Turkish + English · no API key.</p>
 
 > Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games.
 
@@ -24,11 +25,19 @@
 
 [**Open the interactive page →**](https://alikula37.github.io/exile-mentor-mcp/) — one click switches between English and Türkçe:
 
-- **Item analysis** — paste a real rare ring and see each mod matched to the game data, with tier, roll range and a plain-language explanation.
-- **Boss guide** — a boss record with resistances, phases, cited wiki passages and explicit "not in the data" notes.
-- **Wiki search** — replay real Holdout2 questions and their top-5 result pages.
-- **Score bars** — switch between Hit@5, MRR and nDCG@5, compare every tested setup and follow the v0.4.1 → v0.5.0 progression.
-- **Glama** — the listing's live quality badge (tool descriptions graded A, 13 tools, upkeep B) and a temporary "Try in browser" test page ([glama.ai listing](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). It is a developer test page, not a chatbot or a permanent hosted service.
+- **The Item Bench — really interactive:** pick one of four real clipboard items, edit any number, or press **Low roll / Perfect roll**. Every matched mod, tier, roll range and the offline value score re-renders instantly (`explain_item` + `evaluate_merchant_value` in a tiny in-page engine — no server, no API key, no AI model). On the default Gold Ring, *Low roll* takes the score from 97 to 30 and flips T1 Life to T8.
+- **Boss picker:** switch between six real boss records and see damage types, resistances, phases, cited wiki passages and explicit "not in the data" fields.
+- **Full scoreboard:** one headline score in the hero, then every tested setup with a Hit@5 / MRR / nDCG@5 switch — and the deeper evidence, progression and method in collapsible sections.
+- **Glama:** the listing is linked in the footer; Glama's own "Try in browser" page is a temporary developer test page (raw tool output), not a chatbot.
+
+### Three commands to your first answer
+
+```powershell
+pipx install exile-mentor-mcp   # 1 · install the PyPI package (Python 3.11+)
+exile-mentor setup              # 2 · download + verify the offline data pack (~19 MB)
+exile-mentor mcp-config         # 3 · paste the printed block into Claude Desktop / Cursor
+# no AI app?  exile-mentor ui   → local web page at http://127.0.0.1:8766/
+```
 
 ## Scorecard (v0.5.0)
 
@@ -195,6 +204,6 @@ Out of the box both installs use `multilingual-e5-small` + `bge-reranker-v2-m3`;
 - [evals/results/](evals/results) — raw results (JSON) for every run; [evals/gold/](evals/gold) — reference question sets
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 229 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 231 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes); Glama v0.5.0 sync is a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

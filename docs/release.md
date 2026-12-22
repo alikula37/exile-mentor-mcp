@@ -159,11 +159,21 @@ Then commit the refreshed `src/exile_mentor/knowledge/data/` files.
 
 ## Bilingual landing page (GitHub Pages)
 
-`site/index.html` is a static, self-contained page with a real one-click
-English / Türkçe button (JavaScript toggles both language panels in place and
-remembers the choice; `?lang=tr` / `?lang=en` also work). It shows the v0.5.0
-scorecard, Holdout2 and Gold Retrieval bars, the step-by-step score progression
-from v0.4.1 to v0.5.0 and the evaluation workflow.
+`site/index.html` is a static page with a real one-click English / Türkçe button
+(JavaScript toggles both language panels in place and remembers the choice;
+`?lang=tr` / `?lang=en` also work). It leads with one headline score and a live
+in-browser **Item Bench** (editable clipboard samples, Low/Perfect roll presets,
+tiers, roll bars and offline value score) plus a six-boss picker. The interactive
+demo data lives in `site/assets/demo-data.js` (generated, ~41 KB) and is guarded by
+`tests/test_demo_snapshot.py`.
+
+Regenerate the demo snapshot whenever the bundled data changes (the generator needs
+a data dir with `exile_mentor.sqlite` + `knowledge.sqlite` such as the extracted
+`exile-mentor-data-0.5.0.zip` pack):
+
+```powershell
+python tools/build_demo_snapshot.py --data-dir <data-dir>
+```
 
 `.github/workflows/pages.yml` deploys the `site/` folder on pushes to `main` that
 touch `site/**` (or via `workflow_dispatch`). One-time setup: **Settings → Pages
