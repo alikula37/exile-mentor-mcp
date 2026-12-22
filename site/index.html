@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ExileMentor MCP — Measurable, scored RAG for Path of Exile 2 (MCP server + CLI)</title>
-  <meta name="description" content="ExileMentor MCP: a measurable, scored, bilingual (Turkish / English) RAG system for Path of Exile 2, served as an MCP server and CLI.">
+  <meta name="description" content="ExileMentor MCP: a measurable, scored, bilingual (Turkish / English) RAG system for Path of Exile 2, served as an MCP server and CLI. See real examples, score bars and the step-by-step evaluation history.">
+  <meta name="theme-color" content="#0c0e13">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ExileMentor MCP — Measurable, scored RAG for Path of Exile 2">
+  <meta property="og:description" content="Paste an item, ask about a boss, search the wiki. Frozen holdouts, gold sets and reproducible evals behind every answer. Bilingual Turkish / English.">
+  <meta property="og:url" content="https://alikula37.github.io/exile-mentor-mcp/">
+  <meta property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/icon.png">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <style>
     :root {
@@ -21,6 +27,7 @@
       --accent-soft: rgba(224, 170, 74, 0.13);
       --green: #4cc26a;
       --green-soft: rgba(76, 194, 106, 0.12);
+      --blue: #6ea8ff;
       --radius: 16px;
       --max: 1080px;
       color-scheme: dark;
@@ -47,19 +54,13 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(12, 14, 19, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .2px; }
     .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
     .brand:hover { text-decoration: none; }
@@ -87,7 +88,7 @@
       padding: 7px 16px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
+      transition: background .18s ease, color .18s ease;
     }
     .lang-switch button:hover { color: var(--text); }
     .lang-switch button[aria-pressed="true"] {
@@ -149,13 +150,7 @@
     }
     .btn.primary:hover { box-shadow: 0 10px 30px rgba(224, 170, 74, 0.36); }
 
-    /* ---------- score chips ---------- */
-    .score-chips {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 44px 0 10px;
-    }
+    .score-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 44px 0 10px; }
     .chip {
       position: relative;
       overflow: hidden;
@@ -166,14 +161,7 @@
       text-align: left;
       transition: transform .2s ease, border-color .2s ease;
     }
-    .chip::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: .75;
-    }
+    .chip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .75; }
     .chip:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.45); }
     .chip strong { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.5px; color: var(--accent-2); }
     .chip b { display: block; font-size: 13.5px; margin-top: 6px; }
@@ -184,49 +172,157 @@
     .section-head { margin-bottom: 22px; }
     .kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
     section h2 { font-size: clamp(25px, 3.4vw, 32px); margin: 6px 0 6px; letter-spacing: -0.6px; }
-    section p.section-lead { color: var(--muted); margin: 0; max-width: 760px; }
+    section p.section-lead { color: var(--muted); margin: 0; max-width: 780px; }
+
+    /* ---------- demo ---------- */
+    .demo-shell { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+    .demo-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-soft); border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
+    .demo-dots { display: inline-flex; gap: 6px; margin-right: 8px; }
+    .demo-dots i { width: 10px; height: 10px; border-radius: 50%; background: #2c3446; display: block; }
+    .demo-dots i:nth-child(1) { background: #e06c5a; }
+    .demo-dots i:nth-child(2) { background: #e0aa4a; }
+    .demo-dots i:nth-child(3) { background: #4cc26a; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] { color: var(--accent-2); background: var(--accent-soft); border-color: rgba(224, 170, 74, 0.3); }
+    .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .demo-body { padding: 22px; }
+    .demo-panel[hidden] { display: none; }
+    .demo-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 18px; align-items: start; }
+    .demo-input h3, .demo-output h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .item-paste {
+      margin: 0;
+      padding: 16px;
+      background: #080a0e;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d7dce5;
+      white-space: pre-wrap;
+    }
+    .item-paste .r { color: #e0aa4a; }
+    .item-paste .sep { color: #4a5568; }
+    .paste-hint { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+    .result-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .result-head h3 { margin: 0; color: var(--accent-2); font-size: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--panel); color: var(--muted); white-space: nowrap; }
+    .pill.ok { color: var(--green); border-color: rgba(76, 194, 106, 0.35); background: var(--green-soft); }
+    .pill.warn { color: var(--accent-2); border-color: rgba(224, 170, 74, 0.35); background: var(--accent-soft); }
+    .pill.blue { color: var(--blue); border-color: rgba(110, 168, 255, 0.35); background: rgba(110, 168, 255, 0.10); }
+    .mod-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .mod { border: 1px solid var(--border-soft); border-radius: 10px; padding: 11px 13px; background: var(--panel); }
+    .mod-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .mod-text { font-weight: 700; font-size: 14px; }
+    .mod-cat { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+    .mod-meta { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+    .mod-meta code { color: #c8d2e4; font-size: 12px; background: rgba(255,255,255,.04); padding: 1px 5px; border-radius: 5px; }
+    .mod-explain { margin: 6px 0 0; font-size: 13px; color: #c3cbd9; }
+    .tier { font-weight: 800; font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-2); border: 1px solid rgba(224, 170, 74, 0.3); white-space: nowrap; }
+    .tier.t1 { background: rgba(76, 194, 106, 0.14); color: var(--green); border-color: rgba(76, 194, 106, 0.4); }
+
+    .boss-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .boss-head h3 { margin: 0; font-size: 22px; color: var(--accent-2); }
+    .boss-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .boss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .boss-cell { background: var(--panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 11px 13px; }
+    .boss-cell span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .boss-cell b { font-size: 14px; }
+    .boss-cell small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .phase-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .phase-list i { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid var(--border-soft); color: #d7dce5; }
+    .evidence { margin-top: 12px; border-left: 3px solid var(--blue); background: rgba(110, 168, 255, 0.07); border-radius: 0 10px 10px 0; padding: 11px 14px; font-size: 13.5px; }
+    .evidence .src { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .missing-line { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    .search-queries { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .query-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+      text-align: left;
+    }
+    .query-chip:hover { border-color: var(--accent); }
+    .query-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(224, 170, 74, 0.5); color: var(--accent-2); }
+    .query-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .search-result { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .search-q { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    .search-q small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+    .rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .rank-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--panel); font-size: 14px; }
+    .rank-item .n { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--bg-soft); color: var(--muted); flex: none; }
+    .rank-item.hit { border-color: rgba(76, 194, 106, 0.45); background: linear-gradient(90deg, rgba(76, 194, 106, 0.13), var(--panel)); }
+    .rank-item.hit .n { background: var(--green-soft); color: var(--green); }
+    .rank-item.hit .t { font-weight: 700; }
+    .rank-item .t { flex: 1; }
+    .rank-item .mark { font-size: 11.5px; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .search-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .demo-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+    /* ---------- pipeline ---------- */
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; position: relative; }
+    .pipe-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: relative; transition: transform .2s ease, border-color .2s ease; }
+    .pipe-card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.45); }
+    .pipe-card .step-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; font-size: 13px; font-weight: 800; color: #1a1408; background: linear-gradient(180deg, var(--accent-2), var(--accent)); margin-bottom: 10px; }
+    .pipe-card h3 { margin: 0 0 5px; font-size: 15.5px; }
+    .pipe-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .pipe-card .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .pipe-card .tag-row code { font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--border-soft); color: #c8d2e4; }
 
     /* ---------- scoreboard ---------- */
-    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .score-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 22px 18px;
+    .metric-switch { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 18px; }
+    .metric-switch button {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      transition: background .15s ease, color .15s ease;
     }
+    .metric-switch button:hover { color: var(--text); }
+    .metric-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 0 0 0 1px rgba(224, 170, 74, 0.35); }
+    .metric-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .score-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 18px; }
     .score-panel h3 { margin: 0 0 2px; font-size: 18px; }
     .score-panel .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
     .bar-row { display: grid; grid-template-columns: 1fr; gap: 4px; margin-bottom: 14px; }
     .bar-row:last-child { margin-bottom: 0; }
-    .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; }
+    .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
     .bar-meta .name { color: var(--text); font-weight: 600; }
     .bar-meta .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; color: #b6a072; background: rgba(224, 170, 74, 0.12); border: 1px solid rgba(224, 170, 74, 0.25); vertical-align: 1px; }
     .bar-meta .vals { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12.5px; }
-    .bar-meta .vals b { color: var(--text); font-weight: 700; }
+    .bar-meta .vals b { color: #7d8799; font-weight: 600; transition: color .15s ease; }
+    .bar-meta .vals b.active { color: var(--text); font-weight: 800; }
     .track { height: 9px; background: #0b0d12; border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; }
-    .fill {
-      height: 100%;
-      width: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #8f6a25, var(--accent), var(--accent-2));
-      transition: width 1.1s cubic-bezier(.22,.8,.3,1);
-    }
+    .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8f6a25, var(--accent), var(--accent-2)); transition: width .7s cubic-bezier(.22,.78,.28,1); }
     .bar-row.top .fill { background: linear-gradient(90deg, #b3802a, #f2c36b, #ffe1a3); box-shadow: 0 0 14px rgba(242, 195, 107, 0.35); }
     .bar-row.top .name { color: var(--accent-2); }
-    .in .fill { width: var(--w); }
     .note { margin-top: 16px; padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--text); }
     .note p { margin: 0; }
 
     /* ---------- progression ---------- */
-    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
-    .step-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      position: relative;
-      transition: transform .2s ease, border-color .2s ease;
-    }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; position: relative; transition: transform .2s ease, border-color .2s ease; }
     .step-card:hover { transform: translateY(-3px); border-color: rgba(224, 170, 74, 0.45); }
     .step-card .ver { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--accent); }
     .step-card .ver i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -235,19 +331,13 @@
     .delta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .delta-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; border-top: 1px dashed var(--border); padding-top: 8px; }
     .delta-list li span { color: var(--muted); }
-    .delta-list li b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .delta-list li b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
     .delta-list li b.up { color: var(--green); }
     .step-card.best { border-color: rgba(224, 170, 74, 0.5); background: linear-gradient(180deg, rgba(224, 170, 74, 0.08), var(--panel)); }
 
     /* ---------- process ---------- */
     .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .process-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: transform .2s ease, border-color .2s ease;
-    }
+    .process-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .2s ease, border-color .2s ease; }
     .process-card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.4); }
     .process-card .num { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.3); display: inline-flex; padding: 3px 10px; border-radius: 8px; }
     .process-card h3 { margin: 12px 0 6px; font-size: 16.5px; }
@@ -255,13 +345,7 @@
 
     /* ---------- features ---------- */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: transform .2s ease, border-color .2s ease;
-    }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .2s ease, border-color .2s ease; }
     .card:hover { transform: translateY(-2px); border-color: rgba(224, 170, 74, 0.4); }
     .card h3 { margin: 0 0 8px; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
     .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
@@ -271,6 +355,7 @@
     .code-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
     .code-card h3 { margin: 0 0 4px; font-size: 16px; }
     .code-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .code-wrap { position: relative; }
     pre {
       margin: 0;
       padding: 14px 16px;
@@ -284,64 +369,60 @@
     }
     pre .c { color: #6f7b8f; }
     pre .p { color: var(--accent-2); }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      appearance: none; border: 1px solid var(--border); background: rgba(23, 28, 38, 0.92); color: var(--muted);
+      font: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+      opacity: .75; transition: opacity .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--text); border-color: var(--accent); }
+    .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .copy-btn.done { color: var(--green); border-color: rgba(76, 194, 106, 0.45); opacity: 1; }
 
-    /* ---------- table ---------- */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
-    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    th, td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--border-soft); }
-    th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; background: var(--bg-soft); }
-    tr:last-child td { border-bottom: 0; }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.best td { color: var(--accent-2); font-weight: 700; }
+    /* ---------- FAQ ---------- */
+    .faq { display: grid; gap: 10px; }
+    details.faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 0 18px; transition: border-color .15s ease; }
+    details.faq-item[open] { border-color: rgba(224, 170, 74, 0.4); }
+    details.faq-item summary { cursor: pointer; list-style: none; padding: 15px 26px 15px 0; font-weight: 700; font-size: 15.5px; position: relative; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 20px; font-weight: 600; line-height: 1; }
+    details.faq-item[open] summary::after { content: "–"; }
+    details.faq-item .faq-body { padding: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+    details.faq-item .faq-body p { margin: 0 0 8px; }
+    details.faq-item .faq-body p:last-child { margin-bottom: 0; }
 
     .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .links a {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 17px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 14.5px;
-      font-weight: 600;
-      transition: border-color .18s ease, transform .18s ease;
-    }
+    .links a { display: inline-flex; align-items: center; padding: 10px 17px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 14.5px; font-weight: 600; transition: border-color .18s ease, transform .18s ease; }
     .links a:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
 
-    footer {
-      margin-top: 56px;
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--border-soft);
-      color: var(--muted);
-      font-size: 13.5px;
-    }
+    footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 13.5px; }
     footer p { margin: 6px 0; }
 
     /* ---------- reveal (only when JS is active) ---------- */
     .anim .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
     .anim .reveal.in { opacity: 1; transform: none; }
-    .anim .score-panel.reveal .fill { transition: width 1.1s cubic-bezier(.22,.78,.28,1); }
-    .anim .score-panel.reveal.in .fill { width: var(--w); }
 
     [hidden] { display: none !important; }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav { display: none; }
       .score-chips { grid-template-columns: repeat(2, 1fr); }
       .score-grid, .timeline { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .demo-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .topbar-inner { min-height: 58px; }
       .brand small { display: none; }
       .hero { padding-top: 44px; }
       .score-chips { grid-template-columns: 1fr 1fr; }
-      .process-grid { grid-template-columns: 1fr; }
+      .process-grid, .pipeline { grid-template-columns: 1fr; }
+      .demo-body { padding: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .anim .reveal { opacity: 1; transform: none; transition: none; }
-      .fill, .anim .score-panel.reveal .fill { transition: none; }
+      .fill { transition: none; }
     }
   </style>
 </head>
@@ -354,16 +435,20 @@
       <span>ExileMentor MCP<small>Scored RAG · MCP server + CLI</small></span>
     </a>
     <nav class="nav" id="nav-en" aria-label="Sections">
+      <a href="#demo-en">Try it</a>
+      <a href="#how-en">How it works</a>
       <a href="#scoreboard-en">Scores</a>
       <a href="#progression-en">Progress</a>
-      <a href="#process-en">Method</a>
-      <a href="#quickstart-en">Quick start</a>
+      <a href="#quickstart-en">Install</a>
+      <a href="#faq-en">FAQ</a>
     </nav>
     <nav class="nav" id="nav-tr" aria-label="Bölümler" hidden>
+      <a href="#demo-tr">Dene</a>
+      <a href="#how-tr">Nasıl çalışır?</a>
       <a href="#scoreboard-tr">Skorlar</a>
       <a href="#progression-tr">Gelişim</a>
-      <a href="#process-tr">Yöntem</a>
-      <a href="#quickstart-tr">Hızlı başlangıç</a>
+      <a href="#quickstart-tr">Kurulum</a>
+      <a href="#faq-tr">SSS</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language / Dil">
       <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
@@ -380,10 +465,10 @@
       <span class="eyebrow">v0.5.0 · Measurable RAG · Path of Exile 2 1.0</span>
       <h1>ExileMentor MCP</h1>
       <p class="tagline">A <em>measurable, scored RAG system</em> for Path of Exile 2 — served as an MCP server and CLI.</p>
-      <p class="lead">Frozen holdouts, gold sets and reproducible evals decide what ships. Bilingual Turkish / English item, boss and mechanics answers with cited evidence — and a public scorecard for every retrieval and answer-quality step.</p>
+      <p class="lead">Paste an item, ask about a boss, search the wiki. Every answer comes from datamined game data and a cited wiki corpus — and frozen holdouts, gold sets and reproducible evals decide what ships.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/alikula37/exile-mentor-mcp">View on GitHub</a>
-        <a class="btn" href="#scoreboard-en">See the latest scores</a>
+        <a class="btn primary" href="#demo-en">Try the live demo</a>
+        <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">View on GitHub</a>
         <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">Install from PyPI</a>
       </div>
     </div>
@@ -396,32 +481,192 @@
     </div>
   </div>
 
+  <!-- ============ DEMO ============ -->
+  <section class="wrap" id="demo-en">
+    <div class="section-head reveal">
+      <div class="kicker">Try it without installing</div>
+      <h2>Three real answers, generated from the bundled data</h2>
+      <p class="section-lead">Click a tab. Everything below is rendered from real ExileMentor output and a measured retrieval run — no live server needed.</p>
+    </div>
+
+    <div class="demo-shell reveal">
+      <div class="demo-bar">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="demo-tabs" role="tablist" aria-label="Demo tools">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="item-en">Item analysis</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="boss-en">Boss guide</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search-en">Wiki search</button>
+        </div>
+      </div>
+      <div class="demo-body">
+
+        <div class="demo-panel" id="item-en" role="tabpanel">
+          <div class="demo-grid">
+            <div class="demo-input">
+              <h3>Pasted from the game (Ctrl+C)</h3>
+              <pre class="item-paste"><span class="r">Rarity: Rare</span>
+<span class="r">Doom Loop</span>
+<span class="r">Gold Ring</span>
+<span class="sep">--------</span>
+Item Level: 80
+<span class="sep">--------</span>
+12% increased Rarity of Items found
+<span class="sep">--------</span>
++130 to maximum Life
++150 to maximum Mana
++34% to Fire Resistance
++33% to Cold Resistance
++17 to Strength</pre>
+              <p class="paste-hint">English or Turkish clipboard text. No item text ever leaves your machine; the server contains no LLM.</p>
+            </div>
+            <div class="demo-output">
+              <h3>explain_item → line-by-line result</h3>
+              <div class="result-card">
+                <div class="result-head">
+                  <h3>Doom Loop · Gold Ring</h3>
+                  <span class="pill ok">6/6 lines matched</span>
+                </div>
+                <ul class="mod-list">
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">12% increased Rarity of Items found</span><span class="mod-cat">Implicit</span></div>
+                    <p class="mod-meta"><code>RingImplicitItemFoundRarityIncrease1</code> · req level 50</p>
+                    <p class="mod-explain">"Increased Rarity" improves the chance that dropped items are Magic, Rare or Unique instead of Normal; it does not add more drops.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">+130 to maximum Life</span><span class="tier t1">T1/8 · best tier</span></div>
+                    <p class="mod-meta"><code>IncreasedLife8</code> "Virile" · roll range 120–139 · req level 54</p>
+                    <p class="mod-explain">Your health pool. When it reaches 0 your character dies. "+X to maximum Life" on gear raises your maximum Life; "% increased maximum Life" scales it by a percentage.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">+150 to maximum Mana</span><span class="tier">T2/12</span></div>
+                    <p class="mod-meta"><code>IncreasedMana11</code> "Blue" · roll range 150–164 · req level 70</p>
+                    <p class="mod-explain">Resource spent to cast spells and use many skills. "+X to maximum Mana" raises the pool; some passive and item effects scale damage from maximum Mana.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">+34% to Fire Resistance</span><span class="tier">T3/8</span></div>
+                    <p class="mod-meta"><code>FireResist6</code> "of the Volcano" · roll range 31–35% · req level 60</p>
+                    <p class="mod-explain">Reduces fire damage taken from hits and ignites.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">+33% to Cold Resistance</span><span class="tier">T3/8</span></div>
+                    <p class="mod-meta"><code>ColdResist6</code> "of the Polar Bear" · roll range 31–35% · req level 60</p>
+                    <p class="mod-explain">Reduces cold damage taken and helps resist freezing and chilling.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">+17 to Strength</span><span class="tier">T5/8</span></div>
+                    <p class="mod-meta"><code>Strength4</code> "of the Lion" · roll range 17–20 · req level 33</p>
+                    <p class="mod-explain">An attribute that supports Strength-based gear and skills (red gems) and contributes to melee damage and Life-related scaling on some effects.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="boss-en" role="tabpanel" hidden>
+          <div class="result-card">
+            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">act_boss</span><span class="pill">Act 1 · Ogham</span></div>
+            <div class="boss-chips">
+              <span class="pill blue">Damage: physical, cold</span>
+              <span class="pill">17 recorded abilities</span>
+              <span class="pill hit ok" style="color:var(--green)">Cited evidence attached</span>
+            </div>
+            <div class="boss-grid">
+              <div class="boss-cell"><span>Resistances &amp; weaknesses</span><b>Cold 30%</b><small>Campaign context</small><b style="display:block;margin-top:4px">Cold 75% (strong)</b><small>Citadel context</small></div>
+              <div class="boss-cell"><span>Phases</span><div class="phase-list"><i>Phase 1A</i><i>Phase 1B: Wolf form</i><i>Phase 2A: Monstrous form</i><i>Phase 2B: Fog circle</i></div></div>
+              <div class="boss-cell"><span>Locations</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
+              <div class="boss-cell"><span>Missing structured data</span><b>recommended_preparation</b><small>Reported as missing, never guessed — the answer leans on cited wiki passages.</small></div>
+            </div>
+            <div class="evidence">
+              "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
+              <span class="src">— Count Geonor · section <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">source page</a></span>
+            </div>
+            <p class="missing-line">Derived advice (if any) is labelled separately from wiki statements, and infobox changes are surfaced as version-history caveats.</p>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="search-en" role="tabpanel" hidden>
+          <div class="search-queries" id="queries-en" role="group" aria-label="Sample queries">
+            <button type="button" class="query-chip" aria-pressed="true" data-q="en-0">Why does a shield recharge only after I stop taking hits?</button>
+            <button type="button" class="query-chip" aria-pressed="false" data-q="en-1">What encounter has a detonator among buried remains?</button>
+            <button type="button" class="query-chip" aria-pressed="false" data-q="en-2">vurusum neden hedefe isabet etmiyor?</button>
+          </div>
+          <div class="search-result" id="search-result-en"></div>
+          <div class="demo-note">Top-5 pages are taken from the measured Holdout2 run (E5-small + Jina v2, 2026-12-22). Green rows are the labelled relevant page.</div>
+        </div>
+
+      </div>
+    </div>
+    <p class="demo-note reveal">Item and boss panels show real tool output from the bundled 2026-12-19 data; the search panel replays stored evaluation results.</p>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="wrap" id="how-en">
+    <div class="section-head reveal">
+      <div class="kicker">Under the hood</div>
+      <h2>From question to cited answer</h2>
+      <p class="section-lead">The server never invents — it either finds deterministic data or says what is missing. Your MCP client's own model writes the conversational reply.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-card reveal">
+        <span class="step-n">1</span>
+        <h3>You ask</h3>
+        <p>Paste an item with <code>Ctrl+C</code>, or ask about a boss, mechanic, trade filter or craft in Turkish or English.</p>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">2</span>
+        <h3>MCP picks a tool</h3>
+        <p>13 read-only tools with explicit contracts: missing data is reported, never guessed; every answer returns structured JSON.</p>
+        <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">3</span>
+        <h3>RAG retrieves evidence</h3>
+        <p>Section-aware BM25 + multilingual-E5 embeddings + LanceDB, fused with RRF and optionally reranked over the top 25 candidates.</p>
+        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>reranker</code></div>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">4</span>
+        <h3>Cited answer</h3>
+        <p>Facts from RePoE + 138 structured boss records, passages with page, section, revision and licence. Every claim is checkable.</p>
+        <div class="tag-row"><code>SQLite</code><code>FTS5</code><code>CC BY-NC-SA</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCOREBOARD ============ -->
   <section class="wrap" id="scoreboard-en">
     <div class="section-head reveal">
       <div class="kicker">Latest scorecard</div>
       <h2>Retrieval benchmarks (v0.5.0)</h2>
-      <p class="section-lead">Temporary offline build with 1,923 chunks. Bars show nDCG@5; labels show Hit@5 / MRR / nDCG. Higher is better.</p>
+      <p class="section-lead">Temporary offline build with 1,923 chunks. Pick a metric — bars show that metric's absolute value (×100).</p>
+    </div>
+
+    <div class="metric-switch" role="group" aria-label="Metric">
+      <button type="button" data-metric="hit" aria-pressed="false">Hit@5</button>
+      <button type="button" data-metric="mrr" aria-pressed="false">MRR</button>
+      <button type="button" data-metric="ndcg" aria-pressed="true">nDCG@5</button>
     </div>
 
     <div class="score-grid">
       <div class="score-panel reveal">
         <h3>Holdout2</h3>
         <div class="sub">48 open-ended queries · frozen before changes · evaluated once</div>
-        <div class="bar-row" style="--w:54.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals">0.7292 / 0.5215 / <b>0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals">0.7500 / 0.5340 / <b>0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals">0.7917 / 0.6222 / <b>0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals">0.7708 / 0.6285 / <b>0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best</span></span><span class="vals">0.8542 / 0.6517 / <b>0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals"><b data-v="hit">0.7292</b> / <b data-v="mrr">0.5215</b> / <b data-v="ndcg" class="active">0.5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0.7500</b> / <b data-v="mrr">0.5340</b> / <b data-v="ndcg" class="active">0.5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0.7917</b> / <b data-v="mrr">0.6222</b> / <b data-v="ndcg" class="active">0.6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0.7708</b> / <b data-v="mrr">0.6285</b> / <b data-v="ndcg" class="active">0.6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best</span></span><span class="vals"><b data-v="hit">0.8542</b> / <b data-v="mrr">0.6517</b> / <b data-v="ndcg" class="active">0.6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal">
         <h3>Gold Retrieval</h3>
         <div class="sub">201 queries · curated 99 + template 30 + legacy open-ended 72</div>
-        <div class="bar-row" style="--w:84.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals">0.8955 / 0.8558 / <b>0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals">0.9204 / 0.8633 / <b>0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals">0.9502 / 0.8727 / <b>0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals">0.9403 / 0.8799 / <b>0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best nDCG</span></span><span class="vals">0.9453 / 0.8784 / <b>0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Lexical only</span><span class="vals"><b data-v="hit">0.8955</b> / <b data-v="mrr">0.8558</b> / <b data-v="ndcg" class="active">0.8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hybrid <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0.9204</b> / <b data-v="mrr">0.8633</b> / <b data-v="ndcg" class="active">0.8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0.9502</b> / <b data-v="mrr">0.8727</b> / <b data-v="ndcg" class="active">0.8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0.9403</b> / <b data-v="mrr">0.8799</b> / <b data-v="ndcg" class="active">0.8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">best nDCG</span></span><span class="vals"><b data-v="hit">0.9453</b> / <b data-v="mrr">0.8784</b> / <b data-v="ndcg" class="active">0.8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
 
@@ -430,6 +675,7 @@
     </div>
   </section>
 
+  <!-- ============ PROGRESSION ============ -->
   <section class="wrap" id="progression-en">
     <div class="section-head reveal">
       <div class="kicker">Step-by-step development</div>
@@ -473,7 +719,8 @@
     </div>
   </section>
 
-  <section class="wrap" id="process-en">
+  <!-- ============ PROCESS ============ -->
+  <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Evaluation-driven workflow</div>
       <h2>How we build and score it</h2>
@@ -508,6 +755,7 @@
     </div>
   </section>
 
+  <!-- ============ FEATURES ============ -->
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">What it does</div>
@@ -534,6 +782,7 @@
     </div>
   </section>
 
+  <!-- ============ QUICK START ============ -->
   <section class="wrap" id="quickstart-en">
     <div class="section-head reveal">
       <div class="kicker">Quick start</div>
@@ -543,23 +792,57 @@
     <div class="code-grid">
       <div class="code-card reveal">
         <h3>Core install + local web UI</h3>
-        <p>Verified data pack or local build fallback; the local UI binds to localhost only.</p>
-        <pre><code><span class="p">pipx</span> install exile-mentor-mcp
+        <p>Verified data pack or local build fallback; the local UI binds to localhost only and never sends item text to a network service.</p>
+        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
 <span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># health check with fix hints</span></code></pre>
+<span class="p">exile-mentor</span> doctor  <span class="c"># health check with fix hints</span></code></pre></div>
       </div>
       <div class="code-card reveal">
         <h3>Optional hybrid retrieval <code>[rag]</code></h3>
         <p>Adds LanceDB vectors, dense embeddings and the optional ONNX reranker.</p>
-        <pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+        <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre>
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
       </div>
     </div>
     <div class="note reveal">
       <p><strong>Model selection is opt-in.</strong> Defaults are <code>multilingual-e5-small</code> and <code>bge-reranker-v2-m3</code> (Apache-2.0). Set <code>EXILE_MENTOR_EMBEDDING_MODEL</code> or <code>EXILE_MENTOR_RERANKER_MODEL</code> to choose another model. <strong>Jina Reranker v2 is CC BY-NC 4.0 (non-commercial use only)</strong> and is never the default; use BGE or GTE (Apache-2.0) for commercial use.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="wrap" id="faq-en">
+    <div class="section-head reveal">
+      <div class="kicker">FAQ</div>
+      <h2>Common questions from players</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq-item" open>
+        <summary>Do I need to know how to code?</summary>
+        <div class="faq-body"><p>No. <code>exile-mentor ui</code> opens a local web page where you paste an item or ask a question. For MCP clients (Claude Desktop, Cursor, etc.), <code>exile-mentor mcp-config</code> prints a ready-to-paste JSON snippet.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Is it free? Does it need an API key?</summary>
+        <div class="faq-body"><p>The project is free and MIT-licensed. Core features need no API key and run offline after the first setup; the server contains no LLM. The MCP client's own model writes the conversational reply.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work in Turkish?</summary>
+        <div class="faq-body"><p>Yes — questions, answers and Turkish <code>Ctrl+C</code> item text. It ships 4,451 Turkish entity names, 1,701 Turkish mod/stat templates, a 430-term EN↔TR glossary and 68 bilingual concept cards.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Does it give prices, DPS or drop rates?</summary>
+        <div class="faq-body"><p>No. It never invents live prices, DPS/EHP simulations or drop rates. Trade, merchant and crafting helpers are deterministic heuristics from item text and datamined mod pools; use Path of Building for full calculations.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Where does my item text go?</summary>
+        <div class="faq-body"><p>Nowhere. The local UI binds to <code>127.0.0.1</code> only, and the MCP server is read-only and offline at query time. Nothing is uploaded or sent to a model by ExileMentor.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Why are there two layers in the scorecard?</summary>
+        <div class="faq-body"><p>Because "the answer sounds right" is not evidence. The server eval checks facts, boss fields, retrieval ranking, citations, abstention and Turkish localization; the answer-level eval uses two calibrated LLM judges on 301 simulated MCP client answers. Limits are documented in <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>.</p></div>
+      </details>
     </div>
   </section>
 
@@ -594,10 +877,10 @@
       <span class="eyebrow">v0.5.0 · Ölçülebilir RAG · Path of Exile 2 1.0</span>
       <h1>ExileMentor MCP</h1>
       <p class="tagline">Path of Exile 2 için <em>ölçülebilir, skorlu bir RAG sistemi</em> — MCP sunucusu ve CLI olarak.</p>
-      <p class="lead">Neyin yayımlanacağını dondurulmuş holdout'lar, altın setler ve tekrarlanabilir değerlendirmeler belirler. Kanıt gösteren iki dilli Türkçe / İngilizce eşya, boss ve mekanik yanıtları — ve her erişim ve cevap kalitesi adımı için herkese açık bir skor tablosu.</p>
+      <p class="lead">Bir eşya yapıştır, boss sor, wiki'de ara. Her yanıt oyun verisinden ve kaynak gösterilen wiki korpusundan gelir — neyin yayımlanacağını dondurulmuş holdout'lar, altın setler ve tekrarlanabilir değerlendirmeler belirler.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/alikula37/exile-mentor-mcp">GitHub'da görüntüle</a>
-        <a class="btn" href="#scoreboard-tr">Güncel skorları gör</a>
+        <a class="btn primary" href="#demo-tr">Canlı demoyu dene</a>
+        <a class="btn" href="https://github.com/alikula37/exile-mentor-mcp">GitHub'da görüntüle</a>
         <a class="btn" href="https://pypi.org/project/exile-mentor-mcp/">PyPI'dan kur</a>
       </div>
     </div>
@@ -610,32 +893,192 @@
     </div>
   </div>
 
+  <!-- ============ DEMO ============ -->
+  <section class="wrap" id="demo-tr">
+    <div class="section-head reveal">
+      <div class="kicker">Kurulum olmadan dene</div>
+      <h2>Paketli veriden üretilmiş üç gerçek yanıt</h2>
+      <p class="section-lead">Bir sekmeye tıkla. Aşağıdaki her şey gerçek ExileMentor çıktısından ve ölçülmüş bir erişim koşusundan gelir — canlı sunucu gerekmez.</p>
+    </div>
+
+    <div class="demo-shell reveal">
+      <div class="demo-bar">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="demo-tabs" role="tablist" aria-label="Demo araçları">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="item-tr">Eşya analizi</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="boss-tr">Boss rehberi</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search-tr">Wiki araması</button>
+        </div>
+      </div>
+      <div class="demo-body">
+
+        <div class="demo-panel" id="item-tr" role="tabpanel">
+          <div class="demo-grid">
+            <div class="demo-input">
+              <h3>Oyundan kopyalandı (Ctrl+C)</h3>
+              <pre class="item-paste"><span class="r">Nadirlik: Nadir</span>
+<span class="r">Kader Döngüsü</span>
+<span class="r">Altın Yüzük</span>
+<span class="sep">--------</span>
+Eşya Seviyesi: 80
+<span class="sep">--------</span>
+Bulunan eşyalar için %12 artırılmış nadirlik
+<span class="sep">--------</span>
+Maksimum cana +130
+Maksimum manaya +150
+Ateş Direncine %34
+Soğuk Direncine %33
+Kuvvete +17</pre>
+              <p class="paste-hint">İngilizce veya Türkçe pano metni. Eşya metniniz makinenizden çıkmaz; sunucu bir LLM içermez.</p>
+            </div>
+            <div class="demo-output">
+              <h3>explain_item → satır satır sonuç</h3>
+              <div class="result-card">
+                <div class="result-head">
+                  <h3>Kader Döngüsü · Altın Yüzük</h3>
+                  <span class="pill ok">6/6 satır eşleşti</span>
+                </div>
+                <ul class="mod-list">
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Bulunan eşyalar için %12 artırılmış nadirlik</span><span class="mod-cat">Implicit</span></div>
+                    <p class="mod-meta"><code>RingImplicitItemFoundRarityIncrease1</code> · gereken seviye 50</p>
+                    <p class="mod-explain">"Artırılmış Nadirlik" düşen eşyaların Normal yerine Sihirli, Nadir veya Eşsiz gelme şansını yükseltir; daha fazla eşya düşürmez.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Maksimum cana +130</span><span class="tier t1">T1/8 · en iyi tier</span></div>
+                    <p class="mod-meta"><code>IncreasedLife8</code> "Virile" · roll aralığı 120–139 · gereken seviye 54</p>
+                    <p class="mod-explain">Can havuzun. 0'a düştüğünde karakter ölür. Eşyadaki "+X maksimum can" değeri havuzu doğrudan yükseltir; "% artırılmış maksimum can" ise yüzdelik olarak ölçekler.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Maksimum manaya +150</span><span class="tier">T2/12</span></div>
+                    <p class="mod-meta"><code>IncreasedMana11</code> "Blue" · roll aralığı 150–164 · gereken seviye 70</p>
+                    <p class="mod-explain">Büyü yapmak ve birçok beceriyi kullanmak için harcanan kaynak. "+X maksimum mana" havuzu yükseltir; bazı pasif ve eşya etkileri hasarı maksimum manadan ölçekler.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Ateş Direncine %34</span><span class="tier">T3/8</span></div>
+                    <p class="mod-meta"><code>FireResist6</code> "of the Volcano" · roll aralığı %31–35 · gereken seviye 60</p>
+                    <p class="mod-explain">Vuruşlardan ve yakma etkilerinden alınan ateş hasarını azaltır.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Soğuk Direncine %33</span><span class="tier">T3/8</span></div>
+                    <p class="mod-meta"><code>ColdResist6</code> "of the Polar Bear" · roll aralığı %31–35 · gereken seviye 60</p>
+                    <p class="mod-explain">Alınan soğuk hasarı azaltır ve donma ile üşümeye karşı direnç sağlar.</p>
+                  </li>
+                  <li class="mod">
+                    <div class="mod-top"><span class="mod-text">Kuvvete +17</span><span class="tier">T5/8</span></div>
+                    <p class="mod-meta"><code>Strength4</code> "of the Lion" · roll aralığı 17–20 · gereken seviye 33</p>
+                    <p class="mod-explain">Kuvvet tabanlı eşya ve becerileri (kırmızı gem'ler) destekleyen, bazı etkilerde yakın dövüş hasarına ve cana katkı veren bir nitelik.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="boss-tr" role="tabpanel" hidden>
+          <div class="result-card">
+            <div class="boss-head"><h3>Count Geonor</h3><span class="pill warn">act_boss</span><span class="pill">Act 1 · Ogham</span></div>
+            <div class="boss-chips">
+              <span class="pill blue">Hasar: physical, cold</span>
+              <span class="pill">17 kayıtlı yetenek</span>
+              <span class="pill ok">Kanıt pasajı eklendi</span>
+            </div>
+            <div class="boss-grid">
+              <div class="boss-cell"><span>Dirençler ve zayıflıklar</span><b>Soğuk %30</b><small>Campaign bağlamı</small><b style="display:block;margin-top:4px">Soğuk %75 (güçlü)</b><small>Citadel bağlamı</small></div>
+              <div class="boss-cell"><span>Fazlar</span><div class="phase-list"><i>Phase 1A</i><i>Phase 1B: Wolf form</i><i>Phase 2A: Monstrous form</i><i>Phase 2B: Fog circle</i></div></div>
+              <div class="boss-cell"><span>Konumlar</span><b>The Iron Manor</b><small>Western Enigma Chamber · The Iron Citadel</small></div>
+              <div class="boss-cell"><span>Eksik yapılandırılmış veri</span><b>recommended_preparation</b><small>Eksik olarak bildirilir, asla tahmin edilmez — yanıt kaynaklı wiki pasajlarına dayanır.</small></div>
+            </div>
+            <div class="evidence">
+              "Entering the arena, Crazed Guards will attack. Once the guards are defeated, Oriana will command Count Geonor to kill the character. Geonor will proclaim, … and leap into the center of the arena, slamming the ground. The fight will then begin."
+              <span class="src">— Count Geonor · bölüm <b>Encounter</b> · PoE2 Wiki · CC BY-NC-SA 3.0 · <a href="https://www.poe2wiki.net/wiki/Count_Geonor">kaynak sayfa</a></span>
+            </div>
+            <p class="missing-line">Türetilmiş tavsiyeler (varsa) wiki ifadelerinden ayrı etiketlenir; infobox değişiklikleri sürüm geçmişi uyarısı olarak gösterilir.</p>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="search-tr" role="tabpanel" hidden>
+          <div class="search-queries" id="queries-tr" role="group" aria-label="Örnek sorgular">
+            <button type="button" class="query-chip" aria-pressed="true" data-q="tr-0">Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?</button>
+            <button type="button" class="query-chip" aria-pressed="false" data-q="tr-1">vurusum neden hedefe isabet etmiyor hangi deger belirliyor</button>
+            <button type="button" class="query-chip" aria-pressed="false" data-q="tr-2">Yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?</button>
+          </div>
+          <div class="search-result" id="search-result-tr"></div>
+          <div class="demo-note">İlk 5 sayfa, ölçülmüş Holdout2 koşusundan alınmıştır (E5-small + Jina v2, 2026-12-22). Yeşil satırlar etiketli ilgili sayfadır.</div>
+        </div>
+
+      </div>
+    </div>
+    <p class="demo-note reveal">Eşya ve boss panelleri paketli 2026-12-19 verisinden gerçek araç çıktısını gösterir; arama paneli kayıtlı değerlendirme sonuçlarını oynatır.</p>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="wrap" id="how-tr">
+    <div class="section-head reveal">
+      <div class="kicker">Kaputun altında</div>
+      <h2>Sorudan kaynaklı yanıta</h2>
+      <p class="section-lead">Sunucu asla uydurmaz — ya belirlenimci veriyi bulur ya da neyin eksik olduğunu söyler. Konuşma yanıtını MCP istemcinizin kendi modeli yazar.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-card reveal">
+        <span class="step-n">1</span>
+        <h3>Sen sorarsın</h3>
+        <p><code>Ctrl+C</code> ile eşya yapıştır ya da boss, mekanik, trade filtresi veya craft hakkında Türkçe veya İngilizce sor.</p>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">2</span>
+        <h3>MCP aracı seçer</h3>
+        <p>13 salt okunur araç, açık sözleşmelerle: eksik veri bildirilir, asla tahmin edilmez; her yanıt yapılandırılmış JSON döndürür.</p>
+        <div class="tag-row"><code>explain_item</code><code>get_boss_guide</code><code>search_knowledge</code><code>+10</code></div>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">3</span>
+        <h3>RAG kanıt getirir</h3>
+        <p>Bölüm duyarlı BM25 + multilingual-E5 gömmeleri + LanceDB, RRF ile birleştirilir ve isteğe bağlı olarak en iyi 25 aday yeniden puanlanır.</p>
+        <div class="tag-row"><code>BM25</code><code>E5-small</code><code>RRF</code><code>reranker</code></div>
+      </div>
+      <div class="pipe-card reveal">
+        <span class="step-n">4</span>
+        <h3>Kaynaklı yanıt</h3>
+        <p>RePoE + 138 yapılandırılmış boss kaydından gerçekler; sayfa, bölüm, revizyon ve lisansla pasajlar. Her iddia kontrol edilebilir.</p>
+        <div class="tag-row"><code>SQLite</code><code>FTS5</code><code>CC BY-NC-SA</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCOREBOARD ============ -->
   <section class="wrap" id="scoreboard-tr">
     <div class="section-head reveal">
       <div class="kicker">Güncel skor tablosu</div>
       <h2>Erişim kıyaslamaları (v0.5.0)</h2>
-      <p class="section-lead">1.923 chunk'lık geçici çevrimdışı derleme. Çubuklar nDCG@5 değerini gösterir; etiketler Hit@5 / MRR / nDCG sırasındadır. Yüksek olan daha iyidir.</p>
+      <p class="section-lead">1.923 chunk'lık geçici çevrimdışı derleme. Bir ölçüt seç — çubuklar o ölçütün mutlak değerini gösterir (×100).</p>
+    </div>
+
+    <div class="metric-switch" role="group" aria-label="Ölçüt">
+      <button type="button" data-metric="hit" aria-pressed="false">Hit@5</button>
+      <button type="button" data-metric="mrr" aria-pressed="false">MRR</button>
+      <button type="button" data-metric="ndcg" aria-pressed="true">nDCG@5</button>
     </div>
 
     <div class="score-grid">
       <div class="score-panel reveal">
         <h3>Holdout2</h3>
         <div class="sub">48 açık uçlu sorgu · değişikliklerden önce donduruldu · bir kez değerlendirildi</div>
-        <div class="bar-row" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals">0,7292 / 0,5215 / <b>0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals">0,7500 / 0,5340 / <b>0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals">0,7917 / 0,6222 / <b>0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals">0,7708 / 0,6285 / <b>0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi</span></span><span class="vals">0,8542 / 0,6517 / <b>0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7292" data-mrr="0.5215" data-ndcg="0.5427" style="--w:54.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals"><b data-v="hit">0,7292</b> / <b data-v="mrr">0,5215</b> / <b data-v="ndcg" class="active">0,5427</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7500" data-mrr="0.5340" data-ndcg="0.5665" style="--w:56.7%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0,7500</b> / <b data-v="mrr">0,5340</b> / <b data-v="ndcg" class="active">0,5665</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7917" data-mrr="0.6222" data-ndcg="0.6393" style="--w:63.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0,7917</b> / <b data-v="mrr">0,6222</b> / <b data-v="ndcg" class="active">0,6393</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.7708" data-mrr="0.6285" data-ndcg="0.6465" style="--w:64.7%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0,7708</b> / <b data-v="mrr">0,6285</b> / <b data-v="ndcg" class="active">0,6465</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.8542" data-mrr="0.6517" data-ndcg="0.6815" style="--w:68.2%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi</span></span><span class="vals"><b data-v="hit">0,8542</b> / <b data-v="mrr">0,6517</b> / <b data-v="ndcg" class="active">0,6815</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
 
       <div class="score-panel reveal">
         <h3>Gold Retrieval</h3>
         <div class="sub">201 sorgu · özenli 99 + şablon 30 + eski açık uçlu 72</div>
-        <div class="bar-row" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals">0,8955 / 0,8558 / <b>0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals">0,9204 / 0,8633 / <b>0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals">0,9502 / 0,8727 / <b>0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals">0,9403 / 0,8799 / <b>0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
-        <div class="bar-row top" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi nDCG</span></span><span class="vals">0,9453 / 0,8784 / <b>0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.8955" data-mrr="0.8558" data-ndcg="0.8429" style="--w:84.3%"><div class="bar-meta"><span class="name">Yalnızca sözcüksel</span><span class="vals"><b data-v="hit">0,8955</b> / <b data-v="mrr">0,8558</b> / <b data-v="ndcg" class="active">0,8429</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9204" data-mrr="0.8633" data-ndcg="0.8541" style="--w:85.4%"><div class="bar-meta"><span class="name">E5-small hibrit <span class="tag">RRF</span></span><span class="vals"><b data-v="hit">0,9204</b> / <b data-v="mrr">0,8633</b> / <b data-v="ndcg" class="active">0,8541</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9502" data-mrr="0.8727" data-ndcg="0.8690" style="--w:86.9%"><div class="bar-meta"><span class="name">E5-small + GTE reranker</span><span class="vals"><b data-v="hit">0,9502</b> / <b data-v="mrr">0,8727</b> / <b data-v="ndcg" class="active">0,8690</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row" data-hit="0.9403" data-mrr="0.8799" data-ndcg="0.8760" style="--w:87.6%"><div class="bar-meta"><span class="name">E5-small + Jina v2 <span class="tag">CC BY-NC 4.0</span></span><span class="vals"><b data-v="hit">0,9403</b> / <b data-v="mrr">0,8799</b> / <b data-v="ndcg" class="active">0,8760</b></span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar-row top" data-hit="0.9453" data-mrr="0.8784" data-ndcg="0.8766" style="--w:87.7%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 <span class="tag">en iyi nDCG</span></span><span class="vals"><b data-v="hit">0,9453</b> / <b data-v="mrr">0,8784</b> / <b data-v="ndcg" class="active">0,8766</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
 
@@ -644,6 +1087,7 @@
     </div>
   </section>
 
+  <!-- ============ PROGRESSION ============ -->
   <section class="wrap" id="progression-tr">
     <div class="section-head reveal">
       <div class="kicker">Adım adım geliştirme</div>
@@ -687,7 +1131,8 @@
     </div>
   </section>
 
-  <section class="wrap" id="process-tr">
+  <!-- ============ PROCESS ============ -->
+  <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Değerlendirme odaklı akış</div>
       <h2>Nasıl geliştirip skorluyoruz?</h2>
@@ -722,6 +1167,7 @@
     </div>
   </section>
 
+  <!-- ============ FEATURES ============ -->
   <section class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Neler yapar?</div>
@@ -748,6 +1194,7 @@
     </div>
   </section>
 
+  <!-- ============ QUICK START ============ -->
   <section class="wrap" id="quickstart-tr">
     <div class="section-head reveal">
       <div class="kicker">Hızlı başlangıç</div>
@@ -757,23 +1204,57 @@
     <div class="code-grid">
       <div class="code-card reveal">
         <h3>Çekirdek kurulum + yerel web arayüzü</h3>
-        <p>Sağlama toplamı doğrulanan veri paketi veya yerel derleme yedeği; yerel arayüz yalnızca localhost'a bağlanır.</p>
-        <pre><code><span class="p">pipx</span> install exile-mentor-mcp
+        <p>Sağlama toplamı doğrulanan veri paketi veya yerel derleme yedeği; yerel arayüz yalnızca localhost'a bağlanır ve eşya metnini ağa göndermez.</p>
+        <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
 <span class="p">exile-mentor</span> ui      <span class="c"># http://127.0.0.1:8766/</span>
-<span class="p">exile-mentor</span> doctor  <span class="c"># düzeltme ipuçlarıyla sağlık kontrolü</span></code></pre>
+<span class="p">exile-mentor</span> doctor  <span class="c"># düzeltme ipuçlarıyla sağlık kontrolü</span></code></pre></div>
       </div>
       <div class="code-card reveal">
         <h3>İsteğe bağlı hibrit erişim <code>[rag]</code></h3>
         <p>LanceDB vektörleri, yoğun gömmeler ve isteğe bağlı ONNX reranker ekler.</p>
-        <pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+        <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre>
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
       </div>
     </div>
     <div class="note reveal">
       <p><strong>Model seçimi isteğe bağlıdır.</strong> Varsayılanlar <code>multilingual-e5-small</code> ve <code>bge-reranker-v2-m3</code> (Apache-2.0). Başka bir model için <code>EXILE_MENTOR_EMBEDDING_MODEL</code> veya <code>EXILE_MENTOR_RERANKER_MODEL</code> ayarlayın. <strong>Jina Reranker v2, CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır</strong> ve asla varsayılan değildir; ticari kullanım için BGE veya GTE (Apache-2.0) kullanın.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="wrap" id="faq-tr">
+    <div class="section-head reveal">
+      <div class="kicker">SSS</div>
+      <h2>Oyuncuların sık sorduğu sorular</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq-item" open>
+        <summary>Kod bilmem gerekiyor mu?</summary>
+        <div class="faq-body"><p>Hayır. <code>exile-mentor ui</code> yerel bir web sayfası açar; eşya yapıştırır veya soru sorarsın. MCP istemcileri (Claude Desktop, Cursor vb.) için <code>exile-mentor mcp-config</code> kopyala-yapıştır hazır JSON çıktısı verir.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Ücretsiz mi? API anahtarı gerekiyor mu?</summary>
+        <div class="faq-body"><p>Proje ücretsizdir ve MIT lisanslıdır. Çekirdek özellikler API anahtarı istemez ve ilk kurulumdan sonra çevrimdışı çalışır; sunucu bir LLM içermez. Konuşma yanıtını MCP istemcinin kendi modeli yazar.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Türkçe çalışıyor mu?</summary>
+        <div class="faq-body"><p>Evet — sorular, yanıtlar ve Türkçe <code>Ctrl+C</code> eşya metni. Pakette 4.451 Türkçe varlık adı, 1.701 Türkçe mod/stat şablonu, 430 terimli EN↔TR sözlük ve 68 iki dilli konsept kartı var.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Fiyat, DPS veya düşüş oranı verir mi?</summary>
+        <div class="faq-body"><p>Hayır. Canlı fiyat, DPS/EHP simülasyonu veya düşüş oranı asla uydurmaz. Trade, merchant ve craft yardımcıları eşya metni ile oyun verisindeki mod havuzlarından belirlenimci buluşsal yöntemlerdir; tam hesaplar için Path of Building kullan.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Eşya metnim nereye gidiyor?</summary>
+        <div class="faq-body"><p>Hiçbir yere. Yerel arayüz yalnızca <code>127.0.0.1</code> adresine bağlanır, MCP sunucusu salt okunurdur ve sorgu anında çevrimdışıdır. ExileMentor hiçbir şeyi yüklemez veya bir modele göndermez.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Skor tablosunda neden iki katman var?</summary>
+        <div class="faq-body"><p>Çünkü "yanıt kulağa doğru geliyor" kanıt değildir. Sunucu değerlendirmesi gerçekleri, boss alanlarını, erişim sıralamasını, alıntıları, kaçınmayı ve Türkçe yerelleştirmeyi kontrol eder; cevap düzeyi değerlendirme 301 benzetimli MCP istemci yanıtını iki kalibreli LLM yargıçla puanlar. Sınırlar <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a> içinde belgelenmiştir.</p></div>
+      </details>
     </div>
   </section>
 
@@ -807,10 +1288,194 @@
     en: "ExileMentor MCP — Measurable, scored RAG for Path of Exile 2 (MCP server + CLI)",
     tr: "ExileMentor MCP — Path of Exile 2 için ölçülebilir, skorlu RAG (MCP sunucusu + CLI)"
   };
+  var COPY_LABELS = { en: "Copy", tr: "Kopyala" };
+  var COPIED_LABELS = { en: "Copied!", tr: "Kopyalandı!" };
+
+  /* ---------- demo search data (from measured Holdout2 E5-small + Jina v2 run) ---------- */
+  var SEARCH_DATA = {
+    "en-0": {
+      query: "Why does a shield that absorbs punishment recharge only after I stop taking hits for a moment?",
+      type: "paraphrase · EN",
+      expected: "Energy Shield",
+      top: ["Energy Shield", "Energy Shield", "Life", "Leech", "Bleeding"],
+      rank: 1,
+      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+    },
+    "en-1": {
+      query: "I just entered a ruined site in a map and found a detonator surrounded by buried remains; what encounter is this?",
+      type: "scenario · EN",
+      expected: "Expedition",
+      top: ["Expedition", "Encounter", "Expedition", "Encounter", "Verisium Remnant"],
+      rank: 1,
+      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+    },
+    "en-2": {
+      query: "vurusum neden hedefe isabet etmiyor",
+      type: "no diacritics · TR (shown in this EN demo)",
+      expected: "Accuracy",
+      top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
+      rank: 1,
+      metrics: "Hit@5 0.7708 / MRR 0.6285 / nDCG 0.6465 (config average)"
+    },
+    "tr-0": {
+      query: "Büyük bir darbe zırhımı deldiğinde hasarı neye göre azaltıyor?",
+      type: "colloquial · TR",
+      expected: "Armour",
+      top: ["Armour", "Armour", "Mighty Silverfist", "Evasion", "Flask"],
+      rank: 1,
+      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+    },
+    "tr-1": {
+      query: "vurusum neden hedefe isabet etmiyor hangi deger belirliyor",
+      type: "no diacritics · TR",
+      expected: "Accuracy",
+      top: ["Accuracy", "Accuracy", "Evasion", "Evasion", "Minion"],
+      rank: 1,
+      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+    },
+    "tr-2": {
+      query: "Haritada yerde açılan yarıktan böcek benzeri düşmanlar fışkırıyor; bu karşılaşma hangisi?",
+      type: "scenario · TR",
+      expected: "Breach",
+      top: ["Breach", "Breach", "Encounter", "The Trialmaster", "Cleansed map"],
+      rank: 1,
+      metrics: "Hit@5 0,7708 / MRR 0,6285 / nDCG 0,6465 (yapılandırma ortalaması)"
+    }
+  };
+  var SEARCH_TEXT = {
+    en: { top5: "Top-5 pages", relevant: "labelled relevant page", found: "relevant page at rank" },
+    tr: { top5: "İlk 5 sayfa", relevant: "etiketli ilgili sayfa", found: "ilgili sayfa sırada" }
+  };
+
+  function renderSearch(lang, key) {
+    var data = SEARCH_DATA[key];
+    var host = document.getElementById("search-result-" + lang);
+    if (!data || !host) return;
+    var t = SEARCH_TEXT[lang];
+    var rows = data.top.map(function (title, i) {
+      var hit = title === data.expected && data.top.indexOf(title) === i;
+      return '<li class="rank-item' + (hit ? " hit" : "") + '">' +
+        '<span class="n">' + (i + 1) + "</span>" +
+        '<span class="t">' + escapeHtml(title) + "</span>" +
+        (hit ? '<span class="mark">✓ ' + t.relevant + "</span>" : "") +
+        "</li>";
+    }).join("");
+    host.innerHTML =
+      '<p class="search-q">' + escapeHtml(data.query) + "<small>" + escapeHtml(data.type) + "</small></p>" +
+      '<ol class="rank-list">' + rows + "</ol>" +
+      '<div class="search-foot">' +
+      '<span class="pill ok">' + t.found + " #" + data.rank + "</span>" +
+      '<span class="pill">' + t.top5 + ": " + escapeHtml(data.top[0]) + " …</span>" +
+      '<span class="pill">' + escapeHtml(data.metrics) + "</span>" +
+      "</div>";
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function initSearch(lang) {
+    var group = document.getElementById("queries-" + lang);
+    if (!group) return;
+    group.addEventListener("click", function (event) {
+      var btn = event.target.closest("button[data-q]");
+      if (!btn) return;
+      group.querySelectorAll("button[data-q]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderSearch(lang, btn.dataset.q);
+    });
+    var first = group.querySelector("button[data-q]");
+    if (first) renderSearch(lang, first.dataset.q);
+  }
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll(".demo-tabs").forEach(function (tabs) {
+    tabs.addEventListener("click", function (event) {
+      var btn = event.target.closest("button[data-tab]");
+      if (!btn) return;
+      var scope = tabs.closest(".demo-shell");
+      tabs.querySelectorAll("button[data-tab]").forEach(function (b) {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      scope.querySelectorAll(".demo-panel").forEach(function (panel) {
+        panel.hidden = panel.id !== btn.dataset.tab;
+      });
+    });
+  });
+
+  /* ---------- metric switch ---------- */
+  function setMetric(scope, metric) {
+    scope.querySelectorAll(".metric-switch button[data-metric]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.metric === metric ? "true" : "false");
+    });
+    scope.querySelectorAll(".bar-row").forEach(function (row) {
+      var value = parseFloat(row.dataset[metric]);
+      if (!isFinite(value)) return;
+      row.style.setProperty("--w", (value * 100).toFixed(1) + "%");
+      row.querySelectorAll(".vals b").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.v === metric);
+      });
+    });
+  }
+
+  document.querySelectorAll(".metric-switch").forEach(function (group) {
+    var scope = group.closest(".lang");
+    group.addEventListener("click", function (event) {
+      var btn = event.target.closest("button[data-metric]");
+      if (!btn) return;
+      setMetric(scope, btn.dataset.metric);
+    });
+  });
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll(".code-wrap").forEach(function (wrap) {
+    var pre = wrap.querySelector("pre");
+    if (!pre) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-btn";
+    button.textContent = COPY_LABELS.en;
+    button.addEventListener("click", function () {
+      var text = pre.innerText.replace(/\s+# .*$/gm, "").trimEnd();
+      var lang = document.documentElement.lang === "tr" ? "tr" : "en";
+      var done = function () {
+        button.textContent = COPIED_LABELS[lang];
+        button.classList.add("done");
+        setTimeout(function () {
+          button.textContent = COPY_LABELS[lang];
+          button.classList.remove("done");
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+    wrap.appendChild(button);
+  });
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+    document.body.removeChild(area);
+  }
+
+  /* ---------- language switch ---------- */
   var buttons = document.querySelectorAll(".lang-switch button");
-  document.documentElement.classList.add("anim");
   var panels = { en: document.getElementById("lang-en"), tr: document.getElementById("lang-tr") };
   var navs = { en: document.getElementById("nav-en"), tr: document.getElementById("nav-tr") };
+  document.documentElement.classList.add("anim");
 
   function normalize(value) {
     return value && value.toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
@@ -825,7 +1490,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
   }
 
   function observePanel(panel) {
@@ -850,6 +1515,9 @@
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
     });
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      if (!btn.classList.contains("done")) btn.textContent = COPY_LABELS[lang];
+    });
     observePanel(panels[lang]);
     if (persist) {
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
@@ -861,6 +1529,9 @@
       applyLang(button.dataset.lang, true);
     });
   });
+
+  initSearch("en");
+  initSearch("tr");
 
   var params = new URLSearchParams(window.location.search);
   var fromUrl = params.get("lang");

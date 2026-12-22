@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>🌐 Open the bilingual page — one-click English / Türkçe switch with live score bars</b></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Live demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Live%20demo-Open%20in%20browser-e0aa4a?style=for-the-badge"></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>Bilingual page — one-click English / Türkçe switch, in-browser demo and live score bars</b></a>
 </p>
 
 <h1 align="center">ExileMentor MCP</h1>
@@ -17,6 +18,15 @@
 13 MCP tools · bilingual Turkish / English · frozen holdouts + gold sets · reproducible evals for every retrieval and model decision.</p>
 
 > Independent community project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of Grinding Gear Games.
+
+## Try it in your browser (no install)
+
+[**Open the live demo →**](https://alikula37.github.io/exile-mentor-mcp/) — switch between English and Türkçe with one click:
+
+- **Item analysis** — paste a real rare ring and see each mod matched to RePoE with tier, roll range and a plain-language explanation.
+- **Boss guide** — a structured boss record with resistances, phases, cited wiki passages and explicit "missing data" flags.
+- **Wiki search** — replay real Holdout2 queries and their top-5 retrieval pages.
+- **Score bars** — toggle Hit@5 / MRR / nDCG, compare all model configurations, and follow the v0.4.1 → v0.5.0 score progression.
 
 ## Scorecard (v0.5.0)
 
@@ -85,6 +95,17 @@ Result JSONs: `evals/results/v0.5.0-e5-jina-{holdout2,gold}.json` and `v0.5.0-e5
 Evidence-first, bilingual (Turkish / English) Path of Exile 2 item, boss and mechanics mentor. Paste an item copied from the game (`Ctrl+C`) and ExileMentor explains it line by line: resolves the base type, matches every mod to datamined game data with tier, roll ranges and **cited evidence passages**; ask about a boss or encounter and it returns structured wiki facts with source revision citations. Built for Path of Exile 2 **1.0** (*Conquerors of Wraeclast*), with a refresh/staleness system for new leagues.
 
 **Bundled data:** 271 documents / 1,923 chunks / 138 boss records · 4,451 Turkish entity names · 1,701 Turkish mod/stat templates aligned to 1,626 RePoE mods · 430-term glossary + 68 concept cards · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki snapshot 2026-12-19 (207 raw pages → 202 wiki docs).
+
+### What can I ask?
+
+| You paste / ask | Tool | You get back |
+| --- | --- | --- |
+| An item copied in game (`Ctrl+C`, EN or TR) | `explain_item` | Line-by-line mods with tier, roll range, concept explanation and cited evidence |
+| "How do I beat Count Geonor? What are his resistances?" | `get_boss_guide` | Structured boss facts + cited wiki passages; missing fields flagged, never guessed |
+| "Why does my shield recharge only after I stop taking hits?" | `search_knowledge` | Ranked wiki/glossary evidence with page, section and licence |
+| "Which trade filters should I search for this ring?" | `generate_trade_query` | Offline filters with stat id, tier and minimum value (no live prices) |
+| "Which mods can roll on a Gold Ring at item level 80?" | `get_mod_pool` | Tiered mod pool for that base, with roll ranges and required levels |
+| "Which patch is this data from?" | `get_data_status` | Dataset version, timestamps, counts and freshness of every layer |
 
 ### MCP tools (13)
 

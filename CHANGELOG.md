@@ -37,10 +37,14 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   shortened limits. Long prose/roadmap sections were removed.
 - **GitHub Pages bilingual landing page**: `site/index.html` (static, self-contained)
   with a real one-click English / Türkçe switch (JS toggles both panels, persists
-  choice, auto-detects browser language, supports `?lang=tr`), animated score bars
-  for Holdout2 and Gold Retrieval, the step-by-step progression timeline and the
-  evaluation workflow. Deployed by `.github/workflows/pages.yml` (Pages source must
-  be set to **GitHub Actions** once in repository settings).
+  choice, auto-detects browser language, supports `?lang=tr`), an in-browser demo
+  rendered from real tool output (item analysis for Doom Loop / Kader Döngüsü, Count
+  Geonor boss guide) and a replay of measured Holdout2 search results, interactive
+  Hit@5 / MRR / nDCG score bars, the step-by-step progression timeline, the
+  evaluation workflow, "how it works" pipeline, copy-to-clipboard quick start and an
+  end-user FAQ. Deployed by `.github/workflows/pages.yml` (Pages source set to
+  **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
+  section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
 - **Versioned User-Agent** strings now derive from `exile_mentor.__version__`.
 - **Tests/docs**: 229 tests pass and ruff is clean (12 new tests for setup/doctor hybrid
   behaviour and CLI error/flag handling; the CLI now escapes Rich markup so the

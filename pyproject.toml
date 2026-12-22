@@ -32,6 +32,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/alikula37/exile-mentor-mcp"
+Website = "https://alikula37.github.io/exile-mentor-mcp/"
 Repository = "https://github.com/alikula37/exile-mentor-mcp"
 Issues = "https://github.com/alikula37/exile-mentor-mcp/issues"
 Changelog = "https://github.com/alikula37/exile-mentor-mcp/blob/main/CHANGELOG.md"

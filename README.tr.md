@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>🌐 İki dilli sayfayı aç — tek tıkla English / Türkçe geçişi ve canlı skor çubukları</b></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Canlı demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Canl%C4%B1%20demo-Taray%C4%B1c%C4%B1da%20a%C3%A7-e0aa4a?style=for-the-badge"></a>
+  <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>İki dilli sayfa — tek tıkla English / Türkçe geçişi, tarayıcıda demo ve canlı skor çubukları</b></a>
 </p>
 
 <h1 align="center">ExileMentor MCP</h1>
@@ -19,6 +20,15 @@
 > Bu dosya `README.md` dosyasının Türkçe çevirisidir. Komutlar, dosya yolları, JSON örnekleri ve teknik terimler orijinal diliyle bırakılmıştır. Çelişki durumunda İngilizce sürüm ve depodaki kod esas alınır.
 
 > Bağımsız bir topluluk projesidir. Grinding Gear Games ile ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile 2, Grinding Gear Games'in ticari markasıdır.
+
+## Tarayıcıda dene (kurulum yok)
+
+[**Canlı demoyu aç →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi:
+
+- **Eşya analizi** — gerçek bir nadir yüzüğü yapıştır; her modun RePoE eşleşmesini, tier'ını, roll aralığını ve sade açıklamasını gör.
+- **Boss rehberi** — dirençler, fazlar, kaynaklı wiki pasajları ve açık "eksik veri" işaretleriyle yapılandırılmış boss kaydı.
+- **Wiki araması** — gerçek Holdout2 sorgularını ve ilk 5 erişim sayfasını oynat.
+- **Skor çubukları** — Hit@5 / MRR / nDCG arasında geçiş yap, tüm model yapılandırmalarını karşılaştır ve v0.4.1 → v0.5.0 skor gelişimini izle.
 
 ## Skor tablosu (v0.5.0)
 
@@ -87,6 +97,17 @@ Sonuç JSON'ları: `evals/results/v0.5.0-e5-jina-{holdout2,gold}.json` ve `v0.5.
 Kanıt öncelikli, iki dilli (Türkçe / İngilizce) Path of Exile 2 eşya, boss ve mekanik rehberi. Oyundan kopyaladığınız bir eşyayı (`Ctrl+C`) yapıştırın; ExileMentor onu satır satır açıklar: base türünü çözer, her modu oyun verisiyle tier, roll aralıkları ve **kaynak gösterilen kanıt pasajlarıyla** eşleştirir; bir boss veya karşılaşma hakkında sorun, yapılandırılmış wiki gerçeklerini kaynak revizyonu atıflarıyla döndürür. Path of Exile 2 **1.0** (*Conquerors of Wraeclast*) için geliştirilmiştir; yeni ligler için yenileme/bayatlamışlık sistemi içerir.
 
 **Paketli veri:** 271 belge / 1.923 chunk / 138 boss kaydı · 4.451 Türkçe varlık adı · 1.626 RePoE moduna hizalanmış 1.701 Türkçe mod/stat şablonu · 430 terimli sözlük + 68 konsept kartı · RePoE `1.0.0.5.3`, poe2db `1.0.0C`, wiki anlık görüntüsü 2026-12-19 (207 ham sayfa → 202 wiki belgesi).
+
+### Ne sorabilirim?
+
+| Yapıştırdığın / sorduğun şey | Araç | Geri aldığın |
+| --- | --- | --- |
+| Oyunda kopyalanan eşya (`Ctrl+C`, TR veya EN) | `explain_item` | Tier, roll aralığı, konsept açıklaması ve kanıt pasajlarıyla satır satır modlar |
+| "Count Geonor'u nasıl yenerim? Dirençleri ne?" | `get_boss_guide` | Yapılandırılmış boss gerçekleri + kaynaklı wiki pasajları; eksik alanlar tahmin edilmez, işaretlenir |
+| "Kalkanım neden sadece hasar almayı bırakınca doluyor?" | `search_knowledge` | Sayfa, bölüm ve lisansla sıralanmış wiki/sözlük kanıtı |
+| "Bu yüzük için trade'de hangi filtreleri aramalıyım?" | `generate_trade_query` | Stat kimliği, tier ve minimum değerle çevrimdışı filtreler (canlı fiyat yok) |
+| "80 eşya seviyesinde Altın Yüzük'e hangi modlar gelebilir?" | `get_mod_pool` | O base için roll aralıkları ve gereken seviyelerle tier'lı mod havuzu |
+| "Bu veri hangi yamadan?" | `get_data_status` | Veri seti sürümü, zaman damgaları, sayılar ve her katmanın tazeliği |
 
 ### MCP araçları (13)
 
