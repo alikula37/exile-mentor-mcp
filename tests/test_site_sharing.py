@@ -1,0 +1,54 @@
+"""Guards for GitHub Pages sharing assets and meta tags."""
+
+from __future__ import annotations
+
+import json
+import re
+import struct
+from pathlib import Path
+
+from exile_mentor import __version__
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+INDEX = (SITE / "index.html").read_text(encoding="utf-8")
+
+
+def _png_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()[:24]
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{path.name} is not a PNG"
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
+
+
+def test_social_cards_exist_with_expected_sizes() -> None:
+    assert _png_size(SITE / "assets" / "og-card.png") == (1200, 630)
+    assert _png_size(ROOT / "assets" / "social-preview.png") == (1280, 640)
+
+
+def test_index_html_has_social_meta_and_structured_data() -> None:
+    assert (
+        'property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/og-card.png'
+        in INDEX
+    )
+    assert 'property="og:image:width" content="1200"' in INDEX
+    assert 'property="og:image:height" content="630"' in INDEX
+    assert 'name="twitter:card" content="summary_large_image"' in INDEX
+    assert 'name="twitter:image"' in INDEX
+    assert 'rel="canonical"' in INDEX
+    assert 'hreflang="en"' in INDEX and 'hreflang="tr"' in INDEX
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', INDEX, re.S)
+    assert len(blocks) == 1
+    graph = json.loads(blocks[0])["@graph"]
+    by_type = {node["@type"]: node for node in graph}
+    assert {"WebSite", "SoftwareApplication", "FAQPage"} <= set(by_type)
+    assert by_type["SoftwareApplication"]["softwareVersion"] == __version__
+    assert f"v{__version__}" in INDEX
+    assert len(by_type["FAQPage"]["mainEntity"]) == 6
+
+
+def test_share_rows_cover_both_languages() -> None:
+    assert INDEX.count("data-share-row>") == 2
+    assert INDEX.count('class="share-btn" data-share="copy"') == 2
+    assert INDEX.count('class="share-btn" data-share="x"') == 2
+    assert INDEX.count('data-install-pill="pipx install exile-mentor-mcp"') == 2

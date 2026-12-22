@@ -201,13 +201,20 @@ Out of the box hybrid search uses `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - **No prices, DPS/EHP simulation or drop rates**: trade/vendor/crafting helpers follow fixed rules based on item text and datamined mod pools; use Path of Building for full calculations.
 - **First run needs internet** for the data pack (the Python packages leave out the ~182 MB core data); hybrid search needs a one-time download of the search model from Hugging Face. The Glama container ships keyword-only.
 
+## Share
+
+[**X / Twitter**](https://twitter.com/intent/tweet?text=ExileMentor%20MCP%20%E2%80%94%20source-cited%20Path%20of%20Exile%202%20answers%20for%20your%20AI%20app.%20One%20install%2C%20one%20verified%20offline%20data%20pack%2C%2013%20MCP%20tools.&url=https%3A//alikula37.github.io/exile-mentor-mcp/) · [**LinkedIn**](https://www.linkedin.com/sharing/share-offsite/?url=https%3A//alikula37.github.io/exile-mentor-mcp/) · [**Reddit**](https://www.reddit.com/submit?url=https%3A//alikula37.github.io/exile-mentor-mcp/&title=ExileMentor%20MCP%20%E2%80%94%20Your%20AI%20app%2C%20now%20a%20Path%20of%20Exile%202%20mentor) · [**Copy-ready posts & social preview kit**](docs/sharing.md)
+
+<a href="https://alikula37.github.io/exile-mentor-mcp/"><img src="assets/social-preview.png" alt="ExileMentor MCP — Your AI app, now a Path of Exile 2 mentor. Holdout2 Hit@5 85.4%; 274 docs, 2,082 passages, 141 bosses." width="720"></a>
+
 ## Docs & data
 
 - [docs/evaluation.md](docs/evaluation.md) — methodology, metric definitions, full baseline history and limits
 - [docs/experiments/](docs/experiments) — dated experiment reports (historical, never rewritten)
 - [evals/results/](evals/results) — raw results (JSON) for every run; [evals/gold/](evals/gold) — reference question sets
+- [docs/sharing.md](docs/sharing.md) — share kit: social preview card, prefilled links, copy-paste posts (EN/TR) and the manual GitHub social-preview step
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 238 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 241 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes). **v0.6.0** was published on PyPI/GitHub on 2026-12-23 (Release run `51178136228`, CI run `51178126720`, Pages run `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18,632,758 bytes, sha256 `6d367fc5…7dd2`). It packages the highest-scoring combination (Arctic v2 + Jina v2 defaults, v1c table-aware corpus, version self-query, conflict prompt); Glama sync for the latest release remains a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

@@ -3,6 +3,26 @@
 All notable changes to ExileMentor MCP are documented here. Versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **GitHub Pages sharing + design polish (2026-12-23)**:
+  - Social preview card 1200×630 (`site/assets/og-card.png` for `og:image` /
+    `twitter:image`) and 1280×640 GitHub social preview
+    (`assets/social-preview.png`), rendered from `tools/social_card.html` by
+    `tools/build_social_card.py`; complete Open Graph / Twitter meta with image
+    dimensions and alt text, canonical + `hreflang` (English page and `?lang=tr`),
+    and `WebSite` / `SoftwareApplication` / `FAQPage` JSON-LD. Title, description,
+    canonical, OG locale and share links switch with the language toggle.
+  - Landing page polish: scroll progress bar, scrollspy nav highlight, `v0.6.0`
+    pill, hero install-command copy pill, trust badges, diamond section dividers,
+    numbered step medallions, hover/focus states, mobile nav strip, back-to-top
+    button and a redesigned footer with share buttons (copy link, X, LinkedIn,
+    Reddit, native share when available). Fixed the horizontal padding of the
+    hero, content sections and footer on narrow screens (shorthand `padding` on
+    `.hero` / `section.block` used to zero the `.wrap` side padding).
+  - README (EN/TR) Share section, `docs/sharing.md` share kit with prefilled
+    links and copy-paste posts, and `tests/test_site_sharing.py`.
+
 ## 0.6.0 - 2026-12-23
 
 Highest-scoring combination shipped as the defaults: **Snowflake Arctic Embed v2.0**

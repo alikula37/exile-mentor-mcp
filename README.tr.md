@@ -203,13 +203,20 @@ Kutu açılışında hibrit arama `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - **Fiyat, DPS/EHP simülasyonu veya düşüş oranı yok**: trade/satıcı/craft yardımcıları eşya metni ve oyun verisindeki mod havuzlarına dayanan sabit kurallardır; tam hesaplar için Path of Building kullanın.
 - **İlk çalıştırma internet ister**: veri paketi için (Python paketleri ~182 MB'lık temel veriyi içermez); hibrit arama Hugging Face'ten bir kerelik model indirmesi ister. Glama konteyneri yalnızca kelime aramasıyla gelir.
 
+## Paylaş
+
+[**X / Twitter**](https://twitter.com/intent/tweet?text=ExileMentor%20MCP%20%E2%80%94%20yapay%20zek%C3%A2%20uygulaman%20i%C3%A7in%20kaynakl%C4%B1%20Path%20of%20Exile%202%20yan%C4%B1tlar%C4%B1.%20Tek%20kurulum%2C%20tek%20do%C4%9Frulanm%C4%B1%C5%9F%20%C3%A7evrimd%C4%B1%C5%9F%C4%B1%20veri%20paketi%2C%2013%20MCP%20arac%C4%B1.&url=https%3A//alikula37.github.io/exile-mentor-mcp/%3Flang%3Dtr) · [**LinkedIn**](https://www.linkedin.com/sharing/share-offsite/?url=https%3A//alikula37.github.io/exile-mentor-mcp/%3Flang%3Dtr) · [**Reddit**](https://www.reddit.com/submit?url=https%3A//alikula37.github.io/exile-mentor-mcp/%3Flang%3Dtr&title=ExileMentor%20MCP%20%E2%80%94%20Yapay%20zek%C3%A2%20uygulaman%20art%C4%B1k%20bir%20Path%20of%20Exile%202%20mentoru) · [**Kopyala-yapıştır paylaşım metinleri ve sosyal önizleme kiti**](docs/sharing.md)
+
+<a href="https://alikula37.github.io/exile-mentor-mcp/?lang=tr"><img src="assets/social-preview.png" alt="ExileMentor MCP — Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru. Holdout2 Hit@5 %85,4; 274 belge, 2.082 pasaj, 141 boss." width="720"></a>
+
 ## Dokümanlar ve veri
 
 - [docs/evaluation.md](docs/evaluation.md) — metodoloji, ölçüt tanımları, tam başlangıç geçmişi ve sınırlar
 - [docs/experiments/](docs/experiments) — tarihli deney raporları (tarihsel, asla yeniden yazılmaz)
 - [evals/results/](evals/results) — her ölçümün ham sonuçları (JSON); [evals/gold/](evals/gold) — referans soru setleri
+- [docs/sharing.md](docs/sharing.md) — paylaşım kiti: sosyal önizleme kartı, hazır bağlantılar, kopyala-yapıştır metinler (EN/TR) ve GitHub sosyal önizleme adımı
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 238 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 241 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
 
 **v0.5.0** 2026-12-22'de PyPI/GitHub'da `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18.553.995 bayt) ile yayımlandı. **v0.6.0** 2026-12-23'te PyPI/GitHub'da yayımlandı (Release çalıştırması `51178136228`, CI `51178126720`, Pages `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18.632.758 bayt, sha256 `6d367fc5…7dd2`). En yüksek skorlu kombinasyonu (varsayılan Arctic v2 + Jina v2, v1c tablo-duyarlı korpus, sürüm self-query, çelişki kuralı) içerir; Glama senkronizasyonu [docs/glama.md](docs/glama.md) içindeki manuel adımdır. Kod **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).
