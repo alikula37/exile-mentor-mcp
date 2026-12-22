@@ -99,9 +99,11 @@ missing optional model stack cannot block a release.
 
 - PyPI JSON shows `0.6.0`: <https://pypi.org/pypi/exile-mentor-mcp/json>
 - GitHub release `v0.6.0` lists `exile-mentor-data-0.6.0.zip` and
-  `exile-mentor-data-0.6.0.zip.sha256` (run IDs to be filled in after the tag
-  run completes; v0.5.0 was verified 2026-12-22 with Release run
-  `51005118723`, CI run `51005091609` and asset size 18,553,995 bytes):
+  `exile-mentor-data-0.6.0.zip.sha256` (verified 2026-12-23: Release run
+  `51178136228`, CI run `51178126720`, Pages run `51178126780`; asset size
+  18,632,758 bytes, sha256 `6d367fc5…7dd2`; wheel 830,441 bytes, sdist 2,808,148
+  bytes; v0.5.0 was verified 2026-12-22 with Release run `51005118723`, CI run
+  `51005091609` and asset size 18,553,995 bytes):
   <https://github.com/alikula37/exile-mentor-mcp/releases>
 - Clean install test (core, lexical-only):
 
