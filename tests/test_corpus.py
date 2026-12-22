@@ -70,6 +70,22 @@ def test_clean_wikitext_converts_tables_and_drops_layout_tables() -> None:
     assert "↕" not in cleaned and "↓" not in cleaned
 
 
+def test_fts_chunk_text_drops_markdown_table_rows() -> None:
+    from exile_mentor.knowledge.corpus import fts_chunk_text
+
+    chunk = (
+        "[Page: Crafting / Üretim | Section: Currency]\n"
+        "Use currency orbs to change items.\n\n"
+        "Table:\n| Currency | Effects |\n| --- | --- |\n| Orb of Alchemy | Upgrades an item to rare |\n"
+    )
+    indexed = fts_chunk_text(chunk, "")
+    assert "[Page: Crafting" in indexed
+    assert "Use currency orbs" in indexed
+    assert "Orb of Alchemy" not in indexed
+    assert "| ---" not in indexed
+    assert "Table:" not in indexed
+
+
 def test_chunk_text_sections_and_limits() -> None:
     cleaned = clean_wikitext(SAMPLE_WIKITEXT)
     chunks = chunk_text(cleaned, max_chars=120, overlap_chars=40)

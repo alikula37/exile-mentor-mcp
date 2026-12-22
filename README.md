@@ -206,6 +206,6 @@ Out of the box both installs use `multilingual-e5-small` + `bge-reranker-v2-m3`;
 - [evals/results/](evals/results) — raw results (JSON) for every run; [evals/gold/](evals/gold) — reference question sets
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 236 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 237 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes); Glama v0.5.0 sync is a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

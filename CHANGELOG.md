@@ -48,11 +48,14 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
 - **RAG ablation: wiki tables, version self-query, conflict prompt** (2026-12-22):
-  - (a) `clean_wikitext` now converts data wikitables to Markdown (layout/map tables
-    dropped, max 40 rows): corpus 1,935 → 2,082 chunks. Holdout2 hybrid Hit@5
-    0.7500 → 0.7917 (+4.17 pp), nDCG 0.5726 → 0.5921; Gold hybrid nDCG 0.8423 →
-    0.8496. Lexical-only slightly down: Holdout2 Hit@5 0.7500 → 0.7292 (−2.08 pp),
-    Gold nDCG 0.8452 → 0.8417 (keyword-dense table rows compete with mechanics pages).
+  - (a) `clean_wikitext` converts data wikitables to Markdown (layout/map tables
+    dropped, max 40 rows; corpus 1,935 → 2,082 chunks) and `fts_chunk_text` excludes
+    Markdown table rows from the FTS5 text while dense embeddings keep them (v1c).
+    Holdout2 hybrid Hit@5 0.7500 → 0.7917 (+4.17 pp), nDCG 0.5726 → 0.6025;
+    Gold hybrid nDCG 0.8423 → 0.8556; Holdout2 lexical +2.08 pp Hit@5 / +0.0099
+    nDCG, Gold lexical −0.50 pp / −0.0035 (within one question). Raw v1 (tables in
+    FTS too) hurt lexical (−2.08 pp Holdout2) and a 20-row cap (v1b) lost the
+    Holdout2 hybrid gain, so v1c is kept; `[rag]`-only gating was not needed.
   - (b) version/year self-query filter (`extract_version_query_terms`,
     `version_page_allowed`): explicit `1.0.0` no longer returns `1.0.0c` chunks;
     neutral on Holdout2/Gold (no version/year queries there).
@@ -60,7 +63,7 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
     `boss-coach` prompts: prefer newest game version/revision source and never blend
     contradictory values; retrieval delta 0, answer-level re-run not possible here.
     Report: `docs/experiments/2026-12-22-tables-selfquery-prompt-ablation.md`;
-    3 new tests (236 total).
+    4 new tests (237 total).
 - **Turkish boss-picker demo**: in the TR panel damage types, resistances and contexts
   are localised (physical → fiziksel, cold → soğuk, Campaign → Kampanya), ability
   descriptions show a Turkish summary under the original English skill name, and

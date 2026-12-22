@@ -726,6 +726,19 @@ def _concept_turkish_titles() -> dict[str, str]:
     }
 
 
+def fts_chunk_text(search_text: str, raw_text: str) -> str:
+    """Text indexed by FTS5: keep contextual headers and prose, drop Markdown table rows."""
+    value = search_text or raw_text
+    lines = [
+        line
+        for line in value.splitlines()
+        if line.strip() != "Table:"
+        and not line.startswith("| ")
+        and not line.startswith("| ---")
+    ]
+    return "\n".join(lines).strip()
+
+
 def chunk_documents(documents: Sequence[Document]) -> list[Chunk]:
     concept_titles = _concept_turkish_titles()
     chunks: list[Chunk] = []
@@ -875,7 +888,7 @@ def build_knowledge(
                     chunk.chunk_id,
                     docs_by_id[chunk.doc_id].title,
                     chunk.section,
-                    chunk.search_text or chunk.text,
+                    fts_chunk_text(chunk.search_text or chunk.text, chunk.text),
                 )
                 for chunk in chunks
             ],
