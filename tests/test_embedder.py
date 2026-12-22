@@ -113,6 +113,7 @@ def test_model_dir_uses_canonical_name(tmp_path) -> None:
 
 
 def test_snowflake_embed_applies_query_prefix_only_on_queries_and_cls_pooling() -> None:
+    pytest.importorskip("numpy")
     spec = _spec("snowflake-arctic-embed-m-v2.0")
     tokenizer = _FakeTokenizer()
     session = _FakeSession()
@@ -141,6 +142,7 @@ def test_snowflake_embed_applies_query_prefix_only_on_queries_and_cls_pooling() 
 
 
 def test_e5_embed_keeps_passage_prefix_and_mean_pooling() -> None:
+    pytest.importorskip("numpy")
     spec = _spec("multilingual-e5-small")
     tokenizer = _FakeTokenizer()
     session = _FakeSession(include_token_type_ids=True)
@@ -165,7 +167,7 @@ def test_e5_embed_keeps_passage_prefix_and_mean_pooling() -> None:
 
 
 def test_embed_accepts_already_pooled_2d_output() -> None:
-    import numpy as np
+    np = pytest.importorskip("numpy")
 
     class _PooledSession:
         def get_inputs(self):
@@ -187,6 +189,7 @@ def test_embed_accepts_already_pooled_2d_output() -> None:
 
 
 def test_embed_empty_input_returns_empty_matrix() -> None:
+    pytest.importorskip("numpy")
     embedder = E5OnnxEmbedder(
         Path("mock-embedder"),
         4,

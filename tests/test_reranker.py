@@ -119,6 +119,7 @@ def test_sigmoid_is_stable_and_bounded() -> None:
 
 
 def test_mock_onnx_session_scores_pairs_in_batches_with_sigmoid() -> None:
+    pytest.importorskip("numpy")
     tokenizer = _FakeTokenizer()
     # Two batches: first two docs get logits [0, ln(3)], last doc gets 2.0.
     session = _FakeSession(
@@ -167,6 +168,8 @@ def test_mock_onnx_session_scores_pairs_in_batches_with_sigmoid() -> None:
 
 
 def test_reranker_loads_from_files_and_configures_tokenizer(tmp_path, monkeypatch) -> None:
+    pytest.importorskip("tokenizers")
+    pytest.importorskip("onnxruntime")
     (tmp_path / "model_quantized.onnx").write_bytes(b"fake")
     tokenizer = _FakeTokenizer()
     seen_dirs: list[str] = []
@@ -218,7 +221,7 @@ def test_jina_reranker_model_spec_license_and_env_override(monkeypatch) -> None:
 
 @pytest.mark.parametrize("shape", ["batch", "batch_1"])
 def test_mock_onnx_session_without_token_type_ids_accepts_jina_logit_shapes(shape) -> None:
-    import numpy as np
+    np = pytest.importorskip("numpy")
 
     class _NoTypeIdsSession:
         """Mimics the Jina XLM-RoBERTa export: no token_type_ids input."""
