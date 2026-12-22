@@ -545,7 +545,7 @@
           <span class="eyebrow">PyPI package · 13 MCP tools · no API key · offline after setup</span>
           <h1>ExileMentor MCP</h1>
           <p class="tagline">Your AI app, now a Path of Exile 2 mentor. Paste an item. Ask about a boss. Get a <em>source-cited</em> answer.</p>
-          <p class="lead">ExileMentor plugs into Claude Desktop or Cursor, and comes with its own local web page. It runs on one verified offline knowledge pack: datamined game data, the wiki, and Turkish names and mods.</p>
+          <p class="lead">ExileMentor plugs into Claude Desktop, Cursor or any MCP client, and includes a local web page. It runs on one verified offline data pack: game data, the wiki, Turkish names and mods.</p>
           <div class="cta">
             <a class="btn primary" href="#try-en" data-focus-demo>Try it now — no install</a>
             <a class="btn" href="#quickstart-en">Install from PyPI</a>
@@ -571,8 +571,8 @@
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Works inside your AI app.</b> Claude Desktop, Cursor or any MCP client — or its own local page.</span></li>
-          <li><span class="pt">▸</span><span><b>One verified offline pack.</b> 274 docs → 2,082 passages, 141 bosses, 4,459 Turkish names — one download; queries run offline.</span></li>
-          <li><span class="pt">▸</span><span><b>Turkish is first-class.</b> Paste Turkish clipboard items; tiers and ranges still resolve.</span></li>
+          <li><span class="pt">▸</span><span><b>One verified offline data pack.</b> 274 docs → 2,082 passages, 141 bosses, 4,459 Turkish names.</span></li>
+          <li><span class="pt">▸</span><span><b>Turkish support.</b> Paste Turkish clipboard items; tiers and roll ranges still resolve.</span></li>
         </ul>
       </div>
 
@@ -609,8 +609,8 @@
   <section class="block wrap">
     <div class="section-head reveal">
       <div class="kicker">Try the boss tool</div>
-      <h2>Pick a boss. Get facts, citations, and honest gaps.</h2>
-      <p class="section-lead">Six real boss records from the bundled wiki snapshot. Switch bosses to see the structured fields <code class="inline-code">get_boss_guide</code> returns — including what the data does not contain.</p>
+      <h2>Pick a boss. See structured fields, cited passages and missing data.</h2>
+      <p class="section-lead">Six boss records from the bundled wiki snapshot. Switch bosses to see the structured fields <code class="inline-code">get_boss_guide</code> returns, including fields the wiki does not fill in.</p>
     </div>
     <div class="boss-picker reveal" data-demo="bosses" data-lang="en" aria-label="Boss picker">
       <label class="field-label" data-copy="bossPick">Pick a boss</label>
@@ -625,9 +625,9 @@
   <!-- ============ HOW IT WORKS ============ -->
   <section class="block wrap" id="how-en">
     <div class="section-head reveal">
-      <div class="kicker">How it works with your AI app</div>
-      <h2>Your AI app asks. ExileMentor supplies the evidence.</h2>
-      <p class="section-lead">ExileMentor is an MCP server: a local toolbox your AI app can call. It does not write the chat reply — it hands your AI exact facts, cited passages and honest gaps to answer with.</p>
+      <div class="kicker">How it works</div>
+      <h2>Local tools your AI app can call.</h2>
+      <p class="section-lead">ExileMentor is an MCP server that runs on your computer. It does not write the chat reply; it returns facts, cited passages and explicit missing-data notes for your AI app to use.</p>
     </div>
     <div class="steps reveal">
       <div class="step">
@@ -643,22 +643,22 @@
       <div class="step">
         <span class="n">3</span>
         <h3>Get a cited answer</h3>
-        <p>ExileMentor returns datamined facts, tiered mods and wiki passages with page and revision. Missing fields are flagged, never guessed. Your AI writes the reply around that evidence.</p>
+        <p>ExileMentor returns game data, tiered mods and wiki passages with page and revision. Missing fields are flagged, not guessed. Your AI app writes the reply.</p>
       </div>
     </div>
-    <p class="how-foot reveal">12 tools are read-only. 1 saves build profiles on your machine. No API key. No hosted service. No AI model inside ExileMentor.</p>
+    <p class="how-foot reveal">12 tools are read-only; 1 saves build profiles on your machine. No API key, no hosted service, no AI model inside ExileMentor.</p>
 
     <details class="fold reveal">
-      <summary>Under the hood: how evidence is found, and all 13 tools</summary>
+      <summary>How search works, and all 13 tools</summary>
       <div class="fold-body">
-        <p><b>Evidence search:</b> keyword search (BM25) plus, with the optional <code>[rag]</code> extra, meaning-based search (local Arctic v2 embeddings in LanceDB by default). Both result lists are merged (RRF) and the best 25 candidates can be re-ordered by an optional local re-ranker. A query bridge links Turkish questions to the English game terms, and every passage keeps its page, section, revision and licence.</p>
+        <p><b>Search:</b> BM25 keyword search, plus meaning-based search with the optional <code>[rag]</code> extra (local Arctic v2 embeddings in LanceDB). Results are merged with RRF, and the top 25 can be re-ordered by a local re-ranker. A query bridge maps Turkish questions to English game terms. Every passage keeps its page, section, revision and licence.</p>
         <div class="tool-grid">
           <div class="tool-group"><b>Paste &amp; explain</b><code>explain_item · parse_item · compare_items</code><p>Line-by-line item breakdown with tiers, roll ranges and plain-language explanations. Turkish clipboard supported.</p></div>
           <div class="tool-group"><b>Bosses &amp; mechanics</b><code>get_boss_guide · search_knowledge</code><p>Damage types, resistances, abilities, phases and cited wiki passages. Missing fields are flagged, not invented.</p></div>
-          <div class="tool-group"><b>Look things up</b><code>search_game_data · get_entry · get_mod_pool</code><p>Search 27,500+ entities and see which mods — and which tiers — can roll on a base at your item level.</p></div>
+          <div class="tool-group"><b>Look things up</b><code>search_game_data · get_entry · get_mod_pool</code><p>Search 27,500+ entities; see which mods and tiers can roll on a base at your item level.</p></div>
           <div class="tool-group"><b>Trade, vendor &amp; crafting</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Offline filter suggestions, a merchant-tab verdict and open-slot craft paths. No live prices.</p></div>
-          <div class="tool-group"><b>Your build</b><code>manage_build_profile</code><p>Save class, ascendancy, skill and priorities locally for tailored notes. The only tool that writes to disk.</p></div>
-          <div class="tool-group"><b>Data honesty</b><code>get_data_status</code><p>Which game version and data build you're on, and how fresh each layer is.</p></div>
+          <div class="tool-group"><b>Your build</b><code>manage_build_profile</code><p>Save class, ascendancy, skill and priorities locally. The only tool that writes to disk.</p></div>
+          <div class="tool-group"><b>Data version</b><code>get_data_status</code><p>Which game version and data build you're on, and how fresh each layer is.</p></div>
         </div>
         <p style="margin-top:10px">Plus 3 MCP resources and 4 one-click prompt templates: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
       </div>
@@ -669,8 +669,8 @@
   <section class="block wrap" id="quickstart-en">
     <div class="section-head reveal">
       <div class="kicker">Install from PyPI</div>
-      <h2>Install once. Keep the data — and your items — on your machine.</h2>
-      <p class="section-lead">Python 3.11+. Install the package from PyPI; <code class="inline-code">setup</code> downloads a checksum-verified data pack (or builds it from bundled raw data). After that, the basic install runs entirely offline: no account, no API key, and ExileMentor never uploads your item text.</p>
+      <h2>Install once. Data and item text stay on your machine.</h2>
+      <p class="section-lead">Python 3.11+. <code class="inline-code">setup</code> downloads a checksum-verified data pack (or builds it from bundled raw data). After that, the basic install runs offline: no account, no API key, and item text is never uploaded.</p>
     </div>
     <div class="install-grid">
       <div class="code-card reveal">
@@ -683,20 +683,20 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
       </div>
       <div class="pack-card reveal">
-        <h3>One checked data pack. Queries run offline.</h3>
+        <h3>One verified data pack. Queries run offline.</h3>
         <ul class="pack-list">
-          <li><b>Downloaded once, verified on arrival.</b><code>setup</code> fetches <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
+          <li><b>One download, SHA-256 checked.</b><code>setup</code> fetches <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
           <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 274 wiki/glossary documents → 2,082 searchable passages, 141 boss records, 4,459 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
           <li><b>Stays local.</b>Local SQLite databases and a local search index. The local page only listens on <code>127.0.0.1</code>; the MCP server answers from local files. Using Claude Desktop or Cursor? That app handles the conversation under its own terms.</li>
           <li><b>Game updates?</b>The pack is a snapshot tied to a game version (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). A <b>daily GitHub Action</b> checks RePoE, poe2db and the wiki, refreshes stale layers and publishes a new data pack with the next release. Your install warns you when it falls behind: <code>exile-mentor refresh --check</code> (online upstream check), <code>doctor</code> and <code>get_data_status</code> (freshness), and <code>exile-mentor setup</code> when a newer pack exists — run <code>exile-mentor setup --force</code> to update.</li>
         </ul>
-        <p class="proof-note">It is a plain GitHub release file, not a torrent — one verified download instead of scraping many sources. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18,632,758 bytes, sha256 <code>6d367fc5…7dd2</code> (Release run <code>51178136228</code>); tables, version self-query and the source-conflict rule are included.</p>
+        <p class="proof-note">Downloaded from GitHub Releases and checked against its SHA-256. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18,632,758 bytes, sha256 <code>6d367fc5…7dd2</code> (Release run <code>51178136228</code>).</p>
       </div>
     </div>
     <details class="fold reveal">
       <summary>Optional: add hybrid search ([rag]) — local embeddings, re-ranker and model licences</summary>
       <div class="fold-body">
-        <p>Hybrid search adds meaning-based search (ONNX embeddings, model downloaded once from Hugging Face), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker. The basic install stays keyword-only by design.</p>
+        <p>Hybrid search adds meaning-based search (ONNX embeddings, model downloaded once from Hugging Face), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker. The basic install stays keyword-only.</p>
         <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
@@ -708,9 +708,9 @@
   <!-- ============ PROOF / SCOREBOARD ============ -->
   <section class="block wrap" id="scoreboard-en">
     <div class="section-head reveal">
-      <div class="kicker">Scoreboard &amp; evidence</div>
-      <h2>The full scoreboard — and the rest of the evidence.</h2>
-      <p class="section-lead">The headline is the locked hard test. Here is every tested setup, the broader Gold set, and the checks that don't fit in one number.</p>
+      <div class="kicker">Scores &amp; checks</div>
+      <h2>Search scores and checks.</h2>
+      <p class="section-lead">Every tested setup on the locked Holdout2 test and the broader Gold set, plus the checks that do not fit in one number.</p>
     </div>
 
     <div class="metric-switch reveal" role="group" aria-label="Metric">
@@ -738,28 +738,28 @@
         <div class="bar-row top" data-hit="0.9453" data-mrr="0.8847" data-ndcg="0.8801" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 re-ranker <span class="tag">default · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8847</b><b data-v="ndcg" class="active">0.8801</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
-    <p class="proof-note reveal">Holdout2 is the harder 48-question test, so its scores run lower than the broader 201-question Gold set. Default setup is Arctic v2 + Jina v2 (CC BY-NC 4.0, non-commercial; this project is non-commercial); Arctic v2 + GTE is the Apache-2.0 alternative for commercial use. The best Holdout2 ranking is Arctic v2 + Jina v2 (nDCG 0.682); Gold nDCG is a near tie (GTE 0.8802 vs Jina 0.8801).</p>
+    <p class="proof-note reveal">Holdout2 is the harder 48-question test; Gold is the broader 201-question set. Default: Arctic v2 + Jina v2 (CC BY-NC 4.0, non-commercial). For commercial use, Arctic v2 + GTE is the Apache-2.0 alternative; on Gold nDCG they are nearly tied (0.8802 vs 0.8801).</p>
 
     <details class="fold reveal">
-      <summary>What else we measure — and what wasn't re-run for v0.6.0</summary>
+      <summary>Other checks (not re-run for v0.6.0)</summary>
       <div class="fold-body">
-        <p><b>Automatic honesty checks (100%):</b> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish output (55 bosses × 9 checks).</p>
+        <p><b>Automated checks (100%):</b> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish output (55 bosses × 9 checks).</p>
         <p><b>AI-graded answers (v0.4.1 run, not re-run for v0.6.0):</b> DeepSeek answers 95.7%, Qwen answers 87.7% — 301 questions answered by two AI models through a real local MCP connection and graded by separate AI judges.</p>
         <p><b>Overall project score (v0.4.2 inputs, not recomputed for v0.6.0):</b> 94.96% keyword-only / 95.18% keyword + meaning — our own weights: 45% facts, 35% search quality across all 201 questions, 20% trust checks. Not an industry benchmark.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>How the score moved (v0.4.1 → v0.6.0)</summary>
+      <summary>Score history (v0.4.1 → v0.6.0)</summary>
       <div class="fold-body">
         <p><b>v0.4.1 (starting point, 254 docs / 1,856 passages):</b> Holdout2 keyword-only 66.7% · nDCG 0.448; keyword + meaning 58.3% · nDCG 0.393; overall project score ~92.9%.</p>
         <p><b>v0.4.2 (second tuning round, no new AI model):</b> stricter version/topic filtering, no stray glossary matches, up to 8 extra related search terms, 13 new explainer cards (55→68), 430-term glossary → keyword-only 77.1% (+10.4 points), keyword + meaning 72.9% (+14.6 points); overall 94.96% / 95.18%.</p>
         <p><b>v0.5.0 (1,923-passage build):</b> keyword-only 72.92% · nDCG 0.5427; E5-small keyword + meaning (RRF) 75.00% · 0.5665; + GTE re-ranker 79.17% · 0.6393; + Jina v2 re-ranker 77.08% · 0.6465; Arctic v2 + Jina v2 85.42% · nDCG 0.6815.</p>
         <p><b>v0.6.0 (current, 274 docs / 2,082 passages):</b> wikitables → Markdown for dense retrieval, table rows excluded from FTS5; version/year self-query filter; source-conflict prompt rule. keyword-only 77.08% · nDCG 0.5607; Arctic v2 RRF 81.25% · 0.6257; Arctic v2 + GTE 85.42% · nDCG 0.6632; Arctic v2 + Jina v2 85.42% · MRR 0.6562 · nDCG 0.6816. Gold: Arctic v2 + GTE 94.53% · MRR 0.8871 · nDCG 0.8802; Arctic v2 + Jina v2 94.53% · MRR 0.8847 · nDCG 0.8801. All rows are published, including losses.</p>
-        <p><b>Honest reading:</b> on the unseen hard test the right page lands in the top 5 for 77.1–85.4% of questions across the v0.6.0 setups (best 85.4%) — not solved. Practice sets were tuned until they scored 100%, so those numbers show memorisation, not real-world accuracy. Holdout2 was locked before tuning and scored once per change set; v0.6.0 uses a refreshed, larger text collection, so compare within a version. Hybrid search is not always better: on v0.5.0 without a re-ranker, keyword-only beat E5 hybrid (77.1% vs 72.9%); on v0.6.0 Arctic RRF beats keyword-only (81.25% vs 77.08%). All answer keys are written by the project team, not independent human reviewers.</p>
+        <p><b>Reading the numbers:</b> Holdout2: the right page lands in the top 5 for 77.1–85.4% of questions across the v0.6.0 setups (best 85.4%). Practice sets were tuned to 100%, so they measure memorisation. Holdout2 was locked before tuning; v0.6.0 uses a larger corpus, so compare within this version. Hybrid search is not always better: on v0.6.0 Arctic RRF beats keyword-only (81.25% vs 77.08%). Answer keys are written by the project team, not independent reviewers.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>How we test without fooling ourselves</summary>
+      <summary>How we test</summary>
       <div class="fold-body">
         <p><b>1. Write the test sets.</b> The hard test: 48 hard open-ended questions locked before tuning. The broad set: 201 questions (99 hand-picked, 30 templated, 72 open-ended). Two practice sets (36 + 60) are only for tuning.</p>
         <p><b>2. Measure before changing.</b> Record the current scores on the practice sets and, when no models change, on the 48-question hard test.</p>
@@ -786,7 +786,7 @@
   <section class="block wrap" id="faq-en">
     <div class="section-head reveal">
       <div class="kicker">FAQ</div>
-      <h2>Common questions from players</h2>
+      <h2>Common questions</h2>
     </div>
     <div class="faq-list reveal">
       <details class="faq-item">
@@ -823,7 +823,7 @@
           <img src="assets/icon.png" alt="ExileMentor MCP">
           <span>ExileMentor MCP<small>Path of Exile 2 answers you can check</small></span>
         </a>
-        <p class="footer-tag">Paste an item. Ask about a boss. Get a source-cited answer — from your own AI app or its local page.</p>
+        <p class="footer-tag">Source-cited Path of Exile 2 answers for your AI app or local web page.</p>
         <div class="share-row" data-share-row>
           <span class="share-label">Share</span>
           <button type="button" class="share-btn" data-share="copy">Copy link</button>
@@ -843,7 +843,7 @@
         <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
       </div>
       <div class="footer-col">
-        <b>Evidence &amp; fairness</b>
+        <b>Evidence &amp; licences</b>
         <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Evaluation</a>
         <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Raw results</a>
         <a href="https://github.com/alikula37/exile-mentor-mcp/releases/tag/v0.6.0">Release v0.6.0</a>
@@ -867,7 +867,7 @@
           <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok · çevrimdışı</span>
           <h1>ExileMentor MCP</h1>
           <p class="tagline">Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru. Eşya yapıştır. Boss sor. <em>Kaynaklı</em> yanıt al.</p>
-          <p class="lead">ExileMentor, Claude Desktop veya Cursor'a bağlanır; kendi yerel web sayfası da var. Tek bir doğrulanmış çevrimdışı bilgi paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
+          <p class="lead">ExileMentor; Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır ve kendi yerel web sayfasıyla gelir. Tek doğrulanmış çevrimdışı veri paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
           <div class="cta">
             <a class="btn primary" href="#try-tr" data-focus-demo>Hemen dene — kurulum yok</a>
             <a class="btn" href="#quickstart-tr">PyPI'dan kur</a>
@@ -893,8 +893,8 @@
         </div>
         <ul class="hero-points reveal">
           <li><span class="pt">▸</span><span><b>Yapay zekâ uygulamanın içinde çalışır.</b> Claude Desktop, Cursor veya herhangi bir MCP istemcisi — ya da kendi yerel sayfası.</span></li>
-          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı paket.</b> 274 belge → 2.082 metin parçası, 141 boss, 4.459 Türkçe isim — bir kez indir; sorgular çevrimdışı çalışır.</span></li>
-          <li><span class="pt">▸</span><span><b>Türkçe sonradan eklenmedi.</b> Türkçe panodan eşya yapıştır; tier ve aralıklar yine çözülür.</span></li>
+          <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı veri paketi.</b> 274 belge → 2.082 parça, 141 boss, 4.459 Türkçe isim.</span></li>
+          <li><span class="pt">▸</span><span><b>Türkçe desteği.</b> Türkçe panodan eşya yapıştır; tier ve roll aralıkları yine çözülür.</span></li>
         </ul>
       </div>
 
@@ -931,8 +931,8 @@
   <section class="block wrap">
     <div class="section-head reveal">
       <div class="kicker">Boss aracını dene</div>
-      <h2>Bir boss seç. Gerçekleri, kaynakları ve dürüst boşlukları gör.</h2>
-      <p class="section-lead">Paketli wiki anlık görüntüsünden altı gerçek boss kaydı. Boss'u değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları — veride olmayanlar dahil — anında gör.</p>
+      <h2>Bir boss seç. Yapılandırılmış alanları, kaynaklı pasajları ve eksik verileri gör.</h2>
+      <p class="section-lead">Paketli wiki anlık görüntüsünden altı boss kaydı. Boss'u değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları ve wiki'nin doldurmadığı alanları gör.</p>
     </div>
     <div class="boss-picker reveal" data-demo="bosses" data-lang="tr" aria-label="Boss seçici">
       <label class="field-label" data-copy="bossPick">Bir boss seç</label>
@@ -947,9 +947,9 @@
   <!-- ============ HOW IT WORKS ============ -->
   <section class="block wrap" id="how-tr">
     <div class="section-head reveal">
-      <div class="kicker">Yapay zekâ uygulamanla nasıl çalışır?</div>
-      <h2>Yapay zekâ uygulaman sorar. Kanıtı ExileMentor sağlar.</h2>
-      <p class="section-lead">ExileMentor bir MCP sunucusudur: yapay zekâ uygulamanın çağırabildiği, bilgisayarında çalışan bir araç kutusu. Sohbet yanıtını yazmaz; yapay zekâna kesin bilgileri, kaynaklı pasajları ve "verimde yok" dediği eksikleri verir.</p>
+      <div class="kicker">Nasıl çalışır?</div>
+      <h2>Yapay zekâ uygulamanın çağırabildiği yerel araçlar.</h2>
+      <p class="section-lead">ExileMentor bilgisayarında çalışan bir MCP sunucusudur. Sohbet yanıtını yazmaz; yapay zekâ uygulamana bilgileri, kaynaklı pasajları ve eksik veri notlarını döndürür.</p>
     </div>
     <div class="steps reveal">
       <div class="step">
@@ -965,22 +965,22 @@
       <div class="step">
         <span class="n">3</span>
         <h3>Kaynaklı yanıt al</h3>
-        <p>ExileMentor oyun verisini, tier bilgisiyle modları ve sayfa ile sürüm bilgisi olan wiki pasajlarını döndürür. Eksik alanlar tahmin edilmez, açıkça belirtilir. Yanıtı bu kanıtın etrafında yapay zekâ uygulaman yazar.</p>
+        <p>ExileMentor oyun verisini, tier bilgisiyle modları ve sayfa ile revizyon bilgisi olan wiki pasajlarını döndürür. Eksik alanlar tahmin edilmez, açıkça belirtilir. Yanıtı yapay zekâ uygulaman yazar.</p>
       </div>
     </div>
-    <p class="how-foot reveal">12 araç yalnızca okur. 1'i build profillerini kendi bilgisayarında saklar. API anahtarı yok. Barındırılan hizmet yok. ExileMentor'un içinde yapay zekâ modeli yok.</p>
+    <p class="how-foot reveal">12 araç yalnızca okur; 1'i build profillerini bilgisayarında saklar. API anahtarı, barındırılan hizmet ve ExileMentor içinde yapay zekâ modeli yok.</p>
 
     <details class="fold reveal">
-      <summary>Kaputun altında: kanıt nasıl bulunuyor ve 13 aracın tümü</summary>
+      <summary>Arama nasıl çalışır ve 13 aracın tümü</summary>
       <div class="fold-body">
-        <p><b>Kanıt araması:</b> kelime araması (BM25) ve isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde varsayılan olarak yerel Arctic v2 gömmeleri). İki sonuç listesi birleştirilir (RRF) ve ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar; her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
+        <p><b>Arama:</b> BM25 kelime araması; isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde yerel Arctic v2 gömmeleri). Sonuçlar RRF ile birleştirilir, ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar. Her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
         <div class="tool-grid">
           <div class="tool-group"><b>Yapıştır &amp; açıkla</b><code>explain_item · parse_item · compare_items</code><p>Tier, roll aralığı ve sade açıklamayla satır satır eşya dökümü. Türkçe panoya destekli.</p></div>
           <div class="tool-group"><b>Boss'lar &amp; mekanikler</b><code>get_boss_guide · search_knowledge</code><p>Hasar türleri, dirençler, yetenekler, fazlar ve kaynaklı wiki pasajları. Eksik alanlar uydurulmaz, işaretlenir.</p></div>
           <div class="tool-group"><b>Veriye bak</b><code>search_game_data · get_entry · get_mod_pool</code><p>27.500+ varlıkta ara; bir tabana item seviyesinde hangi modların ve hangi tier'ların çıkabileceğini gör.</p></div>
           <div class="tool-group"><b>Takas, satıcı &amp; üretim</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Çevrimdışı filtre önerileri, satıcı sekmesi kararı ve açık slot üretim yolu. Canlı fiyat yok.</p></div>
-          <div class="tool-group"><b>Build'in</b><code>manage_build_profile</code><p>Sınıf, yükseliş, beceri ve öncelikleri yerelde kaydet; notlar sana göre şekillensin. Diske yazan tek araç.</p></div>
-          <div class="tool-group"><b>Veri dürüstlüğü</b><code>get_data_status</code><p>Hangi oyun sürümü ve veri derlemesinde olduğunu, her katmanın ne kadar güncel olduğunu söyler.</p></div>
+          <div class="tool-group"><b>Build'in</b><code>manage_build_profile</code><p>Sınıf, yükseliş, beceri ve öncelikleri yerelde kaydet. Diske yazan tek araç.</p></div>
+          <div class="tool-group"><b>Veri sürümü</b><code>get_data_status</code><p>Hangi oyun sürümü ve veri derlemesinde olduğunu, her katmanın ne kadar güncel olduğunu söyler.</p></div>
         </div>
         <p style="margin-top:10px">Ayrıca 3 MCP kaynağı ve 4 tek tık istem şablonu: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
       </div>
@@ -991,8 +991,8 @@
   <section class="block wrap" id="quickstart-tr">
     <div class="section-head reveal">
       <div class="kicker">PyPI'dan kurulum</div>
-      <h2>Bir kez kur. Veri de eşyaların da senin bilgisayarında kalsın.</h2>
-      <p class="section-lead">Python 3.11+. Paketi PyPI'dan kur; <code class="inline-code">setup</code> sağlama toplamıyla doğrulanan veri paketini indirir (ya da paketli ham veriden oluşturur). Sonrasında temel kurulum tamamen çevrimdışı çalışır: hesap yok, API anahtarı yok ve ExileMentor eşya metnini asla yüklemez.</p>
+      <h2>Bir kez kur. Veri ve eşya metinleri bilgisayarında kalsın.</h2>
+      <p class="section-lead">Python 3.11+. <code class="inline-code">setup</code> sağlama toplamıyla doğrulanan veri paketini indirir (ya da paketli ham veriden oluşturur). Sonrasında temel kurulum çevrimdışı çalışır: hesap yok, API anahtarı yok ve eşya metni yüklenmez.</p>
     </div>
     <div class="install-grid">
       <div class="code-card reveal">
@@ -1005,20 +1005,20 @@
         <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
       </div>
       <div class="pack-card reveal">
-        <h3>Bir kez indirilen doğrulanmış veri paketi. Sorgular çevrimdışı çalışır.</h3>
+        <h3>Doğrulanmış tek veri paketi. Sorgular çevrimdışı çalışır.</h3>
         <ul class="pack-list">
-          <li><b>Bir kez indirilir, gelirken doğrulanır.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
+          <li><b>İndir, SHA-256 ile doğrula.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
           <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 274 wiki/sözlük belgesi → 2.082 aranabilir metin parçası, 141 boss kaydı, 4.459 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
           <li><b>Yerelde kalır.</b>Yerel SQLite veritabanları ve yerel arama dizini. Yerel sayfa yalnızca <code>127.0.0.1</code> adresini dinler; MCP sunucusu yerel dosyalardan yanıt verir. Claude Desktop veya Cursor mı kullanıyorsun? Sohbeti o uygulama kendi koşullarıyla yürütür.</li>
           <li><b>Oyun güncellenince ne olur?</b>Paket bir oyun sürümüne bağlı anlık görüntüdür (v0.6.0: RePoE 1.0.0.5.3, wiki 2026-12-22). Depodaki <b>günlük GitHub Actions</b> işi RePoE, poe2db ve wiki'yi kontrol eder, eskiyen katmanları yeniler ve sonraki sürümle yeni bir veri paketi yayımlanır. Kurulu veriniz geride kaldığında sizi uyarır: <code>exile-mentor refresh --check</code> (çevrimiçi upstream kontrolü), <code>doctor</code> ve <code>get_data_status</code> (tazelik) ve daha yeni paket varsa <code>exile-mentor setup</code> — güncellemek için <code>exile-mentor setup --force</code>.</li>
         </ul>
-        <p class="proof-note">Bu bir torrent değil, sıradan bir GitHub sürüm dosyası — yirmi kaynak gezmek yerine tek doğrulanmış indirme. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18.632.758 bayt, sha256 <code>6d367fc5…7dd2</code> (Release çalıştırması <code>51178136228</code>); tablolar, sürüm self-query ve çelişki kuralı bu sürümde.</p>
+        <p class="proof-note">GitHub Releases'ten indirilir ve SHA-256 özetiyle doğrulanır. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18.632.758 bayt, sha256 <code>6d367fc5…7dd2</code> (Release çalıştırması <code>51178136228</code>).</p>
       </div>
     </div>
     <details class="fold reveal">
       <summary>İsteğe bağlı: hibrit arama ekle ([rag]) — yerel gömmeler, yeniden sıralayıcı ve model lisansları</summary>
       <div class="fold-body">
-        <p>Hibrit arama anlam aramasını (ONNX gömmeleri, model bir kez Hugging Face'ten indirilir), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı ekler. Temel kurulum tasarımı gereği yalnızca kelime aramasıyla kalır.</p>
+        <p>Hibrit arama anlam aramasını (ONNX gömmeleri, model bir kez Hugging Face'ten indirilir), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı ekler. Temel kurulum yalnızca kelime aramasıyla kalır.</p>
         <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
 <span class="p">exile-mentor</span> setup --with-embeddings
 <span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
@@ -1030,9 +1030,9 @@
   <!-- ============ PROOF / SCOREBOARD ============ -->
   <section class="block wrap" id="scoreboard-tr">
     <div class="section-head reveal">
-      <div class="kicker">Skor tablosu ve kanıtlar</div>
-      <h2>Tam skor tablosu — ve kanıtın geri kalanı.</h2>
-      <p class="section-lead">Üstteki manşet skor, kilitli zor testtir. Burada test edilen tüm kurulumlar, daha geniş Gold seti ve tek bir sayıya sığmayan kontroller var.</p>
+      <div class="kicker">Skorlar &amp; kontroller</div>
+      <h2>Arama skorları ve kontroller.</h2>
+      <p class="section-lead">Kilitli Holdout2 testi ve daha geniş Gold setinde denenen tüm kurulumlar; ayrıca tek bir sayıya sığmayan kontroller.</p>
     </div>
 
     <div class="metric-switch reveal" role="group" aria-label="Ölçüt">
@@ -1060,28 +1060,28 @@
         <div class="bar-row top" data-hit="0.9453" data-mrr="0.8847" data-ndcg="0.8801" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + Jina v2 yeniden sıralayıcı <span class="tag">varsayılan · CC BY-NC 4.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8847</b><b data-v="ndcg" class="active">0,8801</b></span></div><div class="track"><div class="fill"></div></div></div>
       </div>
     </div>
-    <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; puanları daha geniş 201 soruluk Gold setinden düşüktür. Varsayılan kurulum Arctic v2 + Jina v2'dir (CC BY-NC 4.0, ticari olmayan; bu proje ticari değil); ticari kullanım için Apache-2.0 alternatifi Arctic v2 + GTE'dir. Holdout2'nin en iyi sıralaması Arctic v2 + Jina v2'dir (nDCG 0,682); Gold nDCG neredeyse eşittir (GTE 0,8802 / Jina 0,8801).</p>
+    <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; Gold daha geniş 201 soruluk settir. Varsayılan: Arctic v2 + Jina v2 (CC BY-NC 4.0, ticari olmayan). Ticari kullanım için Apache-2.0 alternatifi Arctic v2 + GTE'dir; Gold nDCG'de neredeyse eşittirler (0,8802 / 0,8801).</p>
 
     <details class="fold reveal">
-      <summary>Başka neleri ölçüyoruz — ve v0.6.0'da neler yeniden ölçülmedi</summary>
+      <summary>Diğer kontroller (v0.6.0'da yeniden ölçülmedi)</summary>
       <div class="fold-body">
-        <p><b>Otomatik dürüstlük kontrolleri (%100):</b> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol ve Türkçe çıktı (55 boss × 9 kontrol).</p>
+        <p><b>Otomatik kontroller (%100):</b> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol ve Türkçe çıktı (55 boss × 9 kontrol).</p>
         <p><b>Yapay zekâ hakemli yanıtlar (v0.4.1 ölçümü, v0.6.0'da yeniden ölçülmedi):</b> DeepSeek yanıtları %95,7, Qwen yanıtları %87,7 — 301 soru iki yapay zekâ modeli tarafından gerçek yerel MCP bağlantısı üzerinden yanıtlandı ve ayrı yapay zekâ hakemler puanladı.</p>
         <p><b>Toplam proje puanı (v0.4.2 girdileri, v0.6.0 için yeniden hesaplanmadı):</b> %94,96 kelime araması / %95,18 kelime + anlam — kendi ağırlıklarımız: %45 oyun bilgisi, %35 tüm 201 soruda arama kalitesi, %20 güven kontrolleri. Standart bir kıyas değil.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>Skor nasıl yükseldi? (v0.4.1 → v0.6.0)</summary>
+      <summary>Skor geçmişi (v0.4.1 → v0.6.0)</summary>
       <div class="fold-body">
         <p><b>v0.4.1 (başlangıç, 254 belge / 1.856 parça):</b> Holdout2 yalnızca kelime %66,7 · nDCG 0,448; kelime + anlam %58,3 · nDCG 0,393; toplam proje puanı ~%92,9.</p>
         <p><b>v0.4.2 (2. ayar turu, yeni yapay zekâ modeli yok):</b> sürüme/konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim, 13 yeni açıklama kartı (55→68), 430 terimli sözlük → yalnızca kelime %77,1 (+10,4 puan), kelime + anlam %72,9 (+14,6 puan); toplam %94,96 / %95,18.</p>
         <p><b>v0.5.0 (1.923 parçalı veri seti):</b> yalnızca kelime %72,92 · nDCG 0,5427; E5-small kelime + anlam (RRF) %75,00 · 0,5665; + GTE yeniden sıralayıcı %79,17 · 0,6393; + Jina v2 yeniden sıralayıcı %77,08 · 0,6465; Arctic v2 + Jina v2 %85,42 · nDCG 0,6815.</p>
         <p><b>v0.6.0 (güncel, 274 belge / 2.082 parça):</b> wiki tabloları → Markdown (dense'de), tablo satırları FTS5 dışında; sürüm/yıl self-query filtresi; çelişki kuralı. yalnızca kelime %77,08 · nDCG 0,5607; Arctic v2 RRF %81,25 · 0,6257; Arctic v2 + GTE %85,42 · nDCG 0,6632; Arctic v2 + Jina v2 %85,42 · MRR 0,6562 · nDCG 0,6816. Gold: Arctic v2 + GTE %94,53 · MRR 0,8871 · nDCG 0,8802; Arctic v2 + Jina v2 %94,53 · MRR 0,8847 · nDCG 0,8801. Kayıplar dahil tüm satırlar yayımlanır.</p>
-        <p><b>Dürüst okuma:</b> görülmemiş zor testte v0.6.0 kurulumlarında doğru sayfa %77,1–85,4 oranında ilk 5'e giriyor (en iyisi %85,4) — çözülmüş değil. Alıştırma setleri %100'e kadar ayarlandı; o skorlar gerçek doğruluğu değil, ezberi gösterir. Holdout2 ayarlamadan önce kilitlendi ve her değişiklik seti için bir kez puanlandı; v0.6.0 yenilenmiş ve daha büyük bir veri seti kullanır, bu yüzden kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değil: v0.5.0'da yeniden sıralayıcı olmadan yalnızca kelime araması E5 hibritini geçti (%77,1'e karşı %72,9); v0.6.0'da Arctic RRF yalnızca kelime aramasını geçiyor (%81,25'e karşı %77,08). Tüm cevap anahtarlarını proje ekibi yazdı, bağımsız insan hakemler değil.</p>
+        <p><b>Sayıları okurken:</b> Holdout2: v0.6.0 kurulumlarında doğru sayfa soruların %77,1–85,4'ünde ilk 5'te (en iyisi %85,4). Alıştırma setleri %100'e kadar ayarlandı; bu skorlar ezberi gösterir. Holdout2 ayarlamadan önce kilitlendi; v0.6.0 daha büyük bir veri seti kullandığı için kendi sürümü içinde karşılaştırın. Hibrit arama her zaman daha iyi değil: v0.6.0'da Arctic RRF yalnızca kelime aramasını geçiyor (%81,25'e karşı %77,08). Cevap anahtarlarını proje ekibi yazdı, bağımsız hakemler değil.</p>
       </div>
     </details>
     <details class="fold reveal">
-      <summary>Kendimizi yanıltmadan nasıl test ediyoruz?</summary>
+      <summary>Nasıl test ediyoruz?</summary>
       <div class="fold-body">
         <p><b>1. Test setlerini yaz.</b> Zor test: ayarlamadan önce kilitlenen 48 zor, açık uçlu soru. Geniş set: 201 soru (99 elle yazılmış, 30 şablon, 72 açık uçlu). İki alıştırma seti (36 + 60) yalnızca ayar için.</p>
         <p><b>2. Değişiklikten önce ölç.</b> Mevcut puanı alıştırma setlerinde ve modeller değişmiyorsa 48 soruluk zor testte kaydet.</p>
@@ -1108,7 +1108,7 @@
   <section class="block wrap" id="faq-tr">
     <div class="section-head reveal">
       <div class="kicker">SSS</div>
-      <h2>Oyuncuların sık sorduğu sorular</h2>
+      <h2>Sık sorulan sorular</h2>
     </div>
     <div class="faq-list reveal">
       <details class="faq-item">
@@ -1145,7 +1145,7 @@
           <img src="assets/icon.png" alt="ExileMentor MCP">
           <span>ExileMentor MCP<small>Kontrol edilebilir Path of Exile 2 yanıtları</small></span>
         </a>
-        <p class="footer-tag">Eşya yapıştır. Boss sor. Kaynaklı yanıt al — kendi yapay zekâ uygulamandan ya da yerel sayfasından.</p>
+        <p class="footer-tag">Yapay zekâ uygulaman ya da yerel sayfan için kaynaklı Path of Exile 2 yanıtları.</p>
         <div class="share-row" data-share-row>
           <span class="share-label">Paylaş</span>
           <button type="button" class="share-btn" data-share="copy">Bağlantıyı kopyala</button>
@@ -1165,7 +1165,7 @@
         <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/README.tr.md">README (Türkçe)</a>
       </div>
       <div class="footer-col">
-        <b>Kanıt &amp; dürüstlük</b>
+        <b>Kanıt &amp; lisanslar</b>
         <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/docs/evaluation.md">Değerlendirme</a>
         <a href="https://github.com/alikula37/exile-mentor-mcp/tree/main/evals/results">Ham sonuçlar</a>
         <a href="https://github.com/alikula37/exile-mentor-mcp/releases/tag/v0.6.0">v0.6.0 sürümü</a>

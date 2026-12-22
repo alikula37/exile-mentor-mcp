@@ -110,7 +110,7 @@ Prefilled share links (Türkçe, `?lang=tr`):
 
 - Be transparent that the benchmark scores are the project's own evaluation and
   that the answer-level LLM-judge test is from v0.4.1 (not re-run for v0.6.0).
-- Mention licences honestly: code is MIT, PoE2 Wiki text is CC BY-NC-SA 3.0,
+- State the licences clearly: code is MIT, PoE2 Wiki text is CC BY-NC-SA 3.0,
   and the default Jina v2 re-ranker is CC BY-NC 4.0 (non-commercial); commercial
   use should switch to GTE/BGE (Apache-2.0).
 - Check each community's self-promotion rules before posting (some subreddits
