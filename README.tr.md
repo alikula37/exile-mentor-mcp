@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Canlı demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Canl%C4%B1%20demo-Taray%C4%B1c%C4%B1da%20a%C3%A7-e0aa4a?style=for-the-badge"></a>
+  <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"><img alt="Glama MCP sunucu kalite puanı" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" height="56"></a>
   <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>İki dilli sayfa — tek tıkla English / Türkçe geçişi, tarayıcıda demo ve canlı skor çubukları</b></a>
 </p>
 
@@ -29,6 +30,7 @@
 - **Boss rehberi** — dirençler, fazlar, kaynaklı wiki pasajları ve açık "eksik veri" işaretleriyle yapılandırılmış boss kaydı.
 - **Wiki araması** — gerçek Holdout2 sorgularını ve ilk 5 erişim sayfasını oynat.
 - **Skor çubukları** — Hit@5 / MRR / nDCG arasında geçiş yap, tüm model yapılandırmalarını karşılaştır ve v0.4.1 → v0.5.0 skor gelişimini izle.
+- **Glama** — listelemenin canlı kalite rozeti (araç tanımları A, 13 araç, bakım B) ve yayımlanan konteynerden geçici **Try in Browser** MCP Inspector alanı ([glama.ai listelemesi](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). Sohbet botu veya kalıcı barındırılan uç nokta değil, bir hata ayıklama arayüzüdür.
 
 ## Skor tablosu (v0.5.0)
 

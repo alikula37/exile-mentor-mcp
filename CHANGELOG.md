@@ -41,8 +41,10 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
   rendered from real tool output (item analysis for Doom Loop / Kader Döngüsü, Count
   Geonor boss guide) and a replay of measured Holdout2 search results, interactive
   Hit@5 / MRR / nDCG score bars, the step-by-step progression timeline, the
-  evaluation workflow, "how it works" pipeline, copy-to-clipboard quick start and an
-  end-user FAQ. Deployed by `.github/workflows/pages.yml` (Pages source set to
+  evaluation workflow, "how it works" pipeline, copy-to-clipboard quick start, an
+  end-user FAQ and a Glama section with the live quality badge (tool definitions A,
+  13 tools, maintenance B) plus the "Try in Browser" temporary demo explanation.
+  Deployed by `.github/workflows/pages.yml` (Pages source set to
   **GitHub Actions**). READMEs link to the live page, add a "Try it in your browser"
   section and a "What can I ask?" table; `pyproject.toml` lists the Website URL.
 - **Versioned User-Agent** strings now derive from `exile_mentor.__version__`.

@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://alikula37.github.io/exile-mentor-mcp/"><img alt="Live demo" src="https://img.shields.io/badge/%F0%9F%8C%90%20Live%20demo-Open%20in%20browser-e0aa4a?style=for-the-badge"></a>
+  <a href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp"><img alt="Glama MCP server quality score" src="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp/badges/card.svg" height="56"></a>
   <a href="https://alikula37.github.io/exile-mentor-mcp/"><b>Bilingual page — one-click English / Türkçe switch, in-browser demo and live score bars</b></a>
 </p>
 
@@ -27,6 +28,7 @@
 - **Boss guide** — a structured boss record with resistances, phases, cited wiki passages and explicit "missing data" flags.
 - **Wiki search** — replay real Holdout2 queries and their top-5 retrieval pages.
 - **Score bars** — toggle Hit@5 / MRR / nDCG, compare all model configurations, and follow the v0.4.1 → v0.5.0 score progression.
+- **Glama** — the listing's live quality badge (tool definitions rated A, 13 tools, maintenance B) and a temporary **Try in Browser** MCP Inspector sandbox from the released container ([glama.ai listing](https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp)). It is a debug UI, not a chatbot or a permanent hosted endpoint.
 
 ## Scorecard (v0.5.0)
 
