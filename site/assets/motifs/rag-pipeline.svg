@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" fill="none" role="img" aria-labelledby="rpTitle rpDesc">
+  <title id="rpTitle">Hybrid retrieval pipeline</title>
+  <desc id="rpDesc">A question branches into a gold keyword lane and a blue vector-meaning lane. The two lanes meet in a fused gold-and-blue diamond, pass as twenty-five candidate marks into a glass prism, come out as a short ranked stack, and end in a cited scroll with a jade verification seal.</desc>
+  <defs>
+    <linearGradient id="rpGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/>
+      <stop offset=".5" stop-color="#f2c36b"/>
+      <stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="rpGoldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b37425"/>
+      <stop offset=".5" stop-color="#f2c36b"/>
+      <stop offset="1" stop-color="#ffe8b6"/>
+    </linearGradient>
+    <linearGradient id="rpBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcebff"/>
+      <stop offset=".5" stop-color="#6ea8ff"/>
+      <stop offset="1" stop-color="#2c5aa8"/>
+    </linearGradient>
+    <linearGradient id="rpJade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9f3c7"/>
+      <stop offset=".5" stop-color="#4cc26a"/>
+      <stop offset="1" stop-color="#1f7a43"/>
+    </linearGradient>
+    <linearGradient id="rpInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2637"/>
+      <stop offset="1" stop-color="#0d131d"/>
+    </linearGradient>
+    <linearGradient id="rpGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22344e"/>
+      <stop offset=".5" stop-color="#121c2b"/>
+      <stop offset="1" stop-color="#0a1018"/>
+    </linearGradient>
+    <radialGradient id="rpHaloGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2b84a" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#f2b84a" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#f2b84a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rpHaloBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6ea8ff" stop-opacity=".18"/>
+      <stop offset=".6" stop-color="#6ea8ff" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#6ea8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rpHaloJade" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4cc26a" stop-opacity=".17"/>
+      <stop offset=".6" stop-color="#4cc26a" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#4cc26a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft local halos (gradients only, no filters) -->
+  <g aria-hidden="true">
+    <circle cx="70" cy="110" r="72" fill="url(#rpHaloGold)"/>
+    <ellipse cx="290" cy="62" rx="160" ry="42" fill="url(#rpHaloGold)" opacity=".6"/>
+    <ellipse cx="300" cy="154" rx="168" ry="52" fill="url(#rpHaloBlue)" opacity=".55"/>
+    <circle cx="480" cy="110" r="64" fill="url(#rpHaloGold)" opacity=".55"/>
+    <circle cx="674" cy="108" r="74" fill="url(#rpHaloBlue)" opacity=".7"/>
+    <circle cx="886" cy="110" r="72" fill="url(#rpHaloJade)" opacity=".7"/>
+  </g>
+
+  <!-- flow lines: drawn before the nodes so their ends tuck under the ink fills -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- question into the two lanes -->
+    <path d="M105 103C127 98 128 62 158 62" stroke="url(#rpGoldLine)" stroke-width="2.8"/>
+    <path d="M105 117C127 122 128 158 158 158" stroke="url(#rpBlue)" stroke-width="2.8"/>
+    <path d="M128 74.5 133.5 80 128 85.5 122.5 80Z" fill="#0b1018" stroke="#f2c36b" stroke-width="1.8"/>
+    <path d="M128 134.5 133.5 140 128 145.5 122.5 140Z" fill="#0b1018" stroke="#6ea8ff" stroke-width="1.8"/>
+
+    <!-- lanes into RRF -->
+    <path d="M432 62C444 62 446 79 458 88" stroke="url(#rpGoldLine)" stroke-width="2.8"/>
+    <path d="M432 158C444 158 446 141 458 132" stroke="url(#rpBlue)" stroke-width="2.8"/>
+    <circle cx="445" cy="71.6" r="2" fill="#ffe8b6"/>
+    <circle cx="445" cy="148.4" r="2" fill="#cfe0ff"/>
+
+    <!-- RRF to the candidate pool -->
+    <path d="M521 110H541" stroke="#f2c36b" stroke-width="2.6"/>
+    <path d="M535 104.5 541 110 535 115.5" stroke="#ffe8b6" stroke-width="2.4"/>
+
+    <!-- candidate pool into the prism -->
+    <path d="M598 100C614 100 628 108 648 116" stroke="#6ea8ff" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M598 120C614 120 628 126 646 132" stroke="#6ea8ff" stroke-opacity=".45" stroke-width="1.5"/>
+    <path d="M598 110C614 110 626 119 650 123" stroke="url(#rpGoldLine)" stroke-width="2.4"/>
+
+    <!-- refracted rays into the ranked stack -->
+    <path d="M688 90.5C700 88 711 86.5 728 88" stroke="#ffe8b6" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M696 110H728" stroke="#f2c36b" stroke-opacity=".6" stroke-width="1.8"/>
+    <path d="M704 125.5C711 127 720 126.5 728 125" stroke="#6ea8ff" stroke-opacity=".6" stroke-width="1.7"/>
+
+    <!-- ranked output to the cited passage -->
+    <path d="M808 110H836" stroke="#f2c36b" stroke-width="2.6"/>
+    <path d="M830 104.5 836 110 830 115.5" stroke="#ffe8b6" stroke-width="2.4"/>
+  </g>
+
+  <!-- ASK: question bubble in a gold medallion -->
+  <g>
+    <circle cx="70" cy="110" r="44" stroke="#e0aa4a" stroke-opacity=".34" stroke-width="1.3" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <circle cx="70" cy="110" r="37" fill="#0b1018" stroke="url(#rpGold)" stroke-width="2.6"/>
+    <circle cx="70" cy="110" r="31.5" stroke="#f2c36b" stroke-opacity=".24" stroke-width="1.2"/>
+    <path d="M52 97c0-5 4-9 9-9h18c5 0 9 4 9 9v15c0 5-4 9-9 9H68l-10.6 8.3 2.4-8.8C55.6 119.6 52 116.7 52 112z" fill="url(#rpInk)" stroke="url(#rpGold)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M64.1 101.7c0-4.4 3.9-7.4 8.2-6.4 3.2.8 5.2 3.7 4.2 7-.8 2.8-3.4 4-5.2 5.3-.9.7-1.2 1.5-1.2 2.5" stroke="url(#rpGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="70.1" cy="113.6" r="2.1" fill="#ffe8b6"/>
+    <path d="M101.1 73.9 106.1 78.9 101.1 83.9 96.1 78.9Z" fill="url(#rpBlue)" stroke="#ffe8b6" stroke-opacity=".35" stroke-width="1"/>
+    <circle cx="38.9" cy="78.9" r="1.8" fill="#f2c36b"/>
+    <circle cx="38.9" cy="141.1" r="2.1" fill="#f2c36b"/>
+    <circle cx="101.1" cy="141.1" r="1.8" fill="#6ea8ff"/>
+    <path d="M24 58 25.6 62.4 30 64 25.6 65.6 24 70 22.4 65.6 18 64 22.4 62.4Z" fill="#ffe8b6" opacity=".85"/>
+  </g>
+
+  <!-- KEYWORD LANE: gold index cards + matching token stream -->
+  <g>
+    <rect x="150" y="36" width="282" height="52" rx="26" fill="#0f141d" stroke="#e0aa4a" stroke-opacity=".48" stroke-width="1.5"/>
+    <path d="M178 41.5H410" stroke="#f2c36b" stroke-opacity=".12" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="176" cy="62" r="23" fill="#0b1018" stroke="url(#rpGold)" stroke-width="2.4"/>
+    <circle cx="176" cy="62" r="18.5" stroke="#f2c36b" stroke-opacity=".22" stroke-width="1"/>
+    <g transform="rotate(-8 171 61)">
+      <rect x="163" y="50.5" width="16" height="21" rx="2.2" fill="#1a2230" stroke="#e0aa4a" stroke-width="1.7"/>
+    </g>
+    <g transform="rotate(5 178 64)">
+      <rect x="168.5" y="53" width="19" height="22" rx="2.4" fill="#18202d" stroke="url(#rpGold)" stroke-width="2"/>
+      <path d="M172.5 59h8M172.5 63.5h11M172.5 68h6" stroke="#f2c36b" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <path d="M211 62H414" stroke="#e0aa4a" stroke-opacity=".26" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <g fill="#f2c36b">
+      <rect x="222" y="58.5" width="15" height="7" rx="3.5" opacity=".45"/>
+      <rect x="242" y="58.5" width="9" height="7" rx="3.5" opacity=".45"/>
+      <rect x="282" y="58.5" width="11" height="7" rx="3.5" opacity=".45"/>
+      <rect x="320" y="58.5" width="13" height="7" rx="3.5" opacity=".45"/>
+      <rect x="366" y="58.5" width="9" height="7" rx="3.5" opacity=".45"/>
+      <rect x="380" y="58.5" width="18" height="7" rx="3.5" opacity=".45"/>
+    </g>
+    <rect x="256" y="58.5" width="20" height="7" rx="3.5" fill="url(#rpGold)"/>
+    <rect x="338" y="58.5" width="23" height="7" rx="3.5" fill="url(#rpGold)"/>
+    <path d="M266 45.5 267.2 48.8 270.5 50 267.2 51.2 266 54.5 264.8 51.2 261.5 50 264.8 48.8Z" fill="#ffe8b6" opacity=".9"/>
+    <path d="M349.5 45.5 350.7 48.8 354 50 350.7 51.2 349.5 54.5 348.3 51.2 345 50 348.3 48.8Z" fill="#ffe8b6" opacity=".9"/>
+    <path d="M410 57.5 415.5 62 410 66.5" stroke="#f2c36b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- MEANING LANE: blue gem + embedding constellation -->
+  <g>
+    <rect x="150" y="132" width="282" height="52" rx="26" fill="#0d1420" stroke="#6ea8ff" stroke-opacity=".48" stroke-width="1.5"/>
+    <path d="M178 137.5H410" stroke="#6ea8ff" stroke-opacity=".12" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="176" cy="158" r="23" fill="#0a101b" stroke="url(#rpBlue)" stroke-width="2.4"/>
+    <circle cx="176" cy="158" r="18.5" stroke="#6ea8ff" stroke-opacity=".22" stroke-width="1"/>
+    <path d="M168.5 147h15l8.5 10.5-8.5 12h-15l-8.5-12z" fill="#4f83d8" stroke="#0c1320" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M168.5 147h15l8.5 10.5h-32z" fill="#a9cdff" opacity=".88"/>
+    <path d="M168.5 147 172.5 157.5H160z" fill="#eef7ff" opacity=".95"/>
+    <path d="M183.5 147 179.5 157.5H192z" fill="#0a1a36" opacity=".32"/>
+    <path d="M160 157.5h32M160 157.5 168.5 169.5M192 157.5 183.5 169.5" stroke="#0d2042" stroke-width="1.3" opacity=".6"/>
+    <path d="M168.5 147h15l8.5 10.5-8.5 12h-15l-8.5-12z" stroke="#dcebff" stroke-opacity=".5" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M222 158 245 148 268 160 291 149 314 161 337 146 360 156 383 148 405 157" stroke="#6ea8ff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="222" cy="158" r="2.2" fill="#cfe0ff"/>
+    <circle cx="245" cy="148" r="2.4" fill="#8ebcff"/>
+    <circle cx="268" cy="160" r="2.6" fill="#cfe0ff"/>
+    <circle cx="291" cy="149" r="2.2" fill="#8ebcff"/>
+    <circle cx="314" cy="161" r="2.4" fill="#cfe0ff"/>
+    <circle cx="360" cy="156" r="2.4" fill="#cfe0ff"/>
+    <circle cx="405" cy="157" r="2.4" fill="#8ebcff"/>
+    <circle cx="337" cy="146" r="11" fill="#6ea8ff" opacity=".13"/>
+    <path d="M337 139.5 343.5 146 337 152.5 330.5 146Z" fill="url(#rpBlue)" stroke="#e1eeff" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="383" cy="148" r="9.5" fill="#6ea8ff" opacity=".12"/>
+    <path d="M383 142.5 388.5 148 383 153.5 377.5 148Z" fill="url(#rpBlue)" stroke="#e1eeff" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M408 153.5 413.5 157 408 160.5" stroke="#cfe0ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- RRF: fused gold-and-blue diamond medallion -->
+  <g>
+    <circle cx="480" cy="110" r="41" stroke="#e0aa4a" stroke-opacity=".34" stroke-width="1.3" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <circle cx="480" cy="110" r="34" fill="#0b1018" stroke="url(#rpGold)" stroke-width="2.6"/>
+    <circle cx="480" cy="110" r="28.5" stroke="#6ea8ff" stroke-opacity=".22" stroke-width="1.2"/>
+    <path d="M480 89 480 110 461 110Z" fill="#ffe8b6"/>
+    <path d="M480 89 499 110 480 110Z" fill="#e0aa4a"/>
+    <path d="M461 110 480 110 480 131Z" fill="#6ea8ff"/>
+    <path d="M499 110 480 110 480 131Z" fill="#3c6ec4"/>
+    <path d="M480 89v42M461 110h38" stroke="#0b1018" stroke-opacity=".7" stroke-width="1.4"/>
+    <path d="M480 89 499 110 480 131 461 110Z" stroke="#fff6dd" stroke-opacity=".4" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M480 104.2 484.8 110 480 115.8 475.2 110Z" fill="#0b1018" stroke="#ffe8b6" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="480" cy="69" r="2" fill="#ffe8b6"/>
+    <circle cx="480" cy="151" r="2" fill="#6ea8ff"/>
+  </g>
+
+  <!-- CANDIDATE POOL: 5 x 5 marks = top 25 before re-ordering -->
+  <g>
+    <g fill="#f2c36b">
+      <rect x="549.5" y="90.5" width="5" height="5" rx="1.5" fill="#ffe8b6" opacity=".95"/>
+      <rect x="558" y="90.5" width="5" height="5" rx="1.5" opacity=".95"/>
+      <rect x="566.5" y="90.5" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".95"/>
+      <rect x="575" y="90.5" width="5" height="5" rx="1.5" opacity=".95"/>
+      <rect x="583.5" y="90.5" width="5" height="5" rx="1.5" fill="#ffe8b6" opacity=".95"/>
+
+      <rect x="558" y="99" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".6"/>
+      <rect x="575" y="99" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".65"/>
+      <rect x="549.5" y="99" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".75"/>
+      <rect x="566.5" y="99" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".55"/>
+      <rect x="583.5" y="99" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".5"/>
+
+      <rect x="549.5" y="107.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".5"/>
+      <rect x="558" y="107.5" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".55"/>
+      <rect x="566.5" y="107.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".7"/>
+      <rect x="575" y="107.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".45"/>
+      <rect x="583.5" y="107.5" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".55"/>
+
+      <rect x="549.5" y="116" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".5"/>
+      <rect x="558" y="116" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".5"/>
+      <rect x="566.5" y="116" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".45"/>
+      <rect x="575" y="116" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".65"/>
+      <rect x="583.5" y="116" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".45"/>
+
+      <rect x="549.5" y="124.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".45"/>
+      <rect x="558" y="124.5" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".5"/>
+      <rect x="566.5" y="124.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".5"/>
+      <rect x="575" y="124.5" width="5" height="5" rx="1.5" fill="#e0aa4a" opacity=".45"/>
+      <rect x="583.5" y="124.5" width="5" height="5" rx="1.5" fill="#6ea8ff" opacity=".6"/>
+    </g>
+    <path d="M548.5 85.5h-5v6M589.5 85.5h5v6M548.5 134.5h-5v-6M589.5 134.5h5v-6" stroke="#e0aa4a" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- RERANK PRISM: splits the stream into three ordered rays -->
+  <g>
+    <path d="M670 61 711 144 629 144Z" fill="url(#rpGlass)" stroke="url(#rpGold)" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M670 79 699.5 136.5H640.5Z" fill="#0c1420" fill-opacity=".55" stroke="#6ea8ff" stroke-opacity=".32" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M666.5 74 636 136" stroke="#ffe8b6" stroke-opacity=".18" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M645 123 665.5 112" stroke="#ffe8b6" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+    <path d="M665.5 112 684.5 92.5" stroke="#ffe8b6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M665.5 112H692" stroke="#f2c36b" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M665.5 112 700.5 125.5" stroke="#6ea8ff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="665.5" cy="112" r="2.3" fill="#fff6dd"/>
+    <path d="M670 47 671.5 51.2 675.7 52.7 671.5 54.2 670 58.4 668.5 54.2 664.3 52.7 668.5 51.2Z" fill="#ffe8b6" opacity=".9"/>
+  </g>
+
+  <!-- RANKED STACK: top passages, best first -->
+  <g>
+    <rect x="728" y="82" width="76" height="14" rx="5" fill="#1a2230" stroke="url(#rpGold)" stroke-width="2.2"/>
+    <circle cx="736" cy="89" r="2.3" fill="#ffe8b6"/>
+    <rect x="742.5" y="86.8" width="50" height="4.4" rx="2.2" fill="#f2c36b" opacity=".6"/>
+    <rect x="728" y="104" width="62" height="11" rx="4.5" fill="#151d2b" stroke="#6ea8ff" stroke-opacity=".7" stroke-width="1.8"/>
+    <circle cx="735" cy="109.5" r="1.8" fill="#cfe0ff" opacity=".85"/>
+    <rect x="741" y="107.8" width="38" height="3.4" rx="1.7" fill="#6ea8ff" opacity=".45"/>
+    <rect x="728" y="120" width="50" height="10" rx="4" fill="#131a26" stroke="#6ea8ff" stroke-opacity=".45" stroke-width="1.6"/>
+    <circle cx="734.5" cy="125" r="1.6" fill="#6ea8ff" opacity=".65"/>
+    <rect x="740" y="123.5" width="28" height="3" rx="1.5" fill="#6ea8ff" opacity=".3"/>
+    <rect x="728" y="134.5" width="38" height="8.5" rx="3.5" fill="#111823" stroke="#6ea8ff" stroke-opacity=".28" stroke-width="1.4"/>
+    <rect x="733" y="137.3" width="22" height="2.7" rx="1.35" fill="#6ea8ff" opacity=".22"/>
+  </g>
+
+  <!-- CITED PASSAGE: scroll + jade ribbon + verification seal -->
+  <g>
+    <path d="M838 74V56h18M940 74V56h-18M838 146v18h18M940 146v18h-18" stroke="#e0aa4a" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M940 51.5 944.5 56 940 60.5 935.5 56Z" fill="#0b1018" stroke="#f2c36b" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="838" cy="164" r="2" fill="#6ea8ff"/>
+    <circle cx="940" cy="164" r="1.8" fill="#4cc26a"/>
+    <rect x="858" y="72" width="56" height="74" rx="2" fill="#131923" stroke="url(#rpGold)" stroke-width="2.6"/>
+    <rect x="849" y="64" width="74" height="14" rx="7" fill="url(#rpInk)" stroke="url(#rpGold)" stroke-width="2.6"/>
+    <rect x="849" y="136" width="74" height="14" rx="7" fill="url(#rpInk)" stroke="url(#rpGold)" stroke-width="2.6"/>
+    <path d="M859 71h8M907 71h8M859 143h8M907 143h8" stroke="#f2c36b" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M868 88h24M868 96h30M868 104h17" stroke="#f2c36b" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M901 78h10v25.5l-5-4.3-5 4.3z" fill="url(#rpJade)" stroke="#0b1018" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M904 82v15.5" stroke="#d4f8dd" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M867 113.5h38" stroke="#f2c36b" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="871.5" cy="123" r="2.5" fill="#f2c36b"/>
+    <rect x="879" y="120.5" width="5" height="5" rx="1.2" fill="#6ea8ff"/>
+    <path d="M893 119.6 896.5 123.1 893 126.6 889.5 123.1Z" fill="#4cc26a"/>
+    <path d="M904 119.6 907.5 123.1 904 126.6 900.5 123.1Z" fill="#ffe8b6"/>
+    <circle cx="921" cy="145" r="15" fill="#0c131c" stroke="url(#rpJade)" stroke-width="2.6"/>
+    <circle cx="921" cy="145" r="10.2" stroke="#4cc26a" stroke-opacity=".5" stroke-width="1.2"/>
+    <path d="M914.4 145.4 918.8 150 927 140.8" stroke="#0b1018" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M914.4 145.4 918.8 150 927 140.8" stroke="url(#rpJade)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

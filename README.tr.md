@@ -169,7 +169,7 @@ exile-mentor doctor              # her şey çalışıyor mu kontrol eder, düze
 
 `setup` önce GitHub Releases üzerindeki doğrulanmış veri paketini (oyun verisi + kelime araması metni) arar; yoksa RePoE JSON'u ve paketli wiki anlık görüntüsünden yerel derleme yapar. Yerel sayfa yalnızca kendi bilgisayarınızda (localhost) dinlenir ve eşya metnini asla ağa göndermez. Sunucunun kendi yapay zekâ modeli yoktur: kesin bilgiler, boss kayıtları, alıntılar ve yerelleştirilmiş özetler ExileMentor'dan gelir; konuşma yanıtını bağlandığınız yapay zekâ uygulaması yazar.
 
-**Temel kurulum ve hibrit arama.** Temel kurulum yalnızca kelime eşleşmesiyle arar (SQLite FTS5 / BM25): yapay zekâ modeli indirmez, API anahtarı istemez, `mode="lexical_only"`. Hibrit arama anlam aramasını (ONNX gömmeleri), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı `[rag]` ek kurulumuyla ekler:
+**Temel kurulum ve hibrit arama.** Temel kurulum yalnızca kelime eşleşmesiyle arar (SQLite FTS5 / BM25): yapay zekâ modeli indirmez, API anahtarı istemez, `mode="lexical_only"`. Hibrit arama anlam aramasını (ONNX gömmeleri), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı `[rag]` ek kurulumuyla ekler (canlı sayfa bunu Hızlı başlangıcın altında her zaman açık bir Hibrit arama bandı olarak gösterir: akış diyagramı, skorlar, komutlar ve lisanslar):
 
 ```powershell
 pip install "exile-mentor-mcp[rag]"        # ya da: pipx install "exile-mentor-mcp[rag]"
@@ -218,6 +218,6 @@ Kutu açılışında hibrit arama `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — paylaşım kiti: sosyal önizleme kartı, hazır bağlantılar, kopyala-yapıştır metinler (EN/TR) ve GitHub sosyal önizleme adımı
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 243 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 244 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
 
 **v0.5.0** 2026-12-22'de PyPI/GitHub'da `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18.553.995 bayt) ile yayımlandı. **v0.6.0** 2026-12-23'te PyPI/GitHub'da yayımlandı (Release çalıştırması `51178136228`, CI `51178126720`, Pages `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18.632.758 bayt, sha256 `6d367fc5…7dd2`). En yüksek skorlu kombinasyonu (varsayılan Arctic v2 + Jina v2, v1c tablo-duyarlı korpus, sürüm self-query, çelişki kuralı) içerir; Glama senkronizasyonu [docs/glama.md](docs/glama.md) içindeki manuel adımdır. Kod **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).

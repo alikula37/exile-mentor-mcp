@@ -31,6 +31,18 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
     kickers; the social card was rebuilt from the same kit. No GGG logos, icons,
     screenshots, textures or fonts are used; disclaimer updated in EN/TR and
     `NOTICE.md`.
+  - **Install section RAG showcase**: the collapsed `[rag]` fold is gone. Install
+    is now three always-open bands in both languages: a horizontal Quick start
+    strip → a gold-framed **Hybrid search · [rag]** band (plain-language
+    pipeline summary, score tiles 85.4% Holdout2 / 94.5% Gold / 77.1%
+    keyword-only baseline, the original `rag-pipeline.svg` flow with HTML stage
+    labels and a stacked mobile timeline, the three `[rag]` commands, a Models &
+    licences ledger, and links to the tools panel/scoreboard) → the data-pack
+    card as a full-width band below with its flask/corner motifs and two-column
+    bullet flow. Quick-start `ui` comment shortened (local URL is in the note
+    beside it); mobile hides the quick-start comments; `.install-grid` replaced
+    by `.install-stack`; `tests/test_site_sharing.py` asserts the showcase is
+    always open and the diagram is wired in.
   - **Hero + single collapsed "Try / Dene" hub + original icon set**: the tagline
     is now the full-width H1 at the top of the hero (product lockup + eyebrow above,
     lead/CTAs/install pill/badges left, 85.4% score card + points right, atlas

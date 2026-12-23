@@ -418,8 +418,8 @@
     .tool-group p { margin: 5px 0 0; font-size: 12.5px; }
 
     /* ---------- install ---------- */
-    .install-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 16px; align-items: start; }
-    .install-grid > *, .score-grid > *, .hero-grid > * { min-width: 0; }
+    .install-stack { display: grid; gap: 16px; }
+    .install-stack > *, .score-grid > *, .hero-grid > * { min-width: 0; }
     .code-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .code-wrap { position: relative; }
     pre { margin: 0; padding: 14px 16px; background: #080a0e; border: 1px solid var(--border-soft); border-radius: 11px; overflow-x: auto; font-size: 13px; line-height: 1.75; color: #d7dce5; }
@@ -429,13 +429,117 @@
     .copy-btn:hover { opacity: 1; color: var(--text); border-color: var(--accent); }
     .copy-btn.done { color: var(--green); border-color: rgba(76, 194, 106, 0.45); opacity: 1; }
     .alt-ui { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
-    .pack-card { background: linear-gradient(180deg, rgba(224, 170, 74, 0.08), var(--panel)); border: 1px solid rgba(224, 170, 74, 0.35); border-radius: var(--radius); padding: 18px 20px; }
-    .pack-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .pack-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-    .pack-list li { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .pack-list b { color: var(--text); display: block; font-size: 13px; }
     .inline-links { margin-top: 12px; font-size: 13px; color: var(--muted); }
     .inline-links a { margin-right: 12px; font-weight: 600; }
+
+    /* 1 · quick start strip: intro on the left, commands on the right */
+    .quick-strip { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: center; gap: 12px 24px; padding: 17px 20px 17px 18px; }
+    .quick-strip .code-head { margin-bottom: 0; }
+    .quick-strip .code-head b { font-size: 14px; }
+    .quick-strip .alt-ui { margin: 9px 0 0; line-height: 1.55; }
+    .quick-strip .inline-links { margin: 9px 0 0; }
+    .quick-strip pre { padding: 13px 16px; }
+
+    /* 2 · hybrid search (RAG) band: always open, the centrepiece of the install section */
+    .rag-band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "intro scores" "flow flow" "cmds models"; column-gap: 26px; row-gap: 14px; padding: 22px 24px 20px; border-radius: 20px; border: 1px solid rgba(224, 170, 74, 0.34); background: radial-gradient(560px 300px at 94% -16%, rgba(110, 168, 255, 0.12), transparent 66%), linear-gradient(112deg, rgba(224, 170, 74, 0.13), rgba(19, 23, 31, 0.94) 40%, var(--panel) 78%); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.03); transition: border-color .2s ease, box-shadow .2s ease; }
+    .rag-band:hover { border-color: rgba(224, 170, 74, 0.5); }
+    .rag-main { grid-area: intro; min-width: 0; }
+    .rag-head { display: flex; align-items: center; gap: 12px; }
+    .rag-head > div { min-width: 0; }
+    .ic-tile--44 { width: 44px; height: 44px; border-radius: 12px; }
+    .ic-tile--44 img { width: 30px; height: 30px; }
+    .rag-head .kicker { font-size: 11px; letter-spacing: 1.2px; }
+    .rag-extra { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; letter-spacing: .2px; color: var(--accent-2); }
+    .rag-head h3 { margin: 4px 0 0; font-size: clamp(21px, 2.1vw, 25px); letter-spacing: -0.5px; line-height: 1.15; }
+    .rag-lead { margin: 11px 0 0; max-width: 82ch; font-size: 13.5px; line-height: 1.6; color: #b9c2d2; }
+    .rag-lead b { color: var(--text); }
+    .rag-side { grid-area: scores; align-self: center; min-width: 0; border-left: 1px solid var(--border-soft); padding-left: 24px; }
+    .rag-scores { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px; }
+    .rag-score { padding: 9px 10px 8px; border-radius: 11px; border: 1px solid var(--border-soft); background: rgba(8, 10, 14, 0.46); }
+    .rag-score b { display: block; font-size: 23px; font-weight: 800; letter-spacing: -0.7px; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+    .rag-score span { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 700; line-height: 1.3; color: #d7dce5; }
+    .rag-score small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+    .rag-score.is-base { border-style: dashed; background: rgba(8, 10, 14, 0.26); }
+    .rag-score.is-base b { color: #aeb8ca; }
+    .rag-score-note { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .rag-score-note a { font-weight: 700; white-space: nowrap; }
+    .rag-visual { grid-area: flow; margin: 0; padding: 11px 12px; border-radius: 14px; background: rgba(8, 10, 14, 0.52); border: 1px solid var(--border-soft); }
+    .rag-visual > img, .rag-visual > svg, .rag-visual > picture > img { display: block; width: 100%; height: auto; }
+    .rag-flow { display: flex; align-items: stretch; }
+    .rf-node { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: rgba(23, 28, 38, 0.72); }
+    .rf-k { font-size: 12.5px; font-weight: 800; letter-spacing: .2px; color: var(--text); line-height: 1.25; }
+    .rf-v { margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+    .rf-ask { flex-grow: 0.85; }
+    .rf-lanes { flex: 2.05 1 0; min-width: 0; display: grid; gap: 5px; }
+    .rf-lanes .rf-node { padding: 5px 10px; }
+    .rf-kw { border-color: rgba(224, 170, 74, 0.34); }
+    .rf-kw .rf-k { color: var(--accent-2); }
+    .rf-vec { border-color: rgba(110, 168, 255, 0.36); }
+    .rf-vec .rf-k { color: #a8c9ff; }
+    .rf-rrf { flex-grow: 0.85; }
+    .rf-rerank { flex-grow: 0.95; }
+    .rf-out { flex-grow: 1.05; border-color: rgba(76, 194, 106, 0.36); }
+    .rf-out .rf-k { color: #93e4a6; }
+    .rf-arrow { position: relative; flex: 0 0 22px; height: 1.5px; align-self: center; background: linear-gradient(90deg, rgba(224, 170, 74, 0.2), var(--accent)); }
+    .rf-arrow::after { content: ""; position: absolute; right: 1px; top: 50%; width: 6px; height: 6px; border-top: 1.5px solid var(--accent-2); border-right: 1.5px solid var(--accent-2); transform: translateY(-50%) rotate(45deg); }
+    .rag-cmds { grid-area: cmds; min-width: 0; }
+    .rag-models { grid-area: models; min-width: 0; }
+    .rag-label { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #9aa5b8; }
+    .rag-opt { padding: 1px 7px; border-radius: 999px; border: 1px solid rgba(224, 170, 74, 0.32); background: var(--accent-soft); color: var(--accent-2); font-size: 10px; letter-spacing: .6px; }
+    .rag-cmds pre { font-size: 12.5px; line-height: 1.7; padding: 12px 16px; }
+    .rag-more { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; }
+    .lic-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 10px; margin: 0; }
+    .lic-rows dt { padding-top: 1px; font-size: 11px; font-weight: 700; line-height: 1.5; color: #c8d2e4; white-space: nowrap; }
+    .lic-rows dd { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+    .lic-rows code { font-size: 11px; color: #c8d2e4; background: rgba(255, 255, 255, .05); border: 1px solid var(--border-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .lic-dim { color: #8f9ab0; }
+    .lic { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .2px; line-height: 1.65; white-space: nowrap; vertical-align: 1px; }
+    .lic-perm { color: #9fe0b2; background: rgba(76, 194, 106, 0.11); border: 1px solid rgba(76, 194, 106, 0.34); }
+    .lic-nc { color: var(--accent-2); background: rgba(224, 170, 74, 0.13); border: 1px solid rgba(224, 170, 74, 0.4); }
+
+    /* 3 · data pack: full-width band, flask top-right, two balanced text columns */
+    .pack-card { background: linear-gradient(180deg, rgba(224, 170, 74, 0.08), var(--panel)); border: 1px solid rgba(224, 170, 74, 0.35); border-radius: var(--radius); padding: 20px 24px 18px; }
+    .pack-head { padding-right: 96px; }
+    .pack-card h3 { margin: 4px 0 0; font-size: 20px; letter-spacing: -0.3px; line-height: 1.25; }
+    .pack-list { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 40px; }
+    .pack-list li { font-size: 13.5px; color: var(--muted); line-height: 1.55; -webkit-column-break-inside: avoid; break-inside: avoid; margin-bottom: 11px; }
+    .pack-list li:last-child { margin-bottom: 0; }
+    .pack-list b { color: var(--text); display: block; font-size: 13px; }
+    .pack-card .proof-note { margin: 12px 0 0; padding: 10px 84px 0 0; border-top: 1px solid rgba(224, 170, 74, 0.14); }
+    @media (max-width: 1080px) {
+      .quick-strip { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 17px 18px; }
+      .rag-band { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "scores" "flow" "cmds" "models"; column-gap: 0; row-gap: 14px; padding: 20px; }
+      .rag-side { border-left: 0; padding-left: 0; }
+    }
+    @media (max-width: 760px) {
+      .pack-card { padding: 18px 18px 16px; }
+      .pack-head { padding-right: 78px; }
+      .pack-list { columns: 1; }
+      .pack-card .proof-note { padding-right: 0; }
+    }
+    @media (max-width: 600px) {
+      .quick-strip { padding: 15px 14px; }
+      .quick-strip pre, .rag-cmds pre { font-size: 12px; padding: 12px 12px; }
+      .quick-strip pre .c { display: none; } /* phone: show the 5 commands only, no clipped comments (the URL is in the note above) */
+      .rag-band { padding: 16px 14px 14px; border-radius: 18px; }
+      .rag-head { gap: 10px; }
+      .rag-head .kicker { font-size: 10px; letter-spacing: .9px; }
+      .rag-head h3 { font-size: 20px; }
+      .rag-lead { font-size: 13px; }
+      .rag-scores { gap: 6px; }
+      .rag-score { padding: 8px 8px 7px; }
+      .rag-score b { font-size: 19px; }
+      .rag-score span { font-size: 10.5px; }
+      .rag-score small { font-size: 9.5px; }
+      .rag-visual { padding: 10px; }
+      .rag-flow { flex-direction: column; align-items: stretch; }
+      .rf-arrow { flex: 0 0 16px; width: 1.5px; height: 16px; align-self: center; margin: 2px 0; background: linear-gradient(180deg, rgba(224, 170, 74, 0.2), var(--accent)); }
+      .rf-arrow::after { right: auto; left: 50%; top: auto; bottom: 0; transform: translate(-50%, 0) rotate(135deg); }
+      .lic-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .lic-rows dt { padding-top: 6px; }
+      .lic-rows dd { margin-bottom: 4px; }
+      .pack-card h3 { font-size: 18px; }
+    }
 
     /* ---------- scoreboard ---------- */
     .metric-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 14px; max-width: 100%; }
@@ -561,7 +665,6 @@
       .try-panel-body { padding: 10px; }
       .score-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; gap: 16px; }
-      .install-grid { grid-template-columns: 1fr; }
       .boss-grid { grid-template-columns: repeat(2, 1fr); }
       .tool-grid { grid-template-columns: 1fr 1fr; }
       .result-region { max-height: none; overflow: visible; padding-right: 0; }
@@ -666,19 +769,15 @@
     }
     .step h3 { margin: 2px 0 5px; }
     @media (max-width: 720px) { .step .n.socket { width: 40px; height: 40px; } }
-    /* 04 proof flask — data-pack card heading, no text reflow */
+    /* 04 proof flask — data-pack card, top-right, no text reflow */
     .pack-card { position: relative; overflow: hidden; }
-    .pack-card h3 { padding-right: 84px; }
     .pack-flask {
-      position: absolute; top: 10px; right: 14px; width: 68px; height: auto;
+      position: absolute; top: 12px; right: 18px; width: 68px; height: auto;
       opacity: .92; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35));
     }
-    .pack-card .pack-list li:first-child { padding-right: 82px; }
     .pack-list strong { color: var(--text); font-size: 13px; }
     @media (max-width: 600px) {
-      .pack-card h3 { padding-right: 64px; }
       .pack-flask { top: 10px; right: 10px; width: 54px; }
-      .pack-card .pack-list li:first-child { padding-right: 62px; }
     }
     /* 05 waypoint corners — one opposite pair on the data-pack card only */
     .pack-card::before, .pack-card::after {
@@ -728,6 +827,396 @@
     .try-panel-icon img { display: block; width: 20px; height: 20px; }
     details.fold summary.has-ic { display: flex; align-items: center; gap: 8px; }
     details.fold .sum-ic { width: 20px; height: 20px; flex: 0 0 20px; }
+/* ==========================================================================
+   ExileMentor MCP · RAG retrieval pipeline figure
+   Scoped to .ragmap. No scripts, fonts, filters or external requests.
+   Desktop: 960 x 220 SVG + HTML label band. Mobile: stacked HTML timeline.
+   ========================================================================== */
+.ragmap {
+  --rm-gold: #e0aa4a;
+  --rm-gold-2: #f2c36b;
+  --rm-gold-hi: #ffe8b6;
+  --rm-blue: #6ea8ff;
+  --rm-jade: #4cc26a;
+  --rm-ink: #0b1018;
+  --rm-text: #eef2f8;
+  --rm-body: #cbd5e3;
+  --rm-muted: #96a1b4;
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 0;
+  color: var(--text, #e8ebf1);
+}
+.ragmap *,
+.ragmap *::before,
+.ragmap *::after { box-sizing: border-box; }
+
+/* header row: small caps title + status chips */
+.ragmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin: 0 0 7px;
+  padding: 0 4px;
+}
+.ragmap-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-2, #f2c36b);
+}
+.ragmap-heading::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(180deg, #ffe8b6, #e0aa4a);
+  transform: rotate(45deg);
+  box-shadow: 0 0 9px rgba(224, 170, 74, .45);
+}
+.ragmap-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.ragmap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--border, #273042);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, .45);
+  color: #a7b2c4;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+.ragmap-chip--jade::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green, #4cc26a);
+  box-shadow: 0 0 6px rgba(76, 194, 106, .55);
+}
+
+/* ---------- desktop: wide illustration + five aligned label cells ---------- */
+.ragmap-art { margin: 0; padding: 0 2px; }
+.ragmap-art img { display: block; width: 100%; max-width: 100%; height: auto; }
+
+.ragmap-labels {
+  display: grid;
+  grid-template-columns: 14fr 31fr 11.8fr 29.5fr 13.7fr;
+  column-gap: 10px;
+  align-items: start;
+  margin-top: 7px;
+  padding: 0 2px;
+}
+.ragmap-cell { min-width: 0; padding: 0 2px; text-align: center; }
+.ragmap-k {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 3px;
+  color: var(--accent, #e0aa4a);
+  font-size: 9.8px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: .75px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ragmap-k::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: .5px;
+  background: var(--rm-gold);
+  transform: rotate(45deg);
+}
+.ragmap-cell--cite .ragmap-k { color: #7fda95; }
+.ragmap-cell--cite .ragmap-k::before { background: var(--green, #4cc26a); }
+.ragmap-cell > b {
+  display: block;
+  color: var(--rm-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.05px;
+}
+.ragmap-cell > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--rm-muted);
+  font-size: 11.4px;
+  line-height: 1.42;
+}
+.ragmap-cell > small strong { color: #d3dce9; font-weight: 700; }
+.ragmap-cell--rrf > b { color: var(--rm-gold-2); font-size: 14px; letter-spacing: .25px; }
+
+/* two lane labels mirror the gold and blue capsules above */
+.ragmap-lanes { display: grid; gap: 6px; }
+.ragmap-lane {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 5px 8px 5px 9px;
+  border: 1px solid var(--border-soft, #1f2635);
+  border-radius: 9px;
+  background: rgba(8, 10, 14, .42);
+}
+.ragmap-lane--kw {
+  border-color: rgba(224, 170, 74, .28);
+  background: linear-gradient(90deg, rgba(224, 170, 74, .085), rgba(8, 10, 14, .32));
+}
+.ragmap-lane--mean {
+  border-color: rgba(110, 168, 255, .26);
+  background: linear-gradient(90deg, rgba(110, 168, 255, .085), rgba(8, 10, 14, .32));
+}
+.ragmap-pip { position: relative; flex: none; }
+.ragmap-pip--kw {
+  width: 16px;
+  height: 15px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #ffe8b6, #e0aa4a 62%, #b37425);
+  box-shadow: inset 0 0 0 1.5px #0b0f16;
+}
+.ragmap-pip--kw::after {
+  content: "";
+  position: absolute;
+  left: 4.2px;
+  top: 4px;
+  width: 6px;
+  height: 1.7px;
+  border-radius: 1px;
+  background: #0b0f16;
+  box-shadow: 0 3px 0 #0b0f16;
+}
+.ragmap-pip--gem {
+  width: 11px;
+  height: 11px;
+  margin: 0 2px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #e1eeff 0%, #6ea8ff 46%, #2c5aa8 100%);
+  box-shadow: inset 0 0 0 1.2px #0b0f16, 0 0 0 1px rgba(110, 168, 255, .28);
+  transform: rotate(45deg);
+}
+.ragmap-lane-tx { min-width: 0; text-align: left; }
+.ragmap-lane-tx b {
+  display: block;
+  color: var(--rm-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.ragmap-lane-tx small {
+  display: block;
+  margin-top: 1.5px;
+  color: var(--rm-muted);
+  font-size: 11px;
+  line-height: 1.36;
+}
+
+/* footnote under the pipeline */
+.ragmap-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 11px 4px 0;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(39, 48, 66, .9);
+  color: #8e9aad;
+  font-size: 11.3px;
+  line-height: 1.5;
+}
+.ragmap-foot::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 5.5px;
+  border-radius: 50%;
+  background: var(--rm-gold);
+  box-shadow: 0 0 7px rgba(224, 170, 74, .4);
+}
+.ragmap-foot p { margin: 0; }
+.ragmap-foot code {
+  padding: 1px 5px;
+  border: 1px solid var(--border-soft, #1f2635);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .04);
+  color: #c8d2e4;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.6px;
+}
+
+/* ---------- mobile: vertical timeline, hidden on wide slots ---------- */
+.ragmap-mobile { display: none; margin-top: 4px; }
+.ragmap-msteps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ragmap-mstep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 14px;
+}
+.ragmap-mstep:last-child { padding-bottom: 0; }
+.ragmap-mstep:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(224, 170, 74, .72), rgba(110, 168, 255, .55));
+  opacity: .7;
+}
+.ragmap-mstep--cite:not(:last-child)::before,
+.ragmap-mstep:nth-last-child(2)::before {
+  background: linear-gradient(180deg, rgba(110, 168, 255, .65), rgba(76, 194, 106, .62));
+}
+.ragmap-mtile {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2c3648;
+  border-radius: 12px;
+  background: #0b0e14;
+  box-shadow: inset 0 0 0 1px rgba(8, 10, 14, .6), 0 5px 12px rgba(0, 0, 0, .25);
+}
+.ragmap-mtile svg { display: block; width: 28px; height: 28px; }
+.ragmap-mtile--gold {
+  border-color: rgba(224, 170, 74, .46);
+  background: radial-gradient(125% 125% at 28% 14%, rgba(224, 170, 74, .17), #0b0e14 72%);
+}
+.ragmap-mtile--split {
+  border-color: rgba(224, 170, 74, .4);
+  background: linear-gradient(135deg, rgba(224, 170, 74, .16), rgba(110, 168, 255, .15) 55%, #0b0e14 88%);
+}
+.ragmap-mtile--fusion {
+  border-color: rgba(224, 170, 74, .46);
+  background: radial-gradient(125% 125% at 50% 20%, rgba(224, 170, 74, .15), rgba(110, 168, 255, .06) 60%, #0b0e14 90%);
+}
+.ragmap-mtile--prism {
+  border-color: rgba(110, 168, 255, .44);
+  background: radial-gradient(125% 125% at 70% 14%, rgba(110, 168, 255, .17), #0b0e14 72%);
+}
+.ragmap-mtile--cite {
+  border-color: rgba(76, 194, 106, .46);
+  background: radial-gradient(125% 125% at 70% 14%, rgba(76, 194, 106, .15), #0b0e14 72%);
+}
+.ragmap-mbody { min-width: 0; padding-top: 1px; }
+.ragmap-mbody > .ragmap-k { justify-content: flex-start; margin-bottom: 3px; white-space: normal; letter-spacing: .82px; }
+.ragmap-mbody > b {
+  display: block;
+  color: var(--rm-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.05px;
+}
+.ragmap-mbody > small {
+  display: block;
+  margin-top: 2px;
+  color: var(--rm-muted);
+  font-size: 12px;
+  line-height: 1.48;
+}
+.ragmap-mbody > small strong { color: #d6deea; font-weight: 700; }
+.ragmap-mbody > small code {
+  padding: 0 4px;
+  border: 1px solid var(--border-soft, #1f2635);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .04);
+  color: #c8d2e4;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.8px;
+}
+
+/* parallel lane cards inside step 02 */
+.ragmap-mlanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+  margin-top: 1px;
+}
+.ragmap-mlane {
+  min-width: 0;
+  padding: 7px 8px 7px;
+  border: 1px solid var(--border-soft, #1f2635);
+  border-radius: 10px;
+  background: rgba(8, 10, 14, .44);
+}
+.ragmap-mlane--kw {
+  border-color: rgba(224, 170, 74, .32);
+  background: linear-gradient(155deg, rgba(224, 170, 74, .1), rgba(8, 10, 14, .3));
+}
+.ragmap-mlane--mean {
+  border-color: rgba(110, 168, 255, .3);
+  background: linear-gradient(155deg, rgba(110, 168, 255, .1), rgba(8, 10, 14, .3));
+}
+.ragmap-mlane-h { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ragmap-mlane-ic { flex: none; display: grid; place-items: center; width: 20px; height: 20px; }
+.ragmap-mlane-ic svg { display: block; width: 20px; height: 20px; }
+.ragmap-mlane-h b {
+  color: var(--rm-text);
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ragmap-mlane small {
+  display: block;
+  margin-top: 3px;
+  color: #9da9bb;
+  font-size: 10.8px;
+  line-height: 1.38;
+}
+
+/* ---------- responsive switch ----------
+   - @container: reacts to the actual slot width (<= 620px figure).
+   - @media: fallback and hides the wide version on small viewports.
+   Both reveal the same stacked timeline. */
+@container (max-width: 760px) {
+  .ragmap-labels { grid-template-columns: 13fr 30.3fr 12.3fr 27.9fr 16.5fr; }
+  .ragmap-labels .ragmap-k { gap: 5px; font-size: 9px; letter-spacing: .3px; }
+}
+@container (max-width: 620px) {
+  .ragmap-desktop { display: none; }
+  .ragmap-mobile { display: block; }
+}
+@media (max-width: 760px) {
+  .ragmap-desktop { display: none; }
+  .ragmap-mobile { display: block; }
+}
+@media (max-width: 380px) {
+  .ragmap-mstep { grid-template-columns: 42px minmax(0, 1fr); column-gap: 10px; }
+  .ragmap-mtile { width: 42px; height: 42px; border-radius: 11px; }
+  .ragmap-mtile svg { width: 26px; height: 26px; }
+  .ragmap-mstep:not(:last-child)::before { left: 20px; top: 42px; }
+  .ragmap-mlane { padding: 6px 6px; }
+  .ragmap-mlane small { font-size: 10.4px; }
+}
+
+    /* fit the RAG pipeline figure inside the .rag-visual slot */
+    .rag-visual .ragmap { max-width: 960px; margin: 0 auto; }
   </style>
 </head>
 <body>
@@ -955,26 +1444,276 @@
       <h2>Install once. Data and item text stay on your machine.</h2>
       <p class="section-lead">Python 3.11+. <code class="inline-code">setup</code> downloads a checksum-verified data pack (or builds it from bundled raw data). After that, the basic install runs offline: no account, no API key, and item text is never uploaded.</p>
     </div>
-    <div class="install-grid">
-      <div class="code-card reveal">
-        <div class="code-head">
-          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
-          <div>
-            <b>Quick start</b>
-            <small>Copy these commands into your terminal.</small>
+
+    <div class="install-stack">
+      <!-- 1 · Quick start: intro left, commands right -->
+      <div class="code-card quick-strip reveal">
+        <div class="quick-intro">
+          <div class="code-head">
+            <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
+            <div>
+              <b>Quick start</b>
+              <small>Copy these commands into your terminal.</small>
+            </div>
           </div>
+          <p class="alt-ui">Or use <code>pip install --user exile-mentor-mcp</code>. No AI app? <code>exile-mentor ui</code> opens a local page at <code>http://127.0.0.1:8766/</code> for item and boss lookups with no model and no internet.</p>
+          <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
         </div>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
-<span class="p">exile-mentor</span> ui      <span class="c"># optional local web UI: http://127.0.0.1:8766/</span>
+<span class="p">exile-mentor</span> ui      <span class="c"># optional local web UI</span>
 <span class="p">exile-mentor</span> doctor  <span class="c"># checks everything, with fix hints</span></code></pre></div>
-        <p class="alt-ui">Or use <code>pip install --user exile-mentor-mcp</code>. No AI app? <code>exile-mentor ui</code> opens a local page for item and boss lookups with no model and no internet.</p>
-        <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI package ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README &amp; docs ↗</a></p>
       </div>
-      <div class="pack-card reveal">
+
+      <!-- 2 · Hybrid search (RAG): always open, built and measured -->
+      <div class="rag-band reveal" role="group" aria-labelledby="rag-title-en">
+        <div class="rag-main">
+          <div class="rag-head">
+            <span class="ic-tile ic-tile--44" aria-hidden="true"><img src="assets/icons/book-lens.svg" alt="" width="30" height="30"></span>
+            <div>
+              <div class="kicker">Hybrid search · <span class="rag-extra">[rag]</span> extra</div>
+              <h3 id="rag-title-en">Keyword + meaning + re-ranker.</h3>
+            </div>
+          </div>
+          <p class="rag-lead">We built a full retrieval stack, not only keyword search. BM25 hits and local <b>Arctic v2</b> embeddings (ONNX, 768-dim, in LanceDB) are merged with <b>RRF</b>, then a <b>Jina v2</b> re-ranker orders the top 25 passages. Models download once from Hugging Face; after that, hybrid search runs on your machine. The basic install stays keyword-only.</p>
+        </div>
+
+        <div class="rag-side">
+          <div class="rag-scores">
+            <div class="rag-score"><b>85.4%</b><span>Holdout2 Hit@5</span><small>41 of 48 questions</small></div>
+            <div class="rag-score"><b>94.5%</b><span>Gold Hit@5</span><small>190 of 201 questions</small></div>
+            <div class="rag-score is-base"><b>77.1%</b><span>Keyword-only</span><small>Holdout2 baseline</small></div>
+          </div>
+          <p class="rag-score-note">Default setup (Arctic v2 + Jina v2) on the 2,082-passage v0.6.0 index. <a href="#scoreboard-en">See all scores →</a></p>
+        </div>
+
+        <figure class="rag-visual" data-rag-diagram>
+          <div class="ragmap" aria-labelledby="ragmap-heading-en">
+          <div class="ragmap-head">
+            <p class="ragmap-heading" id="ragmap-heading-en">Inside the hybrid retrieval pipeline</p>
+            <span class="ragmap-chips" aria-hidden="true">
+              <span class="ragmap-chip ragmap-chip--jade">Runs locally</span>
+              <span class="ragmap-chip">[rag] optional</span>
+            </span>
+          </div>
+
+          <!-- Wide version: original 960 x 220 SVG + HTML labels aligned below it -->
+          <div class="ragmap-desktop">
+            <div class="ragmap-art" aria-hidden="true">
+              <img src="assets/motifs/rag-pipeline.svg" width="960" height="220" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="ragmap-labels">
+              <div class="ragmap-cell ragmap-cell--ask">
+                <span class="ragmap-k">01 · Ask</span>
+                <b>Your question</b>
+                <small>Turkish or English, via the local MCP server.</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--parallel">
+                <span class="ragmap-k">02 · Retrieve in parallel</span>
+                <div class="ragmap-lanes">
+                  <div class="ragmap-lane ragmap-lane--kw">
+                    <span class="ragmap-pip ragmap-pip--kw" aria-hidden="true"></span>
+                    <div class="ragmap-lane-tx">
+                      <b>Keyword</b>
+                      <small>BM25 · FTS5</small>
+                    </div>
+                  </div>
+                  <div class="ragmap-lane ragmap-lane--mean">
+                    <span class="ragmap-pip ragmap-pip--gem" aria-hidden="true"></span>
+                    <div class="ragmap-lane-tx">
+                      <b>Meaning</b>
+                      <small>Arctic v2 embeddings · LanceDB</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ragmap-cell ragmap-cell--rrf">
+                <span class="ragmap-k">03 · Merge</span>
+                <b>RRF</b>
+                <small>Reciprocal Rank Fusion</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--rerank">
+                <span class="ragmap-k">04 · Re-order</span>
+                <b>Rerank the top 25</b>
+                <small>Optional local cross-encoder: <strong>Jina v2</strong> by default; GTE or BGE for commercial use.</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--cite">
+                <span class="ragmap-k">05 · Cite</span>
+                <b>Top passages to your AI app</b>
+                <small>Each keeps its page · section · revision · licence.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrow version: stacked timeline for phones and narrow slots -->
+          <div class="ragmap-mobile">
+            <ol class="ragmap-msteps">
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--gold" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="16" r="14.5" stroke="#e0aa4a" stroke-opacity=".36" stroke-width="1" stroke-dasharray="1.6 3.6" stroke-linecap="round"/>
+                    <path d="M7.5 11.5c0-2.5 2-4.5 4.5-4.5h8c2.5 0 4.5 2 4.5 4.5v5c0 2.5-2 4.5-4.5 4.5h-4.5l-5.2 4.2 1.2-4.4c-2.2-.4-4-2.4-4-4.8z" fill="#151d2b" stroke="#f2c36b" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M13.4 11.5c0-2.1 1.9-3.5 4-3 1.5.4 2.5 1.7 2.1 3.3-.4 1.4-1.7 2-2.5 2.6-.5.4-.7.8-.7 1.4" stroke="#ffe8b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16.4" cy="18.5" r="1.25" fill="#ffe8b6"/>
+                    <circle cx="27.6" cy="6.2" r="1.3" fill="#6ea8ff"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">01 · Ask</span>
+                  <b>Your question</b>
+                  <small>Turkish or English, via the local MCP server.</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--split" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path d="M5.5 16h5.2c3.2 0 3.6-6 6.8-6h6.3" stroke="#f2c36b" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M5.5 16h5.2c3.2 0 3.6 6 6.8 6h6.3" stroke="#6ea8ff" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M21.5 7.3 24.5 10l-3 2.7M21.5 19.3l3 2.7-3 2.7" stroke="#f2c36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21.5 19.3l3 2.7-3 2.7" stroke="#6ea8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="5.5" cy="16" r="2.2" fill="#ffe8b6"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">02 · Retrieve in parallel</span>
+                  <div class="ragmap-mlanes">
+                    <div class="ragmap-mlane ragmap-mlane--kw">
+                      <span class="ragmap-mlane-h">
+                        <span class="ragmap-mlane-ic" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <g transform="rotate(-8 10.5 12)">
+                              <rect x="5" y="4.8" width="10" height="13" rx="1.8" fill="#1a2230" stroke="#c98a32" stroke-width="1.4"/>
+                            </g>
+                            <g transform="rotate(5 13.2 12.4)">
+                              <rect x="8.2" y="5.2" width="11" height="14" rx="1.8" fill="#18202d" stroke="#f2c36b" stroke-width="1.7"/>
+                              <path d="M10.8 9.4h5.6M10.8 15h4" stroke="#f2c36b" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+                              <path d="M10.8 12.2h6.8" stroke="#ffe8b6" stroke-width="1.8" stroke-linecap="round"/>
+                            </g>
+                          </svg>
+                        </span>
+                        <b>Keyword</b>
+                      </span>
+                      <small>BM25 · FTS5</small>
+                    </div>
+                    <div class="ragmap-mlane ragmap-mlane--mean">
+                      <span class="ragmap-mlane-h">
+                        <span class="ragmap-mlane-ic" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <path d="M8 4h8l5 6.5-9 10-9-10z" fill="#4f83d8" stroke="#0c1320" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M8 4h8l5 6.5H3z" fill="#a9cdff" opacity=".9"/>
+                            <path d="M8 4 10.5 10.5H3z" fill="#eef7ff" opacity=".95"/>
+                            <path d="M16 4l-2.5 6.5h8z" fill="#0a1a36" opacity=".32"/>
+                            <path d="M3 10.5h18M3 10.5l9 10m9-10-9 10" stroke="#0d2042" stroke-width="1.1" opacity=".6"/>
+                            <path d="M8 4h8l5 6.5-9 10-9-10z" stroke="#dcebff" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <b>Meaning</b>
+                      </span>
+                      <small>Arctic v2 embeddings · LanceDB</small>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--fusion" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="16" r="14.2" stroke="#e0aa4a" stroke-opacity=".38" stroke-width="1" stroke-dasharray="1.6 3.6" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="11.2" fill="#0b1018" stroke="#f2c36b" stroke-width="1.9"/>
+                    <path d="M16 7.6V16H9z" fill="#ffe8b6"/>
+                    <path d="M16 7.6 23 16h-7z" fill="#e0aa4a"/>
+                    <path d="M9 16h7v8.4z" fill="#6ea8ff"/>
+                    <path d="M23 16h-7v8.4z" fill="#3c6ec4"/>
+                    <path d="M16 7.6V24.4M9 16h14" stroke="#0b1018" stroke-opacity=".7" stroke-width="1"/>
+                    <path d="M16 7.6 23 16l-7 8.4L9 16z" stroke="#fff6dd" stroke-opacity=".45" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M16 13l3 3-3 3-3-3z" fill="#0b1018" stroke="#ffe8b6" stroke-width="1.1" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">03 · Merge</span>
+                  <b>RRF</b>
+                  <small>Reciprocal Rank Fusion combines both ranked lists.</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--prism" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path d="M16 4.6 28.8 25.4H3.2z" fill="#142235" stroke="#f2c36b" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M16 9.4 24.8 23.2H7.2z" fill="#0c1624" stroke="#6ea8ff" stroke-opacity=".42" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M6.2 20.3 15.7 16.4" stroke="#ffe8b6" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M15.7 16.4 20 12.6M15.7 16.4h7.1M15.7 16.4l7.9 3" stroke="#ffe8b6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="15.7" cy="16.4" r="1.35" fill="#fff6dd"/>
+                    <path d="M26.8 5.4 27.5 7.3 29.4 8 27.5 8.7 26.8 10.6 26.1 8.7 24.2 8 26.1 7.3z" fill="#ffe8b6" opacity=".9"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">04 · Re-order</span>
+                  <b>Rerank the top 25</b>
+                  <small>Optional local cross-encoder: <strong>Jina v2</strong> by default; GTE or BGE for commercial use.</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep ragmap-mstep--cite">
+                <span class="ragmap-mtile ragmap-mtile--cite" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <rect x="7.5" y="6.8" width="17" height="18.4" rx="1.4" fill="#131923" stroke="#f2c36b" stroke-width="1.8"/>
+                    <rect x="5" y="4.6" width="22" height="5" rx="2.5" fill="#1c2637" stroke="#f2c36b" stroke-width="1.7"/>
+                    <rect x="5" y="22.2" width="22" height="5" rx="2.5" fill="#1c2637" stroke="#f2c36b" stroke-width="1.7"/>
+                    <path d="M10.5 12.4h6.5M10.5 15.2h9" stroke="#ffe8b6" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+                    <path d="M10.2 18.1h10.3" stroke="#f2c36b" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>
+                    <circle cx="11" cy="20.6" r="1.25" fill="#f2c36b"/>
+                    <rect x="13.7" y="19.3" width="2.6" height="2.6" rx=".6" fill="#6ea8ff"/>
+                    <path d="M18.6 18.9l1.7 1.7-1.7 1.7-1.7-1.7z" fill="#4cc26a"/>
+                    <circle cx="23.5" cy="23.4" r="5.6" fill="#0c131c" stroke="#4cc26a" stroke-width="1.9"/>
+                    <path d="M21 23.4l1.8 1.8 3.1-3.2" stroke="#b9f3c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">05 · Cite</span>
+                  <b>Top passages → your AI app</b>
+                  <small>Each keeps its page, section, revision and licence.</small>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="ragmap-foot">
+            <p>The keyword lane ships in the base install. The meaning lane, RRF and the optional reranker switch on with the <code>[rag]</code> extra.</p>
+          </div>
+          </div>
+        </figure>
+
+        <div class="rag-cmds">
+          <div class="rag-label"><span>Add hybrid search</span><span class="rag-opt">optional</span></div>
+          <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+<span class="p">exile-mentor</span> setup --with-embeddings
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
+          <p class="rag-more"><a href="#try-tools-en" data-try-open="tools">How search works (tools panel) →</a></p>
+        </div>
+
+        <div class="rag-models">
+          <div class="rag-label">Models &amp; licences</div>
+          <dl class="lic-rows">
+            <dt>Embeddings</dt>
+            <dd><code>snowflake-arctic-embed-m-v2.0</code> <span class="lic lic-perm">Apache-2.0</span> <span class="lic-dim">768-dim. Swap:</span> <code>multilingual-e5-small</code>/<code>-base</code>/<code>-large</code> <span class="lic lic-perm">MIT/Apache-2.0</span></dd>
+            <dt>Re-ranker</dt>
+            <dd><code>jina-reranker-v2-base-multilingual</code> <span class="lic lic-nc">CC BY-NC 4.0 · non-commercial</span> <span class="lic-dim">Default, because this project is non-commercial.</span></dd>
+            <dt>Commercial</dt>
+            <dd>Set <code>EXILE_MENTOR_RERANKER_MODEL</code> to <code>gte-multilingual-reranker-base</code> or <code>bge-reranker-v2-m3</code> <span class="lic lic-perm">Apache-2.0</span></dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- 3 · Verified data pack: full-width band below -->
+      <div class="pack-card pack-band reveal">
         <img class="pack-flask" src="assets/motifs/motif-flask.svg" alt="" aria-hidden="true" width="240" height="320">
-        <h3>One verified data pack. Queries run offline.</h3>
+        <div class="pack-head">
+          <div class="kicker">Data pack · v0.6.0</div>
+          <h3>One verified data pack. Queries run offline.</h3>
+        </div>
         <ul class="pack-list">
           <li><b>One download, SHA-256 checked.</b><code>setup</code> fetches <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) from GitHub Releases and checks its SHA-256 before unpacking; if no pack is reachable it builds the same data locally. <code>doctor</code> checks the result.</li>
           <li><b>What's inside.</b>Datamined game data (base items, mods, uniques, gems), 274 wiki/glossary documents → 2,082 searchable passages, 141 boss records, 4,459 Turkish names, 1,701 Turkish mod templates and 68 short explainer cards.</li>
@@ -984,16 +1723,6 @@
         <p class="proof-note">Downloaded from GitHub Releases and checked against its SHA-256. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18,632,758 bytes, sha256 <code>6d367fc5…7dd2</code> (Release run <code>51178136228</code>).</p>
       </div>
     </div>
-    <details class="fold reveal">
-      <summary>Optional: add hybrid search ([rag]) — local embeddings, re-ranker and model licences</summary>
-      <div class="fold-body">
-        <p>Hybrid search adds meaning-based search (ONNX embeddings, model downloaded once from Hugging Face), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker. The basic install stays keyword-only.</p>
-        <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
-<span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-        <p>Defaults: <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0, 768-number vectors) and <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, non-commercial use only</b>; default because this project is non-commercial). For commercial use set <code>EXILE_MENTOR_RERANKER_MODEL</code> to <code>gte-multilingual-reranker-base</code> or <code>bge-reranker-v2-m3</code> (both Apache-2.0). Embedding alternatives: <code>multilingual-e5-small</code>/-base/-large (MIT/Apache-2.0).</p>
-      </div>
-    </details>
   </section>
 
   <!-- ============ PROOF / SCOREBOARD ============ -->
@@ -1352,26 +2081,276 @@
       <h2>Bir kez kur. Veri ve eşya metinleri bilgisayarında kalsın.</h2>
       <p class="section-lead">Python 3.11+. <code class="inline-code">setup</code> sağlama toplamıyla doğrulanan veri paketini indirir (ya da paketli ham veriden oluşturur). Sonrasında temel kurulum çevrimdışı çalışır: hesap yok, API anahtarı yok ve eşya metni yüklenmez.</p>
     </div>
-    <div class="install-grid">
-      <div class="code-card reveal">
-        <div class="code-head">
-          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
-          <div>
-            <b>Hızlı başlangıç</b>
-            <small>Bu komutları terminaline yapıştır.</small>
+
+    <div class="install-stack">
+      <!-- 1 · Hızlı başlangıç: solda açıklama, sağda komutlar -->
+      <div class="code-card quick-strip reveal">
+        <div class="quick-intro">
+          <div class="code-head">
+            <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
+            <div>
+              <b>Hızlı başlangıç</b>
+              <small>Bu komutları terminaline yapıştır.</small>
+            </div>
           </div>
+          <p class="alt-ui">Ya da <code>pip install --user exile-mentor-mcp</code>. Yapay zekâ uygulaması yok mu? <code>exile-mentor ui</code> model ve internet olmadan eşya ve boss sorguları için <code>http://127.0.0.1:8766/</code> adresinde yerel bir sayfa açar.</p>
+          <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
         </div>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
-<span class="p">exile-mentor</span> ui      <span class="c"># isteğe bağlı yerel web arayüzü: http://127.0.0.1:8766/</span>
+<span class="p">exile-mentor</span> ui      <span class="c"># isteğe bağlı yerel arayüz</span>
 <span class="p">exile-mentor</span> doctor  <span class="c"># her şeyi kontrol eder, çözüm ipuçları verir</span></code></pre></div>
-        <p class="alt-ui">Ya da <code>pip install --user exile-mentor-mcp</code>. Yapay zekâ uygulaması yok mu? <code>exile-mentor ui</code> model ve internet olmadan eşya ve boss sorguları için yerel bir sayfa açar.</p>
-        <p class="inline-links"><a href="https://pypi.org/project/exile-mentor-mcp/">PyPI paketi ↗</a><a href="https://github.com/alikula37/exile-mentor-mcp">README ve belgeler ↗</a></p>
       </div>
-      <div class="pack-card reveal">
+
+      <!-- 2 · Hibrit arama (RAG): her zaman açık, kuruldu ve ölçüldü -->
+      <div class="rag-band reveal" role="group" aria-labelledby="rag-title-tr">
+        <div class="rag-main">
+          <div class="rag-head">
+            <span class="ic-tile ic-tile--44" aria-hidden="true"><img src="assets/icons/book-lens.svg" alt="" width="30" height="30"></span>
+            <div>
+              <div class="kicker">Hibrit arama · <span class="rag-extra">[rag]</span> eki</div>
+              <h3 id="rag-title-tr">Kelime + anlam + yeniden sıralayıcı.</h3>
+            </div>
+          </div>
+          <p class="rag-lead">Yalnızca kelime araması değil, tam bir arama hattı kurduk. BM25 isabetleri ve yerel <b>Arctic v2</b> gömmeleri (ONNX, 768 boyut, LanceDB) <b>RRF</b> ile birleştirilir, ardından <b>Jina v2</b> yeniden sıralayıcı ilk 25 pasajı sıralar. Modeller bir kez Hugging Face'ten indirilir; sonrasında hibrit arama kendi bilgisayarında çalışır. Temel kurulum yalnızca kelime aramasıyla kalır.</p>
+        </div>
+
+        <div class="rag-side">
+          <div class="rag-scores">
+            <div class="rag-score"><b>%85,4</b><span>Holdout2 Hit@5</span><small>48 sorunun 41'i</small></div>
+            <div class="rag-score"><b>%94,5</b><span>Gold Hit@5</span><small>201 sorunun 190'ı</small></div>
+            <div class="rag-score is-base"><b>%77,1</b><span>Yalnızca kelime</span><small>Holdout2 referansı</small></div>
+          </div>
+          <p class="rag-score-note">Varsayılan kurulum (Arctic v2 + Jina v2), 2.082 pasajlık v0.6.0 dizininde. <a href="#scoreboard-tr">Tüm skorları gör →</a></p>
+        </div>
+
+        <figure class="rag-visual" data-rag-diagram>
+          <div class="ragmap" aria-labelledby="ragmap-heading-tr">
+          <div class="ragmap-head">
+            <p class="ragmap-heading" id="ragmap-heading-tr">Hibrit arama hattı</p>
+            <span class="ragmap-chips" aria-hidden="true">
+              <span class="ragmap-chip ragmap-chip--jade">Yerelde çalışır</span>
+              <span class="ragmap-chip">[rag] isteğe bağlı</span>
+            </span>
+          </div>
+
+          <!-- Geniş sürüm: 960 x 220 özgün SVG + altında hizalanmış HTML etiketleri -->
+          <div class="ragmap-desktop">
+            <div class="ragmap-art" aria-hidden="true">
+              <img src="assets/motifs/rag-pipeline.svg" width="960" height="220" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="ragmap-labels">
+              <div class="ragmap-cell ragmap-cell--ask">
+                <span class="ragmap-k">01 · Sor</span>
+                <b>Sorunuz</b>
+                <small>Türkçe ya da İngilizce; yerel MCP sunucusuna.</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--parallel">
+                <span class="ragmap-k">02 · Paralel ara</span>
+                <div class="ragmap-lanes">
+                  <div class="ragmap-lane ragmap-lane--kw">
+                    <span class="ragmap-pip ragmap-pip--kw" aria-hidden="true"></span>
+                    <div class="ragmap-lane-tx">
+                      <b>Kelime</b>
+                      <small>BM25 · FTS5</small>
+                    </div>
+                  </div>
+                  <div class="ragmap-lane ragmap-lane--mean">
+                    <span class="ragmap-pip ragmap-pip--gem" aria-hidden="true"></span>
+                    <div class="ragmap-lane-tx">
+                      <b>Anlam</b>
+                      <small>Arctic v2 gömmeleri · LanceDB</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ragmap-cell ragmap-cell--rrf">
+                <span class="ragmap-k">03 · Birleştir</span>
+                <b>RRF</b>
+                <small>Karşılıklı sıra birleştirme</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--rerank">
+                <span class="ragmap-k">04 · Yeniden sırala</span>
+                <b>İlk 25 adayı yeniden sırala</b>
+                <small>İsteğe bağlı yerel yeniden sıralayıcı: varsayılan <strong>Jina v2</strong>; ticari kullanım için GTE veya BGE.</small>
+              </div>
+              <div class="ragmap-cell ragmap-cell--cite">
+                <span class="ragmap-k">05 · Kaynak göster</span>
+                <b>En iyi pasajlar → yapay zekâ uygulamanıza</b>
+                <small>Her biri sayfa · bölüm · revizyon · lisans bilgisiyle.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dar sürüm: telefonlar ve dar alanlar için dikey zaman çizelgesi -->
+          <div class="ragmap-mobile">
+            <ol class="ragmap-msteps">
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--gold" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="16" r="14.5" stroke="#e0aa4a" stroke-opacity=".36" stroke-width="1" stroke-dasharray="1.6 3.6" stroke-linecap="round"/>
+                    <path d="M7.5 11.5c0-2.5 2-4.5 4.5-4.5h8c2.5 0 4.5 2 4.5 4.5v5c0 2.5-2 4.5-4.5 4.5h-4.5l-5.2 4.2 1.2-4.4c-2.2-.4-4-2.4-4-4.8z" fill="#151d2b" stroke="#f2c36b" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M13.4 11.5c0-2.1 1.9-3.5 4-3 1.5.4 2.5 1.7 2.1 3.3-.4 1.4-1.7 2-2.5 2.6-.5.4-.7.8-.7 1.4" stroke="#ffe8b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16.4" cy="18.5" r="1.25" fill="#ffe8b6"/>
+                    <circle cx="27.6" cy="6.2" r="1.3" fill="#6ea8ff"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">01 · Sor</span>
+                  <b>Sorunuz</b>
+                  <small>Türkçe ya da İngilizce; yerel MCP sunucusuna.</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--split" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path d="M5.5 16h5.2c3.2 0 3.6-6 6.8-6h6.3" stroke="#f2c36b" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M5.5 16h5.2c3.2 0 3.6 6 6.8 6h6.3" stroke="#6ea8ff" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M21.5 7.3 24.5 10l-3 2.7M21.5 19.3l3 2.7-3 2.7" stroke="#f2c36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21.5 19.3l3 2.7-3 2.7" stroke="#6ea8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="5.5" cy="16" r="2.2" fill="#ffe8b6"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">02 · Paralel ara</span>
+                  <div class="ragmap-mlanes">
+                    <div class="ragmap-mlane ragmap-mlane--kw">
+                      <span class="ragmap-mlane-h">
+                        <span class="ragmap-mlane-ic" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <g transform="rotate(-8 10.5 12)">
+                              <rect x="5" y="4.8" width="10" height="13" rx="1.8" fill="#1a2230" stroke="#c98a32" stroke-width="1.4"/>
+                            </g>
+                            <g transform="rotate(5 13.2 12.4)">
+                              <rect x="8.2" y="5.2" width="11" height="14" rx="1.8" fill="#18202d" stroke="#f2c36b" stroke-width="1.7"/>
+                              <path d="M10.8 9.4h5.6M10.8 15h4" stroke="#f2c36b" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+                              <path d="M10.8 12.2h6.8" stroke="#ffe8b6" stroke-width="1.8" stroke-linecap="round"/>
+                            </g>
+                          </svg>
+                        </span>
+                        <b>Kelime</b>
+                      </span>
+                      <small>BM25 · FTS5</small>
+                    </div>
+                    <div class="ragmap-mlane ragmap-mlane--mean">
+                      <span class="ragmap-mlane-h">
+                        <span class="ragmap-mlane-ic" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <path d="M8 4h8l5 6.5-9 10-9-10z" fill="#4f83d8" stroke="#0c1320" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M8 4h8l5 6.5H3z" fill="#a9cdff" opacity=".9"/>
+                            <path d="M8 4 10.5 10.5H3z" fill="#eef7ff" opacity=".95"/>
+                            <path d="M16 4l-2.5 6.5h8z" fill="#0a1a36" opacity=".32"/>
+                            <path d="M3 10.5h18M3 10.5l9 10m9-10-9 10" stroke="#0d2042" stroke-width="1.1" opacity=".6"/>
+                            <path d="M8 4h8l5 6.5-9 10-9-10z" stroke="#dcebff" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <b>Anlam</b>
+                      </span>
+                      <small>Arctic v2 gömmeleri · LanceDB</small>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--fusion" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <circle cx="16" cy="16" r="14.2" stroke="#e0aa4a" stroke-opacity=".38" stroke-width="1" stroke-dasharray="1.6 3.6" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="11.2" fill="#0b1018" stroke="#f2c36b" stroke-width="1.9"/>
+                    <path d="M16 7.6V16H9z" fill="#ffe8b6"/>
+                    <path d="M16 7.6 23 16h-7z" fill="#e0aa4a"/>
+                    <path d="M9 16h7v8.4z" fill="#6ea8ff"/>
+                    <path d="M23 16h-7v8.4z" fill="#3c6ec4"/>
+                    <path d="M16 7.6V24.4M9 16h14" stroke="#0b1018" stroke-opacity=".7" stroke-width="1"/>
+                    <path d="M16 7.6 23 16l-7 8.4L9 16z" stroke="#fff6dd" stroke-opacity=".45" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M16 13l3 3-3 3-3-3z" fill="#0b1018" stroke="#ffe8b6" stroke-width="1.1" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">03 · Birleştir</span>
+                  <b>RRF</b>
+                  <small>İki sıralı listeyi karşılıklı sıra puanıyla birleştirir (Reciprocal Rank Fusion).</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep">
+                <span class="ragmap-mtile ragmap-mtile--prism" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path d="M16 4.6 28.8 25.4H3.2z" fill="#142235" stroke="#f2c36b" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M16 9.4 24.8 23.2H7.2z" fill="#0c1624" stroke="#6ea8ff" stroke-opacity=".42" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M6.2 20.3 15.7 16.4" stroke="#ffe8b6" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M15.7 16.4 20 12.6M15.7 16.4h7.1M15.7 16.4l7.9 3" stroke="#ffe8b6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="15.7" cy="16.4" r="1.35" fill="#fff6dd"/>
+                    <path d="M26.8 5.4 27.5 7.3 29.4 8 27.5 8.7 26.8 10.6 26.1 8.7 24.2 8 26.1 7.3z" fill="#ffe8b6" opacity=".9"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">04 · Yeniden sırala</span>
+                  <b>İlk 25 adayı yeniden sırala</b>
+                  <small>İsteğe bağlı yerel yeniden sıralayıcı: varsayılan <strong>Jina v2</strong>; ticari kullanım için GTE veya BGE.</small>
+                </div>
+              </li>
+
+              <li class="ragmap-mstep ragmap-mstep--cite">
+                <span class="ragmap-mtile ragmap-mtile--cite" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <rect x="7.5" y="6.8" width="17" height="18.4" rx="1.4" fill="#131923" stroke="#f2c36b" stroke-width="1.8"/>
+                    <rect x="5" y="4.6" width="22" height="5" rx="2.5" fill="#1c2637" stroke="#f2c36b" stroke-width="1.7"/>
+                    <rect x="5" y="22.2" width="22" height="5" rx="2.5" fill="#1c2637" stroke="#f2c36b" stroke-width="1.7"/>
+                    <path d="M10.5 12.4h6.5M10.5 15.2h9" stroke="#ffe8b6" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+                    <path d="M10.2 18.1h10.3" stroke="#f2c36b" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>
+                    <circle cx="11" cy="20.6" r="1.25" fill="#f2c36b"/>
+                    <rect x="13.7" y="19.3" width="2.6" height="2.6" rx=".6" fill="#6ea8ff"/>
+                    <path d="M18.6 18.9l1.7 1.7-1.7 1.7-1.7-1.7z" fill="#4cc26a"/>
+                    <circle cx="23.5" cy="23.4" r="5.6" fill="#0c131c" stroke="#4cc26a" stroke-width="1.9"/>
+                    <path d="M21 23.4l1.8 1.8 3.1-3.2" stroke="#b9f3c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="ragmap-mbody">
+                  <span class="ragmap-k">05 · Kaynak göster</span>
+                  <b>En iyi pasajlar → yapay zekâ uygulamanıza</b>
+                  <small>Her biri sayfa, bölüm, revizyon ve lisans bilgisini korur.</small>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="ragmap-foot">
+            <p>Kelime araması temel kurulumda gelir. Anlam araması, RRF ve isteğe bağlı yeniden sıralayıcı <code>[rag]</code> ekiyle açılır.</p>
+          </div>
+          </div>
+        </figure>
+
+        <div class="rag-cmds">
+          <div class="rag-label"><span>Hibrit aramayı ekle</span><span class="rag-opt">isteğe bağlı</span></div>
+          <div class="code-wrap"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
+<span class="p">exile-mentor</span> setup --with-embeddings
+<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
+          <p class="rag-more"><a href="#try-tools-tr" data-try-open="tools">Arama nasıl çalışır (araçlar paneli) →</a></p>
+        </div>
+
+        <div class="rag-models">
+          <div class="rag-label">Modeller ve lisanslar</div>
+          <dl class="lic-rows">
+            <dt>Gömmeler</dt>
+            <dd><code>snowflake-arctic-embed-m-v2.0</code> <span class="lic lic-perm">Apache-2.0</span> <span class="lic-dim">768 boyut. Alternatif:</span> <code>multilingual-e5-small</code>/<code>-base</code>/<code>-large</code> <span class="lic lic-perm">MIT/Apache-2.0</span></dd>
+            <dt>Yeniden sıralayıcı</dt>
+            <dd><code>jina-reranker-v2-base-multilingual</code> <span class="lic lic-nc">CC BY-NC 4.0 · ticari kullanım yok</span> <span class="lic-dim">Proje ticari olmadığı için varsayılan.</span></dd>
+            <dt>Ticari kullanım</dt>
+            <dd><code>EXILE_MENTOR_RERANKER_MODEL</code> değerini <code>gte-multilingual-reranker-base</code> veya <code>bge-reranker-v2-m3</code> yapın <span class="lic lic-perm">Apache-2.0</span></dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- 3 · Doğrulanmış veri paketi: altta tam genişlik -->
+      <div class="pack-card pack-band reveal">
         <img class="pack-flask" src="assets/motifs/motif-flask.svg" alt="" aria-hidden="true" width="240" height="320">
-        <h3>Doğrulanmış tek veri paketi. Sorgular çevrimdışı çalışır.</h3>
+        <div class="pack-head">
+          <div class="kicker">Veri paketi · v0.6.0</div>
+          <h3>Doğrulanmış tek veri paketi. Sorgular çevrimdışı çalışır.</h3>
+        </div>
         <ul class="pack-list">
           <li><b>İndir, SHA-256 ile doğrula.</b><code>setup</code>, GitHub Releases'ten <code>exile-mentor-data-0.6.0.zip</code> (~19 MB) dosyasını indirir ve açmadan önce SHA-256 özetini kontrol eder; pakete ulaşılamazsa aynı veriyi yerelde oluşturur. <code>doctor</code> sonucu kontrol eder.</li>
           <li><b>İçinde ne var?</b>Kazınmış oyun verisi (taban eşyalar, modlar, unique'ler, gem'ler), 274 wiki/sözlük belgesi → 2.082 aranabilir metin parçası, 141 boss kaydı, 4.459 Türkçe isim, 1.701 Türkçe mod şablonu ve 68 kısa açıklama kartı.</li>
@@ -1381,16 +2360,6 @@
         <p class="proof-note">GitHub Releases'ten indirilir ve SHA-256 özetiyle doğrulanır. v0.6.0: <code>exile-mentor-data-0.6.0.zip</code>, 18.632.758 bayt, sha256 <code>6d367fc5…7dd2</code> (Release çalıştırması <code>51178136228</code>).</p>
       </div>
     </div>
-    <details class="fold reveal">
-      <summary>İsteğe bağlı: hibrit arama ekle ([rag]) — yerel gömmeler, yeniden sıralayıcı ve model lisansları</summary>
-      <div class="fold-body">
-        <p>Hibrit arama anlam aramasını (ONNX gömmeleri, model bir kez Hugging Face'ten indirilir), yerel vektör deposunu (LanceDB), sıralama birleştirmeyi (RRF) ve isteğe bağlı yeniden sıralayıcıyı ekler. Temel kurulum yalnızca kelime aramasıyla kalır.</p>
-        <div class="code-wrap" style="margin:10px 0"><pre><code><span class="p">pip</span> install "exile-mentor-mcp[rag]"
-<span class="p">exile-mentor</span> setup --with-embeddings
-<span class="p">exile-mentor</span> eval --suite retrieval --retrieval-mode hybrid</code></pre></div>
-        <p>Varsayılanlar: <code>snowflake-arctic-embed-m-v2.0</code> (Apache-2.0, 768 sayılık vektörler) ve <code>jina-reranker-v2-base-multilingual</code> (<b>CC BY-NC 4.0, yalnızca ticari olmayan kullanım</b>; proje ticari olmadığı için varsayılan). Ticari kullanım için <code>EXILE_MENTOR_RERANKER_MODEL</code> değerini <code>gte-multilingual-reranker-base</code> veya <code>bge-reranker-v2-m3</code> yapın (ikisi de Apache-2.0). Gömme alternatifleri: <code>multilingual-e5-small</code>/-base/-large (MIT/Apache-2.0).</p>
-      </div>
-    </details>
   </section>
 
   <!-- ============ PROOF / SCOREBOARD ============ -->

@@ -167,7 +167,7 @@ exile-mentor doctor              # checks everything works, with fix hints
 
 `setup` first looks for a checked data pack on GitHub Releases (core game data + keyword-search text) and falls back to building it locally from raw RePoE JSON and the bundled wiki snapshot. The local page only listens on your own computer (localhost) and never sends item text over the network. The server has no AI model of its own: exact facts, boss records, citations and localized summaries come from ExileMentor; the AI chat app you connect writes the conversational reply.
 
-**Basic install vs hybrid search.** The basic install searches by keywords only (SQLite FTS5 / BM25): no AI model download, no API key, `mode="lexical_only"`. Hybrid search adds meaning-based search (ONNX embeddings), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker through the extra install `[rag]`:
+**Basic install vs hybrid search.** The basic install searches by keywords only (SQLite FTS5 / BM25): no AI model download, no API key, `mode="lexical_only"`. Hybrid search adds meaning-based search (ONNX embeddings), a local vector database (LanceDB), rank merging (RRF) and the optional re-ranker through the extra install `[rag]` (the live page shows this as an always-open Hybrid search band under Quick start, with the pipeline diagram, scores, commands and licences):
 
 ```powershell
 pip install "exile-mentor-mcp[rag]"        # or: pipx install "exile-mentor-mcp[rag]"
@@ -216,6 +216,6 @@ Out of the box hybrid search uses `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — share kit: social preview card, prefilled links, copy-paste posts (EN/TR) and the manual GitHub social-preview step
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 243 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 244 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes). **v0.6.0** was published on PyPI/GitHub on 2026-12-23 (Release run `51178136228`, CI run `51178126720`, Pages run `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18,632,758 bytes, sha256 `6d367fc5…7dd2`). It packages the highest-scoring combination (Arctic v2 + Jina v2 defaults, v1c table-aware corpus, version self-query, conflict prompt); Glama sync for the latest release remains a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

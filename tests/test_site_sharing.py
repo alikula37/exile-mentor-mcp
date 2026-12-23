@@ -36,6 +36,7 @@ def test_original_motif_assets_exist_and_are_referenced() -> None:
         "socket-azure.svg",
         "socket-jade.svg",
         "texture-grain.svg",
+        "rag-pipeline.svg",
     )
     for name in expected:
         path = SITE / "assets" / "motifs" / name
@@ -79,6 +80,21 @@ def test_original_icon_assets_exist_and_key_placements() -> None:
     assert INDEX.count('class="ic-tile ic-tile--38"') == 12
     assert INDEX.count('class="score-h"') == 4
     assert "data-focus-demo" not in INDEX
+
+
+def test_rag_showcase_is_always_open_with_pipeline_diagram() -> None:
+    assert INDEX.count('class="rag-band reveal"') == 2
+    assert INDEX.count('class="rag-visual" data-rag-diagram') == 2
+    assert INDEX.count("assets/motifs/rag-pipeline.svg") == 2
+    assert (SITE / "assets" / "motifs" / "rag-pipeline.svg").exists()
+    # the hybrid-search showcase is directly visible: no <details> left in either install section
+    en = INDEX.split('id="quickstart-en"', 1)[1].split('id="scoreboard-en"', 1)[0]
+    tr = INDEX.split('id="quickstart-tr"', 1)[1].split('id="scoreboard-tr"', 1)[0]
+    for block in (en, tr):
+        assert "<details" not in block
+        assert 'class="rag-band reveal"' in block
+        assert "rag-pipeline.svg" in block
+        assert "lic-rows" in block
 
 
 def test_index_html_has_social_meta_and_structured_data() -> None:
