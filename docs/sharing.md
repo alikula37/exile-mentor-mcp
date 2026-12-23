@@ -66,29 +66,33 @@ Prefilled share links (Türkçe, `?lang=tr`):
 
 ### LinkedIn — English
 
-> PoE2's learning curve hit me hard, I struggled with it too. So I built a RAG + MCP project to help me learn the game, measuring and improving it step by step: ExileMentor MCP.
+> PoE2 was a lot for me, still is honestly. So I built something to help me learn it and ended up with a RAG + MCP project I keep measuring and improving step by step: ExileMentor MCP.
 >
-> It started as a small experiment and kind of grew on its own. It's a local server that plugs into Claude Desktop, Cursor or any MCP client. You paste an item, ask about a boss, search the wiki, and it gives you sourced facts and wiki passages instead of guessing. 13 tools, all running on your own machine; no API key, one verified offline data pack. I also added a small browser demo you can try without installing anything, but that demo isn't the MCP server itself, it's just a copy running on sample items.
+> Quick version: a local server that plugs into Claude Desktop/Cursor or any MCP client. Paste an item, ask about a boss, search the wiki. It gives sourced facts and wiki passages instead of making stuff up. 13 tools, offline data pack, no API key. The browser demo is just a tiny copy on sample items, not the MCP server itself.
 >
-> Search was where I spent most of my time. I added meaning-based search next to keyword search, merged the results and reranked them, then started measuring. I treated it like a small experiment: measure, change one thing, measure again. On the locked 48-question hard test the top-5 hit rate went from around 66.7% to 85.4%. On the broader 201-question set it's 94.5%. These are my own tests, not an independent review; raw results and experiment notes are public.
+> The real work was on the search side. It started as keyword search only (BM25); then I added local Arctic v2 embeddings, merged both result lists with RRF and reranked the top 25 with Jina v2. The biggest win for me was the table fix: wiki tables are kept as Markdown for dense search but excluded from FTS, otherwise table rows were drowning out keyword results. I also added a version/year filter and a rule that prefers the newer source when two pages disagree.
 >
-> Honestly I also wanted this to be something I could show in job interviews, a RAG + MCP project I actually built and measured. It's on PyPI as `exile-mentor-mcp` 0.6.0, and Glama lists it with 13 tools and a TDQS of A (4.5/5).
+> Then I measured it. On the locked 48-question hard test the top-5 hit rate went from around 66.7% to 85.4%, nDCG from 0.448 to 0.682. On the 201-question set it's 94.5%. These are my own tests, not an independent review; raw results are public.
 >
-> If you're curious, the demo, all the scores and experiment reports are here: https://alikula37.github.io/exile-mentor-mcp/
+> Honestly I also want to show this in job interviews, so I put real effort into it. It's on PyPI as `exile-mentor-mcp` 0.6.0, and Glama lists it with 13 tools and a TDQS of A (4.5/5).
+>
+> If you want to look: demo, all scores and experiment reports are here: https://alikula37.github.io/exile-mentor-mcp/
 >
 > #PathOfExile2 #MCP #RAG
 
 ### LinkedIn — Türkçe
 
-> PoE2'nin öğrenme kısmı bana çok ağır geldi, ben de zorlandım; o yüzden oyunu öğrenmeme yardımcı olacak, sürekli ölçüp adım adım geliştirdiğim bir RAG + MCP projesi yaptım: ExileMentor MCP.
+> PoE2 bana çok karışık geldi, hâlâ da zorlanıyorum. O yüzden oyunu öğrenirken işime yarayacak bir şey yapayım dedim, ölçüp adım adım geliştirdiğim RAG + MCP projesi ExileMentor MCP çıktı.
 >
-> Aslında küçük bir deney olarak başladı, sonra kendi kendine büyüdü. Claude Desktop, Cursor ya da MCP kullanan herhangi bir yapay zekâ uygulamasına bağlanan yerel bir sunucu bu. Eşya metnini yapıştırıyorsun, boss soruyorsun, wiki'de aratıyorsun; uydurmak yerine kaynaklı bilgi ve wiki pasajları veriyor. 13 araç var, hepsi kendi bilgisayarında çalışıyor; API anahtarı yok, tek doğrulanmış çevrimdışı veri paketi var. Tarayıcıdan kurulum yapmadan bakabileceğin küçük bir demo da koydum ama o demo MCP sunucusunun kendisi değil, örnek eşyalar üzerinde çalışan bir kopya.
+> Kısaca: Claude Desktop/Cursor gibi uygulamalara bağlanan yerel bir sunucu. Eşya yapıştırıyorsun, boss soruyorsun, wiki'de arıyorsun; uydurmuyor, kaynağıyla veriyor. 13 araç, offline veri paketi, API key yok. Tarayıcıdaki demo da MCP'nin kendisi değil, ufak bi kopya.
 >
-> En çok uğraştığım yer arama tarafı oldu. Kelime aramasının yanına anlam aramasını ekledim, sonuçları birleştirip yeniden sıralattım; sonra ölçmeye başladım. Kendi çapımda bir deney gibi ilerledim: ölç, tek bir şeyi değiştir, tekrar ölç. 48 soruluk kilitli zor testte ilk 5 isabet oranı ilk başta %66,7 civarındaydı, en son %85,4'e çıktı. 201 soruluk daha geniş sette %94,5. Bunlar benim kendi testlerim, bağımsız bir hakem değil; ham sonuçları ve deney notlarını da açık bıraktım.
+> İşin asıl olayı arama kısmı. Başta sadece kelime araması vardı (BM25), sonra yerel Arctic v2 embedding'lerini ekledim; iki sonuç listesini RRF ile birleştirip ilk 25 adayı Jina v2 ile tekrar sıraladım. Bence en büyük fark buradaydı: wiki tablolarını dense aramada Markdown olarak tuttum ama FTS'ye sokmadım, yoksa tablo satırları keyword aramasını boğuyordu. Yanına versiyon/yıl filtresi ve kaynaklar çelişince yeni sürümü tercih etme kuralı da ekledim.
 >
-> Açıkçası bunu iş görüşmelerimde de gösterebileceğim bir şey haline getirmek istedim; hem RAG hem MCP tarafını gerçekten kurduğum, ölçtüğüm bir proje olsun istedim. PyPI'da `exile-mentor-mcp` 0.6.0 olarak duruyor, Glama'da 13 araçla listeleniyor ve TDQS'te A (4.5/5) almış.
+> Sonra oturup ölçtüm. Kilitli 48 soruluk zor testte ilk 5 isabet %66,7 civarından %85,4'e çıktı, nDCG 0.448'den 0.682'ye. 201 soruluk geniş sette %94,5. Tabii bunlar benim kendi testlerim, bağımsız hakem değil; ham sonuçları da açtım.
 >
-> Merak eden olursa demo, tüm skorlar ve deney raporları şurada: https://alikula37.github.io/exile-mentor-mcp/
+> Açıkçası bunu iş görüşmelerimde de göstermek istiyorum, o yüzden ciddi uğraştım. PyPI'da `exile-mentor-mcp` 0.6.0 var, Glama'da 13 araçla TDQS A (4.5/5) aldı.
+>
+> Bakmak istersen demo + tüm skorlar + deney raporları: https://alikula37.github.io/exile-mentor-mcp/
 >
 > #PathOfExile2 #MCP #RAG
 
