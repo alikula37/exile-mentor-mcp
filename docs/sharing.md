@@ -74,6 +74,8 @@ Prefilled share links (Türkçe, `?lang=tr`):
 >
 > Then I measured it. On the locked 48-question hard test the top-5 hit rate went from around 66.7% to 85.4%, nDCG from 0.448 to 0.682. On the 201-question set it's 94.5%. These are my own tests, not an independent review; raw results are public.
 >
+> Also nice: GitHub Actions checks the sources every day. When the game gets an update, the data layer refreshes itself, tests run, and the next release gets a fresh data pack. So it stays current without me chasing it.
+>
 > Honestly I also want to show this in job interviews, so I put real effort into it. It's on PyPI as `exile-mentor-mcp` 0.6.0, and Glama lists it with 13 tools and a TDQS of A (4.5/5).
 >
 > If you want to look: demo, all scores and experiment reports are here: https://alikula37.github.io/exile-mentor-mcp/
@@ -89,6 +91,8 @@ Prefilled share links (Türkçe, `?lang=tr`):
 > İşin asıl olayı arama kısmı. Başta sadece kelime araması vardı (BM25), sonra yerel Arctic v2 embedding'lerini ekledim; iki sonuç listesini RRF ile birleştirip ilk 25 adayı Jina v2 ile tekrar sıraladım. Bence en büyük fark buradaydı: wiki tablolarını dense aramada Markdown olarak tuttum ama FTS'ye sokmadım, yoksa tablo satırları keyword aramasını boğuyordu. Yanına versiyon/yıl filtresi ve kaynaklar çelişince yeni sürümü tercih etme kuralı da ekledim.
 >
 > Sonra oturup ölçtüm. Kilitli 48 soruluk zor testte ilk 5 isabet %66,7 civarından %85,4'e çıktı, nDCG 0.448'den 0.682'ye. 201 soruluk geniş sette %94,5. Tabii bunlar benim kendi testlerim, bağımsız hakem değil; ham sonuçları da açtım.
+>
+> Bir de güzel tarafı: GitHub Actions her gün kaynakları kontrol ediyor. Oyuna güncelleme gelince veri katmanı kendini yeniliyor, testler çalışıyor, sıradaki sürümde yeni veri paketi de geliyor. Yani elle elle uğraşmadan güncel kalıyor.
 >
 > Açıkçası bunu iş görüşmelerimde de göstermek istiyorum, o yüzden ciddi uğraştım. PyPI'da `exile-mentor-mcp` 0.6.0 var, Glama'da 13 araçla TDQS A (4.5/5) aldı.
 >
