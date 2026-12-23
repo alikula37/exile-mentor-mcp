@@ -48,6 +48,39 @@ def test_original_motif_assets_exist_and_are_referenced() -> None:
     assert INDEX.count('class="pack-flask"') == 2
 
 
+def test_original_icon_assets_exist_and_key_placements() -> None:
+    icons = (
+        "scroll-item",
+        "boss-skull",
+        "book-lens",
+        "trade-scales",
+        "build-rune",
+        "hourglass",
+        "try-chest",
+        "medal-gem",
+        "gem-cluster",
+        "quill-scroll",
+        "chart-scroll",
+        "shield-check",
+        "lantern",
+    )
+    for name in icons:
+        path = SITE / "assets" / "icons" / f"{name}.svg"
+        assert path.exists(), f"missing icon asset {name}"
+        assert path.read_text(encoding="utf-8").lstrip().startswith("<svg"), name
+        assert f"assets/icons/{name}.svg" in INDEX, f"{name} is not referenced by site/index.html"
+    # optional alternate mark stays in the kit (not rendered by default)
+    assert (SITE / "assets" / "icons" / "anvil.svg").exists()
+    # one collapsed Try hub per language, three nested panels each, six icon tool cards each
+    assert INDEX.count('class="try-hub"') == 2
+    assert INDEX.count('data-try-panel="items"') == 2
+    assert INDEX.count('data-try-panel="bosses"') == 2
+    assert INDEX.count('data-try-panel="tools"') == 2
+    assert INDEX.count('class="ic-tile ic-tile--38"') == 12
+    assert INDEX.count('class="score-h"') == 4
+    assert "data-focus-demo" not in INDEX
+
+
 def test_index_html_has_social_meta_and_structured_data() -> None:
     assert (
         'property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/og-card.png'

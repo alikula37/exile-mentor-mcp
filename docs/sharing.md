@@ -11,6 +11,7 @@ manual GitHub setting that cannot be done from the repository.
 | `assets/social-preview.png` | 1200×630 | GitHub repository **Settings → Social preview** (shown on GitHub, LinkedIn, Discord and Slack link previews) | same command |
 | `tools/social_card.html` | — | Editable source of both cards (navy + gold identity, original atlas/compass, round-bottom proof flask and socket motifs, Holdout2 85.4% headline, 274 / 2,082 / 141 counts) | edit, then run the build script |
 | `site/assets/motifs/*.svg` | 8 files, ~71 KB | Original vector artwork used by the live page and the social card: `motif-atlas.svg`, `motif-sigil.svg`, `motif-flask.svg`, `motif-corner.svg`, `socket-amber/azure/jade.svg`, `texture-grain.svg` | `python tools/build_motifs.py` |
+| `site/assets/icons/*.svg` | 14 files, ~20 KB | Original 64×64 content icons for the Try hub panels and tool groups, score panels, quick-start header, score-history/checks folds and FAQ kicker (`scroll-item`, `boss-skull`, `book-lens`, `trade-scales`, `build-rune`, `hourglass`, `try-chest`, `medal-gem`, `gem-cluster`, `quill-scroll`, `chart-scroll`, `shield-check`, `lantern`; `anvil` is an alternate kept in the kit) | hand-edited SVG |
 
 All artwork in the cards and the motifs is original linework created for
 ExileMentor (no Grinding Gear Games logos, game icons, screenshots, UI textures

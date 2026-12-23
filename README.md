@@ -25,6 +25,7 @@ One PyPI package · 13 MCP tools · one verified offline data pack · Turkish + 
 
 [**Open the interactive page →**](https://alikula37.github.io/exile-mentor-mcp/) — one click switches between English and Türkçe:
 
+- **One Try box:** the live item bench, boss picker and the full 13-tool list sit together in a single collapsed **Try it** panel below “How it works” — open it only when you want to play. The first screen stays text-first: the tagline spans the top, with the 85.4% score card beside it.
 - **The Item Bench — really interactive:** pick one of four real clipboard items, edit any number, or press **Low roll / Perfect roll**. Every matched mod, tier, roll range and the offline value score re-renders instantly (`explain_item` + `evaluate_merchant_value` in a tiny in-page engine — no server, no API key, no AI model). On the default Gold Ring, *Low roll* takes the score from 97 to 30 and flips T1 Life to T8.
 - **Boss picker:** switch between six real boss records and see damage types, resistances, phases, cited wiki passages and explicit "not in the data" fields.
 - **Full scoreboard:** one headline score in the hero, then every tested setup with a Hit@5 / MRR / nDCG@5 switch — and the deeper evidence, progression and method in collapsible sections.
@@ -215,6 +216,6 @@ Out of the box hybrid search uses `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — share kit: social preview card, prefilled links, copy-paste posts (EN/TR) and the manual GitHub social-preview step
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — data and model licences
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 242 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` job, package/data verification; 243 tests) · Pages: `.github/workflows/pages.yml` (this bilingual page) · Release: `.github/workflows/release.yml` (PyPI Trusted Publishing on `v*` tags) · Data freshness: `.github/workflows/data-refresh.yml` (daily check + auto-merge PR)
 
 **v0.5.0** was published on PyPI/GitHub on 2026-12-22 with `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18,553,995 bytes). **v0.6.0** was published on PyPI/GitHub on 2026-12-23 (Release run `51178136228`, CI run `51178126720`, Pages run `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18,632,758 bytes, sha256 `6d367fc5…7dd2`). It packages the highest-scoring combination (Arctic v2 + Jina v2 defaults, v1c table-aware corpus, version self-query, conflict prompt); Glama sync for the latest release remains a manual step in [docs/glama.md](docs/glama.md). Code is **MIT** — see [LICENSE](LICENSE).

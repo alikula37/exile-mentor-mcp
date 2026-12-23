@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="csG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 15h36v34H14z" fill="#131923" stroke="url(#csG)" stroke-width="2.8"/>
+    <rect x="8" y="7.5" width="48" height="8.5" rx="4.25" fill="#18202d" stroke="url(#csG)" stroke-width="2.6"/>
+    <rect x="8" y="48" width="48" height="8.5" rx="4.25" fill="#18202d" stroke="url(#csG)" stroke-width="2.6"/>
+    <path d="M48.5 10.5v3M48.5 50.5v3" stroke="#f2c36b" stroke-width="1.6" opacity=".55"/>
+    <path d="M20 44h24" stroke="#e0aa4a" stroke-width="1.8" opacity=".55"/>
+    <rect x="21" y="35.5" width="5.5" height="8.5" rx="1.2" fill="#b9833a"/>
+    <rect x="29.25" y="30" width="5.5" height="14" rx="1.2" fill="#e0aa4a"/>
+    <rect x="37.5" y="22.5" width="5.5" height="21.5" rx="1.2" fill="url(#csG)"/>
+    <path d="M39.5 20.5l1.2 2.2 2.3.8-2.3.9-1.2 2.2-1.2-2.2-2.3-.9 2.3-.8z" fill="#ffe8b6"/>
+  </g>
+</svg>

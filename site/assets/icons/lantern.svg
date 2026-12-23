@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="lnG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="lnF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d4"/><stop offset=".55" stop-color="#f2c36b"/><stop offset="1" stop-color="#d58f32"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="8" r="3.4" stroke="url(#lnG)" stroke-width="2.4"/>
+    <path d="M21 22 32 12.5 43 22z" fill="#18202d" stroke="url(#lnG)" stroke-width="2.8"/>
+    <path d="M22.5 22h19l4 26h-27z" fill="#0e1520" stroke="url(#lnG)" stroke-width="2.8"/>
+    <path d="M25.5 25.5 23.8 32M40.5 43l-1 2.8" stroke="#ffe8b6" stroke-width="1.6" opacity=".45"/>
+    <path d="M32 26.5c3.5 4 6 8 3.2 14-1 2-5.4 2-6.4 0-2.8-6-.3-10 3.2-14z" fill="url(#lnF)"/>
+    <path d="M32 33c2 3 2 5.3.5 7.2-1 .8-2 .8-2.5-.2-1-2.2.5-4.5 2-7z" fill="#fff6de"/>
+    <path d="M12.5 35H16M48 35h3.5" stroke="#f2c36b" stroke-width="2.2" opacity=".65"/>
+    <path d="M17 47.5h30v4c0 2.5-2 4.5-4.5 4.5h-21c-2.5 0-4.5-2-4.5-4.5z" fill="#18202d" stroke="url(#lnG)" stroke-width="2.8"/>
+    <path d="M32 50.2 34.2 52.4 32 54.6 29.8 52.4z" fill="#f2c36b" opacity=".85"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="anG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="anB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe2ff"/><stop offset="1" stop-color="#4d86e0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 24c7-3.5 20-3.5 43-3.5 4 0 7 2 8 5.5v5.5H36v11h7l5 10.5H16l5-10.5h7V31h-8c-7 0-12-3-16-7z" fill="#131923" stroke="url(#anG)" stroke-width="2.8"/>
+    <path d="M11 24.2c8-1.6 21-1.6 37-1.6M21 49h22" stroke="#ffe8b6" stroke-width="1.8" opacity=".45"/>
+    <path d="M32 33l3 3.5-3 3.5-3-3.5z" fill="url(#anB)" stroke="#f2c36b" stroke-width="1.4"/>
+    <path d="M15.5 4.5l1.7 5.8 5.8 1.7-5.8 1.7-1.7 5.8-1.7-5.8L8 12l5.8-1.7z" fill="url(#anG)"/>
+    <circle cx="25" cy="8" r="1.5" fill="#ffe8b6"/>
+    <circle cx="7" cy="17.5" r="1.1" fill="#f2c36b" opacity=".8"/>
+  </g>
+</svg>

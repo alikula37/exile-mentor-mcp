@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="hgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="hgS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset="1" stop-color="#d4913b"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 13c0 10 8 13.5 8 19s-8 9.5-8 19h24c0-9.5-8-13.5-8-19s8-9 8-19z" fill="#101722" stroke="url(#hgG)" stroke-width="2.8"/>
+    <path d="M23.5 18h17c-1.5 5-5 7.5-8.5 10.5-3.5-3-7-5.5-8.5-10.5z" fill="url(#hgS)"/>
+    <path d="M32 29v12.5" stroke="#ffe8b6" stroke-width="2"/>
+    <path d="M32 37c4 2 7.5 7 8.5 14h-17c1-7 4.5-12 8.5-14z" fill="url(#hgS)"/>
+    <path d="M23.5 16c.5 4 2.5 6.5 5 8.5M41 45.5c-1 2.5-2.5 4.5-4 5.5" stroke="#ffe8b6" stroke-width="1.5" opacity=".5"/>
+    <rect x="14" y="6.5" width="36" height="8" rx="4" fill="#18202d" stroke="url(#hgG)" stroke-width="2.6"/>
+    <rect x="14" y="49.5" width="36" height="8" rx="4" fill="#18202d" stroke="url(#hgG)" stroke-width="2.6"/>
+    <path d="M53 8.5l1.4 4.1 4.1 1.4-4.1 1.4L53 19.5l-1.4-4.1L47.5 14l4.1-1.4z" fill="url(#hgG)"/>
+  </g>
+</svg>

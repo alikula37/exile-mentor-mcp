@@ -31,6 +31,21 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
     kickers; the social card was rebuilt from the same kit. No GGG logos, icons,
     screenshots, textures or fonts are used; disclaimer updated in EN/TR and
     `NOTICE.md`.
+  - **Hero + single collapsed "Try / Dene" hub + original icon set**: the tagline
+    is now the full-width H1 at the top of the hero (product lockup + eyebrow above,
+    lead/CTAs/install pill/badges left, 85.4% score card + points right, atlas
+    compass top-right). The item bench, boss picker and all 13 MCP tools moved out
+    of the first screen into one collapsed gold-bordered `<details>` hub after
+    "How it works" (`#try-en` / `#try-tr`); opening it reveals a jump strip and
+    three nested panels (Item bench open by default, Boss picker, All 13 MCP
+    tools). Hero CTA/nav open the hub, deep links `#try-boss-*`/`#try-tools-*` open
+    the matching panel, and language toggle rewrites `#…-en` ↔ `#…-tr`; `[data-focus-demo]`
+    was replaced by `openTry`/`revealTry`/`syncTryHash`. 14 original icons in
+    `site/assets/icons/` (no GGG artwork) mark the three hub panels, six tool
+    groups, both score panels, the quick-start code header, "Other checks"/"Score
+    history" folds and the FAQ kicker; the closed hub keeps the flask medallion.
+    Mobile 390px overflow in `.install-grid` fixed; `tests/test_site_sharing.py`
+    covers the icon set and hub structure.
 
 ## 0.6.0 - 2026-12-23
 

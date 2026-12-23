@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="qsG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="qsF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24334d"/><stop offset="1" stop-color="#131b2a"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 15.5h26V49H10z" fill="#131923" stroke="url(#qsG)" stroke-width="2.8"/>
+    <rect x="6.5" y="7.5" width="32" height="8.5" rx="4.25" fill="#18202d" stroke="url(#qsG)" stroke-width="2.6"/>
+    <rect x="6.5" y="48" width="32" height="8.5" rx="4.25" fill="#18202d" stroke="url(#qsG)" stroke-width="2.6"/>
+    <path d="M15 23h13M15 29h10M15 35h12" stroke="#f2c36b" stroke-width="1.9" opacity=".65"/>
+    <path d="M39 44C31 32 41 15 57 6c0 15-4 29-18 38z" fill="#0d1119" stroke="#0d1119" stroke-width="6"/>
+    <path d="M39 44C31 32 41 15 57 6c0 15-4 29-18 38z" fill="url(#qsF)" stroke="url(#qsG)" stroke-width="2.6"/>
+    <path d="M42.5 36c3.5-8 9-15 13.5-20" stroke="#ffe8b6" stroke-width="1.7" opacity=".5"/>
+    <path d="M57 5.5 39.5 43.5 34 53" stroke="#0d1119" stroke-width="5.6"/>
+    <path d="M57 5.5 39.5 43.5 34 53" stroke="url(#qsG)" stroke-width="2.8"/>
+    <path d="M34 53l2.2-4.8" stroke="#131b2a" stroke-width="1.6"/>
+    <circle cx="52.5" cy="18.5" r="1.5" fill="#6ea8ff"/>
+  </g>
+</svg>

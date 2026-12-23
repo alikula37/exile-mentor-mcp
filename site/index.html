@@ -170,17 +170,24 @@
     .btn.quiet:hover { color: var(--text); }
 
     /* ---------- hero ---------- */
-    .hero { padding-top: 40px; padding-bottom: 26px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 30px; align-items: start; }
-    .hero-copy { padding-top: 8px; }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding-top: 28px; padding-bottom: 16px; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; }
+    .hero-lockup { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; letter-spacing: .3px; color: var(--text); }
+    .hero-lockup img { width: 28px; height: 28px; border-radius: 8px; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 14px rgba(0, 0, 0, .35); }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(224, 170, 74, 0.32); border-radius: 999px; padding: 5px 13px; }
-    .hero h1 { font-size: clamp(38px, 5.4vw, 58px); line-height: 1.04; margin: 18px 0 12px; letter-spacing: -1.6px; background: linear-gradient(180deg, #ffffff 0%, #c9d1e0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero .tagline { font-size: clamp(19px, 2.3vw, 24px); font-weight: 700; line-height: 1.32; margin: 0 0 12px; letter-spacing: -0.3px; }
-    .hero .tagline em { font-style: normal; color: var(--accent-2); }
-    .hero p.lead { color: var(--muted); margin: 0 0 22px; font-size: 16px; max-width: 52ch; }
+    .hero-tagline { margin: 20px 0 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -1.4px; font-weight: 800; color: #e3e7ef; }
+    .hero-tagline > span { display: block; text-wrap: balance; }
+    .hero-tagline .tg-lead { background: linear-gradient(180deg, #ffffff 0%, #c9d1e0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-tagline .tg-line { font-weight: 700; color: #dde2eb; letter-spacing: -1.1px; }
+    .hero-tagline em { font-style: normal; color: var(--accent-2); }
+    .hero-rule { position: relative; height: 1px; margin: 20px 0 0; background: linear-gradient(90deg, rgba(224, 170, 74, 0.55), rgba(224, 170, 74, 0.18) 34%, rgba(110, 168, 255, 0.22) 64%, transparent); }
+    .hero-rule::before { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); transform: rotate(45deg); box-shadow: 0 0 10px rgba(224, 170, 74, 0.5); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 36px; align-items: start; margin-top: 24px; }
+    .hero-main { padding-top: 2px; }
+    .hero p.lead { color: var(--muted); margin: 0 0 20px; font-size: 16px; max-width: 54ch; }
     .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .hero-trust { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
-    .hero-trust span { margin: 0 6px; color: #3d4658; }
+    .hero-proof .headline-score { margin-top: 0; }
+    .hero-proof .hero-points { margin-top: 12px; }
 
     /* ---------- headline score ---------- */
     .headline-score { margin-top: 26px; display: flex; gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
@@ -316,6 +323,72 @@
     .evidence-item { margin-bottom: 10px; }
     .evidence-item:last-child { margin-bottom: 0; }
 
+    /* ---------- try hub (one collapsible box: item bench + boss picker + 13 tools) ---------- */
+    section[id] { scroll-margin-top: 74px; }
+    .try-section { padding-bottom: 4px; }
+    .try-hub { position: relative; background: linear-gradient(112deg, rgba(224, 170, 74, 0.13), rgba(19, 23, 31, 0.92) 36%, var(--panel) 72%); border: 1px solid rgba(224, 170, 74, 0.34); border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.03); transition: border-color .2s ease, box-shadow .2s ease; }
+    .try-hub:hover { border-color: rgba(224, 170, 74, 0.55); }
+    .try-hub[open] { border-color: rgba(224, 170, 74, 0.45); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.44); }
+    .try-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark kicker side" "mark title side" "mark sub side"; align-items: center; column-gap: 18px; padding: 20px 22px; cursor: pointer; list-style: none; border-radius: 20px; }
+    .try-summary::-webkit-details-marker { display: none; }
+    .try-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .try-mark { grid-area: mark; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; background: radial-gradient(120% 120% at 30% 18%, rgba(224, 170, 74, 0.24), rgba(13, 17, 25, 0.72)); border: 1px solid rgba(224, 170, 74, 0.4); box-shadow: inset 0 0 18px rgba(224, 170, 74, 0.12); transition: border-color .2s ease, box-shadow .2s ease; }
+    .try-mark img { width: 27px; height: auto; display: block; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.45)); }
+    .try-summary:hover .try-mark { border-color: rgba(224, 170, 74, 0.68); box-shadow: inset 0 0 22px rgba(224, 170, 74, 0.18), 0 0 22px rgba(224, 170, 74, 0.12); }
+    .try-summary > .kicker { grid-area: kicker; align-self: end; justify-self: start; }
+    .try-summary > h2 { grid-area: title; margin: 4px 0 3px; font-size: clamp(21px, 2.2vw, 26px); letter-spacing: -0.5px; line-height: 1.15; }
+    .try-sub { grid-area: sub; align-self: start; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .try-side { grid-area: side; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .try-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .try-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border-radius: 999px; border: 1px solid var(--border-soft); background: rgba(8, 10, 14, 0.42); color: #b9c2d2; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .try-chip svg { width: 13px; height: 13px; color: var(--accent-2); flex: none; }
+    .try-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px 8px 16px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #1a1408; font-size: 13px; font-weight: 800; letter-spacing: .2px; white-space: nowrap; box-shadow: 0 6px 18px rgba(224, 170, 74, 0.24); transition: box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+    .try-summary:hover .try-toggle { box-shadow: 0 8px 24px rgba(224, 170, 74, 0.36); }
+    .try-when-open { display: none; }
+    .try-caret { width: 13px; height: 13px; flex: none; transition: transform .22s ease; }
+    .try-hub[open] .try-toggle { background: transparent; color: var(--accent-2); border-color: rgba(224, 170, 74, 0.42); box-shadow: none; }
+    .try-hub[open] .try-when-closed { display: none; }
+    .try-hub[open] .try-when-open { display: inline; }
+    .try-hub[open] .try-caret { transform: rotate(180deg); }
+    .try-hub[open] > .try-summary { border-bottom: 1px solid var(--border-soft); border-radius: 20px 20px 0 0; }
+    .try-body { display: grid; gap: 10px; padding: 14px 16px 16px; background: linear-gradient(180deg, rgba(9, 11, 16, 0.42), rgba(9, 11, 16, 0.66)); }
+    .try-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 0 4px 2px; }
+    .try-jumps-label { margin-right: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #7d8799; }
+    .try-jump { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 12px 6px 9px; border-radius: 999px; border: 1px solid var(--border); background: rgba(23, 28, 38, 0.82); color: #cdd5e2; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+    .try-jump svg { width: 14px; height: 14px; color: var(--accent-2); flex: none; }
+    .try-jump:hover { border-color: var(--accent); color: var(--accent-2); background: var(--accent-soft); }
+    .try-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .try-hub[open] > .try-body { animation: hub-in .22s ease both; }
+    @keyframes hub-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .try-panel { background: rgba(19, 23, 31, 0.78); border: 1px solid var(--border); border-radius: 14px; scroll-margin-top: 78px; transition: border-color .2s ease, background .2s ease; }
+    .try-panel[open] { background: var(--bg-soft); border-color: rgba(224, 170, 74, 0.3); }
+    .try-panel-summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; border-radius: 14px; }
+    .try-panel-summary::-webkit-details-marker { display: none; }
+    .try-panel-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .try-panel-icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: rgba(8, 10, 14, 0.42); color: var(--accent-2); }
+    .try-panel-icon svg { width: 18px; height: 18px; display: block; }
+    .try-panel-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .try-panel-title b { font-size: 14.5px; letter-spacing: -0.1px; color: var(--text); }
+    .try-panel-title span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .try-panel-meta { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 11px; color: #8b96aa; white-space: nowrap; }
+    .try-chev { width: 14px; height: 14px; flex: none; color: var(--accent); transition: transform .22s ease; }
+    .try-panel[open] > .try-panel-summary .try-chev { transform: rotate(180deg); }
+    .try-panel-summary:hover .try-panel-title b { color: var(--accent-2); }
+    .try-panel[open] > .try-panel-summary { border-bottom: 1px solid var(--border-soft); border-radius: 14px 14px 0 0; }
+    .try-panel-body { padding: 12px; }
+    .try-panel[open] > .try-panel-body { animation: hub-in .2s ease both; }
+    .try-panel-body .bench { border-radius: 12px; box-shadow: none; border-color: var(--border-soft); }
+    .try-panel-body .boss-picker { border-radius: 12px; padding: 14px; box-shadow: none; border-color: var(--border-soft); }
+    .hub-tools { padding: 6px 4px 2px; }
+    .hub-tools p { margin: 0 0 11px; font-size: 13.5px; color: var(--muted); line-height: 1.58; }
+    .hub-tools p:last-child { margin-bottom: 0; }
+    .hub-tools p b { color: var(--text); }
+    .hub-tools p code { font-size: 12px; background: rgba(255, 255, 255, .05); border: 1px solid var(--border-soft); padding: 1px 5px; border-radius: 5px; color: #c8d2e4; }
+    .hub-tools .tool-grid { margin: 4px 0 12px; }
+    .hub-tools .tool-group b { color: var(--text); }
+    .hub-tools .tool-group code { font-size: 11px; color: #c8d2e4; background: rgba(255, 255, 255, .05); border: 1px solid var(--border-soft); padding: 1px 5px; border-radius: 5px; }
+    .hub-tools .tool-group p { margin: 5px 0 0; font-size: 12.5px; }
+
     /* ---------- how it works ---------- */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 16px; }
     .step { border-top: 1px solid var(--border); padding-top: 14px; }
@@ -345,7 +418,8 @@
     .tool-group p { margin: 5px 0 0; font-size: 12.5px; }
 
     /* ---------- install ---------- */
-    .install-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 16px; align-items: start; }
+    .install-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 16px; align-items: start; }
+    .install-grid > *, .score-grid > *, .hero-grid > * { min-width: 0; }
     .code-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .code-wrap { position: relative; }
     pre { margin: 0; padding: 14px 16px; background: #080a0e; border: 1px solid var(--border-soft); border-radius: 11px; overflow-x: auto; font-size: 13px; line-height: 1.75; color: #d7dce5; }
@@ -413,6 +487,7 @@
     .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s ease; }
     .nav a:hover::after, .nav a.active::after { transform: scaleX(1); }
     .nav a.active { color: var(--text); }
+    .nav a.nav-try { color: var(--accent-2); }
     .eyebrow { box-shadow: inset 0 0 18px rgba(224, 170, 74, 0.08); }
     .install-pill { display: inline-flex; align-items: center; gap: 9px; margin: 14px 0 0; padding: 8px 12px 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #080a0e; color: #d7dce5; font: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 12.5px; cursor: pointer; transition: border-color .18s ease, transform .18s ease; }
     .install-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -475,8 +550,15 @@
       .nav a { white-space: nowrap; font-size: 13px; padding: 2px 0; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
       .footer-brand { grid-column: 1 / -1; }
-      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
-      .hero-copy { padding-top: 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero { padding-top: 22px; }
+      section[id] { scroll-margin-top: 108px; }
+      .try-panel { scroll-margin-top: 112px; }
+      .try-summary { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "mark kicker" "mark title" "mark sub" "side side"; column-gap: 12px; padding: 16px 16px 14px; }
+      .try-side { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+      .try-chips { justify-content: flex-start; }
+      .try-panel-meta { display: none; }
+      .try-panel-body { padding: 10px; }
       .score-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; gap: 16px; }
       .install-grid { grid-template-columns: 1fr; }
@@ -485,7 +567,30 @@
       .result-region { max-height: none; overflow: visible; padding-right: 0; }
     }
     @media (max-width: 600px) {
-      .hero { padding-top: 26px; }
+      .hero { padding-top: 20px; padding-bottom: 10px; }
+      .hero-tagline { margin-top: 16px; font-size: 29px; line-height: 1.13; letter-spacing: -0.9px; }
+      .hero-tagline .tg-line { letter-spacing: -0.7px; }
+      .hero-rule { margin-top: 16px; }
+      .hero-grid { margin-top: 18px; gap: 20px; }
+      .hero p.lead { font-size: 15px; margin-bottom: 18px; }
+      .hero-lockup { font-size: 12.5px; }
+      .eyebrow { font-size: 10.5px; letter-spacing: .35px; padding: 4px 10px; }
+      .eyebrow-extra { display: none; }
+      .try-summary { padding: 14px; column-gap: 12px; }
+      .try-side { margin-top: 10px; }
+      .try-mark { width: 44px; height: 44px; border-radius: 13px; }
+      .try-mark img { width: 23px; }
+      .try-sub { font-size: 12.5px; }
+      .try-side { flex-direction: column; align-items: stretch; gap: 0; }
+      .try-chips { display: none; }
+      .try-toggle { justify-content: center; padding: 10px 14px; }
+      .try-body { padding: 9px; gap: 8px; }
+      .try-jumps { padding: 2px 2px 0; gap: 6px; }
+      .try-jumps-label { margin: 0 2px; }
+      .try-jump { min-height: 36px; font-size: 12.5px; }
+      .try-panel { scroll-margin-top: 146px; }
+      .try-panel-summary { padding: 11px 12px; gap: 10px; }
+      .try-panel-title span { font-size: 12px; }
       .brand small { display: none; }
       .ver-pill { display: none; }
       .install-pill { font-size: 11.5px; }
@@ -501,27 +606,27 @@
       html { scroll-behavior: auto; }
       .anim .reveal { opacity: 1; transform: none; transition: none; }
       .fill { transition: none; }
-      .nav a::after, .btn, .install-pill, .to-top, .share-btn { transition: none; }
+      .nav a::after, .btn, .install-pill, .to-top, .share-btn, .try-toggle, .try-caret, .try-chev, .try-mark, .try-jump { transition: none; }
+      .try-hub[open] > .try-body, .try-panel[open] > .try-panel-body { animation: none; }
     }
     /* ---------- original atmosphere motifs (no game assets) ---------- */
-    /* 01 atlas — astrolabe linework rising from the seam between copy and bench */
-    .hero { position: relative; isolation: isolate; overflow: hidden; }
+    /* 01 atlas — astrolabe linework behind the top right of the hero, fading away from the tagline */
     .hero-atlas {
-      position: absolute; z-index: -1; top: -44px; left: -204px;
-      width: 980px; height: auto; opacity: .56;
+      position: absolute; z-index: -1; top: -54px; right: -190px; left: auto;
+      width: 890px; height: auto; opacity: .5;
       pointer-events: none; user-select: none;
-      -webkit-mask-image: linear-gradient(102deg, transparent 0%, #000 36%);
-      mask-image: linear-gradient(102deg, transparent 0%, #000 36%);
+      -webkit-mask-image: linear-gradient(98deg, transparent 3%, #000 46%);
+      mask-image: linear-gradient(98deg, transparent 3%, #000 46%);
     }
     @media (max-width: 980px) {
       .hero-atlas {
-        top: -54px; left: auto; right: -250px; width: 640px; opacity: .34;
-        -webkit-mask-image: linear-gradient(100deg, transparent 10%, #000 58%);
-        mask-image: linear-gradient(100deg, transparent 10%, #000 58%);
+        top: -46px; right: -236px; width: 660px; opacity: .34;
+        -webkit-mask-image: linear-gradient(98deg, transparent 6%, #000 58%);
+        mask-image: linear-gradient(98deg, transparent 6%, #000 58%);
       }
     }
     @media (max-width: 600px) {
-      .hero-atlas { top: -48px; right: -236px; width: 600px; opacity: .32; }
+      .hero-atlas { top: -30px; right: -252px; width: 560px; opacity: .3; }
     }
     /* 02 wayfinder sigil — section-head watermark and footer seal */
     .section-head { position: relative; }
@@ -600,6 +705,29 @@
       background: radial-gradient(circle at 35% 30%, #f2f8ff 0 16%, #a8c9ff 32%, #6ea8ff 58%, #234a99 100%);
       box-shadow: 0 0 0 1px rgba(110, 168, 255, .25), 0 0 7px rgba(110, 168, 255, .35);
     }
+    /* ---------- original game-themed icons (site/assets/icons) ---------- */
+    .ic-tile { display: grid; place-items: center; flex: 0 0 auto; background: #0b0e14; border: 1px solid #2a3448; border-radius: 10px; }
+    .ic-tile img { display: block; }
+    .ic-tile--38 { width: 38px; height: 38px; }
+    .ic-tile--38 img { width: 28px; height: 28px; }
+    .ic-tile--40 { width: 40px; height: 40px; }
+    .ic-tile--40 img { width: 30px; height: 30px; }
+    .tool-title { display: flex; align-items: center; gap: 9px; margin-bottom: 3px; }
+    .tool-title b { display: block; margin: 0; }
+    .tool-group .ic-tile { margin-top: 1px; }
+    .kicker.has-ic::before { display: none; }
+    .kicker.has-ic { gap: 8px; }
+    .kicker.has-ic img { display: block; flex: 0 0 22px; width: 22px; height: 22px; }
+    .code-head { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+    .code-head b { display: block; font-size: 13.5px; line-height: 1.3; }
+    .code-head small { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+    @media (max-width: 470px) { .code-head small { display: none; } }
+    .score-h { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .score-h h3 { margin: 0; }
+    .score-panel .score-h .sub { margin: 2px 0 0; }
+    .try-panel-icon img { display: block; width: 20px; height: 20px; }
+    details.fold summary.has-ic { display: flex; align-items: center; gap: 8px; }
+    details.fold .sum-ic { width: 20px; height: 20px; flex: 0 0 20px; }
   </style>
 </head>
 <body>
@@ -613,15 +741,15 @@
       <span class="ver-pill" title="Latest release">v0.6.0</span>
     </a>
     <nav class="nav" id="nav-en" aria-label="Sections">
-      <a href="#try-en">Try it</a>
       <a href="#how-en">How it works</a>
+      <a href="#try-en" class="nav-try" data-try-open="items">Try it</a>
       <a href="#quickstart-en">Install</a>
       <a href="#scoreboard-en">Scores</a>
       <a href="#faq-en">FAQ</a>
     </nav>
     <nav class="nav" id="nav-tr" aria-label="Bölümler" hidden>
-      <a href="#try-tr">Dene</a>
       <a href="#how-tr">Nasıl çalışır?</a>
+      <a href="#try-tr" class="nav-try" data-try-open="items">Dene</a>
       <a href="#quickstart-tr">Kurulum</a>
       <a href="#scoreboard-tr">Skorlar</a>
       <a href="#faq-tr">SSS</a>
@@ -636,29 +764,36 @@
 <!-- ============================== ENGLISH ============================== -->
 <div class="lang" id="lang-en" lang="en">
 
-  <section class="hero wrap" id="try-en">
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" id="top-en" aria-labelledby="hero-title-en">
     <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
+    <div class="hero-top">
+      <span class="hero-lockup"><img src="assets/icon.png" alt="" width="28" height="28">ExileMentor MCP</span>
+      <span class="eyebrow">PyPI package · 13 MCP tools · no API key<span class="eyebrow-extra"> · offline after setup</span></span>
+    </div>
+    <h1 class="hero-tagline" id="hero-title-en">
+      <span class="tg-lead">Your AI app, now a Path of Exile 2 mentor.</span>
+      <span class="tg-line">Paste an item. Ask about a boss.</span>
+      <span class="tg-line">Get a <em>source-cited</em> answer.</span>
+    </h1>
+    <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-grid">
-      <div>
-        <div class="hero-copy">
-          <span class="eyebrow">PyPI package · 13 MCP tools · no API key · offline after setup</span>
-          <h1>ExileMentor MCP</h1>
-          <p class="tagline">Your AI app, now a Path of Exile 2 mentor. Paste an item. Ask about a boss. Get a <em>source-cited</em> answer.</p>
-          <p class="lead">ExileMentor plugs into Claude Desktop, Cursor or any MCP client, and includes a local web page. It runs on one verified offline data pack: game data, the wiki, Turkish names and mods.</p>
-          <div class="cta">
-            <a class="btn primary" href="#try-en" data-focus-demo>Try it now — no install</a>
-            <a class="btn" href="#quickstart-en">Install from PyPI</a>
-            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
-          </div>
-          <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Copy install command: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Copy</span></button>
-          <ul class="hero-badges" aria-label="Project facts">
-            <li class="green">Python 3.11+</li>
-            <li>No API key</li>
-            <li class="blue">Works offline after setup</li>
-            <li>MIT licence</li>
-          </ul>
+      <div class="hero-main">
+        <p class="lead">ExileMentor plugs into Claude Desktop, Cursor or any MCP client, and includes a local web page. It runs on one verified offline data pack: game data, the wiki, Turkish names and mods.</p>
+        <div class="cta">
+          <a class="btn primary" href="#try-en" data-try-open="items">Try it now — no install</a>
+          <a class="btn" href="#quickstart-en">Install from PyPI</a>
+          <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
         </div>
-
+        <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Copy install command: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Copy</span></button>
+        <ul class="hero-badges" aria-label="Project facts">
+          <li class="green">Python 3.11+</li>
+          <li>No API key</li>
+          <li class="blue">Works offline after setup</li>
+          <li>MIT licence</li>
+        </ul>
+      </div>
+      <aside class="hero-proof" aria-label="Evaluation summary">
         <div class="headline-score reveal">
           <div class="score-number">85.4%</div>
           <div class="score-copy">
@@ -673,52 +808,9 @@
           <li><span class="pt">▸</span><span><b>One verified offline data pack.</b> 274 docs → 2,082 passages, 141 bosses, 4,459 Turkish names.</span></li>
           <li><span class="pt">▸</span><span><b>Turkish support.</b> Paste Turkish clipboard items; tiers and roll ranges still resolve.</span></li>
         </ul>
-      </div>
-
-      <!-- live item bench -->
-      <div class="bench" data-demo="items" data-lang="en" aria-label="The Item Bench">
-        <div class="bench-bar">
-          <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBar">Browser mini-engine · 4 real samples</span></span>
-          <span>No server · no API key</span>
-        </div>
-        <div class="bench-body">
-          <label class="field-label" data-copy="samplesLabel">Pick a real item</label>
-          <div class="sample-row" data-role="samples" role="group" aria-label="Pick a real item"></div>
-          <label class="field-label" for="item-editor-en" data-copy="clipboardLabel">Clipboard text</label>
-          <textarea class="editor" id="item-editor-en" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
-          <div class="editor-foot">
-            <div class="preset-row" data-role="presets" role="group" aria-label="One-click experiments"></div>
-            <span class="input-lang" data-role="input-lang"></span>
-          </div>
-          <p class="hint-line" data-copy="clipboardHint"></p>
-          <p class="hint-line" data-role="preset-hint"></p>
-          <p class="delta-line" data-role="delta" hidden></p>
-          <p class="ask-line"><b data-copy="ask">You ask</b> <span data-copy="prompt">“Is this item any good? Which mods matter?”</span></p>
-          <pre class="tool-call" data-role="tool-call"></pre>
-          <div class="result-region" data-role="result" role="region" aria-label="Tool result" tabindex="0"></div>
-          <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-        <p class="scope-note" data-scope></p>
-      </div>
+      </aside>
     </div>
     <noscript><p class="hint-line">The live demo needs JavaScript. The rest of this page works without it.</p></noscript>
-  </section>
-
-  <!-- ============ BOSS PICKER ============ -->
-  <section class="block wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Try the boss tool</div>
-      <h2>Pick a boss. See structured fields, cited passages and missing data.</h2>
-      <p class="section-lead">Six boss records from the bundled wiki snapshot. Switch bosses to see the structured fields <code class="inline-code">get_boss_guide</code> returns, including fields the wiki does not fill in.</p>
-    </div>
-    <div class="boss-picker reveal" data-demo="bosses" data-lang="en" aria-label="Boss picker">
-      <label class="field-label" data-copy="bossPick">Pick a boss</label>
-      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Pick a boss"></div>
-      <p class="ask-line"><b data-copy="bossAsk">You ask</b> <span data-role="boss-prompt"></span></p>
-      <pre class="tool-call" data-role="boss-trace"></pre>
-      <div data-role="boss-result"></div>
-      <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
-    </div>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
@@ -746,20 +838,112 @@
       </div>
     </div>
     <p class="how-foot reveal">12 tools are read-only; 1 saves build profiles on your machine. No API key, no hosted service, no AI model inside ExileMentor.</p>
+  </section>
 
-    <details class="fold reveal">
-      <summary>How search works, and all 13 tools</summary>
-      <div class="fold-body">
-        <p><b>Search:</b> BM25 keyword search, plus meaning-based search with the optional <code>[rag]</code> extra (local Arctic v2 embeddings in LanceDB). Results are merged with RRF, and the top 25 can be re-ordered by a local re-ranker. A query bridge maps Turkish questions to English game terms. Every passage keeps its page, section, revision and licence.</p>
-        <div class="tool-grid">
-          <div class="tool-group"><b>Paste &amp; explain</b><code>explain_item · parse_item · compare_items</code><p>Line-by-line item breakdown with tiers, roll ranges and plain-language explanations. Turkish clipboard supported.</p></div>
-          <div class="tool-group"><b>Bosses &amp; mechanics</b><code>get_boss_guide · search_knowledge</code><p>Damage types, resistances, abilities, phases and cited wiki passages. Missing fields are flagged, not invented.</p></div>
-          <div class="tool-group"><b>Look things up</b><code>search_game_data · get_entry · get_mod_pool</code><p>Search 27,500+ entities; see which mods and tiers can roll on a base at your item level.</p></div>
-          <div class="tool-group"><b>Trade, vendor &amp; crafting</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Offline filter suggestions, a merchant-tab verdict and open-slot craft paths. No live prices.</p></div>
-          <div class="tool-group"><b>Your build</b><code>manage_build_profile</code><p>Save class, ascendancy, skill and priorities locally. The only tool that writes to disk.</p></div>
-          <div class="tool-group"><b>Data version</b><code>get_data_status</code><p>Which game version and data build you're on, and how fresh each layer is.</p></div>
-        </div>
-        <p style="margin-top:10px">Plus 3 MCP resources and 4 one-click prompt templates: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
+  <!-- ============ TRY IT: one collapsible hub ============ -->
+  <section class="block wrap try-section" id="try-en" aria-labelledby="try-title-en">
+    <details class="try-hub" data-try-hub>
+      <summary class="try-summary">
+        <span class="try-mark" aria-hidden="true"><img src="assets/motifs/motif-flask.svg" alt="" width="27" height="36"></span>
+        <span class="kicker">Try it · no install</span>
+        <h2 id="try-title-en">Open the live demo</h2>
+        <span class="try-sub">Item bench, boss picker and all 13 MCP tools, running in this page on bundled samples.</span>
+        <span class="try-side">
+          <span class="try-toggle" aria-hidden="true">
+            <span class="try-when-closed">Open</span>
+            <span class="try-when-open">Close</span>
+            <svg class="try-caret" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="try-chips" aria-hidden="true">
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>4 real items</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>6 boss records</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP tools</span>
+          </span>
+        </span>
+      </summary>
+      <div class="try-body">
+        <nav class="try-jumps" aria-label="Inside the demo">
+          <span class="try-jumps-label" aria-hidden="true">Inside</span>
+          <button type="button" class="try-jump" data-try-jump="items"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Item bench</button>
+          <button type="button" class="try-jump" data-try-jump="bosses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Boss picker</button>
+          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>All 13 MCP tools</button>
+        </nav>
+        <details class="try-panel" data-try-panel="items" open>
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>Item bench</b><span>4 real sample items. Pick one, edit a roll, and see tiers, roll ranges, the score and why.</span></span>
+            <span class="try-panel-meta">explain_item · evaluate_merchant_value</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="bench" data-demo="items" data-lang="en" aria-label="The Item Bench">
+              <div class="bench-bar">
+                <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBar">Browser mini-engine · 4 real samples</span></span>
+                <span>No server · no API key</span>
+              </div>
+              <div class="bench-body">
+                <label class="field-label" data-copy="samplesLabel">Pick a real item</label>
+                <div class="sample-row" data-role="samples" role="group" aria-label="Pick a real item"></div>
+                <label class="field-label" for="item-editor-en" data-copy="clipboardLabel">Clipboard text</label>
+                <textarea class="editor" id="item-editor-en" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+                <div class="editor-foot">
+                  <div class="preset-row" data-role="presets" role="group" aria-label="One-click experiments"></div>
+                  <span class="input-lang" data-role="input-lang"></span>
+                </div>
+                <p class="hint-line" data-copy="clipboardHint"></p>
+                <p class="hint-line" data-role="preset-hint"></p>
+                <p class="delta-line" data-role="delta" hidden></p>
+                <p class="ask-line"><b data-copy="ask">You ask</b> <span data-copy="prompt">“Is this item any good? Which mods matter?”</span></p>
+                <pre class="tool-call" data-role="tool-call"></pre>
+                <div class="result-region" data-role="result" role="region" aria-label="Tool result" tabindex="0"></div>
+                <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+              <p class="scope-note" data-scope></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="try-panel" data-try-panel="bosses" id="try-boss-en">
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/boss-skull.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>Boss picker</b><span>6 real boss records. Structured fields, cited wiki passages and the fields the wiki leaves empty.</span></span>
+            <span class="try-panel-meta">get_boss_guide</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="boss-picker" data-demo="bosses" data-lang="en" aria-label="Boss picker">
+              <label class="field-label" data-copy="bossPick">Pick a boss</label>
+              <div class="sample-row" data-role="boss-chips" role="group" aria-label="Pick a boss"></div>
+              <p class="ask-line"><b data-copy="bossAsk">You ask</b> <span data-role="boss-prompt"></span></p>
+              <pre class="tool-call" data-role="boss-trace"></pre>
+              <div data-role="boss-result"></div>
+              <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="try-panel" data-try-panel="tools" id="try-tools-en">
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/try-chest.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>All 13 MCP tools</b><span>What your AI app can call, how search works, and the prompt templates that ship with it.</span></span>
+            <span class="try-panel-meta">12 read-only · 1 writes</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="hub-tools">
+              <p><b>Search:</b> BM25 keyword search, plus meaning-based search with the optional <code>[rag]</code> extra (local Arctic v2 embeddings in LanceDB). Results are merged with RRF, and the top 25 can be re-ordered by a local re-ranker. A query bridge maps Turkish questions to English game terms. Every passage keeps its page, section, revision and licence.</p>
+              <div class="tool-grid">
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="28" height="28"></span><b>Paste &amp; explain</b></div><code>explain_item · parse_item · compare_items</code><p>Line-by-line item breakdown with tiers, roll ranges and plain-language explanations. Turkish clipboard supported.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/boss-skull.svg" alt="" width="28" height="28"></span><b>Bosses &amp; mechanics</b></div><code>get_boss_guide · search_knowledge</code><p>Damage types, resistances, abilities, phases and cited wiki passages. Missing fields are flagged, not invented.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/book-lens.svg" alt="" width="28" height="28"></span><b>Look things up</b></div><code>search_game_data · get_entry · get_mod_pool</code><p>Search 27,500+ entities; see which mods and tiers can roll on a base at your item level.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/trade-scales.svg" alt="" width="28" height="28"></span><b>Trade, vendor &amp; crafting</b></div><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Offline filter suggestions, a merchant-tab verdict and open-slot craft paths. No live prices.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/build-rune.svg" alt="" width="28" height="28"></span><b>Your build</b></div><code>manage_build_profile</code><p>Save class, ascendancy, skill and priorities locally. The only tool that writes to disk.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/hourglass.svg" alt="" width="28" height="28"></span><b>Data version</b></div><code>get_data_status</code><p>Which game version and data build you're on, and how fresh each layer is.</p></div>
+              </div>
+              <p>Plus 3 MCP resources and 4 one-click prompt templates: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
+            </div>
+          </div>
+        </details>
       </div>
     </details>
   </section>
@@ -773,6 +957,13 @@
     </div>
     <div class="install-grid">
       <div class="code-card reveal">
+        <div class="code-head">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
+          <div>
+            <b>Quick start</b>
+            <small>Copy these commands into your terminal.</small>
+          </div>
+        </div>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
@@ -821,8 +1012,13 @@
 
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
-        <h3>Holdout2 (unseen hard test)</h3>
-        <div class="sub">48 player-style questions · locked before tuning · scored once · 2,082-passage build</div>
+        <div class="score-h">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/medal-gem.svg" alt="" width="30" height="30"></span>
+          <div>
+            <h3>Holdout2 (unseen hard test)</h3>
+            <div class="sub">48 player-style questions · locked before tuning · scored once · 2,082-passage build</div>
+          </div>
+        </div>
         <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Keyword search only <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b><b data-v="mrr">0.5323</b><b data-v="ndcg" class="active">0.5607</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.8125" data-mrr="0.5951" data-ndcg="0.6257" style="--w:62.6%"><div class="bar-meta"><span class="name">Arctic v2 keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8125</b><b data-v="mrr">0.5951</b><b data-v="ndcg" class="active">0.6257</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.8542" data-mrr="0.6378" data-ndcg="0.6632" style="--w:66.3%"><div class="bar-meta"><span class="name">Arctic v2 + GTE re-ranker <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8542</b><b data-v="mrr">0.6378</b><b data-v="ndcg" class="active">0.6632</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -830,8 +1026,13 @@
       </div>
 
       <div class="score-panel reveal" data-set="gold">
-        <h3>Gold set (broad known-answer test)</h3>
-        <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended</div>
+        <div class="score-h">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/gem-cluster.svg" alt="" width="30" height="30"></span>
+          <div>
+            <h3>Gold set (broad known-answer test)</h3>
+            <div class="sub">201 questions: 99 hand-written + 30 template-generated + 72 open-ended</div>
+          </div>
+        </div>
         <div class="bar-row" data-hit="0.8905" data-mrr="0.8532" data-ndcg="0.8417" style="--w:84.2%"><div class="bar-meta"><span class="name">Keyword search only <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.8905</b><b data-v="mrr">0.8532</b><b data-v="ndcg" class="active">0.8417</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.9353" data-mrr="0.8798" data-ndcg="0.8712" style="--w:87.1%"><div class="bar-meta"><span class="name">Arctic v2 keyword + meaning search <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9353</b><b data-v="mrr">0.8798</b><b data-v="ndcg" class="active">0.8712</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.9453" data-mrr="0.8871" data-ndcg="0.8802" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + GTE re-ranker <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.9453</b><b data-v="mrr">0.8871</b><b data-v="ndcg" class="active">0.8802</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -841,7 +1042,7 @@
     <p class="proof-note reveal">Holdout2 is the harder 48-question test; Gold is the broader 201-question set. Default: Arctic v2 + Jina v2 (CC BY-NC 4.0, non-commercial). For commercial use, Arctic v2 + GTE is the Apache-2.0 alternative; on Gold nDCG they are nearly tied (0.8802 vs 0.8801).</p>
 
     <details class="fold reveal">
-      <summary>Other checks (not re-run for v0.6.0)</summary>
+      <summary class="has-ic"><img class="sum-ic" src="assets/icons/shield-check.svg" alt="" width="20" height="20" aria-hidden="true"><span>Other checks (not re-run for v0.6.0)</span></summary>
       <div class="fold-body">
         <p><b>Automated checks (100%):</b> item facts (26 cases), boss data fields (55 bosses × 4 fields), saying "not in my data" instead of guessing (abstention) 15/15, every claim tied to a cited source (grounding) 1,328/1,328 checks, and Turkish output (55 bosses × 9 checks).</p>
         <p><b>AI-graded answers (v0.4.1 run, not re-run for v0.6.0):</b> DeepSeek answers 95.7%, Qwen answers 87.7% — 301 questions answered by two AI models through a real local MCP connection and graded by separate AI judges.</p>
@@ -849,7 +1050,7 @@
       </div>
     </details>
     <details class="fold reveal">
-      <summary>Score history (v0.4.1 → v0.6.0)</summary>
+      <summary class="has-ic"><img class="sum-ic" src="assets/icons/chart-scroll.svg" alt="" width="20" height="20" aria-hidden="true"><span>Score history (v0.4.1 → v0.6.0)</span></summary>
       <div class="fold-body">
         <p><b>v0.4.1 (starting point, 254 docs / 1,856 passages):</b> Holdout2 keyword-only 66.7% · nDCG 0.448; keyword + meaning 58.3% · nDCG 0.393; overall project score ~92.9%.</p>
         <p><b>v0.4.2 (second tuning round, no new AI model):</b> stricter version/topic filtering, no stray glossary matches, up to 8 extra related search terms, 13 new explainer cards (55→68), 430-term glossary → keyword-only 77.1% (+10.4 points), keyword + meaning 72.9% (+14.6 points); overall 94.96% / 95.18%.</p>
@@ -885,7 +1086,7 @@
   <!-- ============ FAQ ============ -->
   <section class="block wrap" id="faq-en">
     <div class="section-head reveal">
-      <div class="kicker">FAQ</div>
+      <div class="kicker has-ic"><img src="assets/icons/lantern.svg" alt="" width="22" height="22" aria-hidden="true">FAQ</div>
       <h2>Common questions</h2>
     </div>
     <div class="faq-list reveal">
@@ -960,29 +1161,36 @@
 <!-- ============================== TÜRKÇE ============================== -->
 <div class="lang" id="lang-tr" lang="tr" hidden>
 
-  <section class="hero wrap" id="try-tr">
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" id="top-tr" aria-labelledby="hero-title-tr">
     <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
+    <div class="hero-top">
+      <span class="hero-lockup"><img src="assets/icon.png" alt="" width="28" height="28">ExileMentor MCP</span>
+      <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok<span class="eyebrow-extra"> · çevrimdışı</span></span>
+    </div>
+    <h1 class="hero-tagline" id="hero-title-tr">
+      <span class="tg-lead">Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru.</span>
+      <span class="tg-line">Eşya yapıştır. Boss sor.</span>
+      <span class="tg-line"><em>Kaynaklı</em> yanıt al.</span>
+    </h1>
+    <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-grid">
-      <div>
-        <div class="hero-copy">
-          <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok · çevrimdışı</span>
-          <h1>ExileMentor MCP</h1>
-          <p class="tagline">Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru. Eşya yapıştır. Boss sor. <em>Kaynaklı</em> yanıt al.</p>
-          <p class="lead">ExileMentor; Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır ve kendi yerel web sayfasıyla gelir. Tek doğrulanmış çevrimdışı veri paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
-          <div class="cta">
-            <a class="btn primary" href="#try-tr" data-focus-demo>Hemen dene — kurulum yok</a>
-            <a class="btn" href="#quickstart-tr">PyPI'dan kur</a>
-            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
-          </div>
-          <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Kurulum komutunu kopyala: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Kopyala</span></button>
-          <ul class="hero-badges" aria-label="Proje bilgileri">
-            <li class="green">Python 3.11+</li>
-            <li>API anahtarı yok</li>
-            <li class="blue">Kurulumdan sonra çevrimdışı</li>
-            <li>MIT lisansı</li>
-          </ul>
+      <div class="hero-main">
+        <p class="lead">ExileMentor; Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır ve kendi yerel web sayfasıyla gelir. Tek doğrulanmış çevrimdışı veri paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
+        <div class="cta">
+          <a class="btn primary" href="#try-tr" data-try-open="items">Hemen dene — kurulum yok</a>
+          <a class="btn" href="#quickstart-tr">PyPI'dan kur</a>
+          <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
         </div>
-
+        <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Kurulum komutunu kopyala: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Kopyala</span></button>
+        <ul class="hero-badges" aria-label="Proje bilgileri">
+          <li class="green">Python 3.11+</li>
+          <li>API anahtarı yok</li>
+          <li class="blue">Kurulumdan sonra çevrimdışı</li>
+          <li>MIT lisansı</li>
+        </ul>
+      </div>
+      <aside class="hero-proof" aria-label="Değerlendirme özeti">
         <div class="headline-score reveal">
           <div class="score-number">%85,4</div>
           <div class="score-copy">
@@ -997,52 +1205,9 @@
           <li><span class="pt">▸</span><span><b>Tek doğrulanmış çevrimdışı veri paketi.</b> 274 belge → 2.082 parça, 141 boss, 4.459 Türkçe isim.</span></li>
           <li><span class="pt">▸</span><span><b>Türkçe desteği.</b> Türkçe panodan eşya yapıştır; tier ve roll aralıkları yine çözülür.</span></li>
         </ul>
-      </div>
-
-      <!-- live item bench -->
-      <div class="bench" data-demo="items" data-lang="tr" aria-label="Eşya Tezgâhı">
-        <div class="bench-bar">
-          <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBarTr">Tarayıcı mini motoru · 4 gerçek örnek</span></span>
-          <span>Sunucu yok · API anahtarı yok</span>
-        </div>
-        <div class="bench-body">
-          <label class="field-label" data-copy="samplesLabel">Gerçek bir eşya seç</label>
-          <div class="sample-row" data-role="samples" role="group" aria-label="Gerçek bir eşya seç"></div>
-          <label class="field-label" for="item-editor-tr" data-copy="clipboardLabel">Pano metni</label>
-          <textarea class="editor" id="item-editor-tr" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
-          <div class="editor-foot">
-            <div class="preset-row" data-role="presets" role="group" aria-label="Tek tıkla dene"></div>
-            <span class="input-lang" data-role="input-lang"></span>
-          </div>
-          <p class="hint-line" data-copy="clipboardHint"></p>
-          <p class="hint-line" data-role="preset-hint"></p>
-          <p class="delta-line" data-role="delta" hidden></p>
-          <p class="ask-line"><b data-copy="ask">Sen sorarsın</b> <span data-copy="prompt">“Bu eşya iyi mi? Hangi modlar önemli?”</span></p>
-          <pre class="tool-call" data-role="tool-call"></pre>
-          <div class="result-region" data-role="result" role="region" aria-label="Araç sonucu" tabindex="0"></div>
-          <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-        <p class="scope-note" data-scope></p>
-      </div>
+      </aside>
     </div>
     <noscript><p class="hint-line">Canlı demo için JavaScript gerekir. Sayfanın geri kalanı JavaScript olmadan da çalışır.</p></noscript>
-  </section>
-
-  <!-- ============ BOSS PICKER ============ -->
-  <section class="block wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Boss aracını dene</div>
-      <h2>Bir boss seç. Yapılandırılmış alanları, kaynaklı pasajları ve eksik verileri gör.</h2>
-      <p class="section-lead">Paketli wiki anlık görüntüsünden altı boss kaydı. Boss'u değiştir; <code class="inline-code">get_boss_guide</code> aracının döndürdüğü yapılandırılmış alanları ve wiki'nin doldurmadığı alanları gör.</p>
-    </div>
-    <div class="boss-picker reveal" data-demo="bosses" data-lang="tr" aria-label="Boss seçici">
-      <label class="field-label" data-copy="bossPick">Bir boss seç</label>
-      <div class="sample-row" data-role="boss-chips" role="group" aria-label="Bir boss seç"></div>
-      <p class="ask-line"><b data-copy="bossAsk">Sen sorarsın</b> <span data-role="boss-prompt"></span></p>
-      <pre class="tool-call" data-role="boss-trace"></pre>
-      <div data-role="boss-result"></div>
-      <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
-    </div>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
@@ -1070,20 +1235,112 @@
       </div>
     </div>
     <p class="how-foot reveal">12 araç yalnızca okur; 1'i build profillerini bilgisayarında saklar. API anahtarı, barındırılan hizmet ve ExileMentor içinde yapay zekâ modeli yok.</p>
+  </section>
 
-    <details class="fold reveal">
-      <summary>Arama nasıl çalışır ve 13 aracın tümü</summary>
-      <div class="fold-body">
-        <p><b>Arama:</b> BM25 kelime araması; isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde yerel Arctic v2 gömmeleri). Sonuçlar RRF ile birleştirilir, ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar. Her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
-        <div class="tool-grid">
-          <div class="tool-group"><b>Yapıştır &amp; açıkla</b><code>explain_item · parse_item · compare_items</code><p>Tier, roll aralığı ve sade açıklamayla satır satır eşya dökümü. Türkçe panoya destekli.</p></div>
-          <div class="tool-group"><b>Boss'lar &amp; mekanikler</b><code>get_boss_guide · search_knowledge</code><p>Hasar türleri, dirençler, yetenekler, fazlar ve kaynaklı wiki pasajları. Eksik alanlar uydurulmaz, işaretlenir.</p></div>
-          <div class="tool-group"><b>Veriye bak</b><code>search_game_data · get_entry · get_mod_pool</code><p>27.500+ varlıkta ara; bir tabana item seviyesinde hangi modların ve hangi tier'ların çıkabileceğini gör.</p></div>
-          <div class="tool-group"><b>Takas, satıcı &amp; üretim</b><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Çevrimdışı filtre önerileri, satıcı sekmesi kararı ve açık slot üretim yolu. Canlı fiyat yok.</p></div>
-          <div class="tool-group"><b>Build'in</b><code>manage_build_profile</code><p>Sınıf, yükseliş, beceri ve öncelikleri yerelde kaydet. Diske yazan tek araç.</p></div>
-          <div class="tool-group"><b>Veri sürümü</b><code>get_data_status</code><p>Hangi oyun sürümü ve veri derlemesinde olduğunu, her katmanın ne kadar güncel olduğunu söyler.</p></div>
-        </div>
-        <p style="margin-top:10px">Ayrıca 3 MCP kaynağı ve 4 tek tık istem şablonu: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
+  <!-- ============ TRY IT: one collapsible hub ============ -->
+  <section class="block wrap try-section" id="try-tr" aria-labelledby="try-title-tr">
+    <details class="try-hub" data-try-hub>
+      <summary class="try-summary">
+        <span class="try-mark" aria-hidden="true"><img src="assets/motifs/motif-flask.svg" alt="" width="27" height="36"></span>
+        <span class="kicker">Dene · kurulum yok</span>
+        <h2 id="try-title-tr">Canlı demoyu aç</h2>
+        <span class="try-sub">Eşya tezgâhı, boss seçici ve 13 MCP aracının tümü bu sayfada, paketli örneklerle çalışır.</span>
+        <span class="try-side">
+          <span class="try-toggle" aria-hidden="true">
+            <span class="try-when-closed">Aç</span>
+            <span class="try-when-open">Kapat</span>
+            <svg class="try-caret" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="try-chips" aria-hidden="true">
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>4 gerçek eşya</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>6 boss kaydı</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP aracı</span>
+          </span>
+        </span>
+      </summary>
+      <div class="try-body">
+        <nav class="try-jumps" aria-label="Demoda neler var">
+          <span class="try-jumps-label" aria-hidden="true">İçinde</span>
+          <button type="button" class="try-jump" data-try-jump="items"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Eşya tezgâhı</button>
+          <button type="button" class="try-jump" data-try-jump="bosses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Boss seçici</button>
+          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP aracı</button>
+        </nav>
+        <details class="try-panel" data-try-panel="items" open>
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>Eşya tezgâhı</b><span>4 gerçek örnek eşya. Birini seç, bir roll değerini değiştir; tier, roll aralığı, puan ve nedenini gör.</span></span>
+            <span class="try-panel-meta">explain_item · evaluate_merchant_value</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="bench" data-demo="items" data-lang="tr" aria-label="Eşya Tezgâhı">
+              <div class="bench-bar">
+                <span class="bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-copy="benchBarTr">Tarayıcı mini motoru · 4 gerçek örnek</span></span>
+                <span>Sunucu yok · API anahtarı yok</span>
+              </div>
+              <div class="bench-body">
+                <label class="field-label" data-copy="samplesLabel">Gerçek bir eşya seç</label>
+                <div class="sample-row" data-role="samples" role="group" aria-label="Gerçek bir eşya seç"></div>
+                <label class="field-label" for="item-editor-tr" data-copy="clipboardLabel">Pano metni</label>
+                <textarea class="editor" id="item-editor-tr" data-role="editor" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+                <div class="editor-foot">
+                  <div class="preset-row" data-role="presets" role="group" aria-label="Tek tıkla dene"></div>
+                  <span class="input-lang" data-role="input-lang"></span>
+                </div>
+                <p class="hint-line" data-copy="clipboardHint"></p>
+                <p class="hint-line" data-role="preset-hint"></p>
+                <p class="delta-line" data-role="delta" hidden></p>
+                <p class="ask-line"><b data-copy="ask">Sen sorarsın</b> <span data-copy="prompt">“Bu eşya iyi mi? Hangi modlar önemli?”</span></p>
+                <pre class="tool-call" data-role="tool-call"></pre>
+                <div class="result-region" data-role="result" role="region" aria-label="Araç sonucu" tabindex="0"></div>
+                <p class="sr-only" data-role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+              <p class="scope-note" data-scope></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="try-panel" data-try-panel="bosses" id="try-boss-tr">
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/boss-skull.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>Boss seçici</b><span>6 gerçek boss kaydı. Yapılandırılmış alanlar, kaynaklı wiki pasajları ve wiki'nin boş bıraktığı alanlar.</span></span>
+            <span class="try-panel-meta">get_boss_guide</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="boss-picker" data-demo="bosses" data-lang="tr" aria-label="Boss seçici">
+              <label class="field-label" data-copy="bossPick">Bir boss seç</label>
+              <div class="sample-row" data-role="boss-chips" role="group" aria-label="Bir boss seç"></div>
+              <p class="ask-line"><b data-copy="bossAsk">Sen sorarsın</b> <span data-role="boss-prompt"></span></p>
+              <pre class="tool-call" data-role="boss-trace"></pre>
+              <div data-role="boss-result"></div>
+              <p class="sr-only" data-role="boss-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="try-panel" data-try-panel="tools" id="try-tools-tr">
+          <summary class="try-panel-summary">
+            <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/try-chest.svg" alt="" width="20" height="20"></span>
+            <span class="try-panel-title"><b>13 MCP aracının tümü</b><span>Yapay zekâ uygulamanın çağırabileceği araçlar, arama nasıl çalışır ve paketle gelen istem şablonları.</span></span>
+            <span class="try-panel-meta">12 salt okunur · 1 yazar</span>
+            <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="try-panel-body">
+            <div class="hub-tools">
+              <p><b>Arama:</b> BM25 kelime araması; isteğe bağlı <code>[rag]</code> ekiyle anlam araması (LanceDB içinde yerel Arctic v2 gömmeleri). Sonuçlar RRF ile birleştirilir, ilk 25 aday isteğe bağlı yerel bir yeniden sıralayıcıyla yeniden sıralanır. Bir sorgu köprüsü Türkçe soruları İngilizce oyun terimlerine bağlar. Her pasaj sayfa, bölüm, revizyon ve lisans bilgisini korur.</p>
+              <div class="tool-grid">
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="28" height="28"></span><b>Yapıştır &amp; açıkla</b></div><code>explain_item · parse_item · compare_items</code><p>Tier, roll aralığı ve sade açıklamayla satır satır eşya dökümü. Türkçe panoya destekli.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/boss-skull.svg" alt="" width="28" height="28"></span><b>Boss'lar &amp; mekanikler</b></div><code>get_boss_guide · search_knowledge</code><p>Hasar türleri, dirençler, yetenekler, fazlar ve kaynaklı wiki pasajları. Eksik alanlar uydurulmaz, işaretlenir.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/book-lens.svg" alt="" width="28" height="28"></span><b>Veriye bak</b></div><code>search_game_data · get_entry · get_mod_pool</code><p>27.500+ varlıkta ara; bir tabana item seviyesinde hangi modların ve hangi tier'ların çıkabileceğini gör.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/trade-scales.svg" alt="" width="28" height="28"></span><b>Takas, satıcı &amp; üretim</b></div><code>generate_trade_query · evaluate_merchant_value · suggest_crafting_path</code><p>Çevrimdışı filtre önerileri, satıcı sekmesi kararı ve açık slot üretim yolu. Canlı fiyat yok.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/build-rune.svg" alt="" width="28" height="28"></span><b>Build'in</b></div><code>manage_build_profile</code><p>Sınıf, yükseliş, beceri ve öncelikleri yerelde kaydet. Diske yazan tek araç.</p></div>
+                <div class="tool-group"><div class="tool-title"><span class="ic-tile ic-tile--38" aria-hidden="true"><img src="assets/icons/hourglass.svg" alt="" width="28" height="28"></span><b>Veri sürümü</b></div><code>get_data_status</code><p>Hangi oyun sürümü ve veri derlemesinde olduğunu, her katmanın ne kadar güncel olduğunu söyler.</p></div>
+              </div>
+              <p>Ayrıca 3 MCP kaynağı ve 4 tek tık istem şablonu: <code>item-coach</code>, <code>compare-two-items</code>, <code>mechanic-tutor</code>, <code>boss-coach</code>.</p>
+            </div>
+          </div>
+        </details>
       </div>
     </details>
   </section>
@@ -1097,6 +1354,13 @@
     </div>
     <div class="install-grid">
       <div class="code-card reveal">
+        <div class="code-head">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/quill-scroll.svg" alt="" width="28" height="28"></span>
+          <div>
+            <b>Hızlı başlangıç</b>
+            <small>Bu komutları terminaline yapıştır.</small>
+          </div>
+        </div>
         <div class="code-wrap"><pre><code><span class="p">pipx</span> install exile-mentor-mcp
 <span class="p">exile-mentor</span> setup
 <span class="p">exile-mentor</span> mcp-config
@@ -1145,8 +1409,13 @@
 
     <div class="score-grid">
       <div class="score-panel reveal" data-set="holdout">
-        <h3>Holdout2 (görülmemiş zor test)</h3>
-        <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 2.082 parçalı veri seti</div>
+        <div class="score-h">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/medal-gem.svg" alt="" width="30" height="30"></span>
+          <div>
+            <h3>Holdout2 (görülmemiş zor test)</h3>
+            <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 2.082 parçalı veri seti</div>
+          </div>
+        </div>
         <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Yalnızca kelime araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b><b data-v="mrr">0,5323</b><b data-v="ndcg" class="active">0,5607</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.8125" data-mrr="0.5951" data-ndcg="0.6257" style="--w:62.6%"><div class="bar-meta"><span class="name">Arctic v2 kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8125</b><b data-v="mrr">0,5951</b><b data-v="ndcg" class="active">0,6257</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.8542" data-mrr="0.6378" data-ndcg="0.6632" style="--w:66.3%"><div class="bar-meta"><span class="name">Arctic v2 + GTE yeniden sıralayıcı <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8542</b><b data-v="mrr">0,6378</b><b data-v="ndcg" class="active">0,6632</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -1154,8 +1423,13 @@
       </div>
 
       <div class="score-panel reveal" data-set="gold">
-        <h3>Altın Set (geniş referans testi)</h3>
-        <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72</div>
+        <div class="score-h">
+          <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/gem-cluster.svg" alt="" width="30" height="30"></span>
+          <div>
+            <h3>Altın Set (geniş referans testi)</h3>
+            <div class="sub">201 soru: elle yazılmış 99 + şablondan 30 + açık uçlu 72</div>
+          </div>
+        </div>
         <div class="bar-row" data-hit="0.8905" data-mrr="0.8532" data-ndcg="0.8417" style="--w:84.2%"><div class="bar-meta"><span class="name">Yalnızca kelime araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,8905</b><b data-v="mrr">0,8532</b><b data-v="ndcg" class="active">0,8417</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.9353" data-mrr="0.8798" data-ndcg="0.8712" style="--w:87.1%"><div class="bar-meta"><span class="name">Arctic v2 kelime + anlam araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9353</b><b data-v="mrr">0,8798</b><b data-v="ndcg" class="active">0,8712</b></span></div><div class="track"><div class="fill"></div></div></div>
         <div class="bar-row" data-hit="0.9453" data-mrr="0.8871" data-ndcg="0.8802" style="--w:88.0%"><div class="bar-meta"><span class="name">Arctic v2 + GTE yeniden sıralayıcı <span class="tag">Apache-2.0</span> <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,9453</b><b data-v="mrr">0,8871</b><b data-v="ndcg" class="active">0,8802</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -1165,7 +1439,7 @@
     <p class="proof-note reveal">Holdout2 daha zor 48 soruluk testtir; Gold daha geniş 201 soruluk settir. Varsayılan: Arctic v2 + Jina v2 (CC BY-NC 4.0, ticari olmayan). Ticari kullanım için Apache-2.0 alternatifi Arctic v2 + GTE'dir; Gold nDCG'de neredeyse eşittirler (0,8802 / 0,8801).</p>
 
     <details class="fold reveal">
-      <summary>Diğer kontroller (v0.6.0'da yeniden ölçülmedi)</summary>
+      <summary class="has-ic"><img class="sum-ic" src="assets/icons/shield-check.svg" alt="" width="20" height="20" aria-hidden="true"><span>Diğer kontroller (v0.6.0'da yeniden ölçülmedi)</span></summary>
       <div class="fold-body">
         <p><b>Otomatik kontroller (%100):</b> eşya bilgileri (26 vaka), boss veri alanları (55 boss × 4 alan), bilmediğinde "verimde yok" diyebilme (kaçınma) 15/15, her iddianın kaynağa bağlı olması (dayanak) 1.328/1.328 kontrol ve Türkçe çıktı (55 boss × 9 kontrol).</p>
         <p><b>Yapay zekâ hakemli yanıtlar (v0.4.1 ölçümü, v0.6.0'da yeniden ölçülmedi):</b> DeepSeek yanıtları %95,7, Qwen yanıtları %87,7 — 301 soru iki yapay zekâ modeli tarafından gerçek yerel MCP bağlantısı üzerinden yanıtlandı ve ayrı yapay zekâ hakemler puanladı.</p>
@@ -1173,7 +1447,7 @@
       </div>
     </details>
     <details class="fold reveal">
-      <summary>Skor geçmişi (v0.4.1 → v0.6.0)</summary>
+      <summary class="has-ic"><img class="sum-ic" src="assets/icons/chart-scroll.svg" alt="" width="20" height="20" aria-hidden="true"><span>Skor geçmişi (v0.4.1 → v0.6.0)</span></summary>
       <div class="fold-body">
         <p><b>v0.4.1 (başlangıç, 254 belge / 1.856 parça):</b> Holdout2 yalnızca kelime %66,7 · nDCG 0,448; kelime + anlam %58,3 · nDCG 0,393; toplam proje puanı ~%92,9.</p>
         <p><b>v0.4.2 (2. ayar turu, yeni yapay zekâ modeli yok):</b> sürüme/konuya göre daha sıkı filtreleme, yanlış sözlük eşleşmelerini önleme, sorguya en fazla 8 ilgili ek terim, 13 yeni açıklama kartı (55→68), 430 terimli sözlük → yalnızca kelime %77,1 (+10,4 puan), kelime + anlam %72,9 (+14,6 puan); toplam %94,96 / %95,18.</p>
@@ -1209,7 +1483,7 @@
   <!-- ============ FAQ ============ -->
   <section class="block wrap" id="faq-tr">
     <div class="section-head reveal">
-      <div class="kicker">SSS</div>
+      <div class="kicker has-ic"><img src="assets/icons/lantern.svg" alt="" width="22" height="22" aria-hidden="true">SSS</div>
       <h2>Sık sorulan sorular</h2>
     </div>
     <div class="faq-list reveal">
@@ -1490,6 +1764,7 @@
     setMeta(lang);
     observePanel(panels[lang]);
     if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ } }
+    syncTryHash(lang);
     if (typeof onScroll === "function") onScroll();
   }
   buttons.forEach(function (button) { button.addEventListener("click", function () { applyLang(button.dataset.lang, true); }); });
@@ -1532,26 +1807,98 @@
     if (reducedMotion) window.scrollTo(0, 0); else window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* ---------- hero CTA focuses the demo editor when it is already in view ---------- */
-  document.querySelectorAll("[data-focus-demo]").forEach(function (link) {
+  /* ---------- try hub: one collapsible box; CTA, nav and hash links open it ---------- */
+  var booted = false;
+  var TRY_HASH_RE = /^#try-(?:(boss|tools|items)-)?(en|tr)$/;
+  function parseTryHash(hash) {
+    var m = TRY_HASH_RE.exec(hash || "");
+    if (!m) return null;
+    return { lang: m[2], panel: m[1] === "boss" ? "bosses" : (m[1] || "items") };
+  }
+  function tryHash(lang, panel) {
+    if (panel === "bosses") return "#try-boss-" + lang;
+    if (panel === "tools") return "#try-tools-" + lang;
+    return "#try-" + lang;
+  }
+  function revealTry(lang, panel) {
+    var section = document.getElementById("try-" + lang);
+    var hub = section && section.querySelector("[data-try-hub]");
+    if (!hub) return null;
+    hub.open = true;
+    var wanted = panel === "bosses" || panel === "boss" ? "bosses" : panel === "tools" ? "tools" : panel === "items" ? "items" : null;
+    if (!wanted) return { section: section, hub: hub, panel: null };
+    var target = section.querySelector('[data-try-panel="' + wanted + '"]');
+    if (target) target.open = true;
+    return { section: section, hub: hub, panel: target || null };
+  }
+  function openTry(lang, panel, opts) {
+    opts = opts || {};
+    lang = lang === "tr" ? "tr" : "en";
+    panel = panel === "boss" || panel === "bosses" ? "bosses" : panel === "tools" ? "tools" : "items";
+    var res = revealTry(lang, panel);
+    if (!res) return;
+    if (opts.hash !== false) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search + tryHash(lang, panel)); } catch (e) { /* ignore */ }
+    }
+    var scrollTarget = panel === "items" ? res.section : (res.panel || res.section);
+    if (opts.scroll !== false && scrollTarget && scrollTarget.scrollIntoView) {
+      scrollTarget.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+    if (opts.focus !== false) {
+      var focusTarget = (panel === "items" ? res.hub : (res.panel || res.hub)).querySelector("summary");
+      if (focusTarget && focusTarget.focus) focusTarget.focus({ preventScroll: true });
+    }
+  }
+  function syncTryHash(lang) {
+    if (!booted) return;
+    var m = /^#((?:try|try-boss|try-tools)|how|quickstart|scoreboard|faq)-(en|tr)$/.exec(window.location.hash || "");
+    if (!m || m[2] === lang) return;
+    var hash = "#" + m[1] + "-" + lang;
+    try { history.replaceState(null, "", window.location.pathname + window.location.search + hash); } catch (e) { /* ignore */ }
+    if (m[1].indexOf("try") === 0) {
+      var panel = m[1] === "try-boss" ? "bosses" : m[1] === "try-tools" ? "tools" : "items";
+      openTry(lang, panel, { hash: false, focus: false, scroll: panel !== "items" });
+    }
+  }
+  document.querySelectorAll("a[data-try-open]").forEach(function (link) {
     link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var panel = link.closest(".lang");
-      var editor = panel && panel.querySelector('[data-demo="items"] [data-role="editor"]');
-      if (!editor) return;
-      if (editor.getBoundingClientRect().top < window.innerHeight) {
-        event.preventDefault();
-        editor.focus();
-        editor.scrollIntoView({ block: "center", behavior: "smooth" });
-      }
+      var lang = panel && panel.lang === "tr" ? "tr" : "en";
+      event.preventDefault();
+      openTry(lang, link.dataset.tryOpen || "items");
     });
+  });
+  document.querySelectorAll("button[data-try-jump]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var host = btn.closest(".lang");
+      var lang = host && host.lang === "tr" ? "tr" : "en";
+      openTry(lang, btn.dataset.tryJump || "items");
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var t = parseTryHash(window.location.hash);
+    if (!t) return;
+    var active = document.documentElement.lang === "tr" ? "tr" : "en";
+    if (t.lang !== active) applyLang(t.lang, true);
+    openTry(t.lang, t.panel, { hash: false, focus: false, scroll: t.panel !== "items" });
   });
 
   var params = new URLSearchParams(window.location.search);
   var fromUrl = params.get("lang");
+  var hashTry = parseTryHash(window.location.hash);
   var stored = null;
   try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-  var initial = fromUrl ? normalize(fromUrl) : (stored ? normalize(stored) : normalize(navigator.language));
+  var initial = fromUrl ? normalize(fromUrl) : (hashTry ? hashTry.lang : (stored ? normalize(stored) : normalize(navigator.language)));
   applyLang(initial, false);
+  booted = true;
+  if (hashTry) {
+    var activeTry = initial;
+    if (initial !== hashTry.lang) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search + tryHash(activeTry, hashTry.panel)); } catch (e) { /* ignore */ }
+    }
+    openTry(activeTry, hashTry.panel, { hash: false, focus: false });
+  }
 })();
 </script>
 <script src="assets/demo-data.js" defer></script>

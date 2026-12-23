@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="siG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe8b6"/><stop offset=".5" stop-color="#f2c36b"/><stop offset="1" stop-color="#c98a32"/>
+    </linearGradient>
+    <linearGradient id="siB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e1eeff"/><stop offset=".48" stop-color="#6ea8ff"/><stop offset="1" stop-color="#2c5aa8"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 14.5h32V51H13z" fill="#131923" stroke="url(#siG)" stroke-width="2.8"/>
+    <rect x="8" y="7.5" width="44" height="9" rx="4.5" fill="#18202d" stroke="url(#siG)" stroke-width="2.6"/>
+    <path d="M46.5 10v3.5" stroke="#f2c36b" stroke-width="1.7" opacity=".6"/>
+    <rect x="8" y="47.5" width="36" height="9" rx="4.5" fill="#18202d" stroke="url(#siG)" stroke-width="2.6"/>
+    <path d="M20 24h17M20 30h13M20 36h9" stroke="#f2c36b" stroke-width="2" opacity=".82"/>
+    <path d="M41.4 32h11.2l4.4 9.2-4.6 9.3-5.4 4.8-5.4-4.8-4.6-9.3z" fill="#11151d" stroke="#11151d" stroke-width="6"/>
+    <path d="M41.4 32h11.2l4.4 9.2-4.6 9.3-5.4 4.8-5.4-4.8-4.6-9.3z" fill="url(#siB)" stroke="url(#siG)" stroke-width="2.2"/>
+    <path d="M37 41.2h20M44.6 41.2 47 55.3M49.4 41.2 47 55.3" stroke="#101828" stroke-width="1.6" opacity=".55"/>
+    <path d="M42.8 34.2 47.4 40" stroke="#fff4d6" stroke-width="1.8" opacity=".65"/>
+  </g>
+</svg>
