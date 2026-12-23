@@ -97,6 +97,17 @@ def test_rag_showcase_is_always_open_with_pipeline_diagram() -> None:
         assert "lic-rows" in block
 
 
+def test_landing_opens_in_english_by_default() -> None:
+    # no browser-language sniffing and no stored override: `/` always boots in English
+    assert "navigator.language" not in INDEX
+    assert "STORAGE_KEY" not in INDEX
+    assert "localStorage" not in INDEX
+    assert 'var initial = fromUrl ? normalize(fromUrl) : (hashTry ? hashTry.lang : "en");' in INDEX
+    # Turkish stays reachable via the language switch and explicit links
+    assert 'data-lang="tr"' in INDEX
+    assert 'hreflang="tr" href="https://alikula37.github.io/exile-mentor-mcp/?lang=tr"' in INDEX
+
+
 def test_index_html_has_social_meta_and_structured_data() -> None:
     assert (
         'property="og:image" content="https://alikula37.github.io/exile-mentor-mcp/assets/og-card.png'

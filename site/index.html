@@ -2528,7 +2528,6 @@
 
 <script>
 (function () {
-  var STORAGE_KEY = "exilementor.lang";
   var TITLES = {
     en: "ExileMentor MCP — Source-cited Path of Exile 2 answers for your AI app",
     tr: "ExileMentor MCP — Yapay zekâ uygulaman için kaynaklı Path of Exile 2 yanıtları"
@@ -2718,7 +2717,7 @@
   });
 
   /* ---------- language switch ---------- */
-  function applyLang(lang, persist) {
+  function applyLang(lang) {
     lang = lang === "tr" ? "tr" : "en";
     document.documentElement.lang = lang;
     document.title = TITLES[lang];
@@ -2732,11 +2731,10 @@
     document.querySelectorAll(".copy-btn").forEach(function (btn) { if (!btn.classList.contains("done")) btn.textContent = COPY_LABELS[lang]; });
     setMeta(lang);
     observePanel(panels[lang]);
-    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ } }
     syncTryHash(lang);
     if (typeof onScroll === "function") onScroll();
   }
-  buttons.forEach(function (button) { button.addEventListener("click", function () { applyLang(button.dataset.lang, true); }); });
+  buttons.forEach(function (button) { button.addEventListener("click", function () { applyLang(button.dataset.lang); }); });
 
   /* ---------- scroll progress, nav highlight, back to top ---------- */
   var progressBar = document.getElementById("scroll-progress");
@@ -2849,17 +2847,16 @@
     var t = parseTryHash(window.location.hash);
     if (!t) return;
     var active = document.documentElement.lang === "tr" ? "tr" : "en";
-    if (t.lang !== active) applyLang(t.lang, true);
+    if (t.lang !== active) applyLang(t.lang);
     openTry(t.lang, t.panel, { hash: false, focus: false, scroll: t.panel !== "items" });
   });
 
   var params = new URLSearchParams(window.location.search);
   var fromUrl = params.get("lang");
   var hashTry = parseTryHash(window.location.hash);
-  var stored = null;
-  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-  var initial = fromUrl ? normalize(fromUrl) : (hashTry ? hashTry.lang : (stored ? normalize(stored) : normalize(navigator.language)));
-  applyLang(initial, false);
+  // English is the default; Turkish is one click away (or via ?lang=tr / -tr deep links).
+  var initial = fromUrl ? normalize(fromUrl) : (hashTry ? hashTry.lang : "en");
+  applyLang(initial);
   booted = true;
   if (hashTry) {
     var activeTry = initial;

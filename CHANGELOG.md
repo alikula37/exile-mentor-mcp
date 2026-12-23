@@ -5,6 +5,11 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 
 ## Unreleased
 
+- **English default on the landing page (2026-12-23)**: opening
+  `/exile-mentor-mcp/` now always starts in English — browser-language detection
+  and the stored `exilementor.lang` override were removed. Turkish stays one
+  click away via the `Türkçe` switch; `?lang=tr` and `-tr` try-hub deep links
+  still open Turkish directly. `tests/test_site_sharing.py` guards the default.
 - **GitHub Pages sharing + design polish (2026-12-23)**:
   - Social preview card 1200×630 (`site/assets/og-card.png` for `og:image` /
     `twitter:image`; same card copied to `assets/social-preview.png` for the
