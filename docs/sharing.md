@@ -66,39 +66,31 @@ Prefilled share links (Türkçe, `?lang=tr`):
 
 ### LinkedIn — English
 
-> Path of Exile 2 has a steep learning curve; I struggled with it too. So I built **ExileMentor MCP**: a RAG + MCP system improved step by step with measurable scores and a disciplined, repeatable test process (measure → change one thing → score the locked test once).
+> PoE2's learning curve hit me hard, I struggled with it too. So I built a RAG + MCP project to help me learn the game, measuring and improving it step by step: ExileMentor MCP.
 >
-> It started as a small experiment; it is now an end-to-end portfolio project. A local MCP server + CLI that plugs into Claude Desktop, Cursor or any MCP client, with 13 MCP tools and a small in-browser preview demo. Paste an item, ask about a boss, search the wiki — answers come with sources. No API key; one verified offline data pack: 274 documents / 2,082 passages / 141 bosses.
+> It started as a small experiment and kind of grew on its own. It's a local server that plugs into Claude Desktop, Cursor or any MCP client. You paste an item, ask about a boss, search the wiki, and it gives you sourced facts and wiki passages instead of guessing. 13 tools, all running on your own machine; no API key, one verified offline data pack. I also added a small browser demo you can try without installing anything, but that demo isn't the MCP server itself, it's just a copy running on sample items.
 >
-> What I measured:
-> - Locked 48-question Holdout2 test: top-5 hit rate 66.7% → 85.4%; nDCG@5 0.448 → 0.682
-> - 201-question Gold set: Hit@5 94.5%
-> - Retrieval stack: BM25 + Arctic v2 embeddings + RRF + Jina v2 re-ranker
-> - One change per version, one score on the locked test; raw JSON results and experiment reports are public (the project's own evaluation, not an independent human review)
+> Search was where I spent most of my time. I added meaning-based search next to keyword search, merged the results and reranked them, then started measuring. I treated it like a small experiment: measure, change one thing, measure again. On the locked 48-question hard test the top-5 hit rate went from around 66.7% to 85.4%. On the broader 201-question set it's 94.5%. These are my own tests, not an independent review; raw results and experiment notes are public.
 >
-> PyPI: `exile-mentor-mcp` 0.6.0 · Glama: 13 tools, TDQS **A (4.5/5)** · MIT code
+> Honestly I also wanted this to be something I could show in job interviews, a RAG + MCP project I actually built and measured. It's on PyPI as `exile-mentor-mcp` 0.6.0, and Glama lists it with 13 tools and a TDQS of A (4.5/5).
 >
-> Interactive demo, all scores, pipeline diagram and reports: https://alikula37.github.io/exile-mentor-mcp/
+> If you're curious, the demo, all the scores and experiment reports are here: https://alikula37.github.io/exile-mentor-mcp/
 >
-> #MCP #RAG #PathOfExile2 #OpenSource #AI
+> #PathOfExile2 #MCP #RAG
 
 ### LinkedIn — Türkçe
 
-> Path of Exile 2'nin öğrenme eğrisi dik; ben de zorlandım. Bu yüzden oyunu öğrenmeyi kolaylaştıracak, ölçülebilir skorlarla ve adım adım bilimsel test düzeniyle (ölç → tek değişiklik yap → kilitli testte bir kez puanla) geliştirdiğim bir RAG + MCP sistemi kurdum: **ExileMentor MCP**.
+> PoE2'nin öğrenme kısmı bana çok ağır geldi, ben de zorlandım; o yüzden oyunu öğrenmeme yardımcı olacak, sürekli ölçüp adım adım geliştirdiğim bir RAG + MCP projesi yaptım: ExileMentor MCP.
 >
-> Başta küçük bir deneydi; şimdi portföyümde gösterebileceğim uçtan uca bir proje. Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanan yerel bir sunucu; 13 MCP aracı, CLI ve tarayıcıdan deneyebileceğiniz küçük bir ön izleme demosu var. Eşya yapıştır, boss sor, wiki'de ara; kaynaklı yanıtlar. API anahtarı yok, tek doğrulanmış çevrimdışı veri paketi: 274 belge / 2.082 pasaj / 141 boss.
+> Aslında küçük bir deney olarak başladı, sonra kendi kendine büyüdü. Claude Desktop, Cursor ya da MCP kullanan herhangi bir yapay zekâ uygulamasına bağlanan yerel bir sunucu bu. Eşya metnini yapıştırıyorsun, boss soruyorsun, wiki'de aratıyorsun; uydurmak yerine kaynaklı bilgi ve wiki pasajları veriyor. 13 araç var, hepsi kendi bilgisayarında çalışıyor; API anahtarı yok, tek doğrulanmış çevrimdışı veri paketi var. Tarayıcıdan kurulum yapmadan bakabileceğin küçük bir demo da koydum ama o demo MCP sunucusunun kendisi değil, örnek eşyalar üzerinde çalışan bir kopya.
 >
-> Ölçüm tarafı:
-> - Kilitli 48 soruluk Holdout2 testi: ilk 5 isabet %66,7 → %85,4; nDCG@5 0,448 → 0,682
-> - 201 soruluk Gold set: Hit@5 %94,5
-> - Arama hattı: BM25 + Arctic v2 anlam gömmeleri + RRF + Jina v2 yeniden sıralayıcı
-> - Her sürümde tek değişiklik, kilitli testte tek ölçüm; ham JSON sonuçları ve deney raporları açık (kendi değerlendirmemiz; bağımsız insan hakemi değil)
+> En çok uğraştığım yer arama tarafı oldu. Kelime aramasının yanına anlam aramasını ekledim, sonuçları birleştirip yeniden sıralattım; sonra ölçmeye başladım. Kendi çapımda bir deney gibi ilerledim: ölç, tek bir şeyi değiştir, tekrar ölç. 48 soruluk kilitli zor testte ilk 5 isabet oranı ilk başta %66,7 civarındaydı, en son %85,4'e çıktı. 201 soruluk daha geniş sette %94,5. Bunlar benim kendi testlerim, bağımsız bir hakem değil; ham sonuçları ve deney notlarını da açık bıraktım.
 >
-> PyPI: `exile-mentor-mcp` 0.6.0 · Glama: 13 araç, TDQS **A (4.5/5)** · Kod MIT
+> Açıkçası bunu iş görüşmelerimde de gösterebileceğim bir şey haline getirmek istedim; hem RAG hem MCP tarafını gerçekten kurduğum, ölçtüğüm bir proje olsun istedim. PyPI'da `exile-mentor-mcp` 0.6.0 olarak duruyor, Glama'da 13 araçla listeleniyor ve TDQS'te A (4.5/5) almış.
 >
-> İnteraktif demo, tüm skorlar, akış diyagramı ve raporlar: https://alikula37.github.io/exile-mentor-mcp/
+> Merak eden olursa demo, tüm skorlar ve deney raporları şurada: https://alikula37.github.io/exile-mentor-mcp/
 >
-> #MCP #RAG #PathOfExile2 #AçıkKaynak #YapayZeka
+> #PathOfExile2 #MCP #RAG
 
 ### Reddit (r/PathOfExile2 and similar) — post body
 
