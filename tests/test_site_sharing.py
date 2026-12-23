@@ -97,6 +97,43 @@ def test_rag_showcase_is_always_open_with_pipeline_diagram() -> None:
         assert "lic-rows" in block
 
 
+def test_browser_demo_is_distinct_from_the_mcp_server_and_glama_is_linked() -> None:
+    for stale in (
+        "Try it now — no install",
+        "Hemen dene — kurulum yok",
+        "Open the live demo",
+        "Canlı demoyu aç",
+        "all 13 MCP tools, running in this page",
+        "13 MCP aracının tümü bu sayfada",
+        "the full package runs the same tools locally",
+        "tam paket aynı araçları paketli veri",
+    ):
+        assert stale not in INDEX, stale
+    assert ">Open the browser demo</a>" in INDEX
+    assert ">Tarayıcı demosunu aç</a>" in INDEX
+    # Glama button sits beside GitHub in both hero CTA rows (plus the two footer links)
+    assert INDEX.count("https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp") >= 4
+    assert INDEX.count(">Glama ↗</a>") == 2
+    # the open hub states plainly that it is not the MCP server (EN + TR)
+    assert '<p class="try-note" role="note"><b>Not the MCP server.</b>' in INDEX
+    assert '<p class="try-note" role="note"><b>MCP sunucusu değil.</b>' in INDEX
+    assert "All 13 MCP tools" not in INDEX
+    assert "13 MCP aracının tümü" not in INDEX
+    assert "The 13 MCP tools (installed server)" in INDEX
+    assert "13 MCP aracı (kurulu sunucu)" in INDEX
+    assert "13-tool catalogue" in INDEX and "13 araç kataloğu" in INDEX
+    # RAG diagram and scoreboard are labelled as the installed server's stack
+    assert "Inside the installed MCP retrieval pipeline" in INDEX
+    assert "Kurulu MCP sunucusundaki arama hattı" in INDEX
+    assert "Every tested setup of the installed retrieval stack" in INDEX
+    assert "scored once per setup" in INDEX
+    # the in-page demo scope note no longer quotes v0.5.0 numbers
+    demo = (SITE / "assets" / "demo.js").read_text(encoding="utf-8")
+    for stale in ("1,923", "1.923", "18,697", "18.697"):
+        assert stale not in demo, stale
+    assert "2,082" in demo and "2.082" in demo
+
+
 def test_landing_opens_in_english_by_default() -> None:
     # no browser-language sniffing and no stored override: `/` always boots in English
     assert "navigator.language" not in INDEX
@@ -126,7 +163,8 @@ def test_index_html_has_social_meta_and_structured_data() -> None:
     assert {"WebSite", "SoftwareApplication", "FAQPage"} <= set(by_type)
     assert by_type["SoftwareApplication"]["softwareVersion"] == __version__
     assert f"v{__version__}" in INDEX
-    assert len(by_type["FAQPage"]["mainEntity"]) == 6
+    assert len(by_type["FAQPage"]["mainEntity"]) == 7
+    assert by_type["FAQPage"]["mainEntity"][0]["name"] == "Is the browser demo the MCP server?"
 
 
 def test_share_rows_cover_both_languages() -> None:

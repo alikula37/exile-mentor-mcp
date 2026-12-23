@@ -23,11 +23,11 @@ Tek PyPI paketi · 13 MCP aracı · tek doğrulanmış çevrimdışı veri paket
 
 > Bağımsız bir topluluk projesidir. Bu ürün Grinding Gear Games ile hiçbir şekilde ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile ve Path of Exile 2, Grinding Gear Games Limited'in ticari markalarıdır.
 
-## Tarayıcıda deneyin (kurulum yok)
+## Tarayıcı demosunu deneyin (kurulum yok)
 
-[**Etkileşimli sayfayı açın →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi:
+[**Etkileşimli sayfayı açın →**](https://alikula37.github.io/exile-mentor-mcp/) — tek tıkla English / Türkçe geçişi. Eşya Tezgâhı ve Boss seçici bir tarayıcı demosudur, MCP sunucusu değildir; gerçek 13 araçlı MCP sunucusu aşağıdaki kurulumu ister.
 
-- **Tek “Dene” kutusu:** canlı eşya tezgâhı, boss seçici ve 13 aracın tümü “Nasıl çalışır?” bölümünün altında tek bir kapalı **Dene** panelinde durur — yalnızca denemek istediğinizde açın. İlk ekran metin ağırlıklı kalır: başlık üstte tam genişlikte, 85.4% skor kartı yanında.
+- **Tek “Dene” kutusu (tarayıcı demosu):** eşya tezgâhı ve boss seçici, tarayıcınızda dört örnek eşya ve altı boss kaydı üzerinde çalışan küçük bir JavaScript kopyasıdır; 13 araç kataloğu yanlarında durur. Denemek istediğinizde açın; ilk ekran metin ağırlıklı kalır: başlık üstte tam genişlikte, 85.4% skor kartı yanında.
 - **Eşya Tezgâhı — gerçekten etkileşimli:** dört gerçek pano eşyasından birini seçin, herhangi bir sayıyı değiştirin ya da **Düşük roll / Kusursuz roll** düğmesine basın. Eşleşen her mod, tier, roll aralığı ve çevrimdışı değer puanı anında yeniden hesaplanır (sayfa içinde küçük bir motorla `explain_item` + `evaluate_merchant_value` — sunucu yok, API anahtarı yok, yapay zekâ modeli yok). Varsayılan Altın Yüzük'te *Düşük roll* puanı 97'den 30'a düşürür ve T1 Can'ı T8'e çevirir.
 - **Boss seçici:** altı gerçek boss kaydı arasında geçiş yapın; hasar türleri, dirençler, aşamalar, kaynaklı wiki pasajları ve açık "veride yok" alanlarını görün.
 - **Tam skor tablosu:** hero'da tek manşet skor, aşağıda Hit@5 / MRR / nDCG@5 geçişli tüm test edilen kurulumlar — ve derin kanıt, gelişim ve yöntem katlanır bölümlerde.
@@ -218,6 +218,6 @@ Kutu açılışında hibrit arama `snowflake-arctic-embed-m-v2.0` + `jina-rerank
 - [docs/sharing.md](docs/sharing.md) — paylaşım kiti: sosyal önizleme kartı, hazır bağlantılar, kopyala-yapıştır metinler (EN/TR) ve GitHub sosyal önizleme adımı
 - [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/release.md](docs/release.md) · [docs/glama.md](docs/glama.md) · [CHANGELOG.md](CHANGELOG.md)
 - [NOTICE.md](NOTICE.md) — veri ve model lisansları
-- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 245 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
+- CI: `.github/workflows/ci.yml` (Python 3.11–3.13, `[rag]` işi, paket/veri doğrulaması; 246 test) · Pages: `.github/workflows/pages.yml` (bu iki dilli sayfa) · Sürüm: `.github/workflows/release.yml` (`v*` etiketlerinde PyPI Trusted Publishing) · Veri tazeliği: `.github/workflows/data-refresh.yml` (günlük kontrol + otomatik birleştirme PR'ı)
 
 **v0.5.0** 2026-12-22'de PyPI/GitHub'da `exile-mentor-data-0.5.0.zip` (+ `.sha256`, 18.553.995 bayt) ile yayımlandı. **v0.6.0** 2026-12-23'te PyPI/GitHub'da yayımlandı (Release çalıştırması `51178136228`, CI `51178126720`, Pages `51178126780`): `exile-mentor-data-0.6.0.zip` (+ `.sha256`, 18.632.758 bayt, sha256 `6d367fc5…7dd2`). En yüksek skorlu kombinasyonu (varsayılan Arctic v2 + Jina v2, v1c tablo-duyarlı korpus, sürüm self-query, çelişki kuralı) içerir; Glama senkronizasyonu [docs/glama.md](docs/glama.md) içindeki manuel adımdır. Kod **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).

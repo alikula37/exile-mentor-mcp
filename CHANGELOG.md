@@ -5,6 +5,26 @@ All notable changes to ExileMentor MCP are documented here. Versioning follows
 
 ## Unreleased
 
+- **Landing page copy audit: browser demo vs MCP server (2026-12-23)**:
+  hero CTA is now `Open the browser demo` / `Tarayıcı demosunu aç`, the Try hub
+  is `Try the browser demo` / `Tarayıcı demosunu dene` (kicker `Browser demo ·
+  no install` / `Tarayıcı demosu · kurulum yok`), and its old claim that all 13
+  MCP tools run in the page was removed. A visible `Not the MCP server.` /
+  `MCP sunucusu değil.` note inside the opened hub explains the 4-sample-item /
+  6-boss-record JavaScript copy and points to `pipx install` + `exile-mentor
+  setup`; the tools panel is now `The 13 MCP tools (installed server)` / `13
+  MCP aracı (kurulu sunucu)` and the catalogue chip says `13-tool catalogue` /
+  `13 araç kataloğu`. Added `Glama ↗` beside GitHub in both hero CTA rows.
+  RAG diagram and scoreboard are labelled as the installed retrieval stack, the
+  RAG footnote repeats that the in-page demo is a separate JS copy, and the
+  score panel sub says `scored once per setup`. How-it-works step 1 now includes
+  `exile-mentor setup`; hero badges/eyebrow and Turkish strings clarify offline
+  applies to the basic install after setup; meta description says the server
+  returns source-cited facts and passages. `demo.js` scope notes updated from
+  stale 1,923 passages / 18,697 mods to the 2,082-passage corpus and the full
+  RePoE mod pool. New FAQ `Is the browser demo the MCP server?` / `Tarayıcıdaki
+  demo MCP sunucusu mu?` (JSON-LD now 7 Q&As); footer disclaimer updated;
+  README (EN/TR) and `docs/sharing.md` LinkedIn posts (TR + EN) rewritten.
 - **English default on the landing page (2026-12-23)**: opening
   `/exile-mentor-mcp/` now always starts in English — browser-language detection
   and the stored `exilementor.lang` override were removed. Turkish stays one

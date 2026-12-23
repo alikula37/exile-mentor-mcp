@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ExileMentor MCP — Source-cited Path of Exile 2 answers for your AI app</title>
-  <meta name="description" id="meta-desc" content="Paste an item, ask about a boss, search the wiki. ExileMentor plugs into Claude Desktop, Cursor or any MCP client and answers from one verified offline Path of Exile 2 data pack.">
+  <meta name="description" id="meta-desc" content="Paste an item, ask about a boss, search the wiki. ExileMentor plugs into Claude Desktop, Cursor or any MCP client and returns source-cited facts and wiki passages from one verified offline Path of Exile 2 data pack.">
   <meta name="theme-color" content="#0c0e13">
   <meta name="robots" content="index, follow">
   <link rel="canonical" id="canonical-link" href="https://alikula37.github.io/exile-mentor-mcp/">
@@ -68,6 +68,11 @@
         "@type": "FAQPage",
         "@id": "https://alikula37.github.io/exile-mentor-mcp/#faq",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the browser demo the MCP server?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. The Item bench and Boss picker on this page are a small JavaScript copy running on four sample items and six boss records; no MCP server, model or network is used. The real 13-tool MCP server is what you install from PyPI (pipx install exile-mentor-mcp, then exile-mentor setup), and it connects to Claude Desktop, Cursor or any MCP client."}
+          },
           {
             "@type": "Question",
             "name": "Do I need to know how to code?",
@@ -186,6 +191,8 @@
     .hero-main { padding-top: 2px; }
     .hero p.lead { color: var(--muted); margin: 0 0 20px; font-size: 16px; max-width: 54ch; }
     .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .cta-quiet { display: inline-flex; align-items: center; gap: 2px; }
+    .cta-quiet .btn.quiet { padding-left: 10px; padding-right: 10px; }
     .hero-proof .headline-score { margin-top: 0; }
     .hero-proof .hero-points { margin-top: 12px; }
 
@@ -358,6 +365,10 @@
     .try-jump svg { width: 14px; height: 14px; color: var(--accent-2); flex: none; }
     .try-jump:hover { border-color: var(--accent); color: var(--accent-2); background: var(--accent-soft); }
     .try-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .try-note { margin: 0; padding: 10px 12px; border: 1px solid rgba(224, 170, 74, 0.28); border-radius: 12px; background: rgba(8, 10, 14, 0.5); color: #b9c2d2; font-size: 12.5px; line-height: 1.55; }
+    .try-note b { color: var(--accent-2); }
+    .try-note a { font-weight: 600; }
+    .try-note code { font-size: 11.5px; color: #d7dce5; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-soft); border-radius: 5px; padding: 1px 5px; }
     .try-hub[open] > .try-body { animation: hub-in .22s ease both; }
     @keyframes hub-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .try-panel { background: rgba(19, 23, 31, 0.78); border: 1px solid var(--border); border-radius: 14px; scroll-margin-top: 78px; transition: border-color .2s ease, background .2s ease; }
@@ -1258,7 +1269,7 @@
     <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
     <div class="hero-top">
       <span class="hero-lockup"><img src="assets/icon.png" alt="" width="28" height="28">ExileMentor MCP</span>
-      <span class="eyebrow">PyPI package · 13 MCP tools · no API key<span class="eyebrow-extra"> · offline after setup</span></span>
+      <span class="eyebrow">PyPI package · 13 MCP tools · no API key<span class="eyebrow-extra"> · basic install offline after setup</span></span>
     </div>
     <h1 class="hero-tagline" id="hero-title-en">
       <span class="tg-lead">Your AI app, now a Path of Exile 2 mentor.</span>
@@ -1270,15 +1281,18 @@
       <div class="hero-main">
         <p class="lead">ExileMentor plugs into Claude Desktop, Cursor or any MCP client, and includes a local web page. It runs on one verified offline data pack: game data, the wiki, Turkish names and mods.</p>
         <div class="cta">
-          <a class="btn primary" href="#try-en" data-try-open="items">Try it now — no install</a>
+          <a class="btn primary" href="#try-en" data-try-open="items">Open the browser demo</a>
           <a class="btn" href="#quickstart-en">Install from PyPI</a>
-          <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+          <span class="cta-quiet">
+            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+            <a class="btn quiet" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" target="_blank" rel="noopener noreferrer">Glama ↗</a>
+          </span>
         </div>
         <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Copy install command: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Copy</span></button>
         <ul class="hero-badges" aria-label="Project facts">
           <li class="green">Python 3.11+</li>
           <li>No API key</li>
-          <li class="blue">Works offline after setup</li>
+          <li class="blue">Basic install offline after setup</li>
           <li>MIT licence</li>
         </ul>
       </div>
@@ -1313,7 +1327,7 @@
       <div class="step">
         <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-amber.svg" width="42" height="42" alt=""></span>
         <h3><span class="step-k">Step 1</span>Connect it once</h3>
-        <p>Install from PyPI, run <code>exile-mentor mcp-config</code>, and paste the printed block into Claude Desktop, Cursor or any MCP client.</p>
+        <p>Install from PyPI, run <code>exile-mentor setup</code> then <code>exile-mentor mcp-config</code>, and paste the printed block into Claude Desktop, Cursor or any MCP client.</p>
       </div>
       <div class="step">
         <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-azure.svg" width="42" height="42" alt=""></span>
@@ -1334,9 +1348,9 @@
     <details class="try-hub" data-try-hub>
       <summary class="try-summary">
         <span class="try-mark" aria-hidden="true"><img src="assets/motifs/motif-flask.svg" alt="" width="27" height="36"></span>
-        <span class="kicker">Try it · no install</span>
-        <h2 id="try-title-en">Open the live demo</h2>
-        <span class="try-sub">Item bench, boss picker and all 13 MCP tools, running in this page on bundled samples.</span>
+        <span class="kicker">Browser demo · no install</span>
+        <h2 id="try-title-en">Try the browser demo</h2>
+        <span class="try-sub">The item bench and boss picker run in your browser on four sample items and six boss records. The installed 13-tool MCP server needs setup.</span>
         <span class="try-side">
           <span class="try-toggle" aria-hidden="true">
             <span class="try-when-closed">Open</span>
@@ -1346,7 +1360,7 @@
           <span class="try-chips" aria-hidden="true">
             <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>4 real items</span>
             <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>6 boss records</span>
-            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP tools</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13-tool catalogue</span>
           </span>
         </span>
       </summary>
@@ -1355,8 +1369,9 @@
           <span class="try-jumps-label" aria-hidden="true">Inside</span>
           <button type="button" class="try-jump" data-try-jump="items"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Item bench</button>
           <button type="button" class="try-jump" data-try-jump="bosses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Boss picker</button>
-          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>All 13 MCP tools</button>
+          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13-tool catalogue</button>
         </nav>
+        <p class="try-note" role="note"><b>Not the MCP server.</b> The item bench and boss picker are a small JavaScript copy of <code>explain_item</code>, <code>evaluate_merchant_value</code> and <code>get_boss_guide</code> on 4 sample items and 6 boss records. No server, model or network runs here. The real 13-tool MCP server starts after <a href="#quickstart-en">installation</a>: <code>pipx install exile-mentor-mcp</code>, then <code>exile-mentor setup</code>.</p>
         <details class="try-panel" data-try-panel="items" open>
           <summary class="try-panel-summary">
             <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="20" height="20"></span>
@@ -1414,7 +1429,7 @@
         <details class="try-panel" data-try-panel="tools" id="try-tools-en">
           <summary class="try-panel-summary">
             <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/try-chest.svg" alt="" width="20" height="20"></span>
-            <span class="try-panel-title"><b>All 13 MCP tools</b><span>What your AI app can call, how search works, and the prompt templates that ship with it.</span></span>
+            <span class="try-panel-title"><b>The 13 MCP tools (installed server)</b><span>What your AI app can call after installation, how search works, and the prompt templates that ship with it.</span></span>
             <span class="try-panel-meta">12 read-only · 1 writes</span>
             <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
@@ -1491,7 +1506,7 @@
         <figure class="rag-visual" data-rag-diagram>
           <div class="ragmap" aria-labelledby="ragmap-heading-en">
           <div class="ragmap-head">
-            <p class="ragmap-heading" id="ragmap-heading-en">Inside the hybrid retrieval pipeline</p>
+            <p class="ragmap-heading" id="ragmap-heading-en">Inside the installed MCP retrieval pipeline</p>
             <span class="ragmap-chips" aria-hidden="true">
               <span class="ragmap-chip ragmap-chip--jade">Runs locally</span>
               <span class="ragmap-chip">[rag] optional</span>
@@ -1681,7 +1696,7 @@
           </div>
 
           <div class="ragmap-foot">
-            <p>The keyword lane ships in the base install. The meaning lane, RRF and the optional reranker switch on with the <code>[rag]</code> extra.</p>
+            <p>The keyword lane ships in the base install. The meaning lane, RRF and the optional reranker switch on with the <code>[rag]</code> extra. The in-page browser demo is a separate JavaScript copy.</p>
           </div>
           </div>
         </figure>
@@ -1730,7 +1745,7 @@
     <div class="section-head reveal">
       <div class="kicker">Scores &amp; checks</div>
       <h2>Search scores and checks.</h2>
-      <p class="section-lead">Every tested setup on the locked Holdout2 test and the broader Gold set, plus the checks that do not fit in one number.</p>
+      <p class="section-lead">Every tested setup of the installed retrieval stack on the locked Holdout2 test and the broader Gold set, plus the checks that do not fit in one number.</p>
     </div>
 
     <div class="metric-switch reveal" role="group" aria-label="Metric">
@@ -1745,7 +1760,7 @@
           <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/medal-gem.svg" alt="" width="30" height="30"></span>
           <div>
             <h3>Holdout2 (unseen hard test)</h3>
-            <div class="sub">48 player-style questions · locked before tuning · scored once · 2,082-passage build</div>
+            <div class="sub">48 player-style questions · locked before tuning · scored once per setup · 2,082-passage build</div>
           </div>
         </div>
         <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Keyword search only <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0.7708</b><b data-v="mrr">0.5323</b><b data-v="ndcg" class="active">0.5607</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -1820,6 +1835,10 @@
     </div>
     <div class="faq-list reveal">
       <details class="faq-item">
+        <summary>Is the browser demo the MCP server?</summary>
+        <div class="faq-body"><p>No. The Item bench and Boss picker on this page are a small JavaScript copy running on four sample items and six boss records; no MCP server, model or network is used. The real 13-tool MCP server is what you install from PyPI (<code>pipx install exile-mentor-mcp</code>, then <code>exile-mentor setup</code>), and it connects to Claude Desktop, Cursor or any MCP client.</p></div>
+      </details>
+      <details class="faq-item">
         <summary>Do I need to know how to code?</summary>
         <div class="faq-body"><p>No. <code>exile-mentor ui</code> opens a local web page where you paste an item or ask a question. For AI chat apps that support MCP (Claude Desktop, Cursor, etc.), <code>exile-mentor mcp-config</code> prints a ready-to-paste settings block.</p></div>
       </details>
@@ -1881,7 +1900,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <p>Independent community project. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile and Path of Exile 2 are trademarks of Grinding Gear Games Limited. The browser demo runs on four real sample items and six real boss records; the full package runs the same tools locally against the bundled data pack. Glama also offers a temporary developer test page (raw tool output, not a chatbot).</p>
+      <p>Independent community project. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile and Path of Exile 2 are trademarks of Grinding Gear Games Limited. The browser demo is a small JavaScript copy running on four sample items and six boss records; the installed package runs the actual 13-tool MCP server locally against the bundled data pack. Glama also offers a temporary developer test page (raw tool output, not a chatbot).</p>
       <p>Code is open source under the MIT licence. PoE2 Wiki text is used under CC BY-NC-SA 3.0 (non-commercial, share-alike, credit required); Jina Reranker v2 is CC BY-NC 4.0 (non-commercial only). See <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
     </div>
   </footer>
@@ -1895,7 +1914,7 @@
     <img class="hero-atlas" src="assets/motifs/motif-atlas.svg" alt="" aria-hidden="true" width="1440" height="900" decoding="async">
     <div class="hero-top">
       <span class="hero-lockup"><img src="assets/icon.png" alt="" width="28" height="28">ExileMentor MCP</span>
-      <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok<span class="eyebrow-extra"> · çevrimdışı</span></span>
+      <span class="eyebrow">PyPI paketi · 13 MCP aracı · API anahtarı yok<span class="eyebrow-extra"> · kurulumdan sonra çevrimdışı</span></span>
     </div>
     <h1 class="hero-tagline" id="hero-title-tr">
       <span class="tg-lead">Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru.</span>
@@ -1907,15 +1926,18 @@
       <div class="hero-main">
         <p class="lead">ExileMentor; Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır ve kendi yerel web sayfasıyla gelir. Tek doğrulanmış çevrimdışı veri paketiyle çalışır: oyun verisi, wiki, Türkçe isimler ve modlar.</p>
         <div class="cta">
-          <a class="btn primary" href="#try-tr" data-try-open="items">Hemen dene — kurulum yok</a>
+          <a class="btn primary" href="#try-tr" data-try-open="items">Tarayıcı demosunu aç</a>
           <a class="btn" href="#quickstart-tr">PyPI'dan kur</a>
-          <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+          <span class="cta-quiet">
+            <a class="btn quiet" href="https://github.com/alikula37/exile-mentor-mcp">GitHub ↗</a>
+            <a class="btn quiet" href="https://glama.ai/mcp/servers/alikula37/exile-mentor-mcp" target="_blank" rel="noopener noreferrer">Glama ↗</a>
+          </span>
         </div>
         <button type="button" class="install-pill" data-install-pill="pipx install exile-mentor-mcp" aria-label="Kurulum komutunu kopyala: pipx install exile-mentor-mcp"><span class="sigil">$</span><span>pipx install exile-mentor-mcp</span><span class="copy-hint" data-copy-hint>Kopyala</span></button>
         <ul class="hero-badges" aria-label="Proje bilgileri">
           <li class="green">Python 3.11+</li>
           <li>API anahtarı yok</li>
-          <li class="blue">Kurulumdan sonra çevrimdışı</li>
+          <li class="blue">Temel kurulum kurulumdan sonra çevrimdışı</li>
           <li>MIT lisansı</li>
         </ul>
       </div>
@@ -1950,7 +1972,7 @@
       <div class="step">
         <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-amber.svg" width="42" height="42" alt=""></span>
         <h3><span class="step-k">Adım 1</span>Bir kez bağla</h3>
-        <p>PyPI'dan kur, <code>exile-mentor mcp-config</code> komutunu çalıştır ve ekrana gelen bloğu Claude Desktop, Cursor veya herhangi bir MCP istemcisine yapıştır.</p>
+        <p>PyPI'dan kur, <code>exile-mentor setup</code> ve <code>exile-mentor mcp-config</code> komutlarını çalıştır, ekrana gelen bloğu Claude Desktop, Cursor veya herhangi bir MCP istemcisine yapıştır.</p>
       </div>
       <div class="step">
         <span class="n socket" aria-hidden="true"><img src="assets/motifs/socket-azure.svg" width="42" height="42" alt=""></span>
@@ -1971,9 +1993,9 @@
     <details class="try-hub" data-try-hub>
       <summary class="try-summary">
         <span class="try-mark" aria-hidden="true"><img src="assets/motifs/motif-flask.svg" alt="" width="27" height="36"></span>
-        <span class="kicker">Dene · kurulum yok</span>
-        <h2 id="try-title-tr">Canlı demoyu aç</h2>
-        <span class="try-sub">Eşya tezgâhı, boss seçici ve 13 MCP aracının tümü bu sayfada, paketli örneklerle çalışır.</span>
+        <span class="kicker">Tarayıcı demosu · kurulum yok</span>
+        <h2 id="try-title-tr">Tarayıcı demosunu dene</h2>
+        <span class="try-sub">Eşya tezgâhı ve boss seçici tarayıcında dört örnek eşya ve altı boss kaydıyla çalışır. Kurulu 13 araçlı MCP sunucusu kurulum ister.</span>
         <span class="try-side">
           <span class="try-toggle" aria-hidden="true">
             <span class="try-when-closed">Aç</span>
@@ -1983,7 +2005,7 @@
           <span class="try-chips" aria-hidden="true">
             <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>4 gerçek eşya</span>
             <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>6 boss kaydı</span>
-            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP aracı</span>
+            <span class="try-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 araç kataloğu</span>
           </span>
         </span>
       </summary>
@@ -1992,8 +2014,9 @@
           <span class="try-jumps-label" aria-hidden="true">İçinde</span>
           <button type="button" class="try-jump" data-try-jump="items"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l4.2 4.1L8 14.4 3.8 5.7 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 5.7h8.4M6.1 5.7L8 14.2l1.9-8.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Eşya tezgâhı</button>
           <button type="button" class="try-jump" data-try-jump="bosses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9L8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5.2l2.1 2.8L8 10.8 5.9 8 8 5.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Boss seçici</button>
-          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 MCP aracı</button>
+          <button type="button" class="try-jump" data-try-jump="tools"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.4v4.2M9.4 11.5h4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>13 araç kataloğu</button>
         </nav>
+        <p class="try-note" role="note"><b>MCP sunucusu değil.</b> Eşya tezgâhı ve boss seçici; <code>explain_item</code>, <code>evaluate_merchant_value</code> ve <code>get_boss_guide</code> araçlarının 4 örnek eşya ve 6 boss kaydı üzerinde çalışan küçük bir JavaScript kopyasıdır. Burada sunucu, model veya ağ çalışmaz. Gerçek 13 araçlı MCP sunucusu <a href="#quickstart-tr">kurulumdan</a> sonra başlar: <code>pipx install exile-mentor-mcp</code>, ardından <code>exile-mentor setup</code>.</p>
         <details class="try-panel" data-try-panel="items" open>
           <summary class="try-panel-summary">
             <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/scroll-item.svg" alt="" width="20" height="20"></span>
@@ -2051,7 +2074,7 @@
         <details class="try-panel" data-try-panel="tools" id="try-tools-tr">
           <summary class="try-panel-summary">
             <span class="try-panel-icon" aria-hidden="true"><img src="assets/icons/try-chest.svg" alt="" width="20" height="20"></span>
-            <span class="try-panel-title"><b>13 MCP aracının tümü</b><span>Yapay zekâ uygulamanın çağırabileceği araçlar, arama nasıl çalışır ve paketle gelen istem şablonları.</span></span>
+            <span class="try-panel-title"><b>13 MCP aracı (kurulu sunucu)</b><span>Kurulumdan sonra yapay zekâ uygulamanın çağırabileceği araçlar, arama nasıl çalışır ve paketle gelen istem şablonları.</span></span>
             <span class="try-panel-meta">12 salt okunur · 1 yazar</span>
             <svg class="try-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
@@ -2128,7 +2151,7 @@
         <figure class="rag-visual" data-rag-diagram>
           <div class="ragmap" aria-labelledby="ragmap-heading-tr">
           <div class="ragmap-head">
-            <p class="ragmap-heading" id="ragmap-heading-tr">Hibrit arama hattı</p>
+            <p class="ragmap-heading" id="ragmap-heading-tr">Kurulu MCP sunucusundaki arama hattı</p>
             <span class="ragmap-chips" aria-hidden="true">
               <span class="ragmap-chip ragmap-chip--jade">Yerelde çalışır</span>
               <span class="ragmap-chip">[rag] isteğe bağlı</span>
@@ -2318,7 +2341,7 @@
           </div>
 
           <div class="ragmap-foot">
-            <p>Kelime araması temel kurulumda gelir. Anlam araması, RRF ve isteğe bağlı yeniden sıralayıcı <code>[rag]</code> ekiyle açılır.</p>
+            <p>Kelime araması temel kurulumda gelir. Anlam araması, RRF ve isteğe bağlı yeniden sıralayıcı <code>[rag]</code> ekiyle açılır. Sayfadaki tarayıcı demosu ayrı bir JavaScript kopyasıdır.</p>
           </div>
           </div>
         </figure>
@@ -2367,7 +2390,7 @@
     <div class="section-head reveal">
       <div class="kicker">Skorlar &amp; kontroller</div>
       <h2>Arama skorları ve kontroller.</h2>
-      <p class="section-lead">Kilitli Holdout2 testi ve daha geniş Gold setinde denenen tüm kurulumlar; ayrıca tek bir sayıya sığmayan kontroller.</p>
+      <p class="section-lead">Kurulu arama hattının kilitli Holdout2 testi ve daha geniş Gold setinde denenen tüm kurulumları; ayrıca tek bir sayıya sığmayan kontroller.</p>
     </div>
 
     <div class="metric-switch reveal" role="group" aria-label="Ölçüt">
@@ -2382,7 +2405,7 @@
           <span class="ic-tile ic-tile--40" aria-hidden="true"><img src="assets/icons/medal-gem.svg" alt="" width="30" height="30"></span>
           <div>
             <h3>Holdout2 (görülmemiş zor test)</h3>
-            <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · bir kez puanlandı · 2.082 parçalı veri seti</div>
+            <div class="sub">48 oyuncu tarzı soru · ayarlamadan önce kilitlendi · her kurulum için bir kez puanlandı · 2.082 parçalı veri seti</div>
           </div>
         </div>
         <div class="bar-row" data-hit="0.7708" data-mrr="0.5323" data-ndcg="0.5607" style="--w:56.1%"><div class="bar-meta"><span class="name">Yalnızca kelime araması <span class="tag best-tag" hidden></span></span><span class="vals"><b data-v="hit">0,7708</b><b data-v="mrr">0,5323</b><b data-v="ndcg" class="active">0,5607</b></span></div><div class="track"><div class="fill"></div></div></div>
@@ -2457,6 +2480,10 @@
     </div>
     <div class="faq-list reveal">
       <details class="faq-item">
+        <summary>Tarayıcıdaki demo MCP sunucusu mu?</summary>
+        <div class="faq-body"><p>Hayır. Bu sayfadaki Eşya tezgâhı ve Boss seçici, dört örnek eşya ve altı boss kaydı üzerinde çalışan küçük bir JavaScript kopyasıdır; burada MCP sunucusu, model veya ağ kullanılmaz. Gerçek 13 araçlı MCP sunucusu PyPI'dan kurduğunuz pakettir (<code>pipx install exile-mentor-mcp</code>, ardından <code>exile-mentor setup</code>) ve Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır.</p></div>
+      </details>
+      <details class="faq-item">
         <summary>Kod bilmem gerekiyor mu?</summary>
         <div class="faq-body"><p>Hayır. <code>exile-mentor ui</code> yerel bir web sayfası açar; eşya yapıştırır veya soru sorarsın. MCP destekli yapay zekâ uygulamaları (Claude Desktop, Cursor vb.) için <code>exile-mentor mcp-config</code> ayara kopyala-yapıştır hazır bir metin verir.</p></div>
       </details>
@@ -2518,7 +2545,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <p>Bağımsız bir topluluk projesidir. Bu ürün Grinding Gear Games ile hiçbir şekilde ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile ve Path of Exile 2, Grinding Gear Games Limited'in ticari markalarıdır. Tarayıcı demosu dört gerçek örnek eşya ve altı gerçek boss kaydı üzerinde çalışır; tam paket aynı araçları paketli veri üzerinde yerelde çalıştırır. Glama ayrıca geçici bir geliştirici test sayfası sunar (ham araç çıktısı, sohbet botu değil).</p>
+      <p>Bağımsız bir topluluk projesidir. Bu ürün Grinding Gear Games ile hiçbir şekilde ilişkili değildir ve onun tarafından onaylanmamıştır. Path of Exile ve Path of Exile 2, Grinding Gear Games Limited'in ticari markalarıdır. Tarayıcı demosu dört örnek eşya ve altı boss kaydı üzerinde çalışan küçük bir JavaScript kopyasıdır; kurulan paket gerçek 13 araçlı MCP sunucusunu paketli veri üzerinde yerelde çalıştırır. Glama ayrıca geçici bir geliştirici test sayfası sunar (ham araç çıktısı, sohbet botu değil).</p>
       <p>Kod MIT lisanslıdır (özgürce kullanılabilen açık kaynak). PoE2 Wiki alıntıları CC BY-NC-SA 3.0 (kaynak belirtilerek, ticari olmayan kullanım), Jina Reranker v2 CC BY-NC 4.0 (yalnızca ticari olmayan kullanım) lisanslıdır. Ayrıntılar: <a href="https://github.com/alikula37/exile-mentor-mcp/blob/main/NOTICE.md">NOTICE.md</a>.</p>
     </div>
   </footer>
@@ -2545,7 +2572,7 @@
   var SITE_URL = "https://alikula37.github.io/exile-mentor-mcp/";
   var META = {
     en: {
-      desc: "Paste an item, ask about a boss, search the wiki. ExileMentor plugs into Claude Desktop, Cursor or any MCP client and answers from one verified offline Path of Exile 2 data pack.",
+      desc: "Paste an item, ask about a boss, search the wiki. ExileMentor plugs into Claude Desktop, Cursor or any MCP client and returns source-cited facts and wiki passages from one verified offline Path of Exile 2 data pack.",
       ogTitle: "ExileMentor MCP — Your AI app, now a Path of Exile 2 mentor",
       ogDesc: "Paste an item. Ask about a boss. Get a source-cited answer. One PyPI install, one verified offline data pack, 13 MCP tools.",
       ogLocale: "en_US",
@@ -2555,7 +2582,7 @@
       copyFailed: "Copy this page URL from the address bar."
     },
     tr: {
-      desc: "Eşya yapıştır, boss sor, wiki'de ara. ExileMentor Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır ve doğrulanmış tek bir çevrimdışı Path of Exile 2 veri paketinden kaynaklı yanıt verir.",
+      desc: "Eşya yapıştır, boss sor, wiki'de ara. ExileMentor Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanır; doğrulanmış tek bir çevrimdışı Path of Exile 2 veri paketinden kaynaklı bilgiler ve wiki pasajları döndürür.",
       ogTitle: "ExileMentor MCP — Yapay zekâ uygulaman artık bir Path of Exile 2 mentoru",
       ogDesc: "Eşya yapıştır. Boss sor. Kaynaklı yanıt al. Tek PyPI kurulumu, tek doğrulanmış çevrimdışı veri paketi, 13 MCP aracı.",
       ogLocale: "tr_TR",

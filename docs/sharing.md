@@ -66,35 +66,39 @@ Prefilled share links (Türkçe, `?lang=tr`):
 
 ### LinkedIn — English
 
-> I built **ExileMentor MCP**, an open-source (MIT) MCP server + CLI that gives Claude Desktop, Cursor or any MCP client source-cited Path of Exile 2 answers.
+> Path of Exile 2 has a steep learning curve; I struggled with it too. So I built **ExileMentor MCP**: a RAG + MCP system improved step by step with measurable scores and a disciplined, repeatable test process (measure → change one thing → score the locked test once).
 >
-> - Paste an item (English or Turkish clipboard text) → parsed mods, tiers, roll ranges and an offline value score.
-> - Ask about a boss → structured fields, cited wiki passages and explicit "not in my data" gaps.
-> - Search the wiki → hybrid keyword + meaning search on one verified offline data pack: 274 documents, 2,082 passages, 141 bosses, 4,459 Turkish names.
+> It started as a small experiment; it is now an end-to-end portfolio project. A local MCP server + CLI that plugs into Claude Desktop, Cursor or any MCP client, with 13 MCP tools and a small in-browser preview demo. Paste an item, ask about a boss, search the wiki — answers come with sources. No API key; one verified offline data pack: 274 documents / 2,082 passages / 141 bosses.
 >
-> On the locked 48-question Holdout2 test the default setup (Arctic v2 + Jina v2 re-ranker) puts a right wiki page in the top 5 for 41/48 questions (Hit@5 85.4%, nDCG 0.682). All raw results and experiment reports are in the repo; the scores are the project's own evaluation, not an independent benchmark.
+> What I measured:
+> - Locked 48-question Holdout2 test: top-5 hit rate 66.7% → 85.4%; nDCG@5 0.448 → 0.682
+> - 201-question Gold set: Hit@5 94.5%
+> - Retrieval stack: BM25 + Arctic v2 embeddings + RRF + Jina v2 re-ranker
+> - One change per version, one score on the locked test; raw JSON results and experiment reports are public (the project's own evaluation, not an independent human review)
 >
-> No API key, no account, no item text leaves your machine. The landing page includes an in-browser item bench and boss picker that need no install: https://alikula37.github.io/exile-mentor-mcp/
+> PyPI: `exile-mentor-mcp` 0.6.0 · Glama: 13 tools, TDQS **A (4.5/5)** · MIT code
 >
-> Code: https://github.com/alikula37/exile-mentor-mcp — feedback welcome.
+> Interactive demo, all scores, pipeline diagram and reports: https://alikula37.github.io/exile-mentor-mcp/
 >
-> #PathOfExile2 #MCP #RAG #OpenSource #Turkish
+> #MCP #RAG #PathOfExile2 #OpenSource #AI
 
 ### LinkedIn — Türkçe
 
-> **ExileMentor MCP**'yi yaptım: Claude Desktop, Cursor veya herhangi bir MCP istemcisine kaynaklı Path of Exile 2 yanıtları veren açık kaynaklı (MIT) bir MCP sunucusu ve CLI.
+> Path of Exile 2'nin öğrenme eğrisi dik; ben de zorlandım. Bu yüzden oyunu öğrenmeyi kolaylaştıracak, ölçülebilir skorlarla ve adım adım bilimsel test düzeniyle (ölç → tek değişiklik yap → kilitli testte bir kez puanla) geliştirdiğim bir RAG + MCP sistemi kurdum: **ExileMentor MCP**.
 >
-> - Eşya yapıştırın (Türkçe veya İngilizce pano metni) → modlar, tier'lar, roll aralıkları ve çevrimdışı değer puanı.
-> - Boss sorun → yapılandırılmış alanlar, kaynaklı wiki pasajları ve açık "veride yok" boşlukları.
-> - Wiki'de arayın → tek doğrulanmış çevrimdışı veri paketi üzerinde kelime + anlam araması: 274 belge, 2.082 pasaj, 141 boss, 4.459 Türkçe isim.
+> Başta küçük bir deneydi; şimdi portföyümde gösterebileceğim uçtan uca bir proje. Claude Desktop, Cursor veya herhangi bir MCP istemcisine bağlanan yerel bir sunucu; 13 MCP aracı, CLI ve tarayıcıdan deneyebileceğiniz küçük bir ön izleme demosu var. Eşya yapıştır, boss sor, wiki'de ara; kaynaklı yanıtlar. API anahtarı yok, tek doğrulanmış çevrimdışı veri paketi: 274 belge / 2.082 pasaj / 141 boss.
 >
-> Kilitli 48 soruluk Holdout2 testinde varsayılan kurulum (Arctic v2 + Jina v2 yeniden sıralayıcı) 48 sorunun 41'inde doğru wiki sayfasını ilk 5'e sokuyor (Hit@5 %85,4, nDCG 0,682). Tüm ham sonuçlar ve deney raporları depoda; puanlar projenin kendi değerlendirmesidir, bağımsız bir kıyas değildir.
+> Ölçüm tarafı:
+> - Kilitli 48 soruluk Holdout2 testi: ilk 5 isabet %66,7 → %85,4; nDCG@5 0,448 → 0,682
+> - 201 soruluk Gold set: Hit@5 %94,5
+> - Arama hattı: BM25 + Arctic v2 anlam gömmeleri + RRF + Jina v2 yeniden sıralayıcı
+> - Her sürümde tek değişiklik, kilitli testte tek ölçüm; ham JSON sonuçları ve deney raporları açık (kendi değerlendirmemiz; bağımsız insan hakemi değil)
 >
-> API anahtarı yok, hesap yok, eşya metniniz bilgisayarınızdan çıkmaz. Açılış sayfasındaki eşya tezgâhı ve boss seçici kurulum gerektirmez: https://alikula37.github.io/exile-mentor-mcp/
+> PyPI: `exile-mentor-mcp` 0.6.0 · Glama: 13 araç, TDQS **A (4.5/5)** · Kod MIT
 >
-> Kod: https://github.com/alikula37/exile-mentor-mcp — geri bildirim beklerim.
+> İnteraktif demo, tüm skorlar, akış diyagramı ve raporlar: https://alikula37.github.io/exile-mentor-mcp/
 >
-> #PathOfExile2 #MCP #RAG #AçıkKaynak
+> #MCP #RAG #PathOfExile2 #AçıkKaynak #YapayZeka
 
 ### Reddit (r/PathOfExile2 and similar) — post body
 
@@ -114,6 +118,9 @@ Prefilled share links (Türkçe, `?lang=tr`):
 
 ### Rules of thumb
 
+- Be explicit that the browser demo (Item bench + Boss picker) is a small JS
+  copy on 4 sample items and 6 boss records — not the 13-tool MCP server; the
+  real server needs the PyPI install and `exile-mentor setup`.
 - Be transparent that the benchmark scores are the project's own evaluation and
   that the answer-level LLM-judge test is from v0.4.1 (not re-run for v0.6.0).
 - State the licences clearly: code is MIT, PoE2 Wiki text is CC BY-NC-SA 3.0,
